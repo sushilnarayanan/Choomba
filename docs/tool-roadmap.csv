@@ -87,16 +87,18 @@ Appraisal hike benchmark,Pay and PF,Your hike next to inflation and what you ent
 Payslip reader,Pay and PF,Explain each line of a payslip in plain words,First payslip at a new job,how to read payslip,guide,static page,S,P2,global,planned
 Last working day calculator,Time and leave,End of notice period in calendar or working days,Resigning,last working day calculator,browser,plain JS,S,P1,global,live
 Working days calculator,Time and leave,"Working days between dates, excluding weekends and chosen holidays",Planning a project or leave,working days calculator,browser,plain JS,S,P1,global,planned
-Long weekend planner,Time and leave,"Fewest leave days for the longest breaks, from your holiday list",Planning the year's leave in January,long weekend planner,browser,plain JS,M,P1,global,planned
+Long weekend planner,Time and leave,"Fewest leave days for the longest breaks, from your holiday list",Planning the year's leave in January,long weekend planner,browser,plain JS,M,P1,global,live
 Leave balance tracker,Time and leave,"Track leave taken and left, saved in your browser",Knowing how many days you have left,leave tracker,browser,plain JS,S,P2,global,planned
 Timesheet calculator,Time and leave,"Total hours from start, end and break times, by day and week",Filling the weekly timesheet,timesheet calculator,browser,plain JS,S,P1,global,planned
 Time zone meeting planner,Time and leave,Find overlap hours across cities,Scheduling with a team in another country,time zone meeting planner,browser,Intl API,M,P1,global,planned
-Meeting cost calculator,Time and leave,"What a meeting costs from attendees, salaries and length",Another hour-long status meeting,meeting cost calculator,browser,plain JS,S,P2,global,planned
+Meeting cost calculator,Time and leave,"What a meeting costs from attendees, salaries and length",Another hour-long status meeting,meeting cost calculator,browser,plain JS,S,P2,global,live
 Work experience calculator,Time and leave,"Total years and months of experience from job dates, overlaps handled",Forms asking 'total experience',experience calculator,browser,plain JS,S,P1,global,planned
 Date difference calculator,Time and leave,"Days, weeks and months between two dates",Counting days to a joining date,days between dates,browser,plain JS,S,P2,global,planned
 Pomodoro and focus timer,Time and leave,Work and break timer with a log,Getting through a dull task list,pomodoro timer,browser,plain JS,S,P2,global,planned
 Commute cost calculator,Time and leave,Monthly cost and hours of a commute,Comparing an office job with a remote one,commute cost calculator,browser,plain JS,S,P2,global,planned
 Week number calculator,Time and leave,ISO week number for any date,Planning that uses week numbers,what week number is it,browser,plain JS,S,P3,global,planned
+Your year at work (wrapped),Time and leave,"Hours worked, meetings, commute and leave for the year as a shareable card","December, when everyone posts their year in review",year at work wrapped,browser,canvas,S,P1,global,live
+Real hourly wage calculator,Pay and PF,"Take-home pay over all the time work takes, minus work costs",Weighing a long commute or an office-only job,real hourly wage calculator,browser,plain JS,S,P1,global,live
 Job search email templates,Writing and email,"Follow-up, thank-you, referral, negotiation, accept, decline, resignation",Any step of a job hunt,follow up email after interview,browser,plain JS,S,P1,global,live
 AI slop checker,Writing and email,"Highlight stock, AI-sounding phrases",Before sending a cover letter or post,ai sounding words,browser,plain JS,S,P1,global,live
 Leave application generator,Writing and email,"Sick, casual, emergency and vacation leave emails and letters",Asking for leave,leave application for office,browser,plain JS,S,P1,global,planned
@@ -133,7 +135,7 @@ Digital business card,Utilities,Contact card page and vCard QR you can share,Net
 Password generator,Utilities,Strong passwords and passphrases,New work accounts,password generator,browser,Web Crypto,S,P2,global,planned
 ZIP and unzip files,Utilities,Zip several files or open a ZIP in the browser,Sending many files through a portal,zip files online,browser,JSZip (MIT),S,P2,global,planned
 File size converter,Utilities,"KB, MB and GB conversions",Checking whether a file fits a limit,kb to mb,browser,plain JS,S,P3,global,planned
-Secret Santa and team picker,Utilities,Draw names or split people into random teams,Office party or team activity,secret santa generator,browser,plain JS,S,P1,global,planned
+Office Secret Santa,Utilities,Draw names with private per-person links and pairing rules,Office party or team activity,secret santa generator,browser,plain JS,S,P1,global,live
 Random picker and spin wheel,Utilities,Pick a name or option fairly,Choosing who presents first,spin the wheel,browser,plain JS,S,P2,global,planned
 Invoice generator,Utilities,Simple invoice PDF for freelance or side work,Billing a side project,invoice generator,browser,jsPDF,M,P2,global,planned
 Expense report maker,Utilities,"List expenses, attach receipts and export a PDF",Claiming travel reimbursement,expense report template,browser,jsPDF + pdf-lib,M,P1,global,planned

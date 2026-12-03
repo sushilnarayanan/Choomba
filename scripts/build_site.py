@@ -264,7 +264,7 @@ def footer(r):
 <div class="fl"><span>© {YEAR} MustHire. Links carry UTM tags so tool makers can see where visits come from.{aff}</span>
 <nav aria-label="Footer"><a href="{link(r, "list-your-tool/")}">List your tool</a><a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a></nav></div></footer>'''
 
-def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_override=None, scripts=(), mh_extra=None):
+def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_override=None, scripts=(), mh_extra=None, og="default"):
     depth = path.count("/")
     r = root_override if root_override is not None else "../" * depth
     mh = {"trackUrl": CFG["trackUrl"], "regionPaths": REGION_PAGES, "regionNames": {k: v[1] for k, v in REGION_PAGE.items()}, **(mh_extra or {})}
@@ -279,7 +279,8 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}/{path}">{robots}
 <meta property="og:type" content="website"><meta property="og:site_name" content="MustHire"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE}/{path}">
-<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">
+<meta property="og:image" content="{BASE}/assets/og/{og}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE}/assets/og/{og}.png">
 <link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -450,7 +451,7 @@ def calc_pages():
     body = f'''{crumb_html}
 {page_head("calc", "Free job calculators", "Quick answers before you negotiate, accept an offer or hand in your notice. Free, no sign-up, and nothing you type leaves your browser.", 0)}
 <section class="sect"><h2 class="x">Calculators</h2><div class="cats">{live_html}</div></section>
-<section class="sect"><h2 class="x">Free tools</h2><p>Resume, LinkedIn and interview tools that also run in your browser.</p><div class="cats">{"".join(tool_tile(r, t) for t in TOOL_PAGES[:4])}</div></section>
+<section class="sect"><h2 class="x">More work calculators</h2><p>Price a meeting, find your real hourly pay, plan your leave. All in your browser.</p><div class="cats">{"".join(tool_tile(r, TP[x]) for x in ("meeting-cost-calculator", "real-hourly-wage-calculator", "long-weekend-planner", "work-wrapped"))}</div></section>
 <section class="sect"><h2 class="x">Coming soon</h2><div class="cats">{soon_html}</div></section>
 {list_cta(r)}'''
     write("calculators/", f"Free job calculators: salary hike and notice period ({YEAR}) | MustHire",
@@ -589,7 +590,7 @@ def home():
             slots.append(f'<a class="slot card press" href="{e(t["link"])}" target="_blank" rel="noopener sponsored" data-slug="{e(t["slug"])}">{fav(t)}<span><b>{e(t["name"])}</b><small>{e(t["description"])}</small></span><span class="go">{ic("out")}</span></a>')
         else:
             slots.append(f'<a class="slot panel press" href="list-your-tool/" style="border-radius:22px"><span class="ph">{ic("plus")}</span><span><b>Your tool here</b><small>Homepage slot, {e(CFG["sponsorPrice"])} a month</small></span><span class="rb" aria-hidden="true">{ic("out")}</span></a>')
-    quick = [("ATS checker", "tools/ats-resume-checker/"), ("Interview practice", "tools/interview-practice/"), ("Job boards", "job-boards/"), ("Remote jobs", "job-boards/remote/"), ("Resume builders", "resume-builders/"), ("Mock interviews", "mock-interviews/"),
+    quick = [("Long weekends 2027", "tools/long-weekend-planner/"), ("Secret Santa", "tools/secret-santa-generator/"), ("ATS checker", "tools/ats-resume-checker/"), ("Interview practice", "tools/interview-practice/"), ("Job boards", "job-boards/"), ("Remote jobs", "job-boards/remote/"), ("Resume builders", "resume-builders/"), ("Mock interviews", "mock-interviews/"),
              ("Internships", "internships/"), ("Coding prep", "coding-interview-prep/"), ("Salary data", "salary-research/")]
     stage_link = {"find": "job-boards/", "profile": "resume-builders/", "prepare": "mock-interviews/", "offer": "salary-research/"}
     stage_d = {"find": "Job boards by country and industry, remote work, internships and auto-apply.", "profile": "Resume, ATS checks, LinkedIn and portfolio.",
@@ -620,7 +621,7 @@ def home():
 
 # ---------------------------------------------------------------- free tools
 def tool_tile(r, t, base="tools/"):
-    first = t["intro"].split(". ")[0].rstrip(".") + "."
+    first = t.get("tile") or t["intro"].split(". ")[0].rstrip(".") + "."
     return (f'<a class="fold card press" href="{link(r, base + t["slug"] + "/")}" style="--c:{t["color"]}"><div class="r">'
             f'<span class="sq" style="--c:{t["color"]}">{ic(t["icon"])}</span><small>Free</small></div><h3>{e(t["name"])}</h3><p>{e(first)}</p></a>')
 
@@ -639,7 +640,7 @@ def tool_page(t):
             f'<p class="intro">{e(t["intro"])}</p>')
     rel = "".join(tool_tile(r, TP[x]) for x in t["related"])
     all_tile = (f'<a class="fold card press" href="{link(r, "tools/")}" style="--c:var(--lav)"><div class="r"><span class="sq" style="--c:var(--lav)">{ic("spark")}</span>'
-                f'<small>{N_FREE} tools</small></div><h3>All free tools</h3><p>Resume, LinkedIn, interview and offer tools.</p></a>')
+                f'<small>{N_FREE} tools</small></div><h3>All free tools</h3><p>Work life, resume, LinkedIn, interview and offer tools.</p></a>')
     body = "\n".join([
         crumb_html, head, t["widget"],
         f'<article class="prose">{t["guide"]}</article>',
@@ -650,7 +651,7 @@ def tool_page(t):
         scripts.append("assets/vendor/pdfjs/pdf.min.js")
         extra = {"pdfWorker": "assets/vendor/pdfjs/pdf.worker.min.js", "samplePdf": "assets/samples/two-column-resume.pdf"}
     scripts.append(f'assets/tools/{t["slug"]}.js')
-    write(path, t["title"] + " | MustHire", t["desc"], body, [crumb_ld, app_ld], kind="Free tool", scripts=scripts, mh_extra=extra)
+    write(path, t["title"] + " | MustHire", t["desc"], body, [crumb_ld, app_ld], kind="Free tool", scripts=scripts, mh_extra=extra, og=t["slug"])
 
 def tools_hub():
     path = "tools/"; r = "../"
@@ -658,20 +659,54 @@ def tools_hub():
     groups = {}
     for t in TOOL_PAGES:
         groups.setdefault(t["group"], []).append(t)
-    names = {"Resume": "Resume tools", "Writing": "Writing tools", "LinkedIn": "LinkedIn tools", "Interview": "Interview prep", "Offer": "Offers and pay"}
+    names = {"Work": "Work life", "Resume": "Resume tools", "Writing": "Writing tools", "LinkedIn": "LinkedIn tools", "Interview": "Interview prep", "Offer": "Offers and pay"}
     secs = []
     for g, items in groups.items():
         extra = calc_tiles(r) if g == "Offer" else ""
         tiles = "".join(tool_tile(r, t) for t in items)
         secs.append(f'<section class="sect"><h2 class="x">{e(names.get(g, g))}</h2><div class="cats">{tiles}{extra}</div></section>')
-    intro = (f"Stop paying for petty job tools. {N_FREE} free tools for people who work a 9-5: check your resume against a job description, see what an applicant tracking system reads, "
+    intro = (f"Stop paying for petty job tools. {N_FREE} free tools for people who work a 9-5: plan your leave, price a meeting, run the office Secret Santa, check your resume against a job description, "
              "format LinkedIn posts, practise interviews and compare offers. They all run in your browser, with no sign-up and nothing uploaded.")
     body = "\n".join([crumb_html, page_head("spark", "Free job search tools", intro, 0), "".join(secs), list_cta(r)])
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free job search tools", "url": f"{BASE}/{path}",
           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["name"], "url": f'{BASE}/tools/{t["slug"]}/'} for i, t in enumerate(TOOL_PAGES)]}}
-    write(path, f"Free job search tools: ATS checker, interview practice and more ({YEAR}) | MustHire",
-          f"{N_FREE} free in-browser tools for job seekers: ATS resume checker, AI slop checker, LinkedIn formatter, STAR answer builder, interview recorder, offer comparison and email templates.",
+    write(path, f"Free tools for 9-5 workers: leave planner, meeting cost, ATS checker and more ({YEAR}) | MustHire",
+          f"{N_FREE} free in-browser tools for people who work a 9-5: long weekend planner, office Secret Santa, meeting cost calculator, real hourly wage, ATS resume checker, interview practice and offer comparison.",
           body, [crumb_ld, ld], kind="Free tools")
+
+# ---------------------------------------------------------------- share images (1200x630) for link previews
+OG_HOOK = {"secret-santa-generator": "Draw names. Everyone gets a private link.", "long-weekend-planner": "Turn 10 leave days into a month off.",
+           "work-wrapped": "Your year at work, in numbers.", "meeting-cost-calculator": "Could this meeting have been an email?",
+           "real-hourly-wage-calculator": "What you really earn per hour."}
+
+def og_images(out):
+    from PIL import Image, ImageDraw, ImageFont
+    out.mkdir(parents=True, exist_ok=True)
+    fdir = ROOT / "scripts" / "fonts"
+    F = lambda w, s: ImageFont.truetype(str(fdir / f"outfit-latin-{w}-normal.woff"), s)
+    def card(name, title, hook, color):
+        im = Image.new("RGB", (1200, 630), "#FFF8EC"); d = ImageDraw.Draw(im)
+        d.rounded_rectangle((58, 58, 1150, 580), 44, fill="#000"); d.rounded_rectangle((48, 48, 1140, 570), 44, fill=color, outline="#000", width=6)
+        d.text((100, 100), "musthire.pro", font=F(600, 34), fill="#000")
+        size = 92
+        while size > 48:
+            f = F(800, size); words, lines, cur = title.split(), [], ""
+            for w in words:
+                t = (cur + " " + w).strip()
+                if d.textlength(t, font=f) > 960 and cur: lines.append(cur); cur = w
+                else: cur = t
+            lines.append(cur)
+            if len(lines) <= 2: break
+            size -= 6
+        y = 175
+        for l in lines: d.text((96, y), l, font=f, fill="#000"); y += int(size * 1.08)
+        d.text((100, y + 24), hook, font=F(600, 40), fill="#000")
+        d.rounded_rectangle((100, 466, 100 + d.textlength("Free, no sign-up", font=F(600, 30)) + 56, 528), 31, fill="#121014")
+        d.text((128, 478), "Free, no sign-up", font=F(600, 30), fill="#DDF35A")
+        im.save(out / f"{name}.png", optimize=True)
+    card("default", "Working a 9-5? This is the only site you need.", "Free tools for every working day.", "#CDB6F2")
+    for t in TOOL_PAGES:
+        card(t["slug"], t["name"], OG_HOOK.get(t["slug"], "Free, and it runs in your browser."), t["color"])
 
 # ---------------------------------------------------------------- build
 def main():
@@ -688,6 +723,7 @@ def main():
     missing = [t["slug"] for t in TOOL_PAGES if not (SRC / "tools" / f'{t["slug"]}.js').exists()]
     assert not missing, f"missing tool scripts: {missing}"
 
+    og_images(OUT / "assets" / "og")
     home()
     job_boards_hub(); remote_page()
     for reg in REGION_PAGES: region_page(reg)

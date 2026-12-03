@@ -229,5 +229,91 @@ const bindDrop = (input, onFile) => {
 const store = {get: (k, d) => { try { const v = localStorage.getItem("mh-" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
                set: (k, v) => { try { localStorage.setItem("mh-" + k, JSON.stringify(v)); } catch (e) {} }};
 const CCY_FOR = {us:"USD",uk:"GBP",europe:"EUR",canada:"CAD",australia:"AUD",apac:/Tokyo/.test(tz) ? "JPY" : "SGD","middle-east":"AED",latam:/Sao_Paulo/.test(tz) ? "BRL" : "USD",africa:/Johannesburg/.test(tz) ? "ZAR" : "USD",india:"INR"};
-window.MHU = {toast, copy: copyText, esc, readPdf, bindDrop, store, root: ROOT, mh: MH, tzRegion, ccy: CCY_FOR[tzRegion] || "USD", bump};
+// ---- sharing: results packed into the link, a 1080x1350 image card, and share buttons ----
+const pack = o => { const b = new TextEncoder().encode(JSON.stringify(o)); let s = ""; b.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
+const unpack = s => { try { const bin = atob(String(s).replace(/-/g, "+").replace(/_/g, "/")); return JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)))); } catch (e) { return null; } };
+const pageUrl = () => location.origin + location.pathname;
+const linkWith = o => pageUrl() + "#d=" + pack(o);
+const fromLink = () => { const m = location.hash.match(/[#&]d=([^&]+)/); return m ? unpack(m[1]) : null; };
+const wrap = (ctx, text, maxW) => {
+  const out = []; String(text).split("\n").forEach(par => { let line = "";
+    par.split(" ").forEach(w => { const t = line ? line + " " + w : w; if (ctx.measureText(t).width > maxW && line) { out.push(line); line = w; } else line = t; });
+    out.push(line); });
+  return out;
+};
+const rrect = (ctx, x, y, w, h, r) => { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+const box = (ctx, x, y, w, h, r, fill) => { ctx.fillStyle = "#000"; rrect(ctx, x + 10, y + 10, w, h, r); ctx.fill(); ctx.fillStyle = fill; rrect(ctx, x, y, w, h, r); ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = "#000"; ctx.stroke(); };
+// opts: {color, kicker, big, sub, rows:[[label,value]], foot, slug}
+const drawCard = async o => {
+  try { await Promise.all(["800 100px Outfit", "600 40px Outfit", "400 30px Outfit"].map(f => document.fonts.load(f))); } catch (e) {}
+  const W = 1080, H = 1350, c = document.createElement("canvas"); c.width = W; c.height = H;
+  const ctx = c.getContext("2d"), F = (w, s) => `${w} ${s}px Outfit, "Segoe UI", sans-serif`;
+  ctx.fillStyle = "#FFF8EC"; ctx.fillRect(0, 0, W, H);
+  const rows = (o.rows || []).slice(0, 4), rh = 112, bh = rows.length ? rows.length * rh + 30 : 0;
+  let size = 150; ctx.font = F(800, size); while (ctx.measureText(o.big).width > W - 240 && size > 60) { size -= 6; ctx.font = F(800, size); }
+  ctx.font = F(600, 44); const lines = wrap(ctx, o.sub || "", W - 240).slice(0, 5);
+  const maxTop = H - 200 - (bh ? bh + 50 : 0) - 60, topH = maxTop;
+  box(ctx, 60, 60, W - 130, topH, 44, o.color || "#CDB6F2");
+  ctx.fillStyle = "#000"; ctx.font = F(600, 38); ctx.fillText(o.kicker || "", 110, 150);
+  ctx.font = F(800, size); ctx.fillText(o.big, 106, 150 + size * 1.05);
+  ctx.font = F(600, 44); let y = 150 + size * 1.05 + 74;
+  lines.forEach(l => { if (y < 60 + topH - 20) ctx.fillText(l, 110, y); y += 58; });
+  if (rows.length) {
+    const top = 60 + topH + 50;
+    box(ctx, 60, top, W - 130, bh, 36, "#FFFFFF");
+    rows.forEach(([l, v], i) => { const ry = top + 40 + i * rh;
+      ctx.fillStyle = "#4D4659"; ctx.font = F(400, 30); ctx.fillText(l, 110, ry + 26);
+      ctx.fillStyle = "#000"; ctx.font = F(800, 46); ctx.fillText(String(v), 110, ry + 80);
+      if (i < rows.length - 1) { ctx.fillStyle = "#E7E1D6"; ctx.fillRect(110, ry + rh - 8, W - 230, 3); } });
+  }
+  ctx.fillStyle = "#121014"; rrect(ctx, 60, H - 150, W - 120, 96, 48); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.font = F(600, 34); ctx.fillText(o.foot || "Made free at", 110, H - 90);
+  ctx.fillStyle = "#DDF35A"; ctx.font = F(800, 36); const site = "musthire.pro"; ctx.fillText(site, W - 110 - ctx.measureText(site).width, H - 90);
+  return c;
+};
+const toBlob = c => new Promise(r => c.toBlob(r, "image/png"));
+const download = (blob, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+// Renders share buttons into `el`. get() -> {text, url, card: opts|null, file}
+const shareBar = (el, get) => {
+  el.classList.add("sharebar");
+  el.innerHTML = `<div class="actions"><button class="pill o" type="button" data-s="img">Share image</button><button class="pill" type="button" data-s="dl">Download image</button><button class="pill" type="button" data-s="link">Copy link</button>
+    <a class="pill" data-s="wa" target="_blank" rel="noopener">WhatsApp</a><a class="pill" data-s="li" target="_blank" rel="noopener">LinkedIn</a><a class="pill" data-s="x" target="_blank" rel="noopener">X</a></div>
+    <figure class="cardprev" hidden><img alt="Preview of the image you'll share"><figcaption>This is the image you'll share.</figcaption></figure>`;
+  const img = el.querySelector("img"), fig = el.querySelector("figure");
+  let last = "";
+  const refresh = async () => {
+    const d = get(); if (!d) return;
+    el.querySelector('[data-s="wa"]').href = "https://wa.me/?text=" + encodeURIComponent(d.text + "\n" + d.url);
+    el.querySelector('[data-s="x"]').href = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(d.text) + "&url=" + encodeURIComponent(d.url);
+    el.querySelector('[data-s="li"]').href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(d.url);
+    const key = JSON.stringify(d.card); if (!d.card || key === last) return; last = key;
+    const c = await drawCard(d.card); img.src = c.toDataURL("image/png"); fig.hidden = false;
+  };
+  el.addEventListener("click", async e => {
+    const b = e.target.closest("[data-s]"); if (!b) return; const d = get(); if (!d) return;
+    if (b.dataset.s === "link") { if (await copyText(d.url)) toast("Link copied"); return; }
+    if (b.dataset.s !== "img" && b.dataset.s !== "dl") return;
+    const blob = await toBlob(await drawCard(d.card)), name = (d.file || "musthire") + ".png";
+    if (b.dataset.s === "img") {
+      const file = new File([blob], name, {type: "image/png"});
+      if (navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file], text: d.text + " " + d.url}); return; } catch (err) { if (err.name === "AbortError") return; } }
+      toast("Image downloaded. Attach it to your post.");
+    }
+    download(blob, name);
+  });
+  return refresh;
+};
+const share = {pack, unpack, linkWith, fromLink, drawCard, shareBar, pageUrl};
+// Someone opened a shared result: show their card above the tool, with a nudge to try it.
+(() => {
+  const d = fromLink(), ui = $(".tool-ui"); if (!d || !ui || !d.card || typeof d.card !== "object") return;
+  const s = (v, n) => String(v ?? "").slice(0, n), c = d.card;
+  const card = {color: /^#[0-9a-f]{6}$/i.test(c.color) ? c.color : "#CDB6F2", kicker: s(c.kicker, 60), big: s(c.big, 30), sub: s(c.sub, 160), foot: s(c.foot, 40),
+                rows: (Array.isArray(c.rows) ? c.rows : []).slice(0, 4).map(r => [s(r && r[0], 40), s(r && r[1], 40)])};
+  const sec = document.createElement("section"); sec.className = "shared panel";
+  sec.innerHTML = `<div><h2 class="x">Someone shared their result with you</h2><p>${esc(s(d.text, 220))}</p><a class="pill k" href="#try">Now work out yours</a></div><img alt="${esc(card.kicker + " " + card.big)}">`;
+  ui.before(sec);
+  drawCard(card).then(cv => { sec.querySelector("img").src = cv.toDataURL("image/png"); });
+})();
+window.MHU = {toast, copy: copyText, esc, readPdf, bindDrop, store, root: ROOT, mh: MH, tzRegion, ccy: CCY_FOR[tzRegion] || "USD", bump, share};
 })();

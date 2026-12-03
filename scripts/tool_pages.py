@@ -240,3 +240,205 @@ dict(
     related=["offer-comparison", "ai-slop-checker"],
 ),
 ]
+
+SHARE = '<div id="{id}Share"></div>'
+CCY_OPTS = "".join(f"<option>{c}</option>" for c in ["USD","EUR","GBP","INR","CAD","AUD","SGD","AED","ZAR","JPY","BRL"])
+
+# Work-life tools: built to be shared. Listed first on the homepage and the tools hub.
+WORK_PAGES = [
+# ------------------------------------------------------------------ Secret Santa
+dict(
+    slug="secret-santa-generator", tile="Draw names for the office. Everyone gets a private link to their match.", icon="gift", color="#FF8AA4", group="Work",
+    name="Office Secret Santa", h1="Office Secret Santa generator",
+    title="Free office Secret Santa generator: private links, no sign-up",
+    desc="Draw names for your office Secret Santa. Everyone gets a private link showing only who they're buying for. Set a budget and pairing rules. Free, no sign-up.",
+    intro="Add your team's names and draw. Everyone gets their own private link that reveals only who they're buying for, so even the organiser can join in. No sign-up, no email addresses.",
+    widget=f'''<div class="tool-ui" id="try">
+<div id="ssReveal" hidden></div>
+<div id="ssForm" style="display:grid;gap:18px">
+<div class="two">
+<div style="display:grid;gap:12px">
+<label class="f">Event name<input class="inp" id="ssEvent" value="Office Secret Santa"></label>
+<div class="two"><label class="f">Budget<input class="inp" id="ssBudget" placeholder="e.g. 500 or $25"></label><label class="f">Gift exchange date<input class="inp" type="date" id="ssDate"></label></div>
+<label class="f"><span>Names, one per line</span><textarea id="ssNames" style="min-height:200px" placeholder="Priya&#10;Rahul&#10;Sam&#10;Alex"></textarea></label>
+</div>
+<div style="display:grid;gap:12px;align-content:start">
+<label class="f"><span>Who shouldn't draw whom (optional)</span><textarea id="ssRules" style="min-height:120px" placeholder="Priya, Rahul&#10;(one pair per line: couples, or people who sit together)"></textarea></label>
+<p class="note">Each pair works both ways: Priya won't get Rahul, and Rahul won't get Priya.</p>
+</div></div>
+<div class="actions"><button class="pill o" id="ssDraw" type="button">Draw names</button><button class="pill" id="ssSample" type="button">Try with sample names</button>{LOCK}</div>
+<p class="note" id="ssErr" role="alert"></p>
+<div id="ssOut" hidden>
+<div class="warn dark" style="padding:18px 20px;display:grid;gap:6px"><b style="font-size:19px">Send each person their own link, privately.</b><span style="color:#D6CFE3">Don't open the links yourself, and don't post them all in the team group. Each link shows only that person's match. Your draw is saved in this browser so you can come back to it.</span></div>
+<ul class="santa" id="ssList"></ul>
+<div class="actions"><button class="pill" id="ssRedraw" type="button">Redraw</button><button class="pill" id="ssCsv" type="button">Copy all links (for you only)</button></div>
+</div></div></div>''',
+    guide='''<h2 class="x">How it works</h2>
+<ol><li>Type everyone's names, one per line. Add a budget and a date if you like.</li>
+<li>Add any pairs who shouldn't draw each other, such as couples or two people who share a desk.</li>
+<li>Press <b>Draw names</b>. Each person gets a private link. Send it to them on WhatsApp, Slack, Teams or email.</li>
+<li>When they open it, they tap to see who they're buying for. Nobody else's match is shown.</li></ol>
+<h2 class="x">Is it really secret?</h2>
+<p>Each link only contains that one person's match, scrambled so it isn't readable at a glance. Nothing is stored on a server, and there are no accounts. The organiser could open other people's links, so if the organiser is playing too, the honest thing is not to peek. If you need a draw where even the organiser can't find out, ask someone who isn't playing to run it.</p>
+<h2 class="x">Office Secret Santa tips</h2>
+<ul><li><b>Set a clear budget.</b> A fixed amount keeps it fair for juniors and seniors. Common office budgets are around 500 to 1,000 rupees in India, 20 to 30 dollars in the US and 10 to 20 pounds in the UK.</li>
+<li><b>Keep it optional.</b> Not everyone celebrates, and not everyone has spare cash in December.</li>
+<li><b>Share a wish-list idea.</b> Ask people to drop one line in the team chat: a hobby, a favourite snack, "no mugs please".</li>
+<li><b>Gift ideas that land at work:</b> good coffee or tea, a desk plant, a nice notebook, a book, a snack box, a cable organiser.</li></ul>''',
+    related=["long-weekend-planner", "work-wrapped"],
+),
+# ------------------------------------------------------------------ Long weekend planner
+dict(
+    slug="long-weekend-planner", tile="Turn your leave into the longest breaks of 2027, around public holidays.", icon="cal", color="#FFD43B", group="Work",
+    name="Long weekend planner 2027", h1="Long weekend planner 2027",
+    title="Long weekend planner 2027: most days off for the fewest leaves",
+    desc="Plan your 2027 leave: enter how many leave days you have and get the dates that turn them into the most days off, using the 2027 public holidays for India, the US or the UK, or your own list.",
+    intro="Tell it how many leave days you have. It finds the dates that bridge public holidays and weekends, so your leave turns into the longest possible breaks in 2027.",
+    widget=f'''<div class="tool-ui" id="try">
+<div class="two">
+<div style="display:grid;gap:12px;align-content:start">
+<label class="f">Holiday list<select class="inp" id="lwList"><option value="india">India: central government holidays 2027</option><option value="us">US: federal holidays 2027</option><option value="uk">UK: England and Wales bank holidays 2027</option><option value="none">None: I'll add my own</option></select></label>
+<div class="two"><label class="f">Leave days to use<input class="inp" id="lwLeave" type="number" min="1" max="40" value="10" inputmode="numeric"></label>
+<label class="f">Weekend<select class="inp" id="lwWeekend"><option value="60">Saturday and Sunday</option><option value="56">Friday and Saturday</option><option value="0">Sunday only</option></select></label></div>
+<div class="two"><label class="f">Add a holiday<input class="inp" id="lwAddDate" type="date" min="2027-01-01" max="2027-12-31"></label><label class="f">Name<input class="inp" id="lwAddName" placeholder="e.g. Pongal"></label></div>
+<button class="pill" id="lwAdd" type="button" style="justify-self:start">Add holiday</button>
+</div>
+<div><h3 style="margin:0 0 6px">Your holidays</h3><p class="note" style="margin:0 0 10px">Untick any your company doesn't give. Grey ones fall on a weekend.</p><div class="chiprow" id="lwHols"></div></div>
+</div>
+<div class="score dark"><div><h2 class="x" id="lwHead"></h2><p id="lwSub"></p></div></div>
+<div id="lwBreaks" class="breaks"></div>
+<div id="lwShare"></div>
+<h3 style="margin:8px 0 0">Your 2027</h3>
+<div class="legend"><span><i style="background:var(--mint)"></i>Leave</span><span><i style="background:var(--org)"></i>Holiday</span><span><i style="background:var(--lav)"></i>Weekend</span><span><i class="ob"></i>Part of a break</span></div>
+<div class="year" id="lwYear"></div>
+{LOCK}
+</div>''',
+    guide='''<h2 class="x">How the planner picks your dates</h2>
+<p>It looks at every stretch of the year where a few leave days would join a public holiday to a weekend. Each stretch is scored by how many days off in a row it gives you. It then picks the set of stretches that gives you the most days off in total, without going over the leave you have.</p>
+<p>A Thursday holiday is the classic example. Take the Friday off and you get four days for one leave day. A Tuesday holiday works the same way with the Monday.</p>
+<h2 class="x">Where the holiday dates come from</h2>
+<ul><li><b>India:</b> the 17 gazetted holidays for central government offices in Delhi and New Delhi, from the Department of Personnel and Training memorandum of 16 July 2026. Private companies and state governments have their own lists, so untick the ones you don't get and add your state's festivals, such as Pongal, Onam or Durga Puja.</li>
+<li><b>US:</b> the federal holidays for 2027 on their observed dates, as published by the Office of Personnel Management. Many private employers don't give Columbus Day or Veterans Day.</li>
+<li><b>UK:</b> the eight bank holidays for England and Wales in 2027, including the substitute days on 27 and 28 December.</li></ul>
+<p>Islamic holidays depend on the sighting of the moon and can move by a day. Check your company's final list before you book anything.</p>
+<h2 class="x">Tips for getting your leave approved</h2>
+<ul><li><b>Ask early.</b> Bridge days are popular. The first person to apply usually gets them.</li>
+<li><b>Check the team calendar.</b> Avoid release weeks, quarter ends and audits.</li>
+<li><b>Hand over properly.</b> A short note of what's in progress and who covers it makes a yes easier. Our <a href="../job-email-templates/">email templates</a> help with the wording.</li></ul>''',
+    related=["work-wrapped", "secret-santa-generator"],
+),
+# ------------------------------------------------------------------ Work wrapped
+dict(
+    slug="work-wrapped", tile="Hours worked, days lost to meetings, cups of chai. Your year as a card to post.", icon="spark", color="#CDB6F2", group="Work",
+    name="Your 2026 at work", h1="Your 2026 at work, wrapped",
+    title="Work wrapped 2026: your year at work in numbers",
+    desc="Your year at work in numbers: hours worked, days lost to meetings, time spent commuting, leave taken and cups of coffee. Get a shareable card in under a minute. Free, nothing uploaded.",
+    intro="Answer eight quick questions about your working year. Get the numbers behind it, from hours in meetings to cups of chai, as a card you can post.",
+    widget=f'''<div class="tool-ui" id="try">
+<div class="two">
+<div style="display:grid;gap:12px;align-content:start">
+<label class="f">Your first name (optional, for the card)<input class="inp" id="wwName" maxlength="20" placeholder="e.g. Priya"></label>
+<div class="two"><label class="f">Hours on a normal workday<input class="inp" type="number" id="wwHours" min="1" max="18" step="0.5" value="9"></label><label class="f">Workdays a week<select class="inp" id="wwDays"><option value="5">5</option><option value="6">6</option><option value="4">4</option></select></label></div>
+<div class="two"><label class="f">Leave days taken in 2026<input class="inp" type="number" id="wwLeave" min="0" max="120" value="12"></label><label class="f">Public holidays you got<input class="inp" type="number" id="wwHol" min="0" max="40" value="10"></label></div>
+<label class="f">Hours of meetings in a week<input class="inp" type="number" id="wwMeet" min="0" max="60" step="0.5" value="8"></label>
+</div>
+<div style="display:grid;gap:12px;align-content:start">
+<div class="two"><label class="f">Commute each way (minutes)<input class="inp" type="number" id="wwCommute" min="0" max="240" value="40"></label><label class="f">Office days a week<input class="inp" type="number" id="wwOffice" min="0" max="7" value="3"></label></div>
+<label class="f">Cups of tea or coffee on a workday<input class="inp" type="number" id="wwCups" min="0" max="20" value="3"></label>
+<div class="two"><label class="f">Yearly salary (optional)<input class="inp" type="number" id="wwPay" min="0" placeholder="Before tax"></label><label class="f">Currency<select class="inp" id="wwCcy">{CCY_OPTS}</select></label></div>
+<label class="tick"><input type="checkbox" id="wwShowPay"> Show my pay per hour on the card</label>
+</div></div>
+<div class="score dark"><div><p id="wwKick" style="margin:0"></p><h2 class="x" id="wwHead" style="font-size:clamp(30px,4vw,44px)"></h2><p id="wwSub"></p></div></div>
+<div class="counters" id="wwStats"></div>
+<div id="wwShare"></div>
+{LOCK}
+</div>''',
+    guide='''<h2 class="x">How the numbers are worked out</h2>
+<ul><li><b>Workdays</b> = the weekdays in 2026 for your working week (261 for a five-day week), minus public holidays and the leave you took.</li>
+<li><b>Hours worked</b> = workdays × the hours you work on a normal day.</li>
+<li><b>Meetings</b> = your weekly meeting hours × the weeks you actually worked. "Workdays in meetings" divides that by the length of your day.</li>
+<li><b>Commute</b> = there and back × office days a week × weeks worked.</li>
+<li><b>Pay per hour</b> = yearly salary ÷ hours worked. It's before tax and only shown on your card if you tick the box.</li></ul>
+<p>It's an estimate built from your answers, not your timesheet. Round numbers are fine.</p>
+<h2 class="x">What to do with your numbers</h2>
+<ul><li><b>Too many meetings?</b> Put a price on them with the <a href="../meeting-cost-calculator/">meeting cost calculator</a> and suggest dropping one recurring slot.</li>
+<li><b>Long commute?</b> See what it does to your pay with the <a href="../real-hourly-wage-calculator/">real hourly wage calculator</a>.</li>
+<li><b>Leave left over?</b> Plan next year's breaks now with the <a href="../long-weekend-planner/">long weekend planner</a>.</li></ul>''',
+    related=["meeting-cost-calculator", "real-hourly-wage-calculator"],
+),
+# ------------------------------------------------------------------ Meeting cost
+dict(
+    slug="meeting-cost-calculator", tile="What a meeting costs in salary, with a live ticker to run during the call.", icon="users", color="#FF9F5A", group="Work",
+    name="Meeting cost calculator", h1="Meeting cost calculator",
+    title="Meeting cost calculator: what does this meeting really cost?",
+    desc="Work out what a meeting costs from the number of people, their average salary and its length, or run a live cost ticker during the meeting. See the yearly cost of recurring meetings too.",
+    intro="Enter who's in the room and for how long to see what the meeting costs in salary, and what a weekly or daily one costs over a year. Or start the live ticker when the meeting starts.",
+    widget=f'''<div class="tool-ui" id="try">
+<div class="two">
+<div style="display:grid;gap:12px;align-content:start">
+<div class="two"><label class="f">People in the meeting<input class="inp" type="number" id="mcPeople" min="1" max="500" value="8"></label><label class="f">Length (minutes)<input class="inp" type="number" id="mcMins" min="1" max="600" value="60"></label></div>
+<div class="two"><label class="f">Average yearly salary<input class="inp" type="number" id="mcPay" min="0"></label><label class="f">Currency<select class="inp" id="mcCcy">{CCY_OPTS}</select></label></div>
+<div class="two"><label class="f">How often<select class="inp" id="mcRepeat"><option value="0">Just this once</option><option value="250">Every workday</option><option value="52">Every week</option><option value="26">Every two weeks</option><option value="12">Every month</option></select></label><label class="f">Paid hours a year<input class="inp" type="number" id="mcHours" min="500" max="3500" value="2080"></label></div>
+</div>
+<div class="dark ticker"><span>Live cost</span><b id="mcLive">0</b><small id="mcClock">00:00</small><div class="actions"><button class="pill o" id="mcStart" type="button">Start the meeting</button><button class="pill" id="mcStop" type="button" hidden>End meeting</button></div></div>
+</div>
+<div class="score dark"><div><p style="margin:0">This meeting costs</p><h2 class="x" id="mcHead" style="font-size:clamp(34px,5vw,56px)"></h2><p id="mcSub"></p></div></div>
+<div class="counters" id="mcStats"></div>
+<div id="mcShare"></div>
+<p class="note">Salary cost only. Employer costs such as tax, pension and office space usually add another 20 to 40%.</p>
+{LOCK}
+</div>''',
+    guide='''<h2 class="x">How the cost is worked out</h2>
+<p><b>Cost</b> = people × (average yearly salary ÷ paid hours a year) × hours in the meeting. Paid hours default to 2,080: 40 hours a week for 52 weeks. For recurring meetings, the yearly cost multiplies that by how often it happens: 250 workdays, 52 weeks, 26 fortnights or 12 months.</p>
+<p>Example: 8 people on an average of 1,200,000 a year, in a one-hour meeting, cost about 4,600. As a weekly meeting, that's around 240,000 a year.</p>
+<h2 class="x">How to make meetings cheaper</h2>
+<ul><li><b>Send an agenda or cancel.</b> No agenda usually means no decision.</li>
+<li><b>Invite fewer people.</b> Send notes to the people who only need to know the outcome.</li>
+<li><b>Default to 25 or 50 minutes.</b> Calendar apps can do this for you, and people get a break between calls.</li>
+<li><b>Replace status meetings with a written update.</b> Our <a href="../job-email-templates/">email templates</a> help.</li>
+<li><b>Review recurring meetings every quarter.</b> The weekly one nobody questions is usually the most expensive.</li></ul>''',
+    related=["work-wrapped", "real-hourly-wage-calculator"],
+),
+# ------------------------------------------------------------------ Real hourly wage
+dict(
+    slug="real-hourly-wage-calculator", tile="What you really earn per hour once the commute and overtime count.", icon="wallet", color="#9FE3B9", group="Work",
+    name="Real hourly wage calculator", h1="Real hourly wage calculator",
+    title="Real hourly wage calculator: what you really earn per hour",
+    desc="Your payslip assumes you work your contracted hours. Add unpaid overtime, commuting, getting ready and work costs to see what you really earn per hour, and how much lower it is.",
+    intro="Your payslip counts the hours in your contract. This counts all the time work takes, including the commute and the evening emails, and takes off what work costs you, to show your real hourly rate.",
+    widget=f'''<div class="tool-ui" id="try">
+<div class="two">
+<div style="display:grid;gap:12px;align-content:start">
+<div class="two"><label class="f">Take-home pay a month<input class="inp" type="number" id="rhPay" min="0"></label><label class="f">Currency<select class="inp" id="rhCcy">{CCY_OPTS}</select></label></div>
+<div class="two"><label class="f">Contract hours a week<input class="inp" type="number" id="rhContract" min="1" max="80" value="40"></label><label class="f">Hours you really work a week<input class="inp" type="number" id="rhActual" min="1" max="100" value="47"></label></div>
+<p class="note" style="margin:0">Include the evening and weekend messages you answer.</p>
+</div>
+<div style="display:grid;gap:12px;align-content:start">
+<div class="two"><label class="f">Commute each way (minutes)<input class="inp" type="number" id="rhCommute" min="0" max="240" value="45"></label><label class="f">Office days a week<input class="inp" type="number" id="rhOffice" min="0" max="7" value="5"></label></div>
+<div class="two"><label class="f">Getting ready (minutes a day)<input class="inp" type="number" id="rhReady" min="0" max="180" value="30"></label><label class="f">Work costs a month<input class="inp" type="number" id="rhCosts" min="0"></label></div>
+<p class="note" style="margin:0">Work costs: travel, lunches out, work clothes, the extra you spend because you work.</p>
+</div></div>
+<div class="two">
+<div class="score dark" style="grid-template-columns:1fr"><div><p style="margin:0">Your payslip says</p><h2 class="x" id="rhPaper" style="font-size:clamp(30px,4vw,46px)"></h2><p>an hour</p></div></div>
+<div class="score dark" style="grid-template-columns:1fr;background:#2a1830"><div><p style="margin:0">You really earn</p><h2 class="x" id="rhReal" style="font-size:clamp(30px,4vw,46px);color:var(--lime)"></h2><p id="rhDrop"></p></div></div>
+</div>
+<h3 style="margin:0">Where your week goes</h3><div class="balance" id="rhBar" style="height:28px"></div><div class="legend" id="rhLegend"></div>
+<label class="tick"><input type="checkbox" id="rhShowPay"> Show the amounts on my card (otherwise it only shows the percentage)</label>
+<div id="rhShare"></div>
+{LOCK}
+</div>''',
+    guide='''<h2 class="x">How it's worked out</h2>
+<ul><li><b>Payslip rate</b> = monthly take-home ÷ (contract hours a week × 4.33 weeks).</li>
+<li><b>Real hours</b> = hours you really work + commuting there and back + getting ready on office days, each a week, × 4.33.</li>
+<li><b>Real pay</b> = take-home pay − what work costs you each month.</li>
+<li><b>Real rate</b> = real pay ÷ real hours.</li></ul>
+<p>The idea comes from the book <i>Your Money or Your Life</i> by Vicki Robin and Joe Dominguez, which asks you to count all the life energy a job takes, not just the hours on paper.</p>
+<h2 class="x">Ways to raise your real hourly wage</h2>
+<ul><li><b>Negotiate work-from-home days.</b> Each office day you drop saves the commute and the costs.</li>
+<li><b>Set an end to your day.</b> Unpaid overtime is a pay cut you give yourself.</li>
+<li><b>Ask for a raise with numbers.</b> Our <a href="../job-email-templates/">salary negotiation email</a> helps, and the <a href="../../calculators/salary-hike/">salary hike calculator</a> shows what a raise is worth.</li>
+<li><b>Compare offers properly.</b> A higher salary with a longer commute can pay less per real hour. Check with the <a href="../offer-comparison/">offer comparison</a>.</li></ul>''',
+    related=["meeting-cost-calculator", "offer-comparison"],
+),
+]
+TOOL_PAGES = WORK_PAGES + TOOL_PAGES
