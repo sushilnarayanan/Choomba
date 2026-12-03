@@ -1,6 +1,6 @@
 # MustHire
 
-A directory of tools for job seekers, live at [musthire.pro](https://musthire.pro): job boards (global plus local boards for 9 regions), resume builders, ATS checkers, mock interviews, coding and system design prep, assessment tests and salary data. It also has two free calculators: salary hike and last working day.
+A directory of tools for job seekers, live at [musthire.pro](https://musthire.pro): job boards (general, by country across 10 regions, by industry, and remote/freelance), resume builders, ATS checkers, mock interviews, coding and system design prep, assessment tests and salary data. It also has two free calculators: salary hike and last working day.
 
 The site is a single static `index.html` with no framework and no backend, so any static host can serve it.
 
@@ -18,7 +18,7 @@ scripts/check_links.py  Checks every tool URL is reachable
 
 ## Common tasks
 
-Add or edit a tool: change the `T` list in `scripts/build_data.py`, then rebuild:
+Add or edit a tool: change the `T` lists in `scripts/build_data.py` (use `REMAP`, `COUNTRY` and `INDUSTRY` there to move a tool, show a country, or tag an industry), then rebuild:
 
 ```bash
 python3 scripts/build_data.py && python3 scripts/build_site.py

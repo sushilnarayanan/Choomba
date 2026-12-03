@@ -15,7 +15,10 @@ STAGES = {
 
 CATEGORIES = [
     # slug, name, stage, one-liner
-    ("job-boards", "Job boards", "find", "Global boards first, then local ones for your country"),
+    ("job-boards", "General job boards", "find", "Big boards, aggregators and staffing agencies that cover many countries"),
+    ("local-job-boards", "Job boards by country", "find", "Local boards and government portals; tap Near you to see yours"),
+    ("industry-job-boards", "Job boards by industry", "find", "Specialist boards for tech, healthcare, education, finance, law and more"),
+    ("remote-freelance", "Remote and freelance", "find", "Work from anywhere, full-time or by the project"),
     ("freshers-internships", "Students and graduates", "find", "Internships, graduate schemes and campus hiring"),
     ("hackathons-contests", "Hackathons and contests", "find", "Get noticed by building, not applying"),
     ("auto-apply", "AI job search and auto-apply", "find", "Let AI find and apply to roles"),
@@ -232,6 +235,169 @@ T = [
     ("Tracxn", "https://tracxn.com", "salary-company-research", "freemium", "india", "all", "Indian startup funding and company data.", [], ["startups"], False),
 ]
 
+
+# ---------------- Added from the job-board list (Dec 2026) ----------------
+# name, url, category, pricing, region, audience, description, also_in, tags, needs_link_check
+T += [
+    # general / multi-country
+    ("Jooble", "https://jooble.org", "job-boards", "free", "global", "all", "Job search engine that collects listings from thousands of sites in 60+ countries.", [], ["aggregator"], False),
+    ("Adzuna", "https://www.adzuna.com", "job-boards", "free", "global", "all", "Job search across many countries with salary insights for each role.", ["salary-company-research"], ["aggregator", "salary"], False),
+    ("Talent.com", "https://www.talent.com", "job-boards", "free", "global", "all", "Global job aggregator (formerly Neuvoo) with salary and tax tools.", [], ["aggregator"], False),
+    ("Jora", "https://www.jora.com", "job-boards", "free", "global", "all", "Simple job search engine from SEEK, running in many countries.", [], ["aggregator"], False),
+    ("SimplyHired", "https://www.simplyhired.com", "job-boards", "free", "us", "all", "US job aggregator with salary estimates.", [], ["aggregator"], False),
+    ("Snagajob", "https://www.snagajob.com", "job-boards", "free", "us", "all", "Hourly and shift work in the US: retail, food service, warehouse.", [], ["hourly"], False),
+    ("Robert Half", "https://www.roberthalf.com/us/en/jobs", "job-boards", "free", "global", "all", "Staffing agency for finance, tech, admin and legal roles, contract and permanent.", [], ["staffing"], False),
+    ("Randstad", "https://www.randstad.com/jobs/", "job-boards", "free", "global", "all", "One of the largest staffing agencies; temporary and permanent roles worldwide.", [], ["staffing"], False),
+    ("Adecco", "https://www.adecco.com", "job-boards", "free", "global", "all", "Global staffing agency for temporary and permanent work.", [], ["staffing"], False),
+
+    # by country: US
+    ("Ladders", "https://www.theladders.com", "local-job-boards", "freemium", "us", "managers", "US roles paying $100K and up.", [], ["senior"], False),
+    ("The Muse", "https://www.themuse.com/jobs", "local-job-boards", "free", "us", "all", "US jobs with in-depth company culture profiles.", [], ["culture"], False),
+    ("GovernmentJobs.com", "https://www.governmentjobs.com", "local-job-boards", "free", "us", "all", "US state, county and city government jobs.", [], ["government"], False),
+    # UK
+    ("CV-Library", "https://www.cv-library.co.uk", "local-job-boards", "free", "uk", "all", "Large independent UK job board.", [], [], False),
+    ("Guardian Jobs", "https://jobs.theguardian.com", "local-job-boards", "free", "uk", "all", "UK jobs in media, charities, education and the public sector.", [], ["public-sector"], False),
+    ("Civil Service Jobs", "https://www.civilservicejobs.service.gov.uk", "local-job-boards", "free", "uk", "all", "Official site for UK civil service roles.", [], ["government"], False),
+    # Canada
+    ("Eluta", "https://www.eluta.ca", "local-job-boards", "free", "canada", "all", "Jobs pulled straight from Canadian employers' own career pages.", [], [], False),
+    ("Jobboom", "https://www.jobboom.com", "local-job-boards", "free", "canada", "all", "French-language job board focused on Quebec.", [], ["french"], True),
+    ("Jobs.ca", "https://www.jobs.ca", "local-job-boards", "free", "canada", "all", "General Canadian job board.", [], [], True),
+    ("CharityVillage", "https://charityvillage.com", "local-job-boards", "free", "canada", "all", "Jobs at Canadian nonprofits and charities.", [], ["nonprofit"], False),
+    # Australia
+    ("Workforce Australia", "https://www.workforceaustralia.gov.au", "local-job-boards", "free", "australia", "all", "Australian government employment service and job search.", [], ["government"], False),
+    ("CareerOne", "https://www.careerone.com.au", "local-job-boards", "free", "australia", "all", "General Australian job board.", [], [], True),
+    ("EthicalJobs", "https://www.ethicaljobs.com.au", "local-job-boards", "freemium", "australia", "all", "Jobs at purpose-led organisations in Australia.", [], ["nonprofit"], False),
+    # India
+    ("TimesJobs", "https://www.timesjobs.com", "local-job-boards", "free", "india", "all", "General Indian job portal from the Times Group.", [], [], False),
+    # Germany
+    ("Bundesagentur für Arbeit Jobsuche", "https://www.arbeitsagentur.de/jobsuche/", "local-job-boards", "free", "europe", "all", "Germany's Federal Employment Agency job search, the largest in the country.", [], ["government"], False),
+    ("stellenanzeigen.de", "https://www.stellenanzeigen.de", "local-job-boards", "free", "europe", "all", "General German job board.", [], [], False),
+    ("Jobware", "https://www.jobware.de", "local-job-boards", "free", "europe", "all", "German board for professional and specialist roles.", [], [], False),
+    # France
+    ("France Travail", "https://www.francetravail.fr", "local-job-boards", "free", "europe", "all", "France's public employment service (formerly Pôle emploi).", [], ["government", "french"], False),
+    ("Apec", "https://www.apec.fr", "local-job-boards", "free", "europe", "managers", "French jobs and career help for managers and executives.", [], ["french"], False),
+    ("HelloWork", "https://www.hellowork.com", "local-job-boards", "free", "europe", "all", "One of France's main general job boards.", [], ["french"], False),
+    ("Cadremploi", "https://www.cadremploi.fr", "local-job-boards", "free", "europe", "managers", "French management and executive roles.", [], ["french"], False),
+    # Singapore
+    ("MyCareersFuture", "https://www.mycareersfuture.gov.sg", "local-job-boards", "free", "apac", "all", "Singapore's national job portal, run by the government.", [], ["government"], False),
+    ("FastJobs", "https://www.fastjobs.sg", "local-job-boards", "free", "apac", "all", "Quick-apply local and non-executive jobs in Singapore.", [], ["hourly"], False),
+    ("Careers@Gov", "https://www.careers.gov.sg", "local-job-boards", "free", "apac", "all", "Singapore public service jobs.", [], ["government"], False),
+    # UAE / Gulf
+    ("Dubizzle Jobs", "https://dubizzle.com/jobs/", "local-job-boards", "free", "middle-east", "all", "Local job listings in the UAE on the classifieds site.", [], [], True),
+    ("Laimoon", "https://www.laimoon.com", "local-job-boards", "free", "middle-east", "all", "Gulf jobs plus training courses.", [], [], True),
+    # South Africa
+    ("PNet", "https://www.pnet.co.za", "local-job-boards", "free", "africa", "all", "One of South Africa's largest job boards.", [], [], False),
+    ("CareerJunction", "https://www.careerjunction.co.za", "local-job-boards", "free", "africa", "all", "South African professional roles.", [], [], False),
+    ("Careers24", "https://www.careers24.com", "local-job-boards", "free", "africa", "all", "General South African job board.", [], [], False),
+    ("Job Mail", "https://www.jobmail.co.za", "local-job-boards", "free", "africa", "all", "South African general and local listings.", [], [], True),
+    ("OfferZen", "https://www.offerzen.com", "local-job-boards", "free", "africa", "developers", "Developer job marketplace where companies apply to you; strong in South Africa.", [], ["tech"], False),
+
+    # students
+    ("College Recruiter", "https://www.collegerecruiter.com", "freshers-internships", "free", "us", "students", "Internships and entry-level jobs for US students and recent grads.", [], ["entry-level"], False),
+    ("GradConnection", "https://au.gradconnection.com", "freshers-internships", "free", "australia", "students", "Graduate programs and internships in Australia.", [], ["graduate-schemes"], False),
+
+    # by industry: tech
+    ("TechFetch", "https://www.techfetch.com", "industry-job-boards", "free", "us", "developers", "US tech jobs and IT contracts.", [], ["contract"], True),
+    # healthcare
+    ("Health eCareers", "https://www.healthecareers.com", "industry-job-boards", "free", "us", "all", "Jobs for US healthcare professionals.", [], [], False),
+    ("PracticeLink", "https://www.practicelink.com", "industry-job-boards", "free", "us", "all", "Physician and advanced practice jobs in the US.", [], [], False),
+    ("Nurse.com Jobs", "https://www.nurse.com/jobs/", "industry-job-boards", "free", "us", "all", "Nursing jobs across the US.", [], [], False),
+    ("BMJ Careers", "https://www.bmj.com/careers", "industry-job-boards", "free", "uk", "all", "Medical and healthcare roles from the BMJ, UK and international.", [], [], False),
+    ("MedJobsCafe", "https://www.medjobscafe.com", "industry-job-boards", "free", "us", "all", "US medical jobs.", [], [], True),
+    # education
+    ("HigherEdJobs", "https://www.higheredjobs.com", "industry-job-boards", "free", "us", "all", "College and university jobs, faculty and staff.", [], [], False),
+    ("Chronicle Jobs", "https://jobs.chronicle.com", "industry-job-boards", "free", "us", "all", "Higher-education jobs from The Chronicle of Higher Education.", [], [], False),
+    ("Tes Jobs", "https://www.tes.com/jobs/", "industry-job-boards", "free", "global", "all", "Teaching jobs in the UK and international schools.", [], [], False),
+    ("SchoolSpring", "https://www.schoolspring.com", "industry-job-boards", "free", "us", "all", "K-12 school jobs in the US.", [], [], True),
+    ("EURAXESS Jobs", "https://euraxess.ec.europa.eu/jobs", "industry-job-boards", "free", "europe", "all", "Research positions and fellowships across Europe, from the EU.", [], ["academia"], False),
+    # nonprofit / impact
+    ("Idealist", "https://www.idealist.org", "industry-job-boards", "free", "global", "all", "Nonprofit and social-impact jobs, internships and volunteering.", [], [], False),
+    ("Devex Jobs", "https://www.devex.com/jobs", "industry-job-boards", "freemium", "global", "all", "International development jobs at NGOs, donors and contractors.", [], [], False),
+    ("ReliefWeb Jobs", "https://reliefweb.int/jobs", "industry-job-boards", "free", "global", "all", "Humanitarian and aid jobs, run by UN OCHA.", [], [], False),
+    ("CharityJob", "https://www.charityjob.co.uk", "industry-job-boards", "free", "uk", "all", "The UK's largest charity-sector job board.", [], [], False),
+    ("Work for Good", "https://www.workforgood.org", "industry-job-boards", "free", "us", "all", "US nonprofit jobs.", [], [], True),
+    # finance / accounting
+    ("eFinancialCareers", "https://www.efinancialcareers.com", "industry-job-boards", "free", "global", "all", "Jobs in banking, finance and fintech worldwide.", [], [], False),
+    ("FinancialJobsWeb", "https://www.financialjobsweb.com", "industry-job-boards", "free", "us", "all", "US finance and accounting roles.", [], [], True),
+    ("Accountingfly", "https://www.accountingfly.com", "industry-job-boards", "free", "us", "all", "Accounting jobs at US firms, many remote.", [], [], True),
+    ("ICAEW Jobs", "https://jobs.icaew.com", "industry-job-boards", "free", "uk", "all", "Accounting and finance jobs from the ICAEW.", [], [], False),
+    ("AICPA & CIMA Career Hub", "https://careerhub.aicpa-cima.com", "industry-job-boards", "free", "global", "all", "Accounting and finance careers from AICPA and CIMA.", [], [], True),
+    # legal
+    ("Lawjobs", "https://www.lawjobs.com", "industry-job-boards", "free", "us", "all", "US legal jobs for attorneys, paralegals and staff.", [], [], True),
+    ("GoInHouse", "https://www.goinhouse.com", "industry-job-boards", "freemium", "us", "all", "In-house counsel jobs in the US.", [], [], True),
+    ("LegalJobs.com", "https://www.legaljobs.com", "industry-job-boards", "free", "us", "all", "US legal-sector jobs.", [], [], True),
+    ("TotallyLegal", "https://www.totallylegal.com", "industry-job-boards", "free", "uk", "all", "UK legal jobs for lawyers and support staff.", [], [], False),
+    ("The Lawyer Jobs", "https://www.thelawyer.com/jobs/", "industry-job-boards", "free", "uk", "all", "UK legal-sector roles from The Lawyer.", [], [], True),
+    # creative / design
+    ("Behance JobList", "https://www.behance.net/joblist", "industry-job-boards", "free", "global", "designers", "Creative and design jobs on Adobe's Behance.", [], [], False),
+    ("Dribbble Jobs", "https://dribbble.com/jobs", "industry-job-boards", "free", "global", "designers", "Product, UI and brand design jobs.", [], [], False),
+    ("AIGA Design Jobs", "https://www.aiga.org/job-board", "industry-job-boards", "free", "us", "designers", "Design jobs from AIGA, the US professional design association.", [], [], True),
+    ("The Dots", "https://the-dots.com/jobs", "industry-job-boards", "free", "uk", "designers", "Jobs and freelance work in the UK creative industries.", [], [], False),
+    # hospitality
+    ("Hcareers", "https://www.hcareers.com", "industry-job-boards", "free", "us", "all", "Hotel, restaurant and hospitality jobs.", [], [], False),
+    ("Hosco", "https://www.hosco.com", "industry-job-boards", "free", "global", "all", "Hospitality and tourism jobs worldwide.", [], [], False),
+    ("Caterer.com", "https://www.caterer.com", "industry-job-boards", "free", "uk", "all", "UK hospitality and catering jobs.", [], [], False),
+    ("Leisurejobs", "https://www.leisurejobs.com", "industry-job-boards", "free", "uk", "all", "UK leisure, fitness and hospitality jobs.", [], [], True),
+    ("All Cruise Jobs", "https://www.allcruisejobs.com", "industry-job-boards", "free", "global", "all", "Jobs on cruise ships, onboard and ashore.", [], [], True),
+    # energy / engineering
+    ("Rigzone", "https://www.rigzone.com/jobs/", "industry-job-boards", "free", "global", "all", "Oil and gas jobs worldwide.", [], [], False),
+    ("Energy Jobline", "https://www.energyjobline.com", "industry-job-boards", "free", "global", "all", "Jobs across oil, gas, renewables and power.", [], [], False),
+    ("Oil and Gas Job Search", "https://www.oilandgasjobsearch.com", "industry-job-boards", "free", "global", "all", "Oil and gas industry jobs.", [], [], True),
+    ("Renewable Energy Jobs", "https://www.renewableenergyjobs.com", "industry-job-boards", "free", "global", "all", "Clean and renewable energy jobs.", [], [], True),
+    ("EngineerJobs", "https://www.engineerjobs.com", "industry-job-boards", "free", "us", "all", "US engineering jobs across disciplines.", [], [], True),
+
+    # remote & freelance
+    ("Freelancer", "https://www.freelancer.com", "remote-freelance", "freemium", "global", "freelancers", "Bid on freelance and contract projects.", [], ["freelance"], False),
+]
+
+# Move earlier tools into the new job-board categories
+REMAP = {
+    # by country
+    "Naukri": "local-job-boards", "Indeed India": "local-job-boards", "Foundit": "local-job-boards", "Instahyre": "local-job-boards",
+    "Cutshort": "local-job-boards", "Hirist": "local-job-boards", "iimjobs": "local-job-boards", "Apna": "local-job-boards",
+    "Shine": "local-job-boards", "HerKey": "local-job-boards", "ZipRecruiter": "local-job-boards", "USAJOBS": "local-job-boards",
+    "Reed": "local-job-boards", "Totaljobs": "local-job-boards", "StepStone": "local-job-boards", "XING": "local-job-boards",
+    "EURES": "local-job-boards", "Job Bank": "local-job-boards", "SEEK": "local-job-boards", "JobStreet": "local-job-boards",
+    "Bayt": "local-job-boards", "GulfTalent": "local-job-boards", "Naukrigulf": "local-job-boards", "Computrabajo": "local-job-boards",
+    # by industry
+    "Dice": "industry-job-boards", "Built In": "industry-job-boards", "Wellfound": "industry-job-boards", "Welcome to the Jungle": "industry-job-boards",
+    "Work at a Startup (YC)": "industry-job-boards", "HN Who's Hiring": "industry-job-boards", "Peerlist": "industry-job-boards",
+    # remote & freelance
+    "We Work Remotely": "remote-freelance", "Remote OK": "remote-freelance", "Remotive": "remote-freelance", "Himalayas": "remote-freelance",
+    "Arc.dev": "remote-freelance", "Turing": "remote-freelance", "Upwork": "remote-freelance", "Contra": "remote-freelance",
+    "FlexJobs": "remote-freelance", "Working Nomads": "remote-freelance",
+}
+
+# Country (shown instead of the broad region) and industry, for filtering and grouping
+COUNTRY = {
+    "StepStone": "Germany", "XING": "Germany, Austria, Switzerland", "kununu": "Germany, Austria, Switzerland", "EURES": "EU",
+    "Bundesagentur für Arbeit Jobsuche": "Germany", "stellenanzeigen.de": "Germany", "Jobware": "Germany",
+    "France Travail": "France", "Apec": "France", "HelloWork": "France", "Cadremploi": "France",
+    "JobStreet": "Southeast Asia", "MyCareersFuture": "Singapore", "FastJobs": "Singapore", "Careers@Gov": "Singapore",
+    "Bayt": "Gulf", "GulfTalent": "Gulf", "Naukrigulf": "Gulf", "Dubizzle Jobs": "UAE", "Laimoon": "UAE and Gulf",
+    "PNet": "South Africa", "CareerJunction": "South Africa", "Careers24": "South Africa", "Job Mail": "South Africa", "OfferZen": "South Africa",
+    "SEEK": "Australia and NZ", "Welcome to the Jungle": "Europe and US", "EURAXESS Jobs": "Europe",
+}
+INDUSTRY = {
+    "tech": ["Dice", "Built In", "TechFetch", "OfferZen", "Instahyre", "Cutshort", "Hirist", "Peerlist", "Arc.dev", "Turing"],
+    "startups": ["Wellfound", "Welcome to the Jungle", "Work at a Startup (YC)", "HN Who's Hiring"],
+    "healthcare": ["Health eCareers", "PracticeLink", "Nurse.com Jobs", "BMJ Careers", "MedJobsCafe"],
+    "education": ["HigherEdJobs", "Chronicle Jobs", "Tes Jobs", "SchoolSpring"],
+    "research": ["EURAXESS Jobs"],
+    "nonprofit": ["Idealist", "Devex Jobs", "ReliefWeb Jobs", "CharityJob", "Work for Good", "CharityVillage", "EthicalJobs"],
+    "finance": ["eFinancialCareers", "FinancialJobsWeb", "Accountingfly", "ICAEW Jobs", "AICPA & CIMA Career Hub"],
+    "legal": ["Lawjobs", "GoInHouse", "LegalJobs.com", "TotallyLegal", "The Lawyer Jobs"],
+    "creative": ["Behance JobList", "Dribbble Jobs", "AIGA Design Jobs", "The Dots"],
+    "hospitality": ["Hcareers", "Hosco", "Caterer.com", "Leisurejobs", "All Cruise Jobs"],
+    "energy": ["Rigzone", "Energy Jobline", "Oil and Gas Job Search", "Renewable Energy Jobs"],
+    "engineering": ["EngineerJobs"],
+    "government": ["USAJOBS", "GovernmentJobs.com", "Civil Service Jobs", "Workforce Australia", "Job Bank", "Bundesagentur für Arbeit Jobsuche",
+                   "France Travail", "MyCareersFuture", "Careers@Gov"],
+    "management": ["iimjobs", "Ladders", "Apec", "Cadremploi"],
+    "hourly": ["Snagajob", "FastJobs", "Apna"],
+}
+IND_OF = {n: k for k, names in INDUSTRY.items() for n in names}
+
 # Utilities you build yourself (traffic magnets)
 UTILITIES = [
     # slug, name, what it does, build, cost, priority, notes
@@ -253,7 +419,7 @@ def add_utm(url, campaign):
     q += [("utm_source", "musthire.pro"), ("utm_medium", "directory"), ("utm_campaign", campaign)]
     return urlunsplit((p.scheme, p.netloc, p.path, urlencode(q), p.fragment))
 
-REGIONS = ["global", "remote", "us", "uk", "europe", "canada", "australia", "apac", "middle-east", "latam", "india"]
+REGIONS = ["global", "remote", "us", "uk", "europe", "canada", "australia", "apac", "middle-east", "latam", "africa", "india"]
 
 def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -265,6 +431,8 @@ def main():
     tools = []
     for row in T:
         name, url, cat, pricing, region, aud, desc, also, tags, check = row
+        cat = REMAP.get(name, cat)
+        also = [a for a in also if a != cat]
         slug = slugify(name)
         if cat not in cat_slugs: errors.append(f"{name}: bad category {cat}")
         for a in also:
@@ -280,9 +448,15 @@ def main():
             "description": desc, "tags": tags,
             "featured": False, "sponsored": False, "affiliate_url": "",
             "needs_link_check": check,
+            "country": COUNTRY.get(name, ""), "industry": IND_OF.get(name, ""),
             "warning": "Using live AI help in real interviews can get you disqualified or blacklisted if detected." if cat == "interview-copilots" else "",
         })
     tools.sort(key=lambda t: REGIONS.index(t["region"]))
+    names = {t["name"] for t in tools}
+    for n in list(REMAP) + list(COUNTRY) + list(IND_OF):
+        if n not in names: errors.append(f"map refers to unknown tool: {n}")
+    dup_names = [n for n, k in Counter(t["name"].lower() for t in tools).items() if k > 1]
+    if dup_names: errors.append(f"duplicate names: {dup_names}")
     dup_slugs = [s for s, n in Counter(t["slug"] for t in tools).items() if n > 1]
     dup_urls = [u for u, n in Counter(t["url"].rstrip("/") for t in tools).items() if n > 1]
     if dup_slugs: errors.append(f"duplicate slugs: {dup_slugs}")
@@ -303,7 +477,7 @@ def main():
     with open(DATA / "tools.json", "w") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
 
-    cols = ["slug", "name", "url", "link", "category", "stage", "also_in", "pricing", "region", "audience", "description", "tags", "featured", "sponsored", "affiliate_url", "needs_link_check", "warning"]
+    cols = ["slug", "name", "url", "link", "category", "stage", "also_in", "pricing", "region", "audience", "description", "tags", "featured", "sponsored", "affiliate_url", "needs_link_check", "country", "industry", "warning"]
     with open(DATA / "tools.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=cols)
         w.writeheader()
