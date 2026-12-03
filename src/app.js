@@ -196,4 +196,38 @@ if ($("#nDate")) {
 }
 
 persist(); syncStars();
+
+// ---- helpers shared with the per-tool scripts ----
+const copyText = async text => {
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) {
+    const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); return ok;
+  }
+};
+// Read a PDF (ArrayBuffer) with pdf.js: returns pages with positioned text items and the text in reading order.
+const readPdf = async buf => {
+  const lib = window.pdfjsLib; if (!lib) throw new Error("PDF reader not loaded");
+  lib.GlobalWorkerOptions.workerSrc = ROOT + MH.pdfWorker;
+  const doc = await lib.getDocument({data: buf}).promise, pages = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const page = await doc.getPage(i), vp = page.getViewport({scale: 1}), tc = await page.getTextContent();
+    const items = tc.items.filter(it => "str" in it).map(it => ({str: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: it.height, eol: !!it.hasEOL}));
+    const text = items.map(it => it.str + (it.eol ? "\n" : "")).join("").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n");
+    pages.push({n: i, width: vp.width, height: vp.height, items, text});
+  }
+  return {pages, text: pages.map(p => p.text).join("\n\n")};
+};
+const bindDrop = (input, onFile) => {
+  const zone = input.closest(".drop"), name = document.getElementById(input.id + "Name");
+  const take = f => { if (!f) return; if (name) name.textContent = f.name; onFile(f); };
+  input.addEventListener("change", () => take(input.files[0]));
+  ["dragenter", "dragover"].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove("over"); }));
+  zone.addEventListener("drop", e => take(e.dataTransfer.files[0]));
+};
+const store = {get: (k, d) => { try { const v = localStorage.getItem("mh-" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+               set: (k, v) => { try { localStorage.setItem("mh-" + k, JSON.stringify(v)); } catch (e) {} }};
+const CCY_FOR = {us:"USD",uk:"GBP",europe:"EUR",canada:"CAD",australia:"AUD",apac:/Tokyo/.test(tz) ? "JPY" : "SGD","middle-east":"AED",latam:/Sao_Paulo/.test(tz) ? "BRL" : "USD",africa:/Johannesburg/.test(tz) ? "ZAR" : "USD",india:"INR"};
+window.MHU = {toast, copy: copyText, esc, readPdf, bindDrop, store, root: ROOT, mh: MH, tzRegion, ccy: CCY_FOR[tzRegion] || "USD", bump};
 })();

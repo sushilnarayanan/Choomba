@@ -9,6 +9,7 @@ content without running JavaScript. Links are relative, so the output works on a
 """
 import json
 import shutil
+import sys
 from datetime import date, timedelta
 from html import escape as e
 from pathlib import Path
@@ -23,6 +24,10 @@ TODAY = date.today()
 YEAR, MONTH = TODAY.year, TODAY.strftime("%B %Y")
 
 TOOLS, CATS, STAGES, UTILS = DATA["tools"], DATA["categories"], DATA["stages"], DATA["utilities"]
+sys.path.insert(0, str(ROOT / "scripts"))
+from tool_pages import TOOL_PAGES  # noqa: E402
+TP = {t["slug"]: t for t in TOOL_PAGES}
+N_FREE = len(TOOL_PAGES) + 2  # + the two calculators
 CAT = {c["slug"]: c for c in CATS}
 
 # ---------------------------------------------------------------- look
@@ -233,7 +238,8 @@ def sidebar(r, path):
 <button class="pill srch openSearch" type="button">{ic("search")}Search tools<kbd>Ctrl K</kbd></button>
 <nav aria-label="Main">
 {nl("", "Home", icon="home") if path else f'<a class="nl on" href="./" aria-current="page">{ic("home")}Home</a>'}
-{nl("calculators/", "Free calculators", icon="calc")}
+{nl("tools/", "Free tools", N_FREE, icon="spark")}
+{nl("calculators/", "Calculators", icon="calc")}
 <a class="nl{" on" if path == "saved/" else ""}" href="{link(r, "saved/")}">{ic("star")}Saved tools<em class="savedCount">0</em></a>
 {"".join(groups)}
 </nav>
@@ -250,16 +256,18 @@ def footer(r):
         cols.append(f'<div><h2>{e(st["name"])}</h2><ul>{"".join(f"<li><a href=\"{link(r, p)}\">{e(n)}</a></li>" for p, n in items)}</ul></div>')
     regs = "".join(f'<li><a href="{link(r, p)}">{e(REGION_PAGE[k][1].replace("the ", "").replace("The ", ""))}</a></li>' for k, p in REGION_PAGES.items())
     cols.append(f'<div><h2>Job boards by country</h2><ul>{regs}</ul></div>')
+    tool_links = "".join(f'<li><a href="{link(r, "tools/" + t["slug"] + "/")}">{e(t["name"])}</a></li>' for t in TOOL_PAGES)
+    cols.insert(0, f'<div><h2>Free tools</h2><ul>{tool_links}</ul></div>')
     cols.append(f'<div><h2>Calculators</h2><ul><li><a href="{link(r, CALCS["salary-hike"])}">Salary hike calculator</a></li><li><a href="{link(r, CALCS["notice-period"])}">Last working day calculator</a></li><li><a href="{link(r, "calculators/")}">All calculators</a></li></ul></div>')
     aff = " Some links are affiliate links; we may earn a commission at no cost to you." if any(t["affiliate_url"] for t in TOOLS) else ""
     return f'''<footer><div class="fcols">{"".join(cols)}</div>
 <div class="fl"><span>© {YEAR} MustHire. Links carry UTM tags so tool makers can see where visits come from.{aff}</span>
 <nav aria-label="Footer"><a href="{link(r, "list-your-tool/")}">List your tool</a><a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a></nav></div></footer>'''
 
-def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_override=None):
+def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_override=None, scripts=(), mh_extra=None):
     depth = path.count("/")
     r = root_override if root_override is not None else "../" * depth
-    mh = {"trackUrl": CFG["trackUrl"], "regionPaths": REGION_PAGES, "regionNames": {k: v[1] for k, v in REGION_PAGE.items()}}
+    mh = {"trackUrl": CFG["trackUrl"], "regionPaths": REGION_PAGES, "regionNames": {k: v[1] for k, v in REGION_PAGE.items()}, **(mh_extra or {})}
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     html = f'''<!DOCTYPE html>
@@ -291,7 +299,7 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 </div>
 <dialog id="dlg" aria-label="Search tools"><div class="card dl"><label class="sbox"><span class="sr">Search</span>{ic("search")}<input id="dq" type="search" placeholder="Search {len(TOOLS)} tools and pages" autocomplete="off"><kbd style="margin-right:10px">Esc</kbd></label><ul class="res" id="dres" role="listbox"></ul></div></dialog>
 <div class="toast" id="toast" role="status"></div>
-<script src="{r}assets/app.js" defer></script>
+<script src="{r}assets/app.js" defer></script>{"".join(f'<script src="{r}{x}" defer></script>' for x in scripts)}
 </body>
 </html>
 '''
@@ -442,6 +450,7 @@ def calc_pages():
     body = f'''{crumb_html}
 {page_head("calc", "Free job calculators", "Quick answers before you negotiate, accept an offer or hand in your notice. Free, no sign-up, and nothing you type leaves your browser.", 0)}
 <section class="sect"><h2 class="x">Calculators</h2><div class="cats">{live_html}</div></section>
+<section class="sect"><h2 class="x">Free tools</h2><p>Resume, LinkedIn and interview tools that also run in your browser.</p><div class="cats">{"".join(tool_tile(r, t) for t in TOOL_PAGES[:4])}</div></section>
 <section class="sect"><h2 class="x">Coming soon</h2><div class="cats">{soon_html}</div></section>
 {list_cta(r)}'''
     write("calculators/", f"Free job calculators: salary hike and notice period ({YEAR}) | MustHire",
@@ -580,7 +589,7 @@ def home():
             slots.append(f'<a class="slot card press" href="{e(t["link"])}" target="_blank" rel="noopener sponsored" data-slug="{e(t["slug"])}">{fav(t)}<span><b>{e(t["name"])}</b><small>{e(t["description"])}</small></span><span class="go">{ic("out")}</span></a>')
         else:
             slots.append(f'<a class="slot panel press" href="list-your-tool/" style="border-radius:22px"><span class="ph">{ic("plus")}</span><span><b>Your tool here</b><small>Homepage slot, {e(CFG["sponsorPrice"])} a month</small></span><span class="rb" aria-hidden="true">{ic("out")}</span></a>')
-    quick = [("Job boards", "job-boards/"), ("Remote jobs", "job-boards/remote/"), ("Resume builders", "resume-builders/"), ("Mock interviews", "mock-interviews/"),
+    quick = [("ATS checker", "tools/ats-resume-checker/"), ("Interview practice", "tools/interview-practice/"), ("Job boards", "job-boards/"), ("Remote jobs", "job-boards/remote/"), ("Resume builders", "resume-builders/"), ("Mock interviews", "mock-interviews/"),
              ("Internships", "internships/"), ("Coding prep", "coding-interview-prep/"), ("Salary data", "salary-research/")]
     stage_link = {"find": "job-boards/", "profile": "resume-builders/", "prepare": "mock-interviews/", "offer": "salary-research/"}
     stage_d = {"find": "Job boards by country and industry, remote work, internships and auto-apply.", "profile": "Resume, ATS checks, LinkedIn and portfolio.",
@@ -592,24 +601,77 @@ def home():
     regions = "".join(f'<a class="pill" href="{p}">{e(REGION_PAGE[k][1].replace("the ", ""))}</a>' for k, p in REGION_PAGES.items())
     body = f'''<div class="hero">
 <div><div class="h1w"><h1 class="x">Every tool you need to get hired.</h1><div class="stamp x" aria-hidden="true">Hired!</div>
-<div class="stats"><div><span>Tools listed</span><b>{len(TOOLS)}</b></div><div><span>Regions with local boards</span><b>{regions_n}</b></div><div><span>Free or free plan</span><b>{free}</b></div></div></div>
+<div class="stats"><div><span>Free tools on this site</span><b>{N_FREE}</b></div><div><span>Job sites and tools listed</span><b>{len(TOOLS)}</b></div><div><span>Regions with local boards</span><b>{regions_n}</b></div></div></div>
 <form class="finder panel" id="finder" role="search"><h2 class="x">What are you stuck on?</h2>
-<p class="lede" style="color:inherit">Job boards, resume builders, mock interviews, coding prep and salary data, plus local job boards for wherever you are. Free to browse, no sign-up.</p>
-<label class="sbox"><span class="sr">Search tools</span>{ic("search")}<input id="heroQ" type="search" placeholder="Try “ATS resume”, “UK”, “system design”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
+<p class="lede" style="color:inherit">Free tools that run in your browser, such as an ATS resume checker and an interview recorder, plus {len(TOOLS)} hand-picked job boards and sites. No sign-up.</p>
+<label class="sbox"><span class="sr">Search tools</span>{ic("search")}<input id="heroQ" type="search" placeholder="Try “ATS checker”, “UK jobs”, “STAR”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
 <div class="chips">{"".join(f'<a class="pill" href="{p}">{n}</a>' for n, p in quick)}</div></form></div>
 <div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div>
 <div class="ad dark"><h3 class="x">Put your tool in front of job seekers</h3><p>Featured slots on the homepage and at the top of your category page. Clicks reach your site with UTM tags.</p><a class="pill" href="list-your-tool/">See listing plans</a></div></div>
 </div>
+<section aria-labelledby="toolsH"><div class="hd"><h2 class="x" id="toolsH">Free tools</h2><p>Use them right here. Nothing you paste or upload leaves your browser.</p></div><div class="cats">{"".join(tool_tile("", t) for t in TOOL_PAGES)}{calc_tiles("")}</div></section>
 <section aria-labelledby="pathH"><div class="hd"><h2 class="x" id="pathH">Your job hunt in four steps</h2><p>Jump to the stage you're at.</p></div><div class="path">{steps}</div></section>
 <section aria-labelledby="catH"><div class="hd"><h2 class="x" id="catH">Browse {len(TOOLS)} tools</h2><p>Picked by hand and filed into folders. Open one to see its tools.</p></div><div class="cats">{folder_html}</div>
 <div class="linkrow" style="margin-top:28px"><h2>Job boards by country</h2>{regions}</div></section>
-<section aria-labelledby="calcH"><div class="hd"><h2 class="x" id="calcH">Free calculators</h2><p>Quick answers before you negotiate, accept or resign.</p></div>
-<div class="cats"><a class="fold card press" href="{CALCS["salary-hike"]}" style="--c:#9FE3B9"><div class="r"><span class="sq" style="--c:#9FE3B9">{ic("trend")}</span><small>Free</small></div><h3>Salary hike calculator</h3><p>Percentage increase between two salaries, in 11 currencies.</p></a>
-<a class="fold card press" href="{CALCS["notice-period"]}" style="--c:#FFD43B"><div class="r"><span class="sq" style="--c:#FFD43B">{ic("clock")}</span><small>Free</small></div><h3>Last working day calculator</h3><p>When your notice period ends, in calendar or working days.</p></a>
-<a class="fold card press" href="calculators/" style="--c:#CDB6F2"><div class="r"><span class="sq" style="--c:#CDB6F2">{ic("calc")}</span><small>{len(UTILS) - 2} coming soon</small></div><h3>All calculators</h3><p>Take-home pay, ATS score, AI slop checker and more on the way.</p></a></div></section>'''
+'''
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "MustHire", "url": f"{BASE}/",
            "description": "Hand-picked tools for job seekers: job boards, resume builders, mock interviews and salary data."}]
-    write("", f"MustHire: {len(TOOLS)} tools to help you get hired", f"{len(TOOLS)} hand-picked tools for job seekers: job boards by country and industry, resume builders, ATS checkers, mock interviews, coding prep and salary data. Free to browse.", body, ld)
+    write("", "MustHire: free job search tools and job boards", f"Free in-browser job search tools (ATS resume checker, interview practice recorder, LinkedIn formatter, offer comparison) plus {len(TOOLS)} hand-picked job boards and sites for every country.", body, ld)
+
+# ---------------------------------------------------------------- free tools
+def tool_tile(r, t, base="tools/"):
+    first = t["intro"].split(". ")[0].rstrip(".") + "."
+    return (f'<a class="fold card press" href="{link(r, base + t["slug"] + "/")}" style="--c:{t["color"]}"><div class="r">'
+            f'<span class="sq" style="--c:{t["color"]}">{ic(t["icon"])}</span><small>Free</small></div><h3>{e(t["name"])}</h3><p>{e(first)}</p></a>')
+
+def calc_tiles(r):
+    return (f'<a class="fold card press" href="{link(r, CALCS["salary-hike"])}" style="--c:#9FE3B9"><div class="r"><span class="sq" style="--c:#9FE3B9">{ic("trend")}</span><small>Free</small></div><h3>Salary hike calculator</h3><p>Percentage increase between two salaries, in 11 currencies.</p></a>'
+            f'<a class="fold card press" href="{link(r, CALCS["notice-period"])}" style="--c:#FFD43B"><div class="r"><span class="sq" style="--c:#FFD43B">{ic("clock")}</span><small>Free</small></div><h3>Last working day calculator</h3><p>When your notice period ends, in calendar or working days.</p></a>')
+
+def tool_page(t):
+    path = f'tools/{t["slug"]}/'
+    r = "../../"
+    crumb_html, crumb_ld = crumbs(r, [("Free tools", "tools/"), (t["name"], path)])
+    app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": f"{BASE}/{path}",
+              "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": t["desc"]}
+    head = (f'<header class="phead"><span class="sq" style="--c:{t["color"]}">{ic(t["icon"])}</span><h1 class="x">{e(t["h1"])}</h1></header>'
+            f'<p class="intro">{e(t["intro"])}</p>')
+    rel = "".join(tool_tile(r, TP[x]) for x in t["related"])
+    all_tile = (f'<a class="fold card press" href="{link(r, "tools/")}" style="--c:var(--lav)"><div class="r"><span class="sq" style="--c:var(--lav)">{ic("spark")}</span>'
+                f'<small>{N_FREE} tools</small></div><h3>All free tools</h3><p>Resume, LinkedIn, interview and offer tools.</p></a>')
+    body = "\n".join([
+        crumb_html, head, t["widget"],
+        f'<article class="prose">{t["guide"]}</article>',
+        f'<section class="related" aria-labelledby="relH"><h2 class="x" id="relH">More free tools</h2><p class="sub2">All free, all in your browser.</p><div class="cats">{rel}{all_tile}</div></section>',
+        list_cta(r)])
+    scripts, extra = [], {}
+    if t.get("vendor_pdf"):
+        scripts.append("assets/vendor/pdfjs/pdf.min.js")
+        extra = {"pdfWorker": "assets/vendor/pdfjs/pdf.worker.min.js", "samplePdf": "assets/samples/two-column-resume.pdf"}
+    scripts.append(f'assets/tools/{t["slug"]}.js')
+    write(path, t["title"] + " | MustHire", t["desc"], body, [crumb_ld, app_ld], kind="Free tool", scripts=scripts, mh_extra=extra)
+
+def tools_hub():
+    path = "tools/"; r = "../"
+    crumb_html, crumb_ld = crumbs(r, [("Free tools", path)])
+    groups = {}
+    for t in TOOL_PAGES:
+        groups.setdefault(t["group"], []).append(t)
+    names = {"Resume": "Resume tools", "Writing": "Writing tools", "LinkedIn": "LinkedIn tools", "Interview": "Interview prep", "Offer": "Offers and pay"}
+    secs = []
+    for g, items in groups.items():
+        extra = calc_tiles(r) if g == "Offer" else ""
+        tiles = "".join(tool_tile(r, t) for t in items)
+        secs.append(f'<section class="sect"><h2 class="x">{e(names.get(g, g))}</h2><div class="cats">{tiles}{extra}</div></section>')
+    intro = (f"{N_FREE} free tools for every step of a job hunt: check your resume against a job description, see what an applicant tracking system reads, "
+             "format LinkedIn posts, practise interviews and compare offers. They all run in your browser, with no sign-up and nothing uploaded.")
+    body = "\n".join([crumb_html, page_head("spark", "Free job search tools", intro, 0), "".join(secs), list_cta(r)])
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free job search tools", "url": f"{BASE}/{path}",
+          "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["name"], "url": f'{BASE}/tools/{t["slug"]}/'} for i, t in enumerate(TOOL_PAGES)]}}
+    write(path, f"Free job search tools: ATS checker, interview practice and more ({YEAR}) | MustHire",
+          f"{N_FREE} free in-browser tools for job seekers: ATS resume checker, AI slop checker, LinkedIn formatter, STAR answer builder, interview recorder, offer comparison and email templates.",
+          body, [crumb_ld, ld], kind="Free tools")
 
 # ---------------------------------------------------------------- build
 def main():
@@ -619,12 +681,20 @@ def main():
     css = (SRC / "styles.css").read_text() + "\n.h4{margin:0;font-size:18px;font-weight:700;line-height:1.2}.h4 a{text-decoration:none}.h4 a::after{content:\"\";position:absolute;inset:0;border-radius:18px}.h3{margin:0;font-size:19px;line-height:1.2}.tw{font-size:13px!important;color:var(--muted)}.sub2{margin:0 0 18px;color:var(--muted)}\n"
     (OUT / "assets" / "styles.css").write_text(css)
     shutil.copy(SRC / "app.js", OUT / "assets" / "app.js")
+    shutil.copytree(SRC / "tools", OUT / "assets" / "tools")
+    shutil.copytree(SRC / "vendor", OUT / "assets" / "vendor")
+    if (SRC / "samples").exists():
+        shutil.copytree(SRC / "samples", OUT / "assets" / "samples")
+    missing = [t["slug"] for t in TOOL_PAGES if not (SRC / "tools" / f'{t["slug"]}.js').exists()]
+    assert not missing, f"missing tool scripts: {missing}"
 
     home()
     job_boards_hub(); remote_page()
     for reg in REGION_PAGES: region_page(reg)
     for k in IND_PAGES: industry_page(k)
     for slug in PAGES: category_page(slug)
+    tools_hub()
+    for t in TOOL_PAGES: tool_page(t)
     calc_pages(); list_page(); saved_page(); not_found()
 
     index = {"tools": [{"slug": t["slug"], "name": t["name"], "link": t["link"], "url": t["url"], "cat": CAT[t["category"]]["name"],
