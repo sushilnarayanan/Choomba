@@ -1,11 +1,642 @@
-"""Builds index.html from src/template.html + data/tools.json. Usage: python3 scripts/build_site.py"""
+"""Builds the MustHire static site into public/.
+
+    python3 scripts/build_site.py
+
+Reads data/tools.json, site.config.json, src/styles.css, src/app.js and src/icons.svg.
+Every page is plain HTML with its tools already in the markup, so search engines see the
+content without running JavaScript. Links are relative, so the output works on any host
+(Vercel, Netlify, Cloudflare Pages, GitHub Pages) and when opened from disk via a local server.
+"""
 import json
+import shutil
+from datetime import date, timedelta
+from html import escape as e
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-data = json.loads((ROOT / "data" / "tools.json").read_text())
-blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-html = (ROOT / "src" / "template.html").read_text().replace("/*DATA*/", blob)
-assert "/*DATA*/" not in html, "template placeholder not replaced"
-(ROOT / "index.html").write_text(html)
-print(f"index.html written: {len(data['tools'])} tools, {len(html) // 1024} KB")
+OUT = ROOT / "public"
+SRC = ROOT / "src"
+CFG = json.loads((ROOT / "site.config.json").read_text())
+DATA = json.loads((ROOT / "data" / "tools.json").read_text())
+BASE = CFG["base_url"].rstrip("/")
+TODAY = date.today()
+YEAR, MONTH = TODAY.year, TODAY.strftime("%B %Y")
+
+TOOLS, CATS, STAGES, UTILS = DATA["tools"], DATA["categories"], DATA["stages"], DATA["utilities"]
+CAT = {c["slug"]: c for c in CATS}
+
+# ---------------------------------------------------------------- look
+STYLE = {
+    "job-boards": ("#7CA2FF", "#000", "briefcase"), "local-job-boards": ("#57C7FF", "#000", "globe"),
+    "industry-job-boards": ("#FFB36B", "#000", "building"), "remote-freelance": ("#B5F27A", "#000", "laptop"),
+    "freshers-internships": ("#FFD43B", "#000", "cap"), "hackathons-contests": ("#FF9F5A", "#000", "trophy"),
+    "auto-apply": ("#8E6CF5", "#fff", "bot"), "job-trackers": ("#9FE3B9", "#000", "kanban"),
+    "resume-builders": ("#FF5C8A", "#000", "file"), "ats-resume-review": ("#4BD35E", "#000", "scan"),
+    "resume-examples": ("#FFC9D7", "#000", "files"), "linkedin-branding": ("#7CD3FF", "#000", "badge"),
+    "portfolio-builders": ("#CDB6F2", "#000", "layout"), "portfolio-templates": ("#F2C98F", "#000", "palette"),
+    "ai-mock-interviews": ("#B48CFF", "#000", "mic"), "human-mock-interviews": ("#FF8A70", "#000", "users"),
+    "coding-interview-prep": ("#A6E22E", "#000", "code"), "system-design-prep": ("#5C6BDB", "#fff", "network"),
+    "aptitude-placement-prep": ("#FFE07A", "#000", "calc"), "interview-copilots": ("#121014", "#FFD43B", "alert"),
+    "salary-company-research": ("#57D68D", "#000", "coins"),
+}
+STAGE_C = {"find": "#7CA2FF", "profile": "#FF5C8A", "prepare": "#B48CFF", "offer": "#57D68D"}
+REG = {"global": "Global", "remote": "Remote", "us": "US", "uk": "UK", "europe": "Europe", "canada": "Canada",
+       "australia": "Australia & NZ", "apac": "Asia-Pacific", "middle-east": "Middle East", "latam": "Latin America",
+       "africa": "Africa", "india": "India"}
+# region -> (url slug, name used in a sentence)
+REGION_PAGE = {"us": ("us", "the US"), "uk": ("uk", "the UK"), "europe": ("europe", "Europe"), "canada": ("canada", "Canada"),
+               "australia": ("australia", "Australia and New Zealand"), "apac": ("asia-pacific", "Asia-Pacific"),
+               "middle-east": ("middle-east", "the Middle East"), "latam": ("latin-america", "Latin America"),
+               "africa": ("south-africa", "South Africa"), "india": ("india", "India")}
+IND = {"tech": "Tech", "startups": "Startups", "healthcare": "Healthcare", "education": "Education", "research": "Research",
+       "nonprofit": "Nonprofit and impact", "finance": "Finance and accounting", "legal": "Legal", "creative": "Creative and design",
+       "hospitality": "Hospitality", "energy": "Energy", "engineering": "Engineering", "government": "Government",
+       "management": "Management and executive", "hourly": "Hourly and shift work"}
+PRICE = {"free": "Free", "freemium": "Free plan", "paid": "Paid"}
+JOB_CATS = ["job-boards", "local-job-boards", "industry-job-boards", "remote-freelance"]
+
+# Category pages: slug -> (path, H1, <title> pattern, intro)
+PAGES = {
+    "freshers-internships": ("internships/", "Internships and graduate jobs", "Internship and graduate job sites ({n} picks, {y})",
+        "Where students and recent graduates find internships, graduate schemes and first jobs, from US and UK campus networks to India's biggest internship portal."),
+    "hackathons-contests": ("hackathons/", "Hackathons and coding contests", "Hackathon and coding contest platforms ({n} picks, {y})",
+        "Get noticed by building something. These platforms run hackathons, hiring challenges and data science competitions that recruiters watch."),
+    "auto-apply": ("auto-apply/", "AI job search and auto-apply tools", "AI job search and auto-apply tools ({n} picks, {y})",
+        "Tools that find matching roles, fill in application forms or apply for you. Quality varies a lot, so check what each one sends in your name before switching it on."),
+    "job-trackers": ("job-trackers/", "Job application trackers", "Job application trackers ({n} picks, {y})",
+        "Keep every application, contact and follow-up in one place instead of a spreadsheet you stop updating."),
+    "resume-builders": ("resume-builders/", "Resume builders", "Best resume builders ({n} picks, {y})",
+        "Build a clean, ATS-friendly resume. Most have a free tier; check what is locked behind the paywall before you spend an hour on one."),
+    "ats-resume-review": ("ats-checkers/", "ATS checkers and resume review", "ATS resume checkers and review tools ({n} picks, {y})",
+        "Score your resume against a job description, find missing keywords and get line-by-line feedback before you apply."),
+    "resume-examples": ("resume-examples/", "Resume examples and templates", "Resume examples and templates ({n} picks, {y})",
+        "Real resume examples by role and the templates people keep recommending, so you can copy a structure that works instead of starting from a blank page."),
+    "linkedin-branding": ("linkedin-tools/", "LinkedIn and personal branding tools", "LinkedIn profile and personal branding tools ({n} picks, {y})",
+        "Write better posts, tune your profile and get found by recruiters."),
+    "portfolio-builders": ("portfolio-builders/", "Portfolio builders", "Portfolio website builders for designers and developers ({n} picks, {y})",
+        "Show your work, not just a list of jobs: no-code builders for designers and free hosting for developers."),
+    "portfolio-templates": ("portfolio-templates/", "Portfolio templates", "Portfolio templates and examples ({n} picks, {y})",
+        "Ready-made portfolio designs, and real portfolios to borrow ideas from."),
+    "ai-mock-interviews": ("ai-mock-interviews/", "AI mock interview tools", "AI mock interview tools ({n} picks, {y})",
+        "Practise answering out loud with an AI interviewer and get feedback on what you said and how you said it."),
+    "human-mock-interviews": ("mock-interviews/", "Mock interviews with people", "Mock interview platforms with real interviewers ({n} picks, {y})",
+        "Practise with peers, mentors and engineers who run real interviews. Some are free, some charge per session."),
+    "coding-interview-prep": ("coding-interview-prep/", "Coding and DSA interview prep", "Coding interview and DSA prep platforms ({n} picks, {y})",
+        "LeetCode-style practice, structured roadmaps and contest platforms for technical interviews."),
+    "system-design-prep": ("system-design/", "System design interview prep", "System design interview prep ({n} picks, {y})",
+        "Courses, guides and free resources for system design rounds, which usually start at mid-level engineering roles."),
+    "aptitude-placement-prep": ("aptitude-tests/", "Aptitude and assessment test prep", "Aptitude and psychometric test practice ({n} picks, {y})",
+        "Practise the numerical, verbal and logical reasoning tests employers use to screen candidates, including campus placement tests in India."),
+    "interview-copilots": ("interview-copilots/", "Live interview copilots", "Live AI interview copilots and their risks ({y})",
+        "Tools that feed you answers during a live interview. They are listed so you know what exists, not as a recommendation."),
+    "salary-company-research": ("salary-research/", "Salary and company research", "Salary data and company review sites ({n} picks, {y})",
+        "Know what the role pays and what the company is like before you negotiate or accept."),
+}
+CALCS = {"salary-hike": "calculators/salary-hike/", "notice-period": "calculators/last-working-day/"}
+
+def cat_path(slug):
+    return {"job-boards": "job-boards/#general", "local-job-boards": "job-boards/#by-country",
+            "industry-job-boards": "job-boards/#by-industry", "remote-freelance": "job-boards/remote/"}.get(slug) or PAGES[slug][0]
+
+def in_cat(slug):
+    return [t for t in TOOLS if t["category"] == slug or slug in t["also_in"]]
+
+def by_featured(items):
+    return sorted(items, key=lambda t: (not t["featured"], not t["sponsored"]))
+
+N_JOB = sum(len(in_cat(c)) for c in JOB_CATS[:3])
+REGION_PAGES = {}   # region -> path, only for regions with enough boards
+for r, (slug, _) in REGION_PAGE.items():
+    if sum(1 for t in TOOLS if t["region"] == r and t["category"] in ("local-job-boards", "industry-job-boards", "freshers-internships")) >= 3:
+        REGION_PAGES[r] = f"job-boards/{slug}/"
+IND_PAGES = {k: f"job-boards/{k}/" for k in IND if sum(1 for t in TOOLS if t["industry"] == k) >= 3}
+
+SITEMAP, SEARCH_PAGES = [], []
+
+# ---------------------------------------------------------------- pieces
+def link(r, path):
+    return (r + path) or "./"
+
+def ic(name):
+    return f'<svg class="i"><use href="#{name}"/></svg>'
+
+def sq(slug):
+    bg, fg, i = STYLE[slug]
+    return f'<span class="sq" style="--c:{bg};--ic:{fg}">{ic(i)}</span>'
+
+def fav(t):
+    host = t["url"].split("/")[2]
+    bg, fg, _ = STYLE[t["category"]]
+    return (f'<span class="fav" style="--c:{bg};--ic:{fg}"><img alt="" loading="lazy" width="26" height="26" '
+            f'src="https://www.google.com/s2/favicons?domain={e(host)}&amp;sz=64" data-l="{e(t["name"][0])}"></span>')
+
+def card(t, show_industry=True):
+    text = " ".join([t["name"], t["description"], " ".join(t["tags"]), CAT[t["category"]]["name"], t["region"], REG[t["region"]],
+                     t["country"], IND.get(t["industry"], ""), t["audience"]]).lower()
+    place = t["country"] or REG[t["region"]]
+    local = t["region"] not in ("global", "remote")
+    ind = f'<span class="tg">{e(IND[t["industry"]])}</span>' if t["industry"] and show_industry else ""
+    feat = '<span class="tg ft">Featured</span>' if t["featured"] else ""
+    rel = "noopener sponsored" if t["sponsored"] else "noopener"
+    return f'''<article class="tool card press{" feat" if t["featured"] else ""}" data-slug="{e(t["slug"])}" data-region="{t["region"]}" data-pricing="{t["pricing"]}" data-industry="{t["industry"]}" data-text="{e(text)}">
+<div class="t">{fav(t)}<h3 class="h4"><a href="{e(t["link"])}" target="_blank" rel="{rel}" data-slug="{e(t["slug"])}">{e(t["name"])}</a></h3><button class="star" aria-pressed="false" aria-label="Save to saved tools" data-save="{e(t["slug"])}">{ic("star")}</button></div>
+<p>{e(t["description"])}</p>
+<div class="meta"><span class="tg{" free" if t["pricing"] != "paid" else ""}">{PRICE[t["pricing"]]}</span><span class="tg{" in" if local else ""}">{e(place)}</span>{ind}{feat}<span class="go" aria-hidden="true">{ic("out")}</span></div>
+{'<p class="tw">' + e(t["warning"]) + '</p>' if t["warning"] else ""}</article>'''
+
+def tools_grid(items, show_industry=True):
+    return f'<div class="tools">{"".join(card(t, show_industry) for t in items)}</div>'
+
+def grouped(items, key, label, href=None, r=""):
+    groups = {}
+    for t in items:
+        groups.setdefault(key(t), []).append(t)
+    out = []
+    for k, lst in groups.items():
+        name = e(label(k))
+        if href and href(k):
+            name = f'<a href="{link(r, href(k))}">{name}</a>'
+        out.append(f'<h3 class="sub">{name} <small>{len(lst)}</small></h3>{tools_grid(lst, show_industry=False)}')
+    return "".join(out)
+
+def filter_bar(items):
+    regions = [x for x in REG if x not in ("global", "remote") and any(t["region"] == x for t in items)]
+    inds = [x for x in IND if any(t["industry"] == x for t in items)]
+    reg = (f'<label class="sr" for="fReg">Where you\'re looking</label><select id="fReg"><option value="">Anywhere</option>'
+           + "".join(f'<option value="{x}">{e(REG[x])} + global</option>' for x in regions) + "</select>") if regions else ""
+    ind = (f'<label class="sr" for="fInd">Industry</label><select id="fInd"><option value="">Any industry</option>'
+           + "".join(f'<option value="{x}">{e(IND[x])}</option>' for x in inds) + "</select>") if len(inds) > 1 else ""
+    near = '<button class="pill" id="near" type="button" hidden></button>' if regions else ""
+    return f'''<div class="bar" role="search">
+<label class="sbox"><span class="sr">Filter tools on this page</span>{ic("search")}<input id="q" type="search" placeholder="Filter {len(items)} tools by name, tag or use" autocomplete="off"></label>
+{reg}{ind}<label class="sr" for="fPri">Price</label><select id="fPri"><option value="">Any price</option><option value="free">Free</option><option value="freemium">Free plan</option><option value="paid">Paid</option></select>
+{near}<button class="pill" id="fSaved" type="button" aria-pressed="false">{ic("star")}Saved</button></div>
+<div class="empty panel" id="empty" hidden><h2 class="x">No tools match these filters</h2><p id="emptyMsg"></p><button class="pill o" id="clear" type="button">Clear filters</button></div>'''
+
+def crumbs(r, trail):
+    items = [("Home", "")] + trail
+    lis = []
+    for i, (name, path) in enumerate(items):
+        lis.append(f'<li><a href="{link(r, path)}">{e(name)}</a></li>' if i < len(items) - 1 else f'<li aria-current="page">{e(name)}</li>')
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": f"{BASE}/{p}"} for i, (n, p) in enumerate(items)]}
+    return f'<nav aria-label="Breadcrumb"><ol class="crumbs">{"".join(lis)}</ol></nav>', ld
+
+def itemlist(name, items, path):
+    return {"@context": "https://schema.org", "@type": "CollectionPage", "name": name, "url": f"{BASE}/{path}",
+            "dateModified": TODAY.isoformat(), "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
+            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["name"], "url": t["url"]} for i, t in enumerate(items)]}}
+
+def page_head(slug_for_icon, h1, intro, n, extra=""):
+    icon = sq(slug_for_icon) if slug_for_icon in STYLE else f'<span class="sq" style="--c:var(--mint)">{ic(slug_for_icon)}</span>'
+    count = f'<div class="cnt">{n}<small>tools</small></div>' if n else ""
+    return f'''<header class="phead">{icon}<h1 class="x">{e(h1)}</h1>{count}</header>
+<p class="intro">{intro}</p><p class="upd">Updated {MONTH}. Picked by hand; links open the tool's own site.</p>{extra}'''
+
+def related(r, current_paths, stage=None):
+    pool = [(PAGES[c["slug"]][0], PAGES[c["slug"]][1], len(in_cat(c["slug"])), c["slug"]) for c in CATS if c["slug"] in PAGES and (stage is None or c["stage"] == stage)]
+    if stage == "find":
+        pool = [("job-boards/", "Job boards", N_JOB, "job-boards"), ("job-boards/remote/", "Remote and freelance", len(in_cat("remote-freelance")), "remote-freelance")] + pool
+    pool = [p for p in pool if p[0] not in current_paths][:8]
+    if not pool:
+        return ""
+    folders = "".join(f'<a class="fold card press" href="{link(r, p)}" style="--c:{STYLE[s][0]}"><div class="r">{sq(s)}<small>{n} tools</small></div><h3>{e(name)}</h3></a>' for p, name, n, s in pool)
+    return f'<section class="related" aria-labelledby="relH"><h2 class="x" id="relH">Keep going</h2><p class="sub2">Other tools for the same stage of your job hunt.</p><div class="cats">{folders}</div></section>'
+
+def list_cta(r):
+    return f'''<aside class="toolpage-cta panel"><div><h2 class="x">Made a tool for job seekers?</h2><p>Get it listed here for free, or featured at the top of its page.</p></div><a class="pill o" href="{link(r, "list-your-tool/")}">List your tool</a></aside>'''
+
+# ---------------------------------------------------------------- shell
+ICONS = (SRC / "icons.svg").read_text()
+EXTRA_ICONS = '''<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></symbol>
+<symbol id="building" viewBox="0 0 24 24"><rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h5a1 1 0 0 1 1 1v11M8 7h2M8 11h2M8 15h2M17 13h.01M17 17h.01M2 21h20"/></symbol>
+<symbol id="laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>'''
+if 'id="globe"' not in ICONS:
+    ICONS = ICONS.replace("</defs>", EXTRA_ICONS + "\n</defs>")
+FAVICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%239FE3B9' stroke='%23000' stroke-width='5'/%3E%3Cpath d='M19 33l9 9 17-19' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+
+def sidebar(r, path):
+    def nl(href, label, count=None, color=None, icon=None):
+        on = ' aria-current="page"' if href.split("#")[0] == path and path else ""
+        dot = f'<span class="d" style="--c:{color}"></span>' if color else ic(icon) if icon else ""
+        cnt = f"<em>{count}</em>" if count is not None else ""
+        return f'<a class="nl{" on" if on else ""}" href="{link(r, href)}"{on}>{dot}{e(label)}{cnt}</a>'
+    groups = []
+    for st in STAGES:
+        rows = []
+        if st["slug"] == "find":
+            rows += [nl("job-boards/", "Job boards", N_JOB, STYLE["job-boards"][0]), nl("job-boards/remote/", "Remote and freelance", len(in_cat("remote-freelance")), STYLE["remote-freelance"][0])]
+        rows += [nl(PAGES[c["slug"]][0], PAGES[c["slug"]][1], len(in_cat(c["slug"])), STYLE[c["slug"]][0]) for c in CATS if c["stage"] == st["slug"] and c["slug"] in PAGES]
+        groups.append(f'<h2>{e(st["name"])}</h2>' + "".join(rows))
+    return f'''<aside class="side" id="side">
+<a class="brand" href="{link(r, "")}"><span class="mark">{ic("check")}</span><b class="x">musthire</b></a>
+<button class="pill srch openSearch" type="button">{ic("search")}Search tools<kbd>Ctrl K</kbd></button>
+<nav aria-label="Main">
+{nl("", "Home", icon="home") if path else f'<a class="nl on" href="./" aria-current="page">{ic("home")}Home</a>'}
+{nl("calculators/", "Free calculators", icon="calc")}
+<a class="nl{" on" if path == "saved/" else ""}" href="{link(r, "saved/")}">{ic("star")}Saved tools<em class="savedCount">0</em></a>
+{"".join(groups)}
+</nav>
+<div class="sfoot"><a class="pill o" href="{link(r, "list-your-tool/")}">{ic("plus")}List your tool</a></div>
+</aside>'''
+
+def footer(r):
+    cols = []
+    for st in STAGES:
+        items = []
+        if st["slug"] == "find":
+            items += [("job-boards/", "Job boards"), ("job-boards/remote/", "Remote and freelance")]
+        items += [(PAGES[c["slug"]][0], PAGES[c["slug"]][1]) for c in CATS if c["stage"] == st["slug"] and c["slug"] in PAGES]
+        cols.append(f'<div><h2>{e(st["name"])}</h2><ul>{"".join(f"<li><a href=\"{link(r, p)}\">{e(n)}</a></li>" for p, n in items)}</ul></div>')
+    regs = "".join(f'<li><a href="{link(r, p)}">{e(REGION_PAGE[k][1].replace("the ", "").replace("The ", ""))}</a></li>' for k, p in REGION_PAGES.items())
+    cols.append(f'<div><h2>Job boards by country</h2><ul>{regs}</ul></div>')
+    cols.append(f'<div><h2>Calculators</h2><ul><li><a href="{link(r, CALCS["salary-hike"])}">Salary hike calculator</a></li><li><a href="{link(r, CALCS["notice-period"])}">Last working day calculator</a></li><li><a href="{link(r, "calculators/")}">All calculators</a></li></ul></div>')
+    aff = " Some links are affiliate links; we may earn a commission at no cost to you." if any(t["affiliate_url"] for t in TOOLS) else ""
+    return f'''<footer><div class="fcols">{"".join(cols)}</div>
+<div class="fl"><span>© {YEAR} MustHire. Links carry UTM tags so tool makers can see where visits come from.{aff}</span>
+<nav aria-label="Footer"><a href="{link(r, "list-your-tool/")}">List your tool</a><a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a></nav></div></footer>'''
+
+def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_override=None):
+    depth = path.count("/")
+    r = root_override if root_override is not None else "../" * depth
+    mh = {"trackUrl": CFG["trackUrl"], "regionPaths": REGION_PAGES, "regionNames": {k: v[1] for k, v in REGION_PAGE.items()}}
+    lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    robots = '<meta name="robots" content="noindex">' if noindex else ""
+    html = f'''<!DOCTYPE html>
+<html lang="en" data-root="{r}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{BASE}/{path}">{robots}
+<meta property="og:type" content="website"><meta property="og:site_name" content="MustHire"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE}/{path}">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}">
+<link rel="icon" href="{FAVICON}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}assets/styles.css">
+{lds}
+<script>window.MH={json.dumps(mh)}</script>
+</head>
+<body>
+{ICONS}
+<div class="top"><a class="brand" href="{link(r, "")}"><span class="mark">{ic("check")}</span><b class="x">musthire</b></a><button class="rb" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
+<div class="app">
+{sidebar(r, path)}
+<main id="main">
+{body}
+{footer(r)}
+</main>
+</div>
+<dialog id="dlg" aria-label="Search tools"><div class="card dl"><label class="sbox"><span class="sr">Search</span>{ic("search")}<input id="dq" type="search" placeholder="Search {len(TOOLS)} tools and pages" autocomplete="off"><kbd style="margin-right:10px">Esc</kbd></label><ul class="res" id="dres" role="listbox"></ul></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+<script src="{r}assets/app.js" defer></script>
+</body>
+</html>
+'''
+    target = OUT / (path + "index.html" if path.endswith("/") or path == "" else path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(html)
+    if not noindex:
+        SITEMAP.append(path)
+    if kind:
+        SEARCH_PAGES.append({"title": title.split(" (")[0].split(" | ")[0], "path": path, "kind": kind})
+
+# ---------------------------------------------------------------- pages
+def category_page(slug):
+    path, h1, title_pat, intro = PAGES[slug]
+    r = "../" * path.count("/")
+    items = by_featured(in_cat(slug))
+    title = title_pat.format(n=len(items), y=YEAR) + " | MustHire"
+    desc = f"{intro} {len(items)} tools, updated {MONTH}."
+    crumb_html, crumb_ld = crumbs(r, [(h1, path)])
+    caution = ""
+    if slug == "interview-copilots":
+        caution = f'<div class="warn dark" style="margin-top:22px"><span class="sq" style="--c:var(--yel)">{ic("alert")}</span><p>Many companies treat live AI help in an interview as cheating, and candidates who get caught are rejected or blacklisted. Use these for practice. For honest preparation, try <a href="{link(r, PAGES["ai-mock-interviews"][0])}" style="color:#fff">AI mock interviews</a> instead.</p></div>'
+    body = f'''{crumb_html}
+{page_head(slug, h1, e(intro), len(items), caution)}
+{filter_bar(items)}
+<section class="sect" data-list aria-label="{e(h1)}">{tools_grid(items)}</section>
+{related(r, [path], CAT[slug]["stage"])}
+{list_cta(r)}'''
+    write(path, title, desc, body, [crumb_ld, itemlist(h1, items, path)], kind="Category")
+
+def job_boards_hub():
+    path = "job-boards/"
+    r = "../"
+    general = by_featured(in_cat("job-boards"))
+    local = in_cat("local-job-boards")
+    industry = sorted(in_cat("industry-job-boards"), key=lambda t: list(IND).index(t["industry"]) if t["industry"] in IND else 99)
+    remote = by_featured(in_cat("remote-freelance"))
+    all_items = general + local + industry + remote
+    n = len(general) + len(local) + len(industry)
+    title = f"Job boards: {n} sites, by country and industry ({YEAR}) | MustHire"
+    intro = (f"{n} job boards in one place: the big general sites, local boards and government portals for {len(REGION_PAGES)} regions, "
+             f"and specialist boards for healthcare, law, finance, education and more. Looking to work from anywhere? See the "
+             f'<a href="remote/">{len(remote)} remote and freelance boards</a>.')
+    crumb_html, crumb_ld = crumbs(r, [("Job boards", path)])
+    regions = "".join(f'<a class="pill" href="{link(r, p)}">{e(REGION_PAGE[k][1].replace("the ", ""))} <small>{sum(1 for t in TOOLS if t["region"] == k and t["category"] in ("local-job-boards", "industry-job-boards", "freshers-internships"))}</small></a>' for k, p in REGION_PAGES.items())
+    inds = "".join(f'<a class="pill" href="{link(r, p)}">{e(IND[k])} <small>{sum(1 for t in TOOLS if t["industry"] == k)}</small></a>' for k, p in IND_PAGES.items())
+    nav = f'''<div class="linkrow"><a class="pill on" id="nearLink" href="#" hidden>{ic("globe")}<span></span></a></div>
+<div class="linkrow"><h2>By country</h2>{regions}</div><div class="linkrow"><h2>By industry</h2>{inds}</div>'''
+    body = f'''{crumb_html}
+{page_head("job-boards", "Job boards", intro, n, nav)}
+{filter_bar(all_items)}
+<section class="sect" id="general" data-list><h2 class="x">General job boards</h2><p>{e(CAT["job-boards"]["tagline"])}.</p>{tools_grid(general)}</section>
+<section class="sect" id="by-country" data-list><h2 class="x">Job boards by country</h2><p>Local boards and government portals, grouped by region. Open a region for its full page.</p>
+{grouped(local, lambda t: t["region"], lambda k: REG[k], lambda k: REGION_PAGES.get(k), r)}</section>
+<section class="sect" id="by-industry" data-list><h2 class="x">Job boards by industry</h2><p>Specialist boards where employers in one field post first.</p>
+{grouped(industry, lambda t: t["industry"] or "other", lambda k: IND.get(k, "Other"), lambda k: IND_PAGES.get(k), r)}</section>
+<section class="sect" id="remote" data-list><h2 class="x">Remote and freelance</h2><p>{e(CAT["remote-freelance"]["tagline"])}. <a href="remote/">See the remote jobs page</a>.</p>{tools_grid(remote)}</section>
+{related(r, ["job-boards/", "job-boards/remote/"], "find")}
+{list_cta(r)}'''
+    write(path, title, f"{n} job boards: general sites, local boards for {len(REGION_PAGES)} regions and specialist boards by industry. Updated {MONTH}.",
+          body, [crumb_ld, itemlist("Job boards", general + local + industry, path)], kind="Job boards")
+
+def region_page(reg):
+    path = REGION_PAGES[reg]
+    r = "../../"
+    name = REGION_PAGE[reg][1]
+    short = name.replace("the ", "")
+    local = by_featured([t for t in TOOLS if t["region"] == reg and t["category"] == "local-job-boards"])
+    spec = [t for t in TOOLS if t["region"] == reg and t["category"] == "industry-job-boards"]
+    grads = [t for t in TOOLS if t["region"] == reg and t["category"] == "freshers-internships"]
+    other = [t for t in TOOLS if t["region"] == reg and t["category"] not in ("local-job-boards", "industry-job-boards", "freshers-internships")]
+    glob = by_featured(in_cat("job-boards"))
+    n = len(local) + len(spec) + len(grads)
+    h1 = f"Job boards in {name}"
+    gov = [t for t in local if t["industry"] == "government"]
+    intro = (f"{len(local)} local job boards for {name}" + (f", including {len(gov)} government portal{'s' if len(gov) > 1 else ''}" if gov else "")
+             + (f", plus {len(spec)} specialist" if spec else "") + (f" and {len(grads)} graduate" if grads else "") + (" boards" if spec or grads else "")
+             + f". Big international sites such as LinkedIn and Indeed also list jobs in {name}; they're further down the page.")
+    crumb_html, crumb_ld = crumbs(r, [("Job boards", "job-boards/"), (short, path)])
+    others = "".join(f'<a class="pill" href="{link(r, p)}">{e(REGION_PAGE[k][1].replace("the ", ""))}</a>' for k, p in REGION_PAGES.items() if k != reg)
+    sections = [f'<section class="sect" data-list><h2 class="x">Local job boards</h2>{tools_grid(local)}</section>']
+    if spec:
+        sections.append(f'<section class="sect" data-list><h2 class="x">Specialist boards in {e(short)}</h2>{tools_grid(spec)}</section>')
+    if grads:
+        sections.append(f'<section class="sect" data-list><h2 class="x">Graduate and student boards</h2>{tools_grid(grads)}</section>')
+    if other:
+        sections.append(f'<section class="sect" data-list><h2 class="x">Other tools for {e(short)}</h2>{tools_grid(other)}</section>')
+    sections.append(f'<section class="sect" data-list><h2 class="x">International boards that list jobs in {e(name)}</h2>{tools_grid(glob)}</section>')
+    body = f'''{crumb_html}
+{page_head("local-job-boards", h1, e(intro), n, f'<div class="linkrow"><h2>Other regions</h2>{others}</div>')}
+{filter_bar(local + spec + grads + other + glob)}
+{"".join(sections)}
+{related(r, [], "find")}
+{list_cta(r)}'''
+    write(path, f"Job boards in {name}: {n} local sites ({YEAR}) | MustHire",
+          f"{n} job boards for finding work in {name}: local sites, government portals and specialist boards. Updated {MONTH}.",
+          body, [crumb_ld, itemlist(h1, local + spec + grads, path)], kind="Job boards by country")
+
+def industry_page(k):
+    path = IND_PAGES[k]
+    r = "../../"
+    items = by_featured([t for t in TOOLS if t["industry"] == k])
+    label = IND[k]
+    h1 = {"startups": "Startup job boards"}.get(k, f"{label} job boards")
+    intro = f"{len(items)} job boards and platforms for {label.lower()} roles, from international sites to local specialists."
+    crumb_html, crumb_ld = crumbs(r, [("Job boards", "job-boards/"), (label, path)])
+    others = "".join(f'<a class="pill" href="{link(r, p)}">{e(IND[x])}</a>' for x, p in IND_PAGES.items() if x != k)
+    body = f'''{crumb_html}
+{page_head("industry-job-boards", h1, e(intro), len(items), f'<div class="linkrow"><h2>Other industries</h2>{others}</div>')}
+{filter_bar(items)}
+<section class="sect" data-list aria-label="{e(h1)}">{tools_grid(items, show_industry=False)}</section>
+{related(r, [], "find")}
+{list_cta(r)}'''
+    write(path, f"{h1} ({len(items)} picks, {YEAR}) | MustHire",
+          f"{len(items)} job boards for {label.lower()} jobs, international and local. Updated {MONTH}.",
+          body, [crumb_ld, itemlist(h1, items, path)], kind="Job boards by industry")
+
+def remote_page():
+    path = "job-boards/remote/"
+    r = "../../"
+    items = by_featured(in_cat("remote-freelance"))
+    h1 = "Remote and freelance job boards"
+    intro = "Remote-only job boards, vetted talent networks and freelance marketplaces for working from anywhere, full-time or by the project."
+    crumb_html, crumb_ld = crumbs(r, [("Job boards", "job-boards/"), ("Remote and freelance", path)])
+    body = f'''{crumb_html}
+{page_head("remote-freelance", h1, e(intro), len(items))}
+{filter_bar(items)}
+<section class="sect" data-list aria-label="{e(h1)}">{tools_grid(items)}</section>
+{related(r, ["job-boards/remote/"], "find")}
+{list_cta(r)}'''
+    write(path, f"Remote job boards and freelance sites ({len(items)} picks, {YEAR}) | MustHire",
+          f"{len(items)} remote job boards and freelance marketplaces. Updated {MONTH}.", body, [crumb_ld, itemlist(h1, items, path)], kind="Job boards")
+
+def money(n):
+    return f"{n:,.0f}"
+
+def calc_pages():
+    # hub
+    r = "../"
+    crumb_html, crumb_ld = crumbs(r, [("Calculators", "calculators/")])
+    soon = [u for u in UTILS if u["slug"] not in CALCS]
+    soon_i = {"ctc-to-in-hand": ("wallet", "#FFD43B"), "ats-score-checker": ("scan", "#FF5C8A"), "ai-slop-checker": ("spark", "#B48CFF"),
+              "offer-comparison": ("coins", "#57D68D"), "referral-message": ("users", "#FF9F5A")}
+    live = [("salary-hike", "Salary hike calculator", "Work out the percentage increase between two salaries, or a new salary from a hike percentage, in 11 currencies.", "trend", "#9FE3B9"),
+            ("notice-period", "Last working day calculator", "Find the end of your notice period in calendar days or working days.", "clock", "#FFD43B")]
+    live_html = "".join(f'<a class="fold card press" href="{link(r, CALCS[s])}" style="--c:{c}"><div class="r"><span class="sq" style="--c:{c}">{ic(i)}</span><small>Free</small></div><h2 class="h3">{e(n)}</h2><p>{e(d)}</p></a>' for s, n, d, i, c in live)
+    soon_html = "".join(f'<div class="fold card" style="--c:{soon_i.get(u["slug"], ("calc", "#fff"))[1]}"><div class="r"><span class="sq" style="--c:{soon_i.get(u["slug"], ("calc", "#fff"))[1]}">{ic(soon_i.get(u["slug"], ("calc", "#fff"))[0])}</span><span class="badge">Soon</span></div><h3>{e(u["name"])}</h3><p>{e(u["description"])}</p></div>' for u in soon)
+    body = f'''{crumb_html}
+{page_head("calc", "Free job calculators", "Quick answers before you negotiate, accept an offer or hand in your notice. Free, no sign-up, and nothing you type leaves your browser.", 0)}
+<section class="sect"><h2 class="x">Calculators</h2><div class="cats">{live_html}</div></section>
+<section class="sect"><h2 class="x">Coming soon</h2><div class="cats">{soon_html}</div></section>
+{list_cta(r)}'''
+    write("calculators/", f"Free job calculators: salary hike and notice period ({YEAR}) | MustHire",
+          "Free salary hike and last working day calculators for job seekers. No sign-up; nothing leaves your browser.", body, [crumb_ld], kind="Calculators")
+
+    # salary hike
+    path = CALCS["salary-hike"]; r = "../../"
+    a, b, p = 60000, 75000, 20
+    pct = (b - a) / a * 100
+    crumb_html, crumb_ld = crumbs(r, [("Calculators", "calculators/"), ("Salary hike calculator", path)])
+    app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Salary hike calculator", "url": f"{BASE}/{path}",
+              "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+              "description": "Calculate the percentage increase between your current salary and a new offer, or your new salary after a percentage hike."}
+    body = f'''{crumb_html}
+{page_head("calc", "Salary hike calculator", "See how much more a new offer pays in percent and in money, or work out your new salary from a hike percentage. Works in 11 currencies and starts in your local one.", 0)}
+<div class="calcwrap"><div class="calc panel" style="margin-top:28px">
+<div class="mode" role="group" aria-label="What do you want to work out?"><button class="pill" type="button" data-mode="compare" aria-pressed="true">Compare two salaries</button><button class="pill" type="button" data-mode="pct" aria-pressed="false">New salary from a hike %</button></div>
+<div class="fields">
+<label class="f">Current salary (per year)<input class="inp" id="hCur" type="number" inputmode="decimal" min="0" step="1000" value="{a}"></label>
+<label class="f" id="fNew">New offer (per year)<input class="inp" id="hNew" type="number" inputmode="decimal" min="0" step="1000" value="{b}"></label>
+<label class="f" id="fPct" hidden>Hike (%)<input class="inp" id="hPctIn" type="number" inputmode="decimal" step="0.5" value="{p}"></label>
+</div>
+<label class="f" style="max-width:220px">Currency<select class="inp" id="hCcy"><option>USD</option></select></label>
+<div class="result dark" id="hOut" aria-live="polite"><strong id="hPct">+{pct:.1f}%</strong><span id="hTxt">{money(b - a)} more a year, about {money((b - a) / 12)} a month before tax.</span></div>
+<p class="note">Compares gross pay before tax. Your take-home difference depends on taxes and how the package is split.</p>
+</div></div>
+<article class="prose">
+<h2 class="x">How a salary hike is calculated</h2>
+<p>The hike is the difference between the two salaries, as a share of what you earn now:</p>
+<span class="formula">Hike % = (new salary − current salary) ÷ current salary × 100</span>
+<p>For example, going from {money(a)} to {money(b)} a year is a difference of {money(b - a)}. Divide that by {money(a)} and multiply by 100, and the hike is {pct:.0f}%. Spread over twelve months, that is {money((b - a) / 12)} more a month before tax.</p>
+<h2 class="x">Working out a new salary from a hike percentage</h2>
+<span class="formula">New salary = current salary × (1 + hike % ÷ 100)</span>
+<p>A {p}% hike on {money(a)} gives {money(a * (1 + p / 100))}: {money(a)} × 1.{p:02d}. Switch the calculator to "New salary from a hike %" to do this for your own numbers.</p>
+<h2 class="x">What this number leaves out</h2>
+<ul><li><b>Tax.</b> A higher salary can move part of your income into a higher tax band, so take-home pay usually rises by a smaller percentage than gross pay.</li>
+<li><b>Variable pay.</b> Bonuses, commission and stock vest on conditions. Compare fixed pay first, then weigh the rest separately.</li>
+<li><b>Benefits and costs.</b> Health cover, retirement contributions, commute and relocation can each be worth a noticeable share of a salary.</li></ul>
+<h2 class="x">Is your hike good?</h2>
+<p>That depends on your role, level, city and the market, so compare against real pay data rather than a rule of thumb. <a href="{link(r, PAGES["salary-company-research"][0])}">Salary research sites</a> such as Levels.fyi, Glassdoor and AmbitionBox show what people at the same level are paid.</p>
+</article>
+{list_cta(r)}'''
+    write(path, f"Salary hike calculator: percentage increase between two salaries | MustHire",
+          "Free salary hike calculator. Find the percentage increase between your current salary and a new offer, or your new salary after a hike, in 11 currencies.",
+          body, [crumb_ld, app_ld], kind="Calculator")
+
+    # last working day
+    path = CALCS["notice-period"]
+    ex = date(YEAR + (1 if TODAY.month > 2 else 0), 3, 2)
+    while ex.weekday() != 0:
+        ex += timedelta(days=1)
+    cal30 = ex + timedelta(days=29)
+    def workdays(start, n):
+        d, c = start, 0
+        while True:
+            if d.weekday() < 5:
+                c += 1
+                if c == n:
+                    return d
+            d += timedelta(days=1)
+    wd30 = workdays(ex, 30)
+    fmt = lambda d: f"{d.strftime('%A')} {d.day} {d.strftime('%B %Y')}"
+    crumb_html, crumb_ld = crumbs(r, [("Calculators", "calculators/"), ("Last working day calculator", path)])
+    app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Last working day calculator", "url": f"{BASE}/{path}",
+              "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+              "description": "Find your last working day from your resignation date and notice period, in calendar days or working days."}
+    body = f'''{crumb_html}
+{page_head("clock", "Last working day calculator", "Enter the day you resign and your notice period to see your last working day. Count in calendar days or in working days (Monday to Friday).", 0)}
+<div class="calcwrap"><div class="calc panel" style="margin-top:28px">
+<div class="mode" role="group" aria-label="How is notice counted?"><button class="pill" type="button" data-unit="calendar" aria-pressed="true">Calendar days</button><button class="pill" type="button" data-unit="working" aria-pressed="false">Working days</button></div>
+<div class="fields">
+<label class="f">Resignation date<input class="inp" id="nDate" type="date" value="{ex.isoformat()}"></label>
+<label class="f">Notice period (days)<input class="inp" id="nDays" type="number" min="1" max="730" value="30"></label>
+</div>
+<div class="seg" id="nPre"></div>
+<div class="result dark" id="nOut" aria-live="polite"><strong id="nDay">{cal30.day} {cal30.strftime("%b %Y")}</strong><span id="nTxt">{cal30.strftime("%A")}.</span></div>
+<p class="note">Your resignation date counts as day 1. Public holidays are not skipped in working-day mode.</p>
+</div></div>
+<article class="prose">
+<h2 class="x">How the last working day is counted</h2>
+<p>Most contracts count notice in calendar days, starting on the day you hand in your resignation. If you resign on {fmt(ex)} with 30 days' notice, that day is day 1 and your last working day is {fmt(cal30)}.</p>
+<p>Some contracts count working days instead, skipping weekends. The same 30 days of notice from {fmt(ex)} then ends on {fmt(wd30)}.</p>
+<h2 class="x">Check your own contract for</h2>
+<ul><li><b>When the count starts.</b> Some employers start counting the day after you resign, which moves your last day one day later.</li>
+<li><b>Calendar or working days.</b> The difference adds up: 30 working days is six weeks.</li>
+<li><b>Notice in months.</b> "One month's notice" usually ends on the same date in the following month, not after exactly 30 days.</li>
+<li><b>Buyout or garden leave.</b> Some employers let you pay to leave early or ask you to stay home on full pay until the notice ends.</li>
+<li><b>Leave balance.</b> Unused annual leave may be paid out or set against your notice, depending on your contract and local law.</li></ul>
+<h2 class="x">Typical notice periods</h2>
+<p>They vary by country and level. In the US most jobs are at-will and two weeks is customary. In the UK and much of Europe, one to three months is common for salaried roles. In India, 30 to 90 days is common in tech. Your contract is what counts.</p>
+</article>
+{list_cta(r)}'''
+    write(path, "Last working day calculator: notice period end date | MustHire",
+          "Free notice period calculator. Find your last working day from your resignation date in calendar days or working days.",
+          body, [crumb_ld, app_ld], kind="Calculator")
+
+def list_page():
+    path = "list-your-tool/"; r = "../"
+    crumb_html, crumb_ld = crumbs(r, [("List your tool", path)])
+    def btn(url, label, cls, subject):
+        href = url or f"mailto:{CFG['email']}?subject={subject.replace(' ', '%20')}"
+        tgt = ' target="_blank" rel="noopener"' if url else ""
+        return f'<a class="pill {cls}" href="{e(href)}"{tgt}>{label}</a>'
+    plans = f'''<div class="plans">
+<div class="plan card"><h2 class="h3">Free listing</h2><div class="p">Free</div><ul><li>Listed on the page for your category</li><li>Reviewed by hand, usually within a week</li><li>Link with UTM tags</li></ul>{btn(CFG["freeSubmitUrl"], "Submit for free", "", "Free listing")}</div>
+<div class="plan panel"><h2 class="h3">Featured</h2><div class="p">{e(CFG["featuredPrice"])} <small>per month</small></div><ul><li>Pinned to the top of your category page</li><li>Highlighted card and Featured badge</li><li>Shown first in site search</li></ul>{btn(CFG["featuredPayUrl"], "Get featured", "o", "Featured listing")}</div>
+<div class="plan dark"><h2 class="h3">Homepage slot</h2><div class="p">{e(CFG["sponsorPrice"])} <small style="color:#C9C1D6">per month</small></div><ul><li>One of three slots on the homepage</li><li>Seen by every visitor first</li><li>Three slots only</li></ul>{btn("", "Ask about a slot", "on", "Homepage slot")}</div></div>'''
+    body = f'''{crumb_html}
+{page_head("plus", "List your tool on MustHire", f"Built something for job seekers? MustHire lists {len(TOOLS)} tools across {len(PAGES) + 2} pages. Every outbound click carries UTM tags, so visits from MustHire show up in your analytics.", 0)}
+<section class="sect">{plans}</section>
+<p class="note" style="margin-top:20px">Questions? Email {e(CFG["email"])}.</p>'''
+    write(path, "List your tool on MustHire | MustHire", "Get your tool in front of job seekers: free listing, featured placement or a homepage slot.", body, [crumb_ld], kind="Page")
+
+def saved_page():
+    path = "saved/"; r = "../"
+    crumb_html, _ = crumbs(r, [("Saved tools", path)])
+    body = f'''{crumb_html}
+{page_head("star", "Saved tools", "Tools you starred, kept in this browser only. Nothing is stored on a server.", 0)}
+<div class="tools" id="savedList" style="margin-top:28px"><p>Loading your saved tools…</p></div>'''
+    write(path, "Saved tools | MustHire", "Your saved job tools.", body, noindex=True)
+
+def not_found():
+    body = f'''{page_head("search", "Page not found", "That page doesn't exist or has moved. Try search, or start from the homepage.", 0)}
+<div class="linkrow"><a class="pill o" href="/">Go to the homepage</a><button class="pill openSearch" type="button">{ic("search")}Search tools</button></div>'''
+    write("404.html", "Page not found | MustHire", "Page not found.", body, noindex=True, root_override="/")
+
+def home():
+    r = ""
+    regions_n = len({t["region"] for t in TOOLS} - {"global", "remote"})
+    free = sum(1 for t in TOOLS if t["pricing"] != "paid")
+    featured = [t for t in TOOLS if t["featured"] or t["sponsored"]][:3]
+    slots = []
+    for i in range(3):
+        if i < len(featured):
+            t = featured[i]
+            slots.append(f'<a class="slot card press" href="{e(t["link"])}" target="_blank" rel="noopener sponsored" data-slug="{e(t["slug"])}">{fav(t)}<span><b>{e(t["name"])}</b><small>{e(t["description"])}</small></span><span class="go">{ic("out")}</span></a>')
+        else:
+            slots.append(f'<a class="slot panel press" href="list-your-tool/" style="border-radius:22px"><span class="ph">{ic("plus")}</span><span><b>Your tool here</b><small>Homepage slot, {e(CFG["sponsorPrice"])} a month</small></span><span class="rb" aria-hidden="true">{ic("out")}</span></a>')
+    quick = [("Job boards", "job-boards/"), ("Remote jobs", "job-boards/remote/"), ("Resume builders", "resume-builders/"), ("Mock interviews", "mock-interviews/"),
+             ("Internships", "internships/"), ("Coding prep", "coding-interview-prep/"), ("Salary data", "salary-research/")]
+    stage_link = {"find": "job-boards/", "profile": "resume-builders/", "prepare": "mock-interviews/", "offer": "salary-research/"}
+    stage_d = {"find": "Job boards by country and industry, remote work, internships and auto-apply.", "profile": "Resume, ATS checks, LinkedIn and portfolio.",
+               "prepare": "Mock interviews, coding, system design, aptitude tests.", "offer": "Salary data and company research."}
+    steps = "".join(f'<a class="step card press" href="{stage_link[s["slug"]]}" style="--c:{STAGE_C[s["slug"]]};text-decoration:none"><span class="n"><i>{i + 1}</i>{sum(1 for t in TOOLS if t["stage"] == s["slug"])} tools</span><h3 class="x">{e(s["name"])}</h3><p>{stage_d[s["slug"]]}</p></a>' for i, s in enumerate(STAGES))
+    folders = [("job-boards/", "Job boards", N_JOB, "job-boards"), ("job-boards/remote/", "Remote and freelance", len(in_cat("remote-freelance")), "remote-freelance")]
+    folders += [(PAGES[c["slug"]][0], PAGES[c["slug"]][1], len(in_cat(c["slug"])), c["slug"]) for c in CATS if c["slug"] in PAGES]
+    folder_html = "".join(f'<a class="fold card press" href="{p}" style="--c:{STYLE[s][0]}"><div class="r">{sq(s)}<small>{n} tools</small></div><h3>{e(name)}</h3></a>' for p, name, n, s in folders)
+    regions = "".join(f'<a class="pill" href="{p}">{e(REGION_PAGE[k][1].replace("the ", ""))}</a>' for k, p in REGION_PAGES.items())
+    body = f'''<div class="hero">
+<div><div class="h1w"><h1 class="x">Every tool you need to get hired.</h1><div class="stamp x" aria-hidden="true">Hired!</div>
+<div class="stats"><div><span>Tools listed</span><b>{len(TOOLS)}</b></div><div><span>Regions with local boards</span><b>{regions_n}</b></div><div><span>Free or free plan</span><b>{free}</b></div></div></div>
+<form class="finder panel" id="finder" role="search"><h2 class="x">What are you stuck on?</h2>
+<p class="lede" style="color:inherit">Job boards, resume builders, mock interviews, coding prep and salary data, plus local job boards for wherever you are. Free to browse, no sign-up.</p>
+<label class="sbox"><span class="sr">Search tools</span>{ic("search")}<input id="heroQ" type="search" placeholder="Try “ATS resume”, “UK”, “system design”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
+<div class="chips">{"".join(f'<a class="pill" href="{p}">{n}</a>' for n, p in quick)}</div></form></div>
+<div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div>
+<div class="ad dark"><h3 class="x">Put your tool in front of job seekers</h3><p>Featured slots on the homepage and at the top of your category page. Clicks reach your site with UTM tags.</p><a class="pill" href="list-your-tool/">See listing plans</a></div></div>
+</div>
+<section aria-labelledby="pathH"><div class="hd"><h2 class="x" id="pathH">Your job hunt in four steps</h2><p>Jump to the stage you're at.</p></div><div class="path">{steps}</div></section>
+<section aria-labelledby="catH"><div class="hd"><h2 class="x" id="catH">Browse {len(TOOLS)} tools</h2><p>Picked by hand and filed into folders. Open one to see its tools.</p></div><div class="cats">{folder_html}</div>
+<div class="linkrow" style="margin-top:28px"><h2>Job boards by country</h2>{regions}</div></section>
+<section aria-labelledby="calcH"><div class="hd"><h2 class="x" id="calcH">Free calculators</h2><p>Quick answers before you negotiate, accept or resign.</p></div>
+<div class="cats"><a class="fold card press" href="{CALCS["salary-hike"]}" style="--c:#9FE3B9"><div class="r"><span class="sq" style="--c:#9FE3B9">{ic("trend")}</span><small>Free</small></div><h3>Salary hike calculator</h3><p>Percentage increase between two salaries, in 11 currencies.</p></a>
+<a class="fold card press" href="{CALCS["notice-period"]}" style="--c:#FFD43B"><div class="r"><span class="sq" style="--c:#FFD43B">{ic("clock")}</span><small>Free</small></div><h3>Last working day calculator</h3><p>When your notice period ends, in calendar or working days.</p></a>
+<a class="fold card press" href="calculators/" style="--c:#CDB6F2"><div class="r"><span class="sq" style="--c:#CDB6F2">{ic("calc")}</span><small>{len(UTILS) - 2} coming soon</small></div><h3>All calculators</h3><p>Take-home pay, ATS score, AI slop checker and more on the way.</p></a></div></section>'''
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "MustHire", "url": f"{BASE}/",
+           "description": "Hand-picked tools for job seekers: job boards, resume builders, mock interviews and salary data."}]
+    write("", f"MustHire: {len(TOOLS)} tools to help you get hired", f"{len(TOOLS)} hand-picked tools for job seekers: job boards by country and industry, resume builders, ATS checkers, mock interviews, coding prep and salary data. Free to browse.", body, ld)
+
+# ---------------------------------------------------------------- build
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    (OUT / "assets").mkdir(parents=True)
+    css = (SRC / "styles.css").read_text() + "\n.h4{margin:0;font-size:18px;font-weight:700;line-height:1.2}.h4 a{text-decoration:none}.h4 a::after{content:\"\";position:absolute;inset:0;border-radius:18px}.h3{margin:0;font-size:19px;line-height:1.2}.tw{font-size:13px!important;color:var(--muted)}.sub2{margin:0 0 18px;color:var(--muted)}\n"
+    (OUT / "assets" / "styles.css").write_text(css)
+    shutil.copy(SRC / "app.js", OUT / "assets" / "app.js")
+
+    home()
+    job_boards_hub(); remote_page()
+    for reg in REGION_PAGES: region_page(reg)
+    for k in IND_PAGES: industry_page(k)
+    for slug in PAGES: category_page(slug)
+    calc_pages(); list_page(); saved_page(); not_found()
+
+    index = {"tools": [{"slug": t["slug"], "name": t["name"], "link": t["link"], "url": t["url"], "cat": CAT[t["category"]]["name"],
+                        "desc": t["description"], "c": STYLE[t["category"]][0], "featured": t["featured"],
+                        "text": " ".join([t["name"], t["description"], " ".join(t["tags"]), CAT[t["category"]]["name"], REG[t["region"]], t["country"], IND.get(t["industry"], "")]).lower()}
+                       for t in sorted(TOOLS, key=lambda t: not t["featured"])],
+             "pages": SEARCH_PAGES}
+    (OUT / "tools.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
+    urls = "".join(f"<url><loc>{BASE}/{p}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>" for p in SITEMAP)
+    (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    print(f"Built {len(SITEMAP)} indexable pages + saved + 404 into public/ ({len(TOOLS)} tools)")
+
+if __name__ == "__main__":
+    main()
