@@ -600,23 +600,23 @@ def home():
     folder_html = "".join(f'<a class="fold card press" href="{p}" style="--c:{STYLE[s][0]}"><div class="r">{sq(s)}<small>{n} tools</small></div><h3>{e(name)}</h3></a>' for p, name, n, s in folders)
     regions = "".join(f'<a class="pill" href="{p}">{e(REGION_PAGE[k][1].replace("the ", ""))}</a>' for k, p in REGION_PAGES.items())
     body = f'''<div class="hero">
-<div><div class="h1w"><h1 class="x">Every tool you need to get hired.</h1><div class="stamp x" aria-hidden="true">Hired!</div>
+<div><div class="h1w"><h1 class="x">Working a 9-5? This is the only site you need.</h1>
 <div class="stats"><div><span>Free tools on this site</span><b>{N_FREE}</b></div><div><span>Job sites and tools listed</span><b>{len(TOOLS)}</b></div><div><span>Regions with local boards</span><b>{regions_n}</b></div></div></div>
-<form class="finder panel" id="finder" role="search"><h2 class="x">What are you stuck on?</h2>
-<p class="lede" style="color:inherit">Free tools that run in your browser, such as an ATS resume checker and an interview recorder, plus {len(TOOLS)} hand-picked job boards and sites. No sign-up.</p>
+<form class="finder panel" id="finder" role="search"><div class="stamp x" aria-hidden="true">Free forever</div><h2 class="x">Stop paying for petty job tools.</h2>
+<p class="lede" style="color:inherit">Check your resume, practise interviews, compare offers and work out your notice period, all free. No sign-up, no trial, and nothing you type leaves your browser. Plus {len(TOOLS)} hand-picked job boards for when you're ready to move.</p>
 <label class="sbox"><span class="sr">Search tools</span>{ic("search")}<input id="heroQ" type="search" placeholder="Try “ATS checker”, “UK jobs”, “STAR”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
 <div class="chips">{"".join(f'<a class="pill" href="{p}">{n}</a>' for n, p in quick)}</div></form></div>
 <div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div>
 <div class="ad dark"><h3 class="x">Put your tool in front of job seekers</h3><p>Featured slots on the homepage and at the top of your category page. Clicks reach your site with UTM tags.</p><a class="pill" href="list-your-tool/">See listing plans</a></div></div>
 </div>
-<section aria-labelledby="toolsH"><div class="hd"><h2 class="x" id="toolsH">Free tools</h2><p>Use them right here. Nothing you paste or upload leaves your browser.</p></div><div class="cats">{"".join(tool_tile("", t) for t in TOOL_PAGES)}{calc_tiles("")}</div></section>
+<section aria-labelledby="toolsH"><div class="hd"><h2 class="x" id="toolsH">Free tools for every working day</h2><p>The things other sites put behind a monthly plan. Use them right here, as often as you like.</p></div><div class="cats">{"".join(tool_tile("", t) for t in TOOL_PAGES)}{calc_tiles("")}</div></section>
 <section aria-labelledby="pathH"><div class="hd"><h2 class="x" id="pathH">Your job hunt in four steps</h2><p>Jump to the stage you're at.</p></div><div class="path">{steps}</div></section>
 <section aria-labelledby="catH"><div class="hd"><h2 class="x" id="catH">Browse {len(TOOLS)} tools</h2><p>Picked by hand and filed into folders. Open one to see its tools.</p></div><div class="cats">{folder_html}</div>
 <div class="linkrow" style="margin-top:28px"><h2>Job boards by country</h2>{regions}</div></section>
 '''
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "MustHire", "url": f"{BASE}/",
-           "description": "Hand-picked tools for job seekers: job boards, resume builders, mock interviews and salary data."}]
-    write("", "MustHire: free job search tools and job boards", f"Free in-browser job search tools (ATS resume checker, interview practice recorder, LinkedIn formatter, offer comparison) plus {len(TOOLS)} hand-picked job boards and sites for every country.", body, ld)
+           "description": "Free career tools for people who work a 9-5: resume, interview, offer and notice-period tools, plus hand-picked job boards."}]
+    write("", "MustHire: free career tools for people who work a 9-5", f"Working a 9-5? Stop paying for petty job tools. Free ATS resume checker, interview practice, offer comparison, salary hike and notice period calculators, plus {len(TOOLS)} hand-picked job boards. No sign-up.", body, ld)
 
 # ---------------------------------------------------------------- free tools
 def tool_tile(r, t, base="tools/"):
@@ -664,7 +664,7 @@ def tools_hub():
         extra = calc_tiles(r) if g == "Offer" else ""
         tiles = "".join(tool_tile(r, t) for t in items)
         secs.append(f'<section class="sect"><h2 class="x">{e(names.get(g, g))}</h2><div class="cats">{tiles}{extra}</div></section>')
-    intro = (f"{N_FREE} free tools for every step of a job hunt: check your resume against a job description, see what an applicant tracking system reads, "
+    intro = (f"Stop paying for petty job tools. {N_FREE} free tools for people who work a 9-5: check your resume against a job description, see what an applicant tracking system reads, "
              "format LinkedIn posts, practise interviews and compare offers. They all run in your browser, with no sign-up and nothing uploaded.")
     body = "\n".join([crumb_html, page_head("spark", "Free job search tools", intro, 0), "".join(secs), list_cta(r)])
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Free job search tools", "url": f"{BASE}/{path}",
