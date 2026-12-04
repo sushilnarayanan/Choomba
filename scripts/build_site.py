@@ -623,6 +623,15 @@ def not_found():
 <div class="linkrow"><a class="pill o" href="/">Go to the homepage</a><button class="pill openSearch" type="button">{ic("search")}Search tools</button></div>'''
     write("404.html", "Page not found | MustHire", "Page not found.", body, noindex=True, root_override="/")
 
+def xcard():
+    h = CFG.get("x_handle", "").lstrip("@")
+    if not h:
+        return ""
+    return f'''<aside class="xcard panel" aria-label="Follow the maker on X"><div class="xtop"><span class="xav" aria-hidden="true">S</span><div><b>Sushil</b><a href="https://x.com/{e(h)}" target="_blank" rel="noopener me">@{e(h)}</a></div>
+<svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg></div>
+<p>I'm building MustHire in public: a new free tool for 9-5 workers most weeks. Follow along, or tell me which tool you want next.</p>
+<div class="xbtns"><a class="pill k" href="https://x.com/intent/follow?screen_name={e(h)}" target="_blank" rel="noopener">Follow @{e(h)}</a><a class="pill" href="https://x.com/{e(h)}" target="_blank" rel="noopener">Request a tool</a></div></aside>'''
+
 def home():
     r = ""
     regions_n = len({t["region"] for t in TOOLS} - {"global", "remote"})
@@ -648,12 +657,12 @@ def home():
     body = f'''<div class="hero">
 <div><div class="h1w"><h1 class="x">Everything you need to survive a 9-5 job.</h1>
 <ul class="promise" aria-label="What you get"><li>{ic("check")}100% free</li><li>{ic("check")}No sign-up</li><li>{ic("check")}Runs in your browser. Files never uploaded</li></ul>
-<div class="stats"><div><span>Free tools</span><b>{N_FREE}</b></div><div><span>Job boards</span><b>{N_JOB}</b></div><div><span>Countries</span><b>{len(COUNTRIES)}</b></div></div></div>
+<div class="stats"><div><span>Free tools</span><b>{N_FREE}</b></div><div><span>Calculators</span><b>{len(CALC_LIST)}</b></div><div><span>Job boards</span><b>{N_JOB}</b></div><div><span>Countries</span><b>{len(COUNTRIES)}</b></div><div><span>Sign-ups</span><b>0</b></div></div></div>
 <form class="finder panel" id="finder" role="search"><div class="stamp x" aria-hidden="true">Free forever</div><h2 class="x">Stop paying for petty job tools.</h2>
 <p class="lede" style="color:inherit">Tools to get you hired, paid fairly and out on a long weekend: check your resume, practise interviews, compare offers, plan your leave and run the office Secret Santa. Plus {N_JOB} hand-picked job boards for when you're ready to move.</p>
 <label class="sbox"><span class="sr">Search tools</span>{ic("search")}<input id="heroQ" type="search" placeholder="Try “ATS checker”, “UK jobs”, “STAR”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
 <div class="chips">{"".join(f'<a class="pill" href="{p}">{n}</a>' for n, p in quick)}</div></form></div>
-<div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div></div>
+<div class="side-col"><div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div></div>{xcard()}</div>
 </div>
 <section aria-labelledby="toolsH"><div class="hd"><h2 class="x" id="toolsH">Free tools for every working day</h2><p>The things other sites put behind a monthly plan. Use them right here, as often as you like.</p></div><div class="cats">{"".join(tile("", x) for x in HOME_PICKS)}</div><div class="actions" style="margin-top:22px">{"".join(f'<a class="pill" href="tools/#{k}">{e(n)}</a>' for k, n, _, _ in TOOL_CATS)}<a class="pill k" href="tools/">See all {N_FREE} tools</a></div></section>
 <section aria-labelledby="pathH"><div class="hd"><h2 class="x" id="pathH">Your job hunt in four steps</h2><p>Jump to the stage you're at.</p></div><div class="path">{steps}</div></section>
