@@ -1,20 +1,20 @@
 tool,category,what_it_does,the_9to5_moment,example_search,build,library,effort,priority,region,status
-Merge PDF,PDF,"Combine several PDFs into one, in any order","Sending offer letter, ID and certificates as one file to HR",merge pdf,browser,pdf-lib,S,P1,global,planned
-Split PDF,PDF,Split a PDF into single pages or ranges,Sending only the pages HR asked for,split pdf,browser,pdf-lib,S,P1,global,planned
-Extract pages,PDF,Pull chosen pages out into a new PDF,Taking one payslip page out of a year's bundle,extract pages from pdf,browser,pdf-lib,S,P1,global,planned
-Delete PDF pages,PDF,Remove pages you don't want,Dropping blank or personal pages before sharing,delete pages from pdf,browser,pdf-lib,S,P1,global,planned
+Merge PDF,PDF,"Combine several PDFs into one, in any order","Sending offer letter, ID and certificates as one file to HR",merge pdf,browser,pdf-lib,S,P1,global,live
+Split PDF,PDF,Split a PDF into single pages or ranges,Sending only the pages HR asked for,split pdf,browser,pdf-lib,S,P1,global,live
+Extract pages,PDF,Pull chosen pages out into a new PDF,Taking one payslip page out of a year's bundle,extract pages from pdf,browser,pdf-lib,S,P1,global,live
+Delete PDF pages,PDF,Remove pages you don't want,Dropping blank or personal pages before sharing,delete pages from pdf,browser,pdf-lib,S,P1,global,live
 Reorder PDF pages,PDF,Drag pages into a new order,Fixing a scanned document that came out shuffled,rearrange pdf pages,browser,pdf-lib + pdf.js thumbnails,M,P2,global,planned
-Rotate PDF,PDF,Rotate some or all pages,A sideways scan from the office printer,rotate pdf,browser,pdf-lib,S,P1,global,planned
-Compress PDF,PDF,Shrink a PDF by re-saving pages as images at a chosen quality,Portal says 'max 2 MB',compress pdf,browser,pdf.js + pdf-lib,M,P1,global,planned
-Compress PDF to a size,PDF,"Hit an exact limit like 100 KB, 500 KB or 2 MB automatically",Job portal or government form with a strict size limit,compress pdf to 200kb,browser,pdf.js + pdf-lib,M,P1,global,planned
-JPG to PDF,PDF,"Turn photos or scans into one PDF, A4 or original size",Submitting photographed documents,jpg to pdf,browser,pdf-lib,S,P1,global,planned
-PDF to JPG,PDF,Save each page as an image,Posting a certificate on LinkedIn,pdf to jpg,browser,pdf.js,S,P1,global,planned
+Rotate PDF,PDF,Rotate some or all pages,A sideways scan from the office printer,rotate pdf,browser,pdf-lib,S,P1,global,live
+Compress PDF,PDF,Shrink a PDF by re-saving pages as images at a chosen quality,Portal says 'max 2 MB',compress pdf,browser,pdf.js + pdf-lib,M,P1,global,live
+Compress PDF to a size,PDF,"Hit an exact limit like 100 KB, 500 KB or 2 MB automatically",Job portal or government form with a strict size limit,compress pdf to 200kb,browser,pdf.js + pdf-lib,M,P1,global,live
+JPG to PDF,PDF,"Turn photos or scans into one PDF, A4 or original size",Submitting photographed documents,jpg to pdf,browser,pdf-lib,S,P1,global,live
+PDF to JPG,PDF,Save each page as an image,Posting a certificate on LinkedIn,pdf to jpg,browser,pdf.js,S,P1,global,live
 Unlock PDF,PDF,Remove the password from a PDF you have the password for,"Payslips, bank statements and Form 16 arrive password-protected",remove password from pdf,browser,qpdf (WebAssembly),M,P1,global,planned
 Protect PDF,PDF,Add a password to a PDF,Emailing salary or ID documents safely,password protect pdf,browser,qpdf (WebAssembly),M,P2,global,planned
 Sign PDF,PDF,"Draw, type or upload a signature and place it on the page",Signing an offer letter or NDA without printing,sign pdf online,browser,pdf-lib + pdf.js,M,P1,global,planned
 Fill and annotate PDF,PDF,"Add text, dates, ticks and initials anywhere on a PDF",Filling a joining form that isn't a fillable PDF,fill pdf form online,browser,pdf-lib + pdf.js,M,P1,global,planned
-Add page numbers,PDF,Number pages with position and style options,Submitting a report or tender document,add page numbers to pdf,browser,pdf-lib,S,P2,global,planned
-Watermark PDF,PDF,Stamp text like 'Copy for verification only' on every page,Sharing ID proofs with an employer or landlord,watermark pdf,browser,pdf-lib,S,P1,global,planned
+Add page numbers,PDF,Number pages with position and style options,Submitting a report or tender document,add page numbers to pdf,browser,pdf-lib,S,P2,global,live
+Watermark PDF,PDF,Stamp text like 'Copy for verification only' on every page,Sharing ID proofs with an employer or landlord,watermark pdf,browser,pdf-lib,S,P1,global,live
 Redact PDF,PDF,Black out text and flatten it so it can't be recovered,Hiding account numbers before sharing a statement,redact pdf,browser,pdf.js + pdf-lib,M,P2,global,planned
 Crop PDF,PDF,Trim margins or crop to an area,Cutting a receipt out of a full-page scan,crop pdf,browser,pdf-lib,S,P3,global,planned
 PDF to text,PDF,"Extract all text, with clean line breaks",Copying a policy into an email,pdf to text,browser,pdf.js,S,P2,global,planned
@@ -27,10 +27,10 @@ Word to PDF,PDF,Convert .docx to PDF,Resume or letter written in Word,word to pd
 PDF to Word,PDF,Convert PDF to editable .docx,Editing an old resume you only have as PDF,pdf to word,server,LibreOffice,L,P3,global,planned
 PDF to Excel,PDF,Pull tables out of a PDF into a spreadsheet,Bank statement or report only available as PDF,pdf to excel,browser,pdf.js table detection,L,P2,global,planned
 PowerPoint to PDF,PDF,Convert .pptx to PDF,Sharing a deck that opens everywhere,ppt to pdf,server,LibreOffice,L,P3,global,planned
-CSV to Excel,Excel and CSV,Convert CSV to .xlsx with proper columns and dates,Opening an exported report that Excel garbles,csv to excel,browser,SheetJS,S,P1,global,planned
-Excel to CSV,Excel and CSV,Export one or all sheets to CSV,Uploading data to a tool that only takes CSV,excel to csv,browser,SheetJS,S,P1,global,planned
-CSV to PDF,Excel and CSV,Turn a CSV into a printable PDF table,Sharing a list with someone who doesn't use Excel,csv to pdf,browser,jsPDF + autotable,S,P1,global,planned
-Remove duplicate rows,Excel and CSV,Find and remove duplicates by chosen columns,Cleaning a contact or attendance list,remove duplicates excel online,browser,SheetJS,S,P1,global,planned
+CSV to Excel,Excel and CSV,Convert CSV to .xlsx with proper columns and dates,Opening an exported report that Excel garbles,csv to excel,browser,SheetJS,S,P1,global,live
+Excel to CSV,Excel and CSV,Export one or all sheets to CSV,Uploading data to a tool that only takes CSV,excel to csv,browser,SheetJS,S,P1,global,live
+CSV to PDF,Excel and CSV,Turn a CSV into a printable PDF table,Sharing a list with someone who doesn't use Excel,csv to pdf,browser,jsPDF + autotable,S,P1,global,live
+Remove duplicate rows,Excel and CSV,Find and remove duplicates by chosen columns,Cleaning a contact or attendance list,remove duplicates excel online,browser,SheetJS,S,P1,global,live
 Merge Excel or CSV files,Excel and CSV,Stack many files with the same columns into one,Combining monthly reports,merge excel files,browser,SheetJS,S,P1,global,planned
 Split Excel file,Excel and CSV,Split by rows or by a column value into separate files,Sending each manager only their team's rows,split excel file,browser,SheetJS + JSZip,M,P2,global,planned
 VLOOKUP helper (join two sheets),Excel and CSV,Match two sheets on a column and pull values across,Matching employee IDs between two exports,vlookup online,browser,SheetJS,M,P1,global,planned
@@ -46,18 +46,18 @@ Number to words,Excel and CSV,"Write amounts in words, Indian (lakh/crore) or in
 Lakh and crore converter,Excel and CSV,Convert lakhs and crores to millions and billions and back,Reading a salary or report in the other system,lakh to million,browser,plain JS,S,P1,india,planned
 Find missing values,Excel and CSV,Show blank cells per column and rows with gaps,Checking a form export before sending it on,find blank cells excel,browser,SheetJS,S,P3,global,planned
 Bank statement summariser,Excel and CSV,Group a statement CSV by payee and month,Seeing where the salary went this month,bank statement analyser,browser,SheetJS,M,P2,global,planned
-LinkedIn profile photo maker,Photos,"Crop, centre and export at 400 x 400 with optional background colour",Updating your profile before a job hunt,linkedin profile picture size,browser,canvas,S,P1,global,planned
+LinkedIn profile photo maker,Photos,"Crop, centre and export at 400 x 400 with optional background colour",Updating your profile before a job hunt,linkedin profile picture size,browser,canvas,S,P1,global,live
 LinkedIn banner maker,Photos,Make a 1584 x 396 banner from templates or your own image,Making your profile look current,linkedin banner size,browser,canvas,M,P1,global,planned
-Passport photo maker,Photos,"Crop to official sizes (India, US, UK, Schengen) with a printable sheet","Visa, passport or ID card renewal",passport size photo online,browser,canvas,M,P1,global,planned
-Photo for job application forms,Photos,Resize photo and signature to exact pixel and KB limits,Government and campus forms: 'photo under 50 KB',resize photo to 50kb,browser,canvas,S,P1,india,planned
+Passport photo maker,Photos,"Crop to official sizes (India, US, UK, Schengen) with a printable sheet","Visa, passport or ID card renewal",passport size photo online,browser,canvas,M,P1,global,live
+Photo for job application forms,Photos,Resize photo and signature to exact pixel and KB limits,Government and campus forms: 'photo under 50 KB',resize photo to 50kb,browser,canvas,S,P1,india,live
 Resume photo,Photos,Crop a head-and-shoulders photo for a CV,"CV for Europe, the Gulf or India where photos are common",cv photo size,browser,canvas,S,P2,global,planned
-Image compressor,Photos,"Shrink JPG, PNG and WebP with a quality slider",Attachments bouncing for being too large,compress image,browser,canvas,S,P1,global,planned
-Compress image to a size,Photos,Hit an exact KB target automatically,Portal limit like 'max 100 KB',compress jpg to 100kb,browser,canvas,S,P1,global,planned
-Image resizer,Photos,"Resize by pixels or percentage, single or batch",Making screenshots fit a presentation,resize image,browser,canvas,S,P1,global,planned
+Image compressor,Photos,"Shrink JPG, PNG and WebP with a quality slider",Attachments bouncing for being too large,compress image,browser,canvas,S,P1,global,live
+Compress image to a size,Photos,Hit an exact KB target automatically,Portal limit like 'max 100 KB',compress jpg to 100kb,browser,canvas,S,P1,global,live
+Image resizer,Photos,"Resize by pixels or percentage, single or batch",Making screenshots fit a presentation,resize image,browser,canvas,S,P1,global,live
 Image cropper,Photos,Crop freely or to common ratios,Cropping a screenshot for a bug report,crop image online,browser,canvas,S,P2,global,planned
-Image converter,Photos,"Convert between JPG, PNG and WebP",A form that only accepts JPG,png to jpg,browser,canvas,S,P1,global,planned
+Image converter,Photos,"Convert between JPG, PNG and WebP",A form that only accepts JPG,png to jpg,browser,canvas,S,P1,global,live
 HEIC to JPG,Photos,Convert iPhone photos to JPG,iPhone photos rejected by an upload form,heic to jpg,browser,libheif (WebAssembly),M,P1,global,planned
-Signature maker,Photos,Draw or type a signature and download a transparent PNG,Signing documents digitally,create signature online,browser,canvas,S,P1,global,planned
+Signature maker,Photos,Draw or type a signature and download a transparent PNG,Signing documents digitally,create signature online,browser,canvas,S,P1,global,live
 Background remover,Photos,Remove or replace the background of a portrait,White background for ID or profile photos,remove background from photo,browser,MediaPipe selfie segmentation (Apache-2.0),L,P2,global,planned
 Blur and hide parts of a screenshot,Photos,"Blur or box out names, emails and numbers",Sharing a screenshot in a team chat,blur part of image,browser,canvas,S,P1,global,planned
 Screenshot beautifier,Photos,"Add padding, background and rounded corners to screenshots",Making a LinkedIn post or slide look polished,screenshot beautifier,browser,canvas,S,P3,global,planned
@@ -70,29 +70,29 @@ In-hand salary calculator (India),Pay and PF,CTC to monthly take-home under new 
 CTC breakup builder (India),Pay and PF,"Split a CTC into basic, HRA, allowances, PF and gratuity",Understanding or negotiating a salary structure,ctc breakup calculator,browser,plain JS,M,P1,india,planned
 Take-home pay calculator (US),Pay and PF,Gross to net pay with federal and state tax,Comparing offers in different states,take home pay calculator,browser,plain JS + yearly tax tables,L,P2,us,planned
 Take-home pay calculator (UK),Pay and PF,"Gross to net with income tax, NI and pension",Checking a new salary,take home pay calculator uk,browser,plain JS + yearly tax tables,L,P2,uk,planned
-EPF calculator,Pay and PF,"Project EPF balance from salary, contributions and interest rate",Seeing what your PF will grow to,epf calculator,browser,plain JS,S,P1,india,planned
+EPF calculator,Pay and PF,"Project EPF balance from salary, contributions and interest rate",Seeing what your PF will grow to,epf calculator,browser,plain JS,S,P1,india,live
 EPF passbook analyser,Pay and PF,"Read the passbook PDF and total employee, employer and interest by year",Checking your employer actually deposited PF,epf passbook,browser,pdf.js,M,P1,india,planned
 How to check your PF balance,Pay and PF,"Step-by-step guide: EPFO portal, UMANG, SMS and missed call",Wondering how much PF you have,how to check pf balance,guide,static page,S,P1,india,planned
 How to download your PF passbook,Pay and PF,Step-by-step guide to the passbook download,Needing the passbook for a loan or a new job,pf passbook download,guide,static page,S,P1,india,planned
 PF withdrawal and transfer guide,Pay and PF,When and how to withdraw or transfer PF when you switch jobs,Changing jobs,pf transfer after job change,guide,static page,S,P1,india,planned
-Gratuity calculator,Pay and PF,Gratuity from last salary and years of service,Leaving after five or more years,gratuity calculator,browser,plain JS,S,P1,india,planned
-HRA exemption calculator,Pay and PF,"Tax-exempt HRA from salary, rent and city",Tax declaration season,hra calculator,browser,plain JS,S,P1,india,planned
+Gratuity calculator,Pay and PF,Gratuity from last salary and years of service,Leaving after five or more years,gratuity calculator,browser,plain JS,S,P1,india,live
+HRA exemption calculator,Pay and PF,"Tax-exempt HRA from salary, rent and city",Tax declaration season,hra calculator,browser,plain JS,S,P1,india,live
 Old vs new tax regime comparison,Pay and PF,Which regime leaves you more money this year,Choosing your regime at the start of the year,old vs new tax regime calculator,browser,plain JS + yearly tax tables,M,P1,india,planned
 Form 16 summary reader,Pay and PF,"Read a Form 16 PDF and show salary, deductions and tax in plain words",Filing income tax,form 16,browser,qpdf + pdf.js,M,P2,india,planned
 Leave encashment calculator,Pay and PF,Value of unused leave at exit,Last month at a job,leave encashment calculator,browser,plain JS,S,P2,india,planned
 Notice period buyout calculator,Pay and PF,Cost of buying out the rest of your notice,New employer wants you to join early,notice period buyout calculator,browser,plain JS,S,P1,india,planned
-Hourly to salary converter,Pay and PF,"Hourly, daily, monthly and yearly pay, both ways",Comparing contract and full-time offers,hourly to salary,browser,plain JS,S,P1,global,planned
+Hourly to salary converter,Pay and PF,"Hourly, daily, monthly and yearly pay, both ways",Comparing contract and full-time offers,hourly to salary,browser,plain JS,S,P1,global,live
 Overtime pay calculator,Pay and PF,Overtime earnings from hours and rate,Checking an overtime payslip line,overtime calculator,browser,plain JS,S,P2,global,planned
 Appraisal hike benchmark,Pay and PF,Your hike next to inflation and what you entered for peers,Appraisal letter just arrived,is my appraisal hike good,browser,plain JS,S,P2,global,planned
 Payslip reader,Pay and PF,Explain each line of a payslip in plain words,First payslip at a new job,how to read payslip,guide,static page,S,P2,global,planned
 Last working day calculator,Time and leave,End of notice period in calendar or working days,Resigning,last working day calculator,browser,plain JS,S,P1,global,live
-Working days calculator,Time and leave,"Working days between dates, excluding weekends and chosen holidays",Planning a project or leave,working days calculator,browser,plain JS,S,P1,global,planned
+Working days calculator,Time and leave,"Working days between dates, excluding weekends and chosen holidays",Planning a project or leave,working days calculator,browser,plain JS,S,P1,global,live
 Long weekend planner,Time and leave,"Fewest leave days for the longest breaks, from your holiday list",Planning the year's leave in January,long weekend planner,browser,plain JS,M,P1,global,live
 Leave balance tracker,Time and leave,"Track leave taken and left, saved in your browser",Knowing how many days you have left,leave tracker,browser,plain JS,S,P2,global,planned
 Timesheet calculator,Time and leave,"Total hours from start, end and break times, by day and week",Filling the weekly timesheet,timesheet calculator,browser,plain JS,S,P1,global,planned
 Time zone meeting planner,Time and leave,Find overlap hours across cities,Scheduling with a team in another country,time zone meeting planner,browser,Intl API,M,P1,global,planned
 Meeting cost calculator,Time and leave,"What a meeting costs from attendees, salaries and length",Another hour-long status meeting,meeting cost calculator,browser,plain JS,S,P2,global,live
-Work experience calculator,Time and leave,"Total years and months of experience from job dates, overlaps handled",Forms asking 'total experience',experience calculator,browser,plain JS,S,P1,global,planned
+Work experience calculator,Time and leave,"Total years and months of experience from job dates, overlaps handled",Forms asking 'total experience',experience calculator,browser,plain JS,S,P1,global,live
 Date difference calculator,Time and leave,"Days, weeks and months between two dates",Counting days to a joining date,days between dates,browser,plain JS,S,P2,global,planned
 Pomodoro and focus timer,Time and leave,Work and break timer with a log,Getting through a dull task list,pomodoro timer,browser,plain JS,S,P2,global,planned
 Commute cost calculator,Time and leave,Monthly cost and hours of a commute,Comparing an office job with a remote one,commute cost calculator,browser,plain JS,S,P2,global,planned

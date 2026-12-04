@@ -12,7 +12,7 @@ def drop(id_, label="Drop your resume PDF here", sub="or click to choose a file"
 TOOL_PAGES = [
 # ------------------------------------------------------------------ ATS checker
 dict(
-    slug="ats-resume-checker", icon="scan", color="#4BD35E", group="Resume",
+    slug="ats-resume-checker", tile="Match your resume against a job description and see the missing keywords.", icon="scan", color="#4BD35E", group="Resume",
     name="ATS resume checker", h1="ATS resume checker",
     title="Free ATS resume checker: match your resume to a job description",
     desc="Free ATS resume checker. Upload your resume PDF and paste a job description to see your keyword match score, missing keywords and formatting problems. Runs in your browser.",
@@ -46,7 +46,7 @@ dict(
 ),
 # ------------------------------------------------------------------ ATS text view
 dict(
-    slug="ats-text-view", icon="files", color="#FFC9D7", group="Resume",
+    slug="ats-text-view", tile="See the plain text hiring software pulls out of your resume PDF.", icon="files", color="#FFC9D7", group="Resume",
     name="What an ATS sees", h1="What an ATS sees: resume text checker",
     title="See your resume as an ATS reads it: free PDF text checker",
     desc="Upload your resume PDF to see the plain text an applicant tracking system pulls out, in reading order, with warnings for columns, tables, images and missing text.",
@@ -74,7 +74,7 @@ dict(
 ),
 # ------------------------------------------------------------------ slop checker
 dict(
-    slug="ai-slop-checker", icon="spark", color="#B48CFF", group="Writing",
+    slug="ai-slop-checker", tile="Highlight stock, AI-sounding phrases before you send.", icon="spark", color="#B48CFF", group="Writing",
     name="AI slop checker", h1="AI slop checker for resumes and cover letters",
     title="AI slop checker: find AI-sounding phrases in your resume or cover letter",
     desc="Paste your cover letter, resume or LinkedIn post to highlight the overused, AI-sounding words and phrases recruiters have learned to skim past, with plainer alternatives.",
@@ -100,7 +100,7 @@ dict(
 ),
 # ------------------------------------------------------------------ LinkedIn formatter
 dict(
-    slug="linkedin-text-formatter", icon="badge", color="#7CD3FF", group="LinkedIn",
+    slug="linkedin-text-formatter", tile="Bold and italic text for LinkedIn posts, with a 'see more' preview.", icon="badge", color="#7CD3FF", group="LinkedIn",
     name="LinkedIn text formatter", h1="LinkedIn text formatter and character counter",
     title="LinkedIn text formatter: bold, italic and character counter",
     desc="Write bold and italic text for LinkedIn posts, headlines and your About section, check every character limit and preview where 'see more' cuts your post.",
@@ -129,7 +129,7 @@ dict(
 ),
 # ------------------------------------------------------------------ STAR builder
 dict(
-    slug="star-answer-builder", icon="trophy", color="#FFD43B", group="Interview",
+    slug="star-answer-builder", tile="Structure answers to 'tell me about a time…' questions.", icon="trophy", color="#FFD43B", group="Interview",
     name="STAR answer builder", h1="STAR method answer builder",
     title="STAR method answer builder for behavioural interview questions",
     desc="Build structured answers to behavioural interview questions with the STAR method: Situation, Task, Action, Result. Live word counts, speaking time and balance checks.",
@@ -159,7 +159,7 @@ dict(
 ),
 # ------------------------------------------------------------------ interview recorder
 dict(
-    slug="interview-practice", icon="mic", color="#FF8A70", group="Interview",
+    slug="interview-practice", tile="Random questions, a timer, and a private recording to play back.", icon="mic", color="#FF8A70", group="Interview",
     name="Interview practice recorder", h1="Interview practice: questions, timer and recorder",
     title="Free interview practice tool: random questions, timer and video recorder",
     desc="Practise interview answers out loud: get a random question, think for 30 seconds, answer against a timer and record yourself on camera. Recordings never leave your device.",
@@ -188,7 +188,7 @@ dict(
 ),
 # ------------------------------------------------------------------ offer comparison
 dict(
-    slug="offer-comparison", icon="coins", color="#57D68D", group="Offer",
+    slug="offer-comparison", tile="Compare base, bonus, equity and benefits across two or three offers.", icon="coins", color="#57D68D", group="Offer",
     name="Job offer comparison", h1="Job offer comparison calculator",
     title="Job offer comparison calculator: base, bonus, equity and sign-on",
     desc="Compare two or three job offers side by side: base salary, bonus, equity, sign-on bonus, retirement match and benefits, in first-year and yearly-average totals.",
@@ -217,7 +217,7 @@ dict(
 ),
 # ------------------------------------------------------------------ email templates
 dict(
-    slug="job-email-templates", icon="file", color="#FF9F5A", group="Writing",
+    slug="job-email-templates", tile="Follow-up, thank-you, negotiation and resignation emails to copy.", icon="file", color="#FF9F5A", group="Writing",
     name="Job search email templates", h1="Job search email templates",
     title="Job search email templates: follow-up, thank-you, negotiation, resignation",
     desc="Free email templates for every step of a job search: application follow-up, interview thank-you, referral request, salary negotiation, accepting or declining an offer and resignation.",
@@ -442,3 +442,6 @@ dict(
 ),
 ]
 TOOL_PAGES = WORK_PAGES + TOOL_PAGES
+
+from tool_pages_2 import BATCH2
+TOOL_PAGES = TOOL_PAGES + BATCH2

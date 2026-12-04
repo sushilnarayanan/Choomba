@@ -31,11 +31,20 @@ N_FREE = len(TOOL_PAGES) + 2  # + the two calculators
 # Tool categories, named the way people search for them. "calc:" items are the two calculator pages.
 TOOL_CATS = [
     ("office-fun", "Office fun", "Secret Santa, your year at work and the true cost of that meeting.", ["secret-santa-generator", "work-wrapped", "meeting-cost-calculator"]),
-    ("leave-and-holidays", "Leave and holidays", "Plan time off around public holidays and work out your last day.", ["long-weekend-planner", "calc:notice-period"]),
-    ("salary-and-pay", "Salary and pay", "Raises, offers and what you really earn per hour.", ["calc:salary-hike", "offer-comparison", "real-hourly-wage-calculator"]),
+    ("pdf-tools", "PDF tools", "Merge, split, compress, rotate and stamp PDFs without uploading them anywhere.",
+     ["merge-pdf", "compress-pdf", "split-pdf", "jpg-to-pdf", "pdf-to-jpg", "rotate-pdf", "delete-pdf-pages", "extract-pdf-pages", "watermark-pdf", "add-page-numbers"]),
+    ("photos-and-images", "Photos and images", "Passport and LinkedIn photos, signatures, and images shrunk to any size limit.",
+     ["passport-photo-maker", "image-compressor", "linkedin-photo-maker", "signature-maker", "image-resizer", "image-converter"]),
+    ("salary-and-pay", "Salary and pay", "Raises, offers, PF, gratuity, HRA and what you really earn per hour.",
+     ["calc:salary-hike", "offer-comparison", "epf-calculator", "gratuity-calculator", "hra-calculator", "real-hourly-wage-calculator", "hourly-to-salary"]),
+    ("leave-and-dates", "Leave and dates", "Plan time off, count working days, and work out your notice and total experience.",
+     ["long-weekend-planner", "calc:notice-period", "working-days-calculator", "work-experience-calculator"]),
+    ("excel-and-csv", "Excel and CSV", "Convert, clean and print spreadsheets in your browser.", ["csv-to-excel", "excel-to-csv", "csv-to-pdf", "remove-duplicates"]),
     ("resume-and-linkedin", "Resume and LinkedIn", "Check your resume the way hiring software reads it, and format LinkedIn posts.", ["ats-resume-checker", "ats-text-view", "ai-slop-checker", "linkedin-text-formatter"]),
     ("interviews-and-emails", "Interviews and job emails", "Practise answers out loud and send the right email at each step.", ["star-answer-builder", "interview-practice", "job-email-templates"]),
 ]
+HOME_PICKS = ["secret-santa-generator", "long-weekend-planner", "compress-pdf", "merge-pdf", "passport-photo-maker", "image-compressor",
+              "epf-calculator", "calc:salary-hike", "ats-resume-checker", "linkedin-photo-maker", "work-wrapped", "csv-to-excel"]
 CAT_OF = {x: name for _, name, _, xs in TOOL_CATS for x in xs}
 assert sorted(x for _, _, _, xs in TOOL_CATS for x in xs if not x.startswith("calc:")) == sorted(TP), "every tool needs a category"
 CAT = {c["slug"]: c for c in CATS}
@@ -451,7 +460,8 @@ def calc_pages():
     # hub
     r = "../"
     crumb_html, crumb_ld = crumbs(r, [("Calculators", "calculators/")])
-    calcs = ["calc:salary-hike", "offer-comparison", "real-hourly-wage-calculator", "meeting-cost-calculator", "calc:notice-period", "long-weekend-planner"]
+    calcs = ["calc:salary-hike", "offer-comparison", "epf-calculator", "gratuity-calculator", "hra-calculator", "real-hourly-wage-calculator", "hourly-to-salary",
+             "meeting-cost-calculator", "calc:notice-period", "working-days-calculator", "work-experience-calculator", "long-weekend-planner"]
     body = f'''{crumb_html}
 {page_head("calc", "Work calculators", "Quick answers before you negotiate, accept an offer, book leave or hand in your notice. All free.", 0, upd="Every calculator runs in your browser. No sign-up, and nothing you type is uploaded.")}
 <section class="sect"><div class="cats">{"".join(tile(r, x, h="h2") for x in calcs)}</div></section>
@@ -613,7 +623,7 @@ def home():
 <div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div>
 <div class="ad dark"><h3 class="x">Put your tool in front of job seekers</h3><p>Featured slots on the homepage and at the top of your category page. Clicks reach your site with UTM tags.</p><a class="pill" href="list-your-tool/">See listing plans</a></div></div>
 </div>
-<section aria-labelledby="toolsH"><div class="hd"><h2 class="x" id="toolsH">Free tools for every working day</h2><p>The things other sites put behind a monthly plan. Use them right here, as often as you like.</p></div><div class="cats">{"".join(tile("", x) for _, _, _, xs in TOOL_CATS for x in xs)}</div></section>
+<section aria-labelledby="toolsH"><div class="hd"><h2 class="x" id="toolsH">Free tools for every working day</h2><p>The things other sites put behind a monthly plan. Use them right here, as often as you like.</p></div><div class="cats">{"".join(tile("", x) for x in HOME_PICKS)}</div><div class="actions" style="margin-top:22px">{"".join(f'<a class="pill" href="tools/#{k}">{e(n)}</a>' for k, n, _, _ in TOOL_CATS)}<a class="pill k" href="tools/">See all {N_FREE} tools</a></div></section>
 <section aria-labelledby="pathH"><div class="hd"><h2 class="x" id="pathH">Your job hunt in four steps</h2><p>Jump to the stage you're at.</p></div><div class="path">{steps}</div></section>
 <section aria-labelledby="catH"><div class="hd"><h2 class="x" id="catH">Browse {len(TOOLS)} tools</h2><p>Picked by hand and filed into folders. Open one to see its tools.</p></div><div class="cats">{folder_html}</div>
 <div class="linkrow" style="margin-top:28px"><h2>Job boards by country</h2>{regions}</div></section>
@@ -623,6 +633,8 @@ def home():
     write("", "MustHire: everything you need to survive a 9-5 job", f"Free tools to get you hired, paid fairly and out on a long weekend: ATS resume checker, interview practice, salary and offer calculators, a 2027 leave planner and office Secret Santa, plus {len(TOOLS)} hand-picked job boards. No sign-up.", body, ld)
 
 # ---------------------------------------------------------------- free tools
+LIBS = {"pdf-lib": ["assets/vendor/pdf-lib.min.js"], "pdfjs": ["assets/vendor/pdfjs/pdf.min.js"], "jszip": ["assets/vendor/jszip.min.js"],
+        "xlsx": ["assets/vendor/xlsx.min.js"], "jspdf": ["assets/vendor/jspdf.umd.min.js", "assets/vendor/jspdf.plugin.autotable.min.js"]}
 CALC_T = {"salary-hike": ("Salary hike calculator", "Percentage increase between two salaries, or a new salary from a hike, in 11 currencies.", "trend", "#9FE3B9"),
           "notice-period": ("Last working day calculator", "When your notice period ends, in calendar or working days.", "clock", "#FFD43B")}
 
@@ -652,7 +664,7 @@ def tool_page(t):
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": t["desc"]}
     head = (f'<header class="phead"><span class="sq" style="--c:{t["color"]}">{ic(t["icon"])}</span><h1 class="x">{e(t["h1"])}</h1></header>'
             f'<p class="intro">{e(t["intro"])}</p>')
-    rel = "".join(tool_tile(r, TP[x]) for x in t["related"])
+    rel = "".join(tile(r, x) for x in t["related"])
     all_tile = (f'<a class="fold card press" href="{link(r, "tools/")}" style="--c:var(--lav)"><div class="r"><span class="sq" style="--c:var(--lav)">{ic("spark")}</span>'
                 f'<small>{N_FREE} tools</small></div><h3>All tools</h3><p>Office fun, leave, salary, resume, LinkedIn and interview tools.</p></a>')
     body = "\n".join([
@@ -664,7 +676,13 @@ def tool_page(t):
     if t.get("vendor_pdf"):
         scripts.append("assets/vendor/pdfjs/pdf.min.js")
         extra = {"pdfWorker": "assets/vendor/pdfjs/pdf.worker.min.js", "samplePdf": "assets/samples/two-column-resume.pdf"}
-    scripts.append(f'assets/tools/{t["slug"]}.js')
+    libs = t.get("libs")
+    if libs is not None:
+        for lib in libs:
+            scripts += LIBS[lib]
+            if lib == "pdfjs": extra = {"pdfWorker": "assets/vendor/pdfjs/pdf.worker.min.js"}
+        scripts.append("assets/tools/_kit.js")
+    scripts.append(f'assets/tools/{t.get("script", t["slug"])}.js')
     write(path, t["title"] + " | MustHire", t["desc"], body, [crumb_ld, app_ld], kind=CAT_OF[t["slug"]], scripts=scripts, mh_extra=extra, og=t["slug"])
 
 def tools_hub():
@@ -672,8 +690,8 @@ def tools_hub():
     crumb_html, crumb_ld = crumbs(r, [("Tools", path)])
     jump = "".join(f'<a class="pill" href="#{k}">{e(n)}</a>' for k, n, _, _ in TOOL_CATS)
     secs = [f'<section class="sect" id="{k}"><h2 class="x">{e(n)}</h2><p>{e(d)}</p><div class="cats">{"".join(tile(r, x, label=False) for x in xs)}</div></section>' for k, n, d, xs in TOOL_CATS]
-    intro = (f"Stop paying for petty work tools. {N_FREE} tools for people who work a 9-5, all free: run the office Secret Santa, plan your leave around public holidays, "
-             "check a raise or an offer, test your resume and practise interviews.")
+    intro = (f"Stop paying for petty work tools. {N_FREE} tools for people who work a 9-5, all free: merge and compress PDFs, make a passport photo, "
+             "work out your PF and gratuity, plan your leave, run the office Secret Santa and test your resume.")
     body = "\n".join([crumb_html, page_head("spark", "Tools for your 9-5", intro, 0, extra=f'<nav class="chiprow jump" aria-label="Tool categories">{jump}</nav>',
                                              upd="Every tool runs in your browser. No sign-up, and nothing you type is uploaded."), "".join(secs), list_cta(r)])
     items = [x for _, _, _, xs in TOOL_CATS for x in xs]
@@ -731,7 +749,7 @@ def main():
     shutil.copytree(SRC / "vendor", OUT / "assets" / "vendor")
     if (SRC / "samples").exists():
         shutil.copytree(SRC / "samples", OUT / "assets" / "samples")
-    missing = [t["slug"] for t in TOOL_PAGES if not (SRC / "tools" / f'{t["slug"]}.js').exists()]
+    missing = [t["slug"] for t in TOOL_PAGES if not (SRC / "tools" / f'{t.get("script", t["slug"])}.js').exists()]
     assert not missing, f"missing tool scripts: {missing}"
 
     og_images(OUT / "assets" / "og")
