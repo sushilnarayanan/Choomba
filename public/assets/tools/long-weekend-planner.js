@@ -2,13 +2,8 @@
 (() => {
 const U = window.MHU, S = U.share, $ = s => document.querySelector(s);
 const YEAR = 2027;
-// Sources: India, DoPT O.M. 12/2/2023-JCA of 16 July 2026 (Delhi/New Delhi gazetted list); US, OPM 2027 observed dates; UK, GOV.UK England and Wales.
-const LISTS = {
-  india: {label: "India's 2027 holidays", days: [["01-26","Republic Day"],["03-10","Id-ul-Fitr"],["03-23","Holi"],["03-26","Good Friday"],["04-15","Ram Navami"],["04-19","Mahavir Jayanti"],["05-17","Bakrid"],["05-20","Buddha Purnima"],["06-16","Muharram"],["08-15","Independence Day and Milad-un-Nabi"],["08-25","Janmashtami"],["10-02","Gandhi Jayanti"],["10-09","Dussehra"],["10-29","Diwali"],["11-14","Guru Nanak Jayanti"],["12-25","Christmas"]]},
-  us: {label: "US federal holidays 2027", days: [["01-01","New Year's Day"],["01-18","Martin Luther King Jr. Day"],["02-15","Presidents' Day"],["05-31","Memorial Day"],["06-18","Juneteenth (observed)"],["07-05","Independence Day (observed)"],["09-06","Labor Day"],["10-11","Columbus Day"],["11-11","Veterans Day"],["11-25","Thanksgiving"],["12-24","Christmas (observed)"],["12-31","New Year's Day 2028 (observed)"]]},
-  uk: {label: "UK bank holidays 2027", days: [["01-01","New Year's Day"],["03-26","Good Friday"],["03-29","Easter Monday"],["05-03","Early May bank holiday"],["05-31","Spring bank holiday"],["08-30","Summer bank holiday"],["12-27","Christmas (substitute day)"],["12-28","Boxing Day (substitute day)"]]},
-  none: {label: "my holidays", days: []},
-};
+// Holiday lists and sources live in _holidays.js
+const LISTS = Object.assign({}, window.HOLIDAYS, {none: {name: "None", label: "my holidays", days: []}});
 const DAY = 864e5, START = Date.UTC(YEAR, 0, 1), N = 365;
 const iso = i => new Date(START + i * DAY).toISOString().slice(0, 10);
 const idxOf = s => Math.round((Date.parse(s + "T00:00:00Z") - START) / DAY);
@@ -17,8 +12,9 @@ const short = i => new Date(START + i * DAY).toLocaleDateString("en-GB", {day: "
 const range = (a, b) => { const A = new Date(START + a * DAY), B = new Date(START + b * DAY);
   return A.getUTCMonth() === B.getUTCMonth() ? `${A.getUTCDate()}–${B.getUTCDate()} ${A.toLocaleDateString("en-GB", {month: "short", timeZone: "UTC"})}` : `${short(a)} – ${short(b)}`; };
 
-const reg = U.tzRegion === "india" ? "india" : U.tzRegion === "us" ? "us" : U.tzRegion === "uk" ? "uk" : "india";
-let st = U.store.get("lw27", null) || {list: reg, leave: 10, weekend: U.tzRegion === "middle-east" ? "56" : "60", off: [], custom: []};
+$("#lwList").innerHTML = Object.entries(LISTS).map(([k, v]) => `<option value="${k}">${v.name}${v.note ? ": " + v.note : ""}</option>`).join("");
+let st = U.store.get("lw27", null) || {list: window.HOLIDAY_DEFAULT, leave: 10, weekend: "60", off: [], custom: []};
+if (!LISTS[st.list]) st.list = window.HOLIDAY_DEFAULT;
 $("#lwList").value = st.list; $("#lwLeave").value = st.leave; $("#lwWeekend").value = st.weekend;
 
 const holidays = () => [...LISTS[st.list].days.map(([d, n]) => ({d: YEAR + "-" + d, n})), ...st.custom].sort((a, b) => a.d < b.d ? -1 : 1);

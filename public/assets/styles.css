@@ -456,5 +456,11 @@ details.more[open]{display:grid;gap:12px}
 .drop{position:relative}
 @media(max-width:760px){.tool-ui .three{grid-template-columns:1fr}.werow{grid-template-columns:1fr 1fr}.werow .f:first-child{grid-column:1/-1}}
 .werow .pill{justify-self:end;width:auto;padding:4px 16px}
+.ctry{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 18px}
+.ctry span{font-weight:700;margin-right:4px}
+.ctry .pill{min-height:38px;padding:3px 14px;font-size:15px}
+.ctry .pill.on{background:var(--blk);color:#fff}
+.ctry .pill.you{background:var(--lime)}
+.ctry small{font-size:12px}
 
 .h4{margin:0;font-size:18px;font-weight:700;line-height:1.2}.h4 a{text-decoration:none}.h4 a::after{content:"";position:absolute;inset:0;border-radius:18px}.h3{margin:0;font-size:19px;line-height:1.2}.tw{font-size:13px!important;color:var(--muted)}.sub2{margin:0 0 18px;color:var(--muted)}

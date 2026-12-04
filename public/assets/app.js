@@ -315,5 +315,8 @@ const share = {pack, unpack, linkWith, fromLink, drawCard, shareBar, pageUrl};
   ui.before(sec);
   drawCard(card).then(cv => { sec.querySelector("img").src = cv.toDataURL("image/png"); });
 })();
-window.MHU = {toast, copy: copyText, esc, readPdf, bindDrop, store, root: ROOT, mh: MH, tzRegion, ccy: CCY_FOR[tzRegion] || "USD", bump, share};
+// Country versions of a tool: point out the visitor's own country.
+(() => { const nav = $(".ctry"); if (!nav) return; const me = /Singapore/.test(tz) ? "sg" : /Dubai|Muscat/.test(tz) ? "ae" : tzRegion;
+  const a = nav.querySelector(`[data-reg="${me}"]`); if (a && !a.classList.contains("on")) { a.classList.add("you"); a.insertAdjacentHTML("beforeend", " <small>(yours)</small>"); } })();
+window.MHU = {toast, copy: copyText, esc, readPdf, bindDrop, store, root: ROOT, mh: MH, tzRegion, tz, ccy: CCY_FOR[tzRegion] || "USD", bump, share};
 })();

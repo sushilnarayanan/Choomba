@@ -290,7 +290,7 @@ dict(slug="remove-duplicates", icon="table", color="#B48CFF", name="Remove dupli
 
 # ---------------------------------------------------------------- pay (India + global)
 PAY_PAGES = [
-dict(slug="epf-calculator", icon="coins", color="#57D68D", name="EPF calculator", h1="EPF calculator",
+dict(slug="epf-calculator", ctry="retire", icon="coins", color="#57D68D", name="EPF calculator (India)", h1="EPF calculator",
   title="EPF calculator 2026: PF balance at retirement at 8.25%", tile="See what your PF grows to by retirement, at the current 8.25% rate.",
   desc="Work out your EPF corpus at retirement from your basic pay, yearly raises and the 8.25% interest rate for 2025-26. Shows your share, your employer's and the interest. Free.",
   intro="See how much your provident fund will hold when you retire, from your basic pay, your raises and the current interest rate.",
@@ -307,7 +307,7 @@ dict(slug="epf-calculator", icon="coins", color="#57D68D", name="EPF calculator"
 <h2 class="x">The current interest rate</h2><p>The government ratified 8.25% for 2025-26, the same rate as the two years before. EPFO announces a new rate each year, so change the rate above to test other scenarios.</p>
 <h2 class="x">Check your real balance</h2><p>Log in to the EPFO member portal with your UAN, or use the UMANG app, to see your passbook. Your basic pay is on your payslip.</p>''',
   related=["gratuity-calculator", "hra-calculator"]),
-dict(slug="gratuity-calculator", icon="coins", color="#FFD43B", name="Gratuity calculator", h1="Gratuity calculator",
+dict(slug="gratuity-calculator", ctry="eos", icon="coins", color="#FFD43B", name="Gratuity calculator (India)", h1="Gratuity calculator",
   title="Gratuity calculator 2026: new labour code rules, 15/26 formula", tile="Gratuity from your last salary and years of service, under the 2025 labour codes.",
   desc="Calculate your gratuity with the 15/26 formula under the new labour codes in force since 21 November 2025, including the one-year rule for fixed-term employees. Free.",
   intro="Work out the gratuity you're due when you leave, from your last basic pay and how long you've worked there.",
@@ -321,7 +321,7 @@ dict(slug="gratuity-calculator", icon="coins", color="#FFD43B", name="Gratuity c
 <h2 class="x">What changed with the new labour codes</h2><ul><li>The four labour codes took effect on 21 November 2025, and the Code on Social Security replaced the old Payment of Gratuity Act.</li><li><b>Fixed-term employees</b> now qualify after one year of service under their contract. Permanent employees still need five years.</li><li><b>"Wages" must be at least 50%</b> of your total pay. If your basic is a small part of your CTC, allowances above that line are added back, which can raise your gratuity.</li></ul>
 <p>Rules for your situation can depend on your contract and your state's rules. This is an estimate, not legal or tax advice.</p>''',
   related=["epf-calculator", "calc:notice-period"]),
-dict(slug="hra-calculator", icon="building", color="#FF9F5A", name="HRA exemption calculator", h1="HRA exemption calculator",
+dict(slug="hra-calculator", icon="building", color="#FF9F5A", name="HRA exemption calculator (India)", h1="HRA exemption calculator",
   title="HRA exemption calculator 2026-27: 8 metro cities, old regime", tile="How much of your HRA is tax-free, with the 8 metro cities from April 2026.",
   desc="Calculate how much of your house rent allowance is tax-free under the old regime, with Bengaluru, Hyderabad, Pune and Ahmedabad counted as metros from 1 April 2026. Free.",
   intro="Find out how much of your HRA is tax-free under the old tax regime, using the rules that apply from April 2026.",
@@ -359,7 +359,7 @@ dict(slug="working-days-calculator", icon="cal", color="#FFD43B", name="Working 
   title="Working days calculator: business days between two dates", tile="Count business days between dates, or add working days to a date.",
   desc="Count working days between two dates, excluding weekends and public holidays for India, the US or the UK. Or add a number of working days to a date. Free.",
   intro="Count the working days between two dates, without weekends and public holidays. Or find the date that's a number of working days away.",
-  libs=[], widget='''<div class="tool-ui" id="try"><div class="three"><label class="f">From<input class="inp" type="date" id="wdFrom"></label><label class="f">To<input class="inp" type="date" id="wdTo"></label><label class="tick" style="align-self:end"><input type="checkbox" id="wdIncl" checked> Count the start date</label></div>
+  libs=["holidays"], widget='''<div class="tool-ui" id="try"><div class="three"><label class="f">From<input class="inp" type="date" id="wdFrom"></label><label class="f">To<input class="inp" type="date" id="wdTo"></label><label class="tick" style="align-self:end"><input type="checkbox" id="wdIncl" checked> Count the start date</label></div>
 <div class="three"><label class="f">Weekend<select class="inp" id="wdWeekend"><option value="6,0">Saturday and Sunday</option><option value="5,6">Friday and Saturday</option><option value="0">Sunday only</option></select></label>
 <label class="f">Public holidays (2027)<select class="inp" id="wdList"><option value="india">India: central government</option><option value="us">US: federal</option><option value="uk">UK: England and Wales</option><option value="none">None</option></select></label>
 <label class="f">Other holidays (YYYY-MM-DD)<textarea id="wdCustom" style="min-height:44px" placeholder="2026-12-25, 2027-01-14"></textarea></label></div>

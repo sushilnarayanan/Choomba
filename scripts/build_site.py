@@ -35,14 +35,22 @@ TOOL_CATS = [
      ["merge-pdf", "compress-pdf", "split-pdf", "jpg-to-pdf", "pdf-to-jpg", "rotate-pdf", "delete-pdf-pages", "extract-pdf-pages", "watermark-pdf", "add-page-numbers"]),
     ("photos-and-images", "Photos and images", "Passport and LinkedIn photos, signatures, and images shrunk to any size limit.",
      ["passport-photo-maker", "image-compressor", "linkedin-photo-maker", "signature-maker", "image-resizer", "image-converter"]),
-    ("salary-and-pay", "Salary and pay", "Raises, offers, PF, gratuity, HRA and what you really earn per hour.",
-     ["calc:salary-hike", "offer-comparison", "epf-calculator", "gratuity-calculator", "hra-calculator", "real-hourly-wage-calculator", "hourly-to-salary"]),
+    ("salary-and-pay", "Salary and pay", "Raises, offers, tax-free HRA and what you really earn per hour.",
+     ["calc:salary-hike", "offer-comparison", "real-hourly-wage-calculator", "hourly-to-salary", "hra-calculator"]),
+    ("pension-and-gratuity", "Pension, PF and gratuity", "Retirement contributions and end-of-service pay, country by country.",
+     ["epf-calculator", "401k-calculator", "uk-pension-calculator", "super-calculator", "cpf-contribution-calculator", "cpp-ei-calculator",
+      "gratuity-calculator", "uae-gratuity-calculator", "uk-redundancy-pay-calculator", "australia-redundancy-pay-calculator"]),
     ("leave-and-dates", "Leave and dates", "Plan time off, count working days, and work out your notice and total experience.",
      ["long-weekend-planner", "calc:notice-period", "working-days-calculator", "work-experience-calculator"]),
     ("excel-and-csv", "Excel and CSV", "Convert, clean and print spreadsheets in your browser.", ["csv-to-excel", "excel-to-csv", "csv-to-pdf", "remove-duplicates"]),
     ("resume-and-linkedin", "Resume and LinkedIn", "Check your resume the way hiring software reads it, and format LinkedIn posts.", ["ats-resume-checker", "ats-text-view", "ai-slop-checker", "linkedin-text-formatter"]),
     ("interviews-and-emails", "Interviews and job emails", "Practise answers out loud and send the right email at each step.", ["star-answer-builder", "interview-practice", "job-email-templates"]),
 ]
+COUNTRY_GROUPS = {
+    "retire": [("India", "epf-calculator", "india"), ("US", "401k-calculator", "us"), ("UK", "uk-pension-calculator", "uk"), ("Canada", "cpp-ei-calculator", "canada"),
+               ("Australia", "super-calculator", "australia"), ("Singapore", "cpf-contribution-calculator", "sg")],
+    "eos": [("India", "gratuity-calculator", "india"), ("UAE", "uae-gratuity-calculator", "ae"), ("UK", "uk-redundancy-pay-calculator", "uk"), ("Australia", "australia-redundancy-pay-calculator", "australia")],
+}
 HOME_PICKS = ["secret-santa-generator", "long-weekend-planner", "compress-pdf", "merge-pdf", "passport-photo-maker", "image-compressor",
               "epf-calculator", "calc:salary-hike", "ats-resume-checker", "linkedin-photo-maker", "work-wrapped", "csv-to-excel"]
 CAT_OF = {x: name for _, name, _, xs in TOOL_CATS for x in xs}
@@ -634,7 +642,7 @@ def home():
 
 # ---------------------------------------------------------------- free tools
 LIBS = {"pdf-lib": ["assets/vendor/pdf-lib.min.js"], "pdfjs": ["assets/vendor/pdfjs/pdf.min.js"], "jszip": ["assets/vendor/jszip.min.js"],
-        "xlsx": ["assets/vendor/xlsx.min.js"], "jspdf": ["assets/vendor/jspdf.umd.min.js", "assets/vendor/jspdf.plugin.autotable.min.js"]}
+        "xlsx": ["assets/vendor/xlsx.min.js"], "pay": ["assets/tools/_pay.js"], "holidays": ["assets/tools/_holidays.js"], "jspdf": ["assets/vendor/jspdf.umd.min.js", "assets/vendor/jspdf.plugin.autotable.min.js"]}
 CALC_T = {"salary-hike": ("Salary hike calculator", "Percentage increase between two salaries, or a new salary from a hike, in 11 currencies.", "trend", "#9FE3B9"),
           "notice-period": ("Last working day calculator", "When your notice period ends, in calendar or working days.", "clock", "#FFD43B")}
 
@@ -664,6 +672,9 @@ def tool_page(t):
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": t["desc"]}
     head = (f'<header class="phead"><span class="sq" style="--c:{t["color"]}">{ic(t["icon"])}</span><h1 class="x">{e(t["h1"])}</h1></header>'
             f'<p class="intro">{e(t["intro"])}</p>')
+    if t.get("ctry"):
+        links = "".join(f'<a class="pill{" on" if s == t["slug"] else ""}" href="../{s}/" data-reg="{reg}"{" aria-current=\"page\"" if s == t["slug"] else ""}>{e(c)}</a>' for c, s, reg in COUNTRY_GROUPS[t["ctry"]])
+        head += f'<nav class="ctry" aria-label="This tool in other countries"><span>Your country:</span>{links}</nav>'
     rel = "".join(tile(r, x) for x in t["related"])
     all_tile = (f'<a class="fold card press" href="{link(r, "tools/")}" style="--c:var(--lav)"><div class="r"><span class="sq" style="--c:var(--lav)">{ic("spark")}</span>'
                 f'<small>{N_FREE} tools</small></div><h3>All tools</h3><p>Office fun, leave, salary, resume, LinkedIn and interview tools.</p></a>')

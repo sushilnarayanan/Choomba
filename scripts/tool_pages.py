@@ -289,10 +289,10 @@ dict(
 ),
 # ------------------------------------------------------------------ Long weekend planner
 dict(
-    slug="long-weekend-planner", tile="Turn your leave into the longest breaks of 2027, around public holidays.", icon="cal", color="#FFD43B", group="Work",
+    slug="long-weekend-planner", libs=["holidays"], tile="Turn your leave into the longest breaks of 2027, around public holidays.", icon="cal", color="#FFD43B", group="Work",
     name="Long weekend planner 2027", h1="Long weekend planner 2027",
     title="Long weekend planner 2027: most days off for the fewest leaves",
-    desc="Plan your 2027 leave: enter how many leave days you have and get the dates that turn them into the most days off, using the 2027 public holidays for India, the US or the UK, or your own list.",
+    desc="Plan your 2027 leave: enter how many leave days you have and get the dates that turn them into the most days off, using the 2027 public holidays for India, the US, the UK, Canada, Australia, Singapore or the UAE, or your own list.",
     intro="Tell it how many leave days you have. It finds the dates that bridge public holidays and weekends, so your leave turns into the longest possible breaks in 2027.",
     widget=f'''<div class="tool-ui" id="try">
 <div class="two">
@@ -320,6 +320,10 @@ dict(
 <ul><li><b>India:</b> the 17 gazetted holidays for central government offices in Delhi and New Delhi, from the Department of Personnel and Training memorandum of 16 July 2026. Private companies and state governments have their own lists, so untick the ones you don't get and add your state's festivals, such as Pongal, Onam or Durga Puja.</li>
 <li><b>US:</b> the federal holidays for 2027 on their observed dates, as published by the Office of Personnel Management. Many private employers don't give Columbus Day or Veterans Day.</li>
 <li><b>UK:</b> the eight bank holidays for England and Wales in 2027, including the substitute days on 27 and 28 December.</li></ul>
+<ul><li><b>Canada:</b> the ten holidays in the Canada Labour Code plus Family Day. Provinces differ, so untick what yours doesn't give.</li>
+<li><b>Australia:</b> the national holidays with their observed weekdays, plus the King's Birthday in June (Queensland and Western Australia hold it later).</li>
+<li><b>Singapore:</b> the 11 gazetted holidays from the Ministry of Manpower, with Monday 8 February in lieu of Chinese New Year's second day.</li>
+<li><b>UAE:</b> the holidays in Cabinet Resolution 27 of 2024. Eid and other Islamic dates are expected dates and may move by a day after the moon sighting.</li></ul>
 <p>Islamic holidays depend on the sighting of the moon and can move by a day. Check your company's final list before you book anything.</p>
 <h2 class="x">Tips for getting your leave approved</h2>
 <ul><li><b>Ask early.</b> Bridge days are popular. The first person to apply usually gets them.</li>
@@ -444,4 +448,5 @@ dict(
 TOOL_PAGES = WORK_PAGES + TOOL_PAGES
 
 from tool_pages_2 import BATCH2
-TOOL_PAGES = TOOL_PAGES + BATCH2
+from tool_pages_3 import COUNTRY_PAGES
+TOOL_PAGES = TOOL_PAGES + BATCH2 + COUNTRY_PAGES

@@ -85,6 +85,14 @@ Hourly to salary converter,Pay and PF,"Hourly, daily, monthly and yearly pay, bo
 Overtime pay calculator,Pay and PF,Overtime earnings from hours and rate,Checking an overtime payslip line,overtime calculator,browser,plain JS,S,P2,global,planned
 Appraisal hike benchmark,Pay and PF,Your hike next to inflation and what you entered for peers,Appraisal letter just arrived,is my appraisal hike good,browser,plain JS,S,P2,global,planned
 Payslip reader,Pay and PF,Explain each line of a payslip in plain words,First payslip at a new job,how to read payslip,guide,static page,S,P2,global,planned
+UAE gratuity calculator,Pay and PF,End-of-service gratuity under UAE Labour Law,Leaving a job in the UAE,uae gratuity calculator,browser,plain JS,S,P1,middle-east,live
+UK redundancy pay calculator,Pay and PF,Statutory redundancy pay with the weekly cap,Facing redundancy in the UK,redundancy pay calculator,browser,plain JS,S,P1,uk,live
+Australia redundancy pay calculator,Pay and PF,NES redundancy pay by years of service,Facing redundancy in Australia,redundancy pay calculator australia,browser,plain JS,S,P1,australia,live
+401(k) calculator,Pay and PF,"401(k) balance, match and yearly limits",Choosing a contribution rate,401k calculator,browser,plain JS,S,P1,us,live
+UK workplace pension calculator,Pay and PF,Auto-enrolment contributions and pot,New job pension choice,workplace pension calculator,browser,plain JS,S,P1,uk,live
+Australia super calculator,Pay and PF,"Super guarantee, salary sacrifice and cap",Deciding on salary sacrifice,super calculator,browser,plain JS,S,P1,australia,live
+Singapore CPF calculator,Pay and PF,CPF contributions and take-home pay,Checking a payslip or an offer,cpf contribution calculator,browser,plain JS,S,P1,apac,live
+Canada CPP and EI calculator,Pay and PF,"CPP, CPP2 and EI deductions",Understanding a paycheque,cpp calculator,browser,plain JS,S,P1,canada,live
 Last working day calculator,Time and leave,End of notice period in calendar or working days,Resigning,last working day calculator,browser,plain JS,S,P1,global,live
 Working days calculator,Time and leave,"Working days between dates, excluding weekends and chosen holidays",Planning a project or leave,working days calculator,browser,plain JS,S,P1,global,live
 Long weekend planner,Time and leave,"Fewest leave days for the longest breaks, from your holiday list",Planning the year's leave in January,long weekend planner,browser,plain JS,M,P1,global,live
