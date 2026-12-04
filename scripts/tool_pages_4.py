@@ -14,7 +14,27 @@ def src(*links):
 
 YEAR_SEL = '<label class="f">Tax year<select class="inp" id="thYear"><option value="2026">2026</option><option value="2027" selected>2027 (Budget 2027)</option></select></label>'
 
-TAKE_HOME = [
+IN_HAND = dict(slug="in-hand-salary-calculator", icon="coins", color="#FFD43B", name="In-hand salary calculator (India)", h1="In-hand salary calculator India 2026-27",
+  title="In-hand salary calculator India 2026-27: CTC to take-home", tile="Your monthly take-home from CTC, with new vs old regime tax.", ctry="pay", libs=["pay"], script="inhand",
+  desc="Turn your CTC into monthly in-hand salary for 2026-27. Takes out PF, gratuity, professional tax and income tax, and shows whether the new or old regime leaves you more.",
+  intro="On a CTC of ₹12 lakh with 50% basic, you get about ₹85,387 in hand a month in 2026-27, and pay no income tax under the new regime. Enter your CTC to see yours.",
+  widget=f'''<div class="tool-ui" id="try"><div class="three">{num("ihCtc", "Yearly CTC (₹)", 1200000, "10000")}{num("ihBasic", "Basic pay, % of CTC", 50, "1", "0", "100")}{num("ihVar", "Variable pay or bonus in CTC (₹)", 0, "10000")}
+<label class="f">PF<select class="inp" id="ihPf"><option value="basic">12% of basic</option><option value="cap">12% of ₹15,000 a month (capped)</option><option value="none">No PF</option></select></label>
+{num("ihPt", "Professional tax a year (₹)", 2500, "100", "0", "2500")}<label class="tick" style="align-self:end"><input type="checkbox" id="ihGrat" checked> Gratuity is part of my CTC</label></div>
+<details class="more"><summary>Old regime deductions</summary><div class="three">{num("ih80c", "80C besides PF: ELSS, PPF, LIC, tuition (₹)", 0, "1000")}{num("ihOther", "HRA exemption, 80D, home loan interest, NPS 80CCD(1B) (₹)", 0, "1000")}</div></details>
+{result("ih", "Your in-hand salary")}</div>''',
+  guide='''<h2 class="x">From CTC to in-hand, step by step</h2><ol><li><b>Take out what your employer pays on your behalf.</b> Employer PF (12% of basic) and gratuity (4.81% of basic) are in your CTC but never reach your account.</li>
+<li><b>That leaves your gross salary.</b> From it come your own PF (another 12% of basic), professional tax (up to ₹2,500 a year, depending on your state) and income tax.</li><li><b>What's left, divided by 12, is your in-hand pay.</b> Variable pay and bonuses are taxed too, but they arrive when they're paid, not each month.</li></ol>
+<h2 class="x">New regime slabs for 2026-27</h2><p>Budget 2026 left the slabs unchanged. Up to ₹4 lakh: nil. ₹4 to 8 lakh: 5%. ₹8 to 12 lakh: 10%. ₹12 to 16 lakh: 15%. ₹16 to 20 lakh: 20%. ₹20 to 24 lakh: 25%. Above ₹24 lakh: 30%.</p>
+<p>Salaried people get a ₹75,000 standard deduction, and the Section 87A rebate cancels the tax if taxable income is ₹12 lakh or less. So a gross salary up to ₹12.75 lakh pays no tax. Just above that, marginal relief stops your tax from being more than the income over ₹12 lakh.</p>
+<h2 class="x">Old regime</h2><p>Slabs of nil to ₹2.5 lakh, 5% to ₹5 lakh, 20% to ₹10 lakh and 30% above, with a ₹50,000 standard deduction. You can claim 80C (up to ₹1.5 lakh, including your PF), HRA exemption, 80D and home loan interest. The old regime only wins if those deductions are large. Open "Old regime deductions" to check yours.</p>
+<h2 class="x">Basic pay under the new labour codes</h2><p>The labour codes that took effect in November 2025 say "wages" must be at least half of your pay. Many companies are raising basic to 50% of CTC, which means more PF and gratuity and a slightly lower in-hand salary. Set the basic % to what your offer letter says.</p>
+<p>Surcharge (10% above ₹50 lakh, 15% above ₹1 crore, 25% above ₹2 crore) and 4% health and education cess are included. The 2025 Income Tax Act replaced "financial year" with "tax year" from 1 April 2026, but the rates are the same.</p>''' + src(
+     ("Income Tax Department: Tax slabs", "https://www.incometax.gov.in/iec/foportal/help/individual-business-profession"), ("India Budget 2026-27", "https://www.indiabudget.gov.in/"),
+     ("EPFO: Contribution rates", "https://www.epfindia.gov.in/")),
+  related=["hra-calculator", "epf-calculator"])
+
+TAKE_HOME = [IN_HAND, 
 dict(slug="uk-salary-calculator", icon="coins", color="#B48CFF", name="UK salary calculator", h1="UK salary calculator 2026/27",
   title="UK salary calculator 2026/27: take-home pay after tax", tile="Take-home pay after income tax and National Insurance, with Scottish rates.", ctry="pay", libs=["pay"], script="takehome",
   desc="Work out your UK take-home pay for 2026/27 after income tax and National Insurance, with Scottish tax bands, salary sacrifice and the £100,000 allowance taper. Free.",

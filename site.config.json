@@ -1,10 +1,12 @@
 {
   "base_url": "https://musthire.pro",
-  "email": "hello@musthire.pro",
+  "email": "sushilnarayanan@gmail.com",
   "featuredPayUrl": "",
   "freeSubmitUrl": "",
   "newsletterUrl": "",
   "trackUrl": "",
   "featuredPrice": "$19",
-  "sponsorPrice": "$49"
+  "sponsorPrice": "$49",
+  "x_handle": "",
+  "x_user_id": ""
 }

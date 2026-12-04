@@ -35,8 +35,8 @@ TOOL_CATS = [
      ["merge-pdf", "compress-pdf", "split-pdf", "jpg-to-pdf", "pdf-to-jpg", "rotate-pdf", "delete-pdf-pages", "extract-pdf-pages", "watermark-pdf", "add-page-numbers"]),
     ("photos-and-images", "Photos and images", "Passport and LinkedIn photos, signatures, and images shrunk to any size limit.",
      ["passport-photo-maker", "image-compressor", "linkedin-photo-maker", "signature-maker", "image-resizer", "image-converter"]),
-    ("take-home-pay", "Take-home pay and tax", "What you keep after tax, country by country: UK, Australia, New Zealand, Ireland and Singapore.",
-     ["uk-salary-calculator", "australia-pay-calculator", "nz-paye-calculator", "ireland-take-home-pay-calculator", "singapore-income-tax-calculator"]),
+    ("take-home-pay", "Take-home pay and tax", "What you keep after tax, country by country: India, UK, Australia, New Zealand, Ireland and Singapore.",
+     ["in-hand-salary-calculator", "uk-salary-calculator", "australia-pay-calculator", "nz-paye-calculator", "ireland-take-home-pay-calculator", "singapore-income-tax-calculator"]),
     ("salary-and-pay", "Salary and pay", "Raises, offers, tax-free HRA and what you really earn per hour.",
      ["calc:salary-hike", "offer-comparison", "real-hourly-wage-calculator", "hourly-to-salary", "hra-calculator"]),
     ("pension-and-gratuity", "Pension, PF and gratuity", "Retirement contributions and end-of-service pay, country by country.",
@@ -52,11 +52,11 @@ COUNTRY_GROUPS = {
     "retire": [("India", "epf-calculator", "india"), ("US", "401k-calculator", "us"), ("UK", "uk-pension-calculator", "uk"), ("Canada", "cpp-ei-calculator", "canada"),
                ("Australia", "super-calculator", "australia"), ("New Zealand", "kiwisaver-calculator", "nz"), ("Ireland", "myfuturefund-calculator", "ie"), ("Singapore", "cpf-contribution-calculator", "sg")],
     "eos": [("India", "gratuity-calculator", "india"), ("UAE", "uae-gratuity-calculator", "ae"), ("UK", "uk-redundancy-pay-calculator", "uk"), ("Australia", "australia-redundancy-pay-calculator", "australia"), ("Ireland", "ireland-redundancy-calculator", "ie")],
-    "pay": [("UK", "uk-salary-calculator", "uk"), ("Australia", "australia-pay-calculator", "australia"), ("New Zealand", "nz-paye-calculator", "nz"),
+    "pay": [("India", "in-hand-salary-calculator", "india"), ("UK", "uk-salary-calculator", "uk"), ("Australia", "australia-pay-calculator", "australia"), ("New Zealand", "nz-paye-calculator", "nz"),
             ("Ireland", "ireland-take-home-pay-calculator", "ie"), ("Singapore", "singapore-income-tax-calculator", "sg")],
 }
 CALC_GROUPS = [
-    ("Take-home pay and tax", "What lands in your account after tax, by country.", ["uk-salary-calculator", "australia-pay-calculator", "nz-paye-calculator", "ireland-take-home-pay-calculator", "singapore-income-tax-calculator", "cpp-ei-calculator"]),
+    ("Take-home pay and tax", "What lands in your account after tax, by country.", ["in-hand-salary-calculator", "uk-salary-calculator", "australia-pay-calculator", "nz-paye-calculator", "ireland-take-home-pay-calculator", "singapore-income-tax-calculator", "cpp-ei-calculator"]),
     ("Pension and retirement", "What goes into your pension and what it could grow to.", ["epf-calculator", "401k-calculator", "uk-pension-calculator", "super-calculator", "kiwisaver-calculator", "myfuturefund-calculator", "cpf-contribution-calculator"]),
     ("Redundancy and gratuity", "What you're owed when a job ends.", ["gratuity-calculator", "uae-gratuity-calculator", "uk-redundancy-pay-calculator", "australia-redundancy-pay-calculator", "ireland-redundancy-calculator"]),
     ("Salary and offers", "Raises, offers and what you really earn per hour.", ["calc:salary-hike", "offer-comparison", "hra-calculator", "real-hourly-wage-calculator", "hourly-to-salary", "meeting-cost-calculator"]),
@@ -233,9 +233,13 @@ def itemlist(name, items, path):
             "dateModified": TODAY.isoformat(), "mainEntity": {"@type": "ItemList", "numberOfItems": len(items),
             "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["name"], "url": t["url"]} for i, t in enumerate(items)]}}
 
-def page_head(slug_for_icon, h1, intro, n, extra="", upd=None):
+def save_btn(key):
+    return (f'<button class="pill savebtn" type="button" aria-pressed="false" aria-label="Save to saved tools" data-save="{e(key)}">'
+            f'{ic("star")}<span class="s0">Save</span><span class="s1">Saved</span></button>')
+
+def page_head(slug_for_icon, h1, intro, n, extra="", upd=None, save=None):
     icon = sq(slug_for_icon) if slug_for_icon in STYLE else f'<span class="sq" style="--c:var(--mint)">{ic(slug_for_icon)}</span>'
-    count = f'<div class="cnt">{n}<small>tools</small></div>' if n else ""
+    count = f'<div class="cnt">{n}<small>tools</small></div>' if n else (save_btn(save) if save else "")
     return f'''<header class="phead">{icon}<h1 class="x">{e(h1)}</h1>{count}</header>
 <p class="intro">{intro}</p><p class="upd">{upd or f"Updated {MONTH}. Picked by hand; links open the tool's own site."}</p>{extra}'''
 
@@ -503,7 +507,7 @@ def calc_pages():
               "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
               "description": "Calculate the percentage increase between your current salary and a new offer, or your new salary after a percentage hike."}
     body = f'''{crumb_html}
-{page_head("calc", "Salary hike calculator", "See how much more a new offer pays in percent and in money, or work out your new salary from a hike percentage. Works in 11 currencies and starts in your local one.", 0)}
+{page_head("calc", "Salary hike calculator", "See how much more a new offer pays in percent and in money, or work out your new salary from a hike percentage. Works in 11 currencies and starts in your local one.", 0, save="c:salary-hike")}
 <div class="calcwrap"><div class="calc panel" style="margin-top:28px">
 <div class="mode" role="group" aria-label="What do you want to work out?"><button class="pill" type="button" data-mode="compare" aria-pressed="true">Compare two salaries</button><button class="pill" type="button" data-mode="pct" aria-pressed="false">New salary from a hike %</button></div>
 <div class="fields">
@@ -556,7 +560,7 @@ def calc_pages():
               "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
               "description": "Find your last working day from your resignation date and notice period, in calendar days or working days."}
     body = f'''{crumb_html}
-{page_head("clock", "Last working day calculator", "Enter the day you resign and your notice period to see your last working day. Count in calendar days or in working days (Monday to Friday).", 0)}
+{page_head("clock", "Last working day calculator", "Enter the day you resign and your notice period to see your last working day. Count in calendar days or in working days (Monday to Friday).", 0, save="c:notice-period")}
 <div class="calcwrap"><div class="calc panel" style="margin-top:28px">
 <div class="mode" role="group" aria-label="How is notice counted?"><button class="pill" type="button" data-unit="calendar" aria-pressed="true">Calendar days</button><button class="pill" type="button" data-unit="working" aria-pressed="false">Working days</button></div>
 <div class="fields">
@@ -588,25 +592,29 @@ def calc_pages():
 def list_page():
     path = "list-your-tool/"; r = "../"
     crumb_html, crumb_ld = crumbs(r, [("List your tool", path)])
-    def btn(url, label, cls, subject):
-        href = url or f"mailto:{CFG['email']}?subject={subject.replace(' ', '%20')}"
-        tgt = ' target="_blank" rel="noopener"' if url else ""
-        return f'<a class="pill {cls}" href="{e(href)}"{tgt}>{label}</a>'
+    xh = CFG.get("x_handle", "").lstrip("@")
+    def btn(label, cls, subject):
+        # every plan goes to an X DM (or email until the handle is set); pricing is shared in the conversation
+        if xh:
+            xid = CFG.get("x_user_id", "")
+            dm = f"https://x.com/messages/compose?recipient_id={xid}&text=" + f"Hi, I'd like a {subject.lower()} on MustHire.".replace(" ", "%20") if xid else f"https://x.com/{xh}"
+            return f'<a class="pill {cls}" href="{e(dm)}" target="_blank" rel="noopener">{label}</a>'
+        return f'<a class="pill {cls}" href="mailto:{e(CFG["email"])}?subject={subject.replace(" ", "%20")}">{label}</a>'
     plans = f'''<div class="plans">
-<div class="plan card"><h2 class="h3">Free listing</h2><div class="p">Free</div><ul><li>Listed on the page for your category</li><li>Reviewed by hand, usually within a week</li><li>Link with UTM tags</li></ul>{btn(CFG["freeSubmitUrl"], "Submit for free", "", "Free listing")}</div>
-<div class="plan panel"><h2 class="h3">Featured</h2><div class="p">{e(CFG["featuredPrice"])} <small>per month</small></div><ul><li>Pinned to the top of your category page</li><li>Highlighted card and Featured badge</li><li>Shown first in site search</li></ul>{btn(CFG["featuredPayUrl"], "Get featured", "o", "Featured listing")}</div>
-<div class="plan dark"><h2 class="h3">Homepage slot</h2><div class="p">{e(CFG["sponsorPrice"])} <small style="color:#C9C1D6">per month</small></div><ul><li>One of three slots on the homepage</li><li>Seen by every visitor first</li><li>Three slots only</li></ul>{btn("", "Ask about a slot", "on", "Homepage slot")}</div></div>'''
+<div class="plan card"><h2 class="h3">Free listing</h2><div class="p">Free</div><ul><li>Listed on the page for your category</li><li>Reviewed by hand, usually within a week</li><li>Link with UTM tags</li></ul>{btn("Submit for free", "", "Free listing")}</div>
+<div class="plan panel"><h2 class="h3">Featured</h2><div class="p ask">Launch pricing, on request</div><ul><li>Pinned to the top of your category page</li><li>Highlighted card and Featured badge</li><li>Shown first in site search</li></ul>{btn("Message us", "o", "Featured listing")}</div>
+<div class="plan dark"><h2 class="h3">Homepage slot</h2><div class="p ask">Launch pricing, on request</div><ul><li>One of three slots on the homepage</li><li>Seen by every visitor first</li><li>Three slots only</li></ul>{btn("Message us", "on", "Homepage slot")}</div></div>'''
     body = f'''{crumb_html}
-{page_head("plus", "List your tool on MustHire", f"Built something for job seekers? MustHire lists {len(TOOLS)} tools across {len(PAGES) + 2} pages. Every outbound click carries UTM tags, so visits from MustHire show up in your analytics.", 0)}
+{page_head("plus", "List your tool on MustHire", f"Built something for job seekers? MustHire lists {len(TOOLS)} tools across {len(PAGES) + 2} pages. Every outbound click carries UTM tags, so visits from MustHire show up in your analytics.", 0, upd="We're just launching, so early partners get launch pricing. Message us and we'll reply within a day.")}
 <section class="sect">{plans}</section>
-<p class="note" style="margin-top:20px">Questions? Email {e(CFG["email"])}.</p>'''
+<p class="note" style="margin-top:20px">{f'DM <a href="https://x.com/{e(xh)}" target="_blank" rel="noopener">@{e(xh)}</a> on X, or email' if xh else "Email"} <a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a> and we'll reply with launch pricing.</p>'''
     write(path, "List your tool on MustHire | MustHire", "Get your tool in front of job seekers: free listing, featured placement or a homepage slot.", body, [crumb_ld], kind="Page")
 
 def saved_page():
     path = "saved/"; r = "../"
     crumb_html, _ = crumbs(r, [("Saved tools", path)])
     body = f'''{crumb_html}
-{page_head("star", "Saved tools", "Tools you starred, kept in this browser only. Nothing is stored on a server.", 0)}
+{page_head("star", "Saved tools", "Tools you starred, kept in this browser only. Nothing is stored on a server.", 0, upd="Tap Save on any tool page, or the star on any listed site.")}
 <div class="tools" id="savedList" style="margin-top:28px"><p>Loading your saved tools…</p></div>'''
     write(path, "Saved tools | MustHire", "Your saved job tools.", body, noindex=True)
 
@@ -626,7 +634,7 @@ def home():
             t = featured[i]
             slots.append(f'<a class="slot card press" href="{e(t["link"])}" target="_blank" rel="noopener sponsored" data-slug="{e(t["slug"])}">{fav(t)}<span><b>{e(t["name"])}</b><small>{e(t["description"])}</small></span><span class="go">{ic("out")}</span></a>')
         else:
-            slots.append(f'<a class="slot panel press" href="list-your-tool/" style="border-radius:22px"><span class="ph">{ic("plus")}</span><span><b>Your tool here</b><small>Homepage slot, {e(CFG["sponsorPrice"])} a month</small></span><span class="rb" aria-hidden="true">{ic("out")}</span></a>')
+            slots.append(f'<a class="slot panel press" href="list-your-tool/" style="border-radius:22px"><span class="ph">{ic("plus")}</span><span><b>Your tool here</b><small>Homepage slot</small></span><span class="rb" aria-hidden="true">{ic("out")}</span></a>')
     quick = [("Long weekends 2027", "tools/long-weekend-planner/"), ("Secret Santa", "tools/secret-santa-generator/"), ("ATS checker", "tools/ats-resume-checker/"), ("Interview practice", "tools/interview-practice/"), ("Job boards", "job-boards/"), ("Remote jobs", "job-boards/remote/"), ("Resume builders", "resume-builders/"), ("Mock interviews", "mock-interviews/"),
              ("Internships", "internships/"), ("Coding prep", "coding-interview-prep/"), ("Salary data", "salary-research/")]
     stage_link = {"find": "job-boards/", "profile": "resume-builders/", "prepare": "mock-interviews/", "offer": "salary-research/"}
@@ -686,7 +694,7 @@ def tool_page(t):
     app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": f"{BASE}/{path}",
               "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": t["desc"], **({"dateModified": "2026-12-04"} if t.get("ctry") else {})}
-    head = (f'<header class="phead"><span class="sq" style="--c:{t["color"]}">{ic(t["icon"])}</span><h1 class="x">{e(t["h1"])}</h1></header>'
+    head = (f'<header class="phead"><span class="sq" style="--c:{t["color"]}">{ic(t["icon"])}</span><h1 class="x">{e(t["h1"])}</h1>{save_btn("t:" + t["slug"])}</header>'
             f'<p class="intro">{e(t["intro"])}</p>')
     if t.get("ctry"):
         links = "".join(f'<a class="pill{" on" if s == t["slug"] else ""}" href="../{s}/" data-reg="{reg}"{" aria-current=\"page\"" if s == t["slug"] else ""}>{e(c)}</a>' for c, s, reg in COUNTRY_GROUPS[t["ctry"]])
@@ -793,7 +801,9 @@ def main():
                         "desc": t["description"], "c": STYLE[t["category"]][0], "featured": t["featured"],
                         "text": " ".join([t["name"], t["description"], " ".join(t["tags"]), CAT[t["category"]]["name"], REG[t["region"]], t["country"], IND.get(t["industry"], "")]).lower()}
                        for t in sorted(TOOLS, key=lambda t: not t["featured"])],
-             "pages": SEARCH_PAGES}
+             "pages": SEARCH_PAGES,
+             "mine": [{"k": "t:" + t["slug"], "name": t["name"], "path": "tools/" + t["slug"] + "/", "desc": t.get("tile") or t["intro"], "icon": t["icon"], "c": t["color"], "cat": CAT_OF.get(t["slug"], "")} for t in TOOL_PAGES]
+                     + [{"k": "c:" + k, "name": v[0], "path": CALCS[k], "desc": v[1], "icon": v[2], "c": v[3], "cat": "Calculators"} for k, v in CALC_T.items()]}
     (OUT / "tools.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
     urls = "".join(f"<url><loc>{BASE}/{p}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>" for p in SITEMAP)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')

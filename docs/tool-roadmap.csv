@@ -66,7 +66,7 @@ Remove photo metadata,Photos,Strip location and camera details before sharing,Sh
 Photo and signature joiner,Photos,Place photo and signature together on one image for forms,Application forms that want both in one upload,join photo and signature,browser,canvas,S,P2,india,planned
 Salary hike calculator,Pay and PF,"Percentage increase between two salaries, or new salary from a hike",Weighing an offer or an appraisal,salary hike calculator,browser,plain JS,S,P1,global,live
 Job offer comparison,Pay and PF,"Compare base, bonus, equity, sign-on and benefits",Two offers on the table,compare job offers,browser,plain JS,S,P1,global,live
-In-hand salary calculator (India),Pay and PF,CTC to monthly take-home under new and old tax regimes,Checking what an offer pays each month,ctc to in hand salary calculator,browser,plain JS + yearly tax tables,L,P1,india,planned
+In-hand salary calculator (India),Pay and PF,CTC to monthly take-home under new and old tax regimes,Checking what an offer pays each month,ctc to in hand salary calculator,browser,plain JS + yearly tax tables,L,P1,india,live
 CTC breakup builder (India),Pay and PF,"Split a CTC into basic, HRA, allowances, PF and gratuity",Understanding or negotiating a salary structure,ctc breakup calculator,browser,plain JS,M,P1,india,planned
 Take-home pay calculator (US),Pay and PF,Gross to net pay with federal and state tax,Comparing offers in different states,take home pay calculator,browser,plain JS + yearly tax tables,L,P2,us,planned
 Take-home pay calculator (UK),Pay and PF,"Gross to net with income tax, NI and pension",Checking a new salary,take home pay calculator uk,browser,plain JS + yearly tax tables,L,P1,uk,live

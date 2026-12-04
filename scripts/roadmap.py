@@ -83,7 +83,7 @@ R = [
 # ---------------------------------------------------------------- Pay, PF and tax
 ("Salary hike calculator", "Pay and PF", "Percentage increase between two salaries, or new salary from a hike", "Weighing an offer or an appraisal", "salary hike calculator", "browser", "plain JS", "S", "P1", "global", LIVE),
 ("Job offer comparison", "Pay and PF", "Compare base, bonus, equity, sign-on and benefits", "Two offers on the table", "compare job offers", "browser", "plain JS", "S", "P1", "global", LIVE),
-("In-hand salary calculator (India)", "Pay and PF", "CTC to monthly take-home under new and old tax regimes", "Checking what an offer pays each month", "ctc to in hand salary calculator", "browser", "plain JS + yearly tax tables", "L", "P1", "india"),
+("In-hand salary calculator (India)", "Pay and PF", "CTC to monthly take-home under new and old tax regimes", "Checking what an offer pays each month", "ctc to in hand salary calculator", "browser", "plain JS + yearly tax tables", "L", "P1", "india", LIVE),
 ("CTC breakup builder (India)", "Pay and PF", "Split a CTC into basic, HRA, allowances, PF and gratuity", "Understanding or negotiating a salary structure", "ctc breakup calculator", "browser", "plain JS", "M", "P1", "india"),
 ("Take-home pay calculator (US)", "Pay and PF", "Gross to net pay with federal and state tax", "Comparing offers in different states", "take home pay calculator", "browser", "plain JS + yearly tax tables", "L", "P2", "us"),
 ("Take-home pay calculator (UK)", "Pay and PF", "Gross to net with income tax, NI and pension", "Checking a new salary", "take home pay calculator uk", "browser", "plain JS + yearly tax tables", "L", "P1", "uk", LIVE),

@@ -126,9 +126,11 @@ mb?.addEventListener("click", () => { const o = side.classList.toggle("open"); m
 // ---- saved page ----
 const savedList = $("#savedList");
 if (savedList) loadIndex().then(ix => {
+  const mine = (ix.mine || []).filter(t => saved.has(t.k));
+  const mineHtml = mine.map(t => `<article class="fold card press" style="--c:${esc(t.c)}"><div class="r"><span class="sq" style="--c:${esc(t.c)}"><svg class="i"><use href="#${esc(t.icon)}"/></svg></span><button class="star" aria-pressed="true" data-save="${esc(t.k)}"><svg class="i"><use href="#star"/></svg></button></div><h3><a href="${ROOT}${esc(t.path)}">${esc(t.name)}</a></h3><p>${esc(t.desc)}</p></article>`).join("");
   const list = ix.tools.filter(t => saved.has(t.slug));
-  savedList.innerHTML = list.length ? list.map(t => `<article class="tool card press"><div class="t">${fav(t)}<h4><a href="${esc(t.link)}" target="_blank" rel="noopener" data-slug="${esc(t.slug)}">${esc(t.name)}</a></h4><button class="star" aria-pressed="true" data-save="${esc(t.slug)}"><svg class="i"><use href="#star"/></svg></button></div><p>${esc(t.desc)}</p><div class="meta"><span class="tg">${esc(t.cat)}</span><span class="go" aria-hidden="true"><svg class="i"><use href="#out"/></svg></span></div></article>`).join("")
-    : `<div class="savedempty panel" style="grid-column:1/-1"><h2 class="x">No saved tools yet</h2><p>Tap the star on any tool and it will show up here. Saved tools stay in this browser only.</p><a class="pill o" href="${ROOT}">Browse tools</a></div>`;
+  savedList.innerHTML = (mine.length ? `<div class="cats" style="grid-column:1/-1">${mineHtml}</div>` : "") + (list.length || mine.length ? list.map(t => `<article class="tool card press"><div class="t">${fav(t)}<h4><a href="${esc(t.link)}" target="_blank" rel="noopener" data-slug="${esc(t.slug)}">${esc(t.name)}</a></h4><button class="star" aria-pressed="true" data-save="${esc(t.slug)}"><svg class="i"><use href="#star"/></svg></button></div><p>${esc(t.desc)}</p><div class="meta"><span class="tg">${esc(t.cat)}</span><span class="go" aria-hidden="true"><svg class="i"><use href="#out"/></svg></span></div></article>`).join("")
+    : `<div class="savedempty panel" style="grid-column:1/-1"><h2 class="x">No saved tools yet</h2><p>Tap the star on any tool and it will show up here. Saved tools stay in this browser only.</p><a class="pill o" href="${ROOT}">Browse tools</a></div>`);
   syncStars();
 });
 
