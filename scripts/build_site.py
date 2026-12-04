@@ -604,10 +604,10 @@ def home():
     folder_html = "".join(f'<a class="fold card press" href="{p}" style="--c:{STYLE[s][0]}"><div class="r">{sq(s)}<small>{n} tools</small></div><h3>{e(name)}</h3></a>' for p, name, n, s in folders)
     regions = "".join(f'<a class="pill" href="{p}">{e(REGION_PAGE[k][1].replace("the ", ""))}</a>' for k, p in REGION_PAGES.items())
     body = f'''<div class="hero">
-<div><div class="h1w"><h1 class="x">Working a 9-5? This is the only site you need.</h1>
+<div><div class="h1w"><h1 class="x">Everything you need to survive a 9-5 job.</h1>
 <div class="stats"><div><span>Tools on this site</span><b>{N_FREE}</b></div><div><span>Job sites and tools listed</span><b>{len(TOOLS)}</b></div><div><span>Regions with local boards</span><b>{regions_n}</b></div></div></div>
 <form class="finder panel" id="finder" role="search"><div class="stamp x" aria-hidden="true">Free forever</div><h2 class="x">Stop paying for petty job tools.</h2>
-<p class="lede" style="color:inherit">Check your resume, practise interviews, compare offers and work out your notice period, all free. No sign-up, no trial, and nothing you type leaves your browser. Plus {len(TOOLS)} hand-picked job boards for when you're ready to move.</p>
+<p class="lede" style="color:inherit">Tools to get you hired, paid fairly and out on a long weekend: check your resume, practise interviews, compare offers, plan your leave and run the office Secret Santa. Plus {len(TOOLS)} hand-picked job boards for when you're ready to move. All free, no sign-up, and nothing you type leaves your browser.</p>
 <label class="sbox"><span class="sr">Search tools</span>{ic("search")}<input id="heroQ" type="search" placeholder="Try “ATS checker”, “UK jobs”, “STAR”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
 <div class="chips">{"".join(f'<a class="pill" href="{p}">{n}</a>' for n, p in quick)}</div></form></div>
 <div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div>
@@ -620,7 +620,7 @@ def home():
 '''
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "MustHire", "url": f"{BASE}/",
            "description": "Free career tools for people who work a 9-5: resume, interview, offer and notice-period tools, plus hand-picked job boards."}]
-    write("", "MustHire: free career tools for people who work a 9-5", f"Working a 9-5? Stop paying for petty job tools. Free ATS resume checker, interview practice, offer comparison, salary hike and notice period calculators, plus {len(TOOLS)} hand-picked job boards. No sign-up.", body, ld)
+    write("", "MustHire: everything you need to survive a 9-5 job", f"Free tools to get you hired, paid fairly and out on a long weekend: ATS resume checker, interview practice, salary and offer calculators, a 2027 leave planner and office Secret Santa, plus {len(TOOLS)} hand-picked job boards. No sign-up.", body, ld)
 
 # ---------------------------------------------------------------- free tools
 CALC_T = {"salary-hike": ("Salary hike calculator", "Percentage increase between two salaries, or a new salary from a hike, in 11 currencies.", "trend", "#9FE3B9"),
@@ -715,7 +715,7 @@ def og_images(out):
         d.rounded_rectangle((100, 466, 100 + d.textlength("Free, no sign-up", font=F(600, 30)) + 56, 528), 31, fill="#121014")
         d.text((128, 478), "Free, no sign-up", font=F(600, 30), fill="#DDF35A")
         im.save(out / f"{name}.png", optimize=True)
-    card("default", "Working a 9-5? This is the only site you need.", "Free tools for every working day.", "#CDB6F2")
+    card("default", "Everything you need to survive a 9-5 job.", "Get hired, get paid, get time off. All free.", "#CDB6F2")
     for t in TOOL_PAGES:
         card(t["slug"], t["name"], OG_HOOK.get(t["slug"], "Free, and it runs in your browser."), t["color"])
 
