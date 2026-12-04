@@ -64,6 +64,9 @@ CALC_GROUPS = [
 ]
 CALC_LIST = [x for _, _, xs in CALC_GROUPS for x in xs]
 RULES_CHECKED = "4 December 2026"
+# PostHog: loaded only when a project key is set; events go through the /ingest proxy (functions/ingest) so ad blockers don't drop them
+PH_KEY, PH_REGION = CFG.get("posthog_key", ""), CFG.get("posthog_region", "us")
+PH_ATTR = f' data-ph="{PH_KEY}" data-ph-ui="https://{PH_REGION}.posthog.com"' if PH_KEY else ""
 COUNTRIES = ["India", "United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland", "Singapore", "UAE"]
 HOME_PICKS = ["secret-santa-generator", "long-weekend-planner", "compress-pdf", "merge-pdf", "passport-photo-maker", "image-compressor",
               "epf-calculator", "calc:salary-hike", "ats-resume-checker", "linkedin-photo-maker", "work-wrapped", "csv-to-excel"]
@@ -312,7 +315,7 @@ def footer(r):
     aff = " Some links are affiliate links; we may earn a commission at no cost to you." if any(t["affiliate_url"] for t in TOOLS) else ""
     return f'''<footer><div class="fcols">{"".join(cols)}</div>
 <div class="fl"><span>© {YEAR} MustHire. Links carry UTM tags so tool makers can see where visits come from.{aff}</span>
-<nav aria-label="Footer"><a href="{link(r, "list-your-tool/")}">List your tool</a><a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a></nav></div></footer>'''
+<nav aria-label="Footer"><a href="{link(r, "privacy/")}">Privacy</a><a href="{link(r, "list-your-tool/")}">List your tool</a><a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a></nav></div></footer>'''
 
 def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_override=None, scripts=(), mh_extra=None, og="default"):
     # Google shows the site name above the result, so drop the brand suffix when it would push the title past ~60 characters
@@ -324,7 +327,7 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     robots = '<meta name="robots" content="noindex">' if noindex else ""
     html = f'''<!DOCTYPE html>
-<html lang="en" data-root="{r}">
+<html lang="en" data-root="{r}"{PH_ATTR}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -623,6 +626,23 @@ def saved_page():
 <div class="tools" id="savedList" style="margin-top:28px"><p>Loading your saved tools…</p></div>'''
     write(path, "Saved tools | MustHire", "Your saved job tools.", body, noindex=True)
 
+def privacy_page():
+    path = "privacy/"; r = "../"
+    crumb_html, crumb_ld = crumbs(r, [("Privacy", path)])
+    body = f'''{crumb_html}
+{page_head("check", "Privacy", "Short version: what you type and the files you open stay in your browser. We count visits to see which tools people use, without cookies.", 0, upd="Updated 4 December 2026.")}
+<article class="prose" style="margin-top:28px">
+<h2 class="x">Your files and what you type</h2><p>Every tool runs in your browser. PDFs, photos, spreadsheets, resumes and the numbers you enter in calculators are processed on your device and are never uploaded. Saved tools and preferences are kept in your browser's local storage, which only you can see.</p>
+<h2 class="x">What we measure</h2><p>We use PostHog to count page views and see which tools get used, so we know what to build next. It runs in cookieless mode: no cookies and nothing stored on your device. Visitors are counted with a hash that PostHog makes on its servers and that can't be traced back to you.</p>
+<ul><li><b>Recorded:</b> the page you opened, the site you came from, your country, device type, and events such as "used a tool", "added a file" (the count and file type, never its name or content), "saved a tool" or "clicked a listed site".</li>
+<li><b>Never recorded:</b> anything you type, file names or contents, calculator inputs or results, search terms, and the data inside share links. Text on the page is masked before anything is sent, and the part of a link after # or ? is removed.</li>
+<li><b>Not used:</b> session recordings, advertising cookies, or selling data to anyone.</li></ul>
+<p>We respect your browser's Do Not Track setting. You can also switch measurement off for this browser:</p>
+<p><button class="pill o" type="button" id="phToggle">Turn off measurement</button> <span class="note" id="phState" aria-live="polite"></span></p>
+<h2 class="x">Links to other sites</h2><p>Links to listed sites carry UTM tags so their owners can see a visit came from here. Those sites have their own privacy policies.</p>
+<h2 class="x">Contact</h2><p>Questions or a request about your data: <a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a>.</p></article>'''
+    write(path, "Privacy | MustHire", "How MustHire handles your data: tools run in your browser, files are never uploaded, and visits are counted without cookies.", body, [crumb_ld])
+
 def not_found():
     body = f'''{page_head("search", "Page not found", "That page doesn't exist or has moved. Try search, or start from the homepage.", 0)}
 <div class="linkrow"><a class="pill o" href="/">Go to the homepage</a><button class="pill openSearch" type="button">{ic("search")}Search tools</button></div>'''
@@ -809,7 +829,7 @@ def main():
     for slug in PAGES: category_page(slug)
     tools_hub()
     for t in TOOL_PAGES: tool_page(t)
-    calc_pages(); list_page(); saved_page(); not_found()
+    calc_pages(); list_page(); saved_page(); privacy_page(); not_found()
 
     index = {"tools": [{"slug": t["slug"], "name": t["name"], "link": t["link"], "url": t["url"], "cat": CAT[t["category"]]["name"],
                         "desc": t["description"], "c": STYLE[t["category"]][0], "featured": t["featured"],
@@ -822,6 +842,23 @@ def main():
     urls = "".join(f"<url><loc>{BASE}/{p}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>" for p in SITEMAP)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    # Cloudflare Pages Function that forwards /ingest/* to PostHog (same-origin, so blockers don't drop events)
+    fn = ROOT / "functions" / "ingest"
+    fn.mkdir(parents=True, exist_ok=True)
+    (fn / "[[path]].js").write_text(f"""// Generated by scripts/build_site.py. Forwards /ingest/* to PostHog ({PH_REGION.upper()} cloud).
+const API = "{PH_REGION}.i.posthog.com", ASSETS = "{PH_REGION}-assets.i.posthog.com";
+export async function onRequest({{ request }}) {{
+  const url = new URL(request.url);
+  const path = url.pathname.replace(/^\\/ingest/, "") || "/";
+  url.hostname = path.startsWith("/static/") ? ASSETS : API;
+  url.protocol = "https:"; url.port = ""; url.pathname = path;
+  const headers = new Headers(request.headers);
+  headers.delete("cookie");
+  const ip = request.headers.get("cf-connecting-ip");
+  if (ip) headers.set("x-forwarded-for", ip);   // keeps country lookup and cookieless visitor counts accurate
+  return fetch(url.toString(), {{ method: request.method, headers, body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body, redirect: "manual" }});
+}}
+""")
     # Cloudflare Pages: security headers, caching, and keep the *.pages.dev preview copy out of Google
     (OUT / "_headers").write_text("""/*
   X-Content-Type-Options: nosniff

@@ -8,5 +8,7 @@
   "featuredPrice": "$19",
   "sponsorPrice": "$49",
   "x_handle": "thesingularitea",
-  "x_user_id": ""
+  "x_user_id": "",
+  "posthog_key": "",
+  "posthog_region": "us"
 }

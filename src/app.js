@@ -320,5 +320,62 @@ const share = {pack, unpack, linkWith, fromLink, drawCard, shareBar, pageUrl};
 // Country versions of a tool: point out the visitor's own country.
 (() => { const nav = $(".ctry"); if (!nav) return; const me = /Singapore/.test(tz) ? "sg" : /Dubai|Muscat/.test(tz) ? "ae" : /Dublin/.test(tz) ? "ie" : /Auckland|Chatham/.test(tz) ? "nz" : tzRegion;
   const a = nav.querySelector(`[data-reg="${me}"]`); if (a && !a.classList.contains("on")) { a.classList.add("you"); a.insertAdjacentHTML("beforeend", " <small>(yours)</small>"); } })();
-window.MHU = {toast, copy: copyText, esc, readPdf, bindDrop, store, root: ROOT, mh: MH, tzRegion, tz, ccy: CCY_FOR[tzRegion] || "USD", bump, share};
+// ---- analytics: PostHog in cookieless mode, loaded after the page is idle. Never sends typed text, file names, results or share-link data.
+const PH_KEY = document.documentElement.dataset.ph, phQ = [];
+const phOff = () => store.get("no-analytics", false) || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true || /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
+const track = (ev, props = {}) => { if (!PH_KEY || phOff()) return; const p = window.posthog; p && p.__loaded ? p.capture(ev, props) : phQ.push([ev, props]); };
+const cleanUrl = u => typeof u === "string" ? u.replace(/[?#].*$/, "") : u;
+const PAGE = (location.pathname.match(/\/(tools|calculators)\/([^/]+)\//) || [])[2] || "";
+if (PH_KEY && !phOff()) {
+  const boot = () => {
+    const sc = document.createElement("script"); sc.src = ROOT + "assets/vendor/posthog.js"; sc.async = true;
+    sc.onload = () => {
+      window.posthog.init(PH_KEY, {
+        api_host: location.origin + "/ingest", ui_host: document.documentElement.dataset.phUi, defaults: "2026-05-30",
+        cookieless_mode: "always", person_profiles: "identified_only", respect_dnt: true,
+        disable_session_recording: true, disable_surveys: true, advanced_disable_flags: true, disable_web_experiments: true,
+        disable_external_dependency_loading: true, capture_dead_clicks: false, capture_exceptions: false, capture_performance: false, capture_heatmaps: false,
+        mask_all_text: true, mask_all_element_attributes: true,
+        autocapture: {dom_event_allowlist: ["click"], element_allowlist: ["a", "button"]},
+        before_send: ev => {
+          const pr = ev && ev.properties; if (!pr) return ev;
+          for (const k of Object.keys(pr)) if (/url|referrer/i.test(k)) pr[k] = cleanUrl(pr[k]);
+          if (ev.$set_once) for (const k of Object.keys(ev.$set_once)) if (/url|referrer/i.test(k)) ev.$set_once[k] = cleanUrl(ev.$set_once[k]);
+          return ev;
+        },
+        loaded: ph => { ph.register({site_page: PAGE || undefined}); phQ.splice(0).forEach(([e, p]) => ph.capture(e, p)); }
+      });
+    };
+    document.head.appendChild(sc);
+  };
+  const idle = () => (window.requestIdleCallback || (f => setTimeout(f, 1200)))(boot, {timeout: 4000});
+  document.readyState === "complete" ? idle() : addEventListener("load", idle);
+}
+// what we count: tool use (once per page), files added (count and type only), shares, saves, outbound and sponsor clicks
+if (PAGE && $(".tool-ui")) {
+  let used = false;
+  const once = () => { if (used) return; used = true; track("tool_used", {tool: PAGE}); };
+  ["input", "change"].forEach(t => $(".tool-ui").addEventListener(t, once, {passive: true}));
+  $(".tool-ui").addEventListener("click", e => { if (e.target.closest("button, .seg, label")) once(); });
+}
+document.addEventListener("change", e => { const i = e.target; if (i.type === "file" && i.files && i.files.length) track("file_added", {tool: PAGE, files: i.files.length, kind: [...new Set([...i.files].map(f => (f.type || "other").split("/")[1] || "other"))].slice(0, 3).join(",")}); }, true);
+document.addEventListener("drop", e => { const fs = e.dataTransfer && e.dataTransfer.files; if (fs && fs.length && e.target.closest && e.target.closest(".drop")) track("file_added", {tool: PAGE, files: fs.length, via: "drop"}); }, true);
+document.addEventListener("click", e => {
+  const t = e.target.closest("a, button"); if (!t) return;
+  if (t.matches("[data-save]")) return track("tool_saved", {item: t.dataset.save, on: t.getAttribute("aria-pressed") !== "true"});
+  if (t.closest(".sharebar") && t.dataset.s) return track("result_shared", {tool: PAGE, method: t.dataset.s});
+  if (t.matches(".slot")) return track("sponsor_slot_click", {slot: t.dataset.slug || "open"});
+  const href = t.getAttribute("href") || "";
+  if (/x\.com\/(intent\/follow|messages)|x\.com\/thesingularitea/.test(href)) return track("x_click", {where: t.closest(".xcard") ? "home_card" : t.closest(".plan") ? "plans" : "other"});
+  if (t.target === "_blank" && /^https?:/.test(href) && !href.startsWith(location.origin)) {
+    let host = ""; try { host = new URL(href).hostname.replace(/^www\./, ""); } catch (err) {}
+    if (!/x\.com|twitter\.com|wa\.me|linkedin\.com\/sharing/.test(host + href)) track("outbound_click", {site: t.dataset.slug || host, domain: host, sponsored: /sponsored/.test(t.rel)});
+  }
+}, true);
+// privacy page: switch measurement off or on for this browser
+(() => { const b = $("#phToggle"), st = $("#phState"); if (!b) return;
+  const show = () => { const off = store.get("no-analytics", false); b.textContent = off ? "Turn measurement back on" : "Turn off measurement"; st.textContent = off ? "Measurement is off in this browser." : navigator.doNotTrack === "1" || navigator.globalPrivacyControl ? "Your browser asks sites not to track, so measurement is already off." : "Measurement is on."; };
+  b.addEventListener("click", () => { store.set("no-analytics", !store.get("no-analytics", false)); show(); if (store.get("no-analytics", false) && window.posthog && window.posthog.__loaded) window.posthog.opt_out_capturing(); });
+  show(); })();
+window.MHU = {toast, copy: copyText, esc, readPdf, bindDrop, store, root: ROOT, mh: MH, tzRegion, tz, ccy: CCY_FOR[tzRegion] || "USD", bump, share, track};
 })();
