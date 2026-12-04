@@ -822,6 +822,25 @@ def main():
     urls = "".join(f"<url><loc>{BASE}/{p}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>" for p in SITEMAP)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    # Cloudflare Pages: security headers, caching, and keep the *.pages.dev preview copy out of Google
+    (OUT / "_headers").write_text("""/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=()
+
+/assets/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/og/*
+  Cache-Control: public, max-age=86400
+
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+""")
     print(f"Built {len(SITEMAP)} indexable pages + saved + 404 into public/ ({len(TOOLS)} tools)")
 
 if __name__ == "__main__":

@@ -96,8 +96,7 @@ The plan buttons fall back to a pre-filled email until the payment and form link
 
 `public/` is committed, so the host needs no build step.
 
-- **Vercel:** import the repo. `vercel.json` already sets the output directory to `public` with clean, trailing-slash URLs. Add `musthire.pro` as the domain.
-- **Netlify / Cloudflare Pages:** build command empty, publish directory `public`.
+Hosted on **Cloudflare Pages**: connect the GitHub repo, framework preset None, build command empty, build output directory `public`. Every push to `main` redeploys. The build writes `public/_headers` (security headers, long cache for vendored libraries, and `noindex` on the `*.pages.dev` preview URLs).
 
 After the first deploy, submit `https://musthire.pro/sitemap.xml` in Google Search Console.
 
