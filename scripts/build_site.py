@@ -35,11 +35,13 @@ TOOL_CATS = [
      ["merge-pdf", "compress-pdf", "split-pdf", "jpg-to-pdf", "pdf-to-jpg", "rotate-pdf", "delete-pdf-pages", "extract-pdf-pages", "watermark-pdf", "add-page-numbers"]),
     ("photos-and-images", "Photos and images", "Passport and LinkedIn photos, signatures, and images shrunk to any size limit.",
      ["passport-photo-maker", "image-compressor", "linkedin-photo-maker", "signature-maker", "image-resizer", "image-converter"]),
+    ("take-home-pay", "Take-home pay and tax", "What you keep after tax, country by country: UK, Australia, New Zealand, Ireland and Singapore.",
+     ["uk-salary-calculator", "australia-pay-calculator", "nz-paye-calculator", "ireland-take-home-pay-calculator", "singapore-income-tax-calculator"]),
     ("salary-and-pay", "Salary and pay", "Raises, offers, tax-free HRA and what you really earn per hour.",
      ["calc:salary-hike", "offer-comparison", "real-hourly-wage-calculator", "hourly-to-salary", "hra-calculator"]),
     ("pension-and-gratuity", "Pension, PF and gratuity", "Retirement contributions and end-of-service pay, country by country.",
-     ["epf-calculator", "401k-calculator", "uk-pension-calculator", "super-calculator", "cpf-contribution-calculator", "cpp-ei-calculator",
-      "gratuity-calculator", "uae-gratuity-calculator", "uk-redundancy-pay-calculator", "australia-redundancy-pay-calculator"]),
+     ["epf-calculator", "401k-calculator", "uk-pension-calculator", "super-calculator", "cpf-contribution-calculator", "cpp-ei-calculator", "kiwisaver-calculator", "myfuturefund-calculator",
+      "gratuity-calculator", "uae-gratuity-calculator", "uk-redundancy-pay-calculator", "australia-redundancy-pay-calculator", "ireland-redundancy-calculator"]),
     ("leave-and-dates", "Leave and dates", "Plan time off, count working days, and work out your notice and total experience.",
      ["long-weekend-planner", "calc:notice-period", "working-days-calculator", "work-experience-calculator"]),
     ("excel-and-csv", "Excel and CSV", "Convert, clean and print spreadsheets in your browser.", ["csv-to-excel", "excel-to-csv", "csv-to-pdf", "remove-duplicates"]),
@@ -48,9 +50,21 @@ TOOL_CATS = [
 ]
 COUNTRY_GROUPS = {
     "retire": [("India", "epf-calculator", "india"), ("US", "401k-calculator", "us"), ("UK", "uk-pension-calculator", "uk"), ("Canada", "cpp-ei-calculator", "canada"),
-               ("Australia", "super-calculator", "australia"), ("Singapore", "cpf-contribution-calculator", "sg")],
-    "eos": [("India", "gratuity-calculator", "india"), ("UAE", "uae-gratuity-calculator", "ae"), ("UK", "uk-redundancy-pay-calculator", "uk"), ("Australia", "australia-redundancy-pay-calculator", "australia")],
+               ("Australia", "super-calculator", "australia"), ("New Zealand", "kiwisaver-calculator", "nz"), ("Ireland", "myfuturefund-calculator", "ie"), ("Singapore", "cpf-contribution-calculator", "sg")],
+    "eos": [("India", "gratuity-calculator", "india"), ("UAE", "uae-gratuity-calculator", "ae"), ("UK", "uk-redundancy-pay-calculator", "uk"), ("Australia", "australia-redundancy-pay-calculator", "australia"), ("Ireland", "ireland-redundancy-calculator", "ie")],
+    "pay": [("UK", "uk-salary-calculator", "uk"), ("Australia", "australia-pay-calculator", "australia"), ("New Zealand", "nz-paye-calculator", "nz"),
+            ("Ireland", "ireland-take-home-pay-calculator", "ie"), ("Singapore", "singapore-income-tax-calculator", "sg")],
 }
+CALC_GROUPS = [
+    ("Take-home pay and tax", "What lands in your account after tax, by country.", ["uk-salary-calculator", "australia-pay-calculator", "nz-paye-calculator", "ireland-take-home-pay-calculator", "singapore-income-tax-calculator", "cpp-ei-calculator"]),
+    ("Pension and retirement", "What goes into your pension and what it could grow to.", ["epf-calculator", "401k-calculator", "uk-pension-calculator", "super-calculator", "kiwisaver-calculator", "myfuturefund-calculator", "cpf-contribution-calculator"]),
+    ("Redundancy and gratuity", "What you're owed when a job ends.", ["gratuity-calculator", "uae-gratuity-calculator", "uk-redundancy-pay-calculator", "australia-redundancy-pay-calculator", "ireland-redundancy-calculator"]),
+    ("Salary and offers", "Raises, offers and what you really earn per hour.", ["calc:salary-hike", "offer-comparison", "hra-calculator", "real-hourly-wage-calculator", "hourly-to-salary", "meeting-cost-calculator"]),
+    ("Leave and dates", "Notice periods, working days and long weekends.", ["calc:notice-period", "working-days-calculator", "work-experience-calculator", "long-weekend-planner"]),
+]
+CALC_LIST = [x for _, _, xs in CALC_GROUPS for x in xs]
+RULES_CHECKED = "4 December 2026"
+COUNTRIES = ["India", "United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland", "Singapore", "UAE"]
 HOME_PICKS = ["secret-santa-generator", "long-weekend-planner", "compress-pdf", "merge-pdf", "passport-photo-maker", "image-compressor",
               "epf-calculator", "calc:salary-hike", "ats-resume-checker", "linkedin-photo-maker", "work-wrapped", "csv-to-excel"]
 CAT_OF = {x: name for _, name, _, xs in TOOL_CATS for x in xs}
@@ -90,11 +104,11 @@ JOB_CATS = ["job-boards", "local-job-boards", "industry-job-boards", "remote-fre
 # Category pages: slug -> (path, H1, <title> pattern, intro)
 PAGES = {
     "freshers-internships": ("internships/", "Internships and graduate jobs", "Internship and graduate job sites ({n} picks, {y})",
-        "Where students and recent graduates find internships, graduate schemes and first jobs, from US and UK campus networks to India's biggest internship portal."),
+        "Where students and graduates find internships, graduate schemes and first jobs, from US and UK campus networks to India's top portal."),
     "hackathons-contests": ("hackathons/", "Hackathons and coding contests", "Hackathon and coding contest platforms ({n} picks, {y})",
         "Get noticed by building something. These platforms run hackathons, hiring challenges and data science competitions that recruiters watch."),
     "auto-apply": ("auto-apply/", "AI job search and auto-apply tools", "AI job search and auto-apply tools ({n} picks, {y})",
-        "Tools that find matching roles, fill in application forms or apply for you. Quality varies a lot, so check what each one sends in your name before switching it on."),
+        "Tools that find roles, fill in forms or apply for you. Check what each one sends in your name before you switch it on."),
     "job-trackers": ("job-trackers/", "Job application trackers", "Job application trackers ({n} picks, {y})",
         "Keep every application, contact and follow-up in one place instead of a spreadsheet you stop updating."),
     "resume-builders": ("resume-builders/", "Resume builders", "Best resume builders ({n} picks, {y})",
@@ -102,16 +116,16 @@ PAGES = {
     "ats-resume-review": ("ats-checkers/", "ATS checkers and resume review", "ATS resume checkers and review tools ({n} picks, {y})",
         "Score your resume against a job description, find missing keywords and get line-by-line feedback before you apply."),
     "resume-examples": ("resume-examples/", "Resume examples and templates", "Resume examples and templates ({n} picks, {y})",
-        "Real resume examples by role and the templates people keep recommending, so you can copy a structure that works instead of starting from a blank page."),
+        "Real resume examples by role and the templates people keep recommending, so you can copy a structure that works."),
     "linkedin-branding": ("linkedin-tools/", "LinkedIn and personal branding tools", "LinkedIn profile and personal branding tools ({n} picks, {y})",
         "Write better posts, tune your profile and get found by recruiters."),
-    "portfolio-builders": ("portfolio-builders/", "Portfolio builders", "Portfolio website builders for designers and developers ({n} picks, {y})",
+    "portfolio-builders": ("portfolio-builders/", "Portfolio builders", "Portfolio website builders ({n} picks, {y})",
         "Show your work, not just a list of jobs: no-code builders for designers and free hosting for developers."),
     "portfolio-templates": ("portfolio-templates/", "Portfolio templates", "Portfolio templates and examples ({n} picks, {y})",
         "Ready-made portfolio designs, and real portfolios to borrow ideas from."),
     "ai-mock-interviews": ("ai-mock-interviews/", "AI mock interview tools", "AI mock interview tools ({n} picks, {y})",
         "Practise answering out loud with an AI interviewer and get feedback on what you said and how you said it."),
-    "human-mock-interviews": ("mock-interviews/", "Mock interviews with people", "Mock interview platforms with real interviewers ({n} picks, {y})",
+    "human-mock-interviews": ("mock-interviews/", "Mock interviews with people", "Mock interviews with real interviewers ({n} picks, {y})",
         "Practise with peers, mentors and engineers who run real interviews. Some are free, some charge per session."),
     "coding-interview-prep": ("coding-interview-prep/", "Coding and DSA interview prep", "Coding interview and DSA prep platforms ({n} picks, {y})",
         "LeetCode-style practice, structured roadmaps and contest platforms for technical interviews."),
@@ -266,7 +280,7 @@ def sidebar(r, path):
 <nav aria-label="Main">
 {nl("", "Home", icon="home") if path else f'<a class="nl on" href="./" aria-current="page">{ic("home")}Home</a>'}
 {nl("tools/", "All tools", N_FREE, icon="spark")}
-{nl("calculators/", "Calculators", icon="calc")}
+{nl("calculators/", "Calculators", len(CALC_LIST), icon="calc")}
 <a class="nl{" on" if path == "saved/" else ""}" href="{link(r, "saved/")}">{ic("star")}Saved tools<em class="savedCount">0</em></a>
 {"".join(groups)}
 </nav>
@@ -292,6 +306,9 @@ def footer(r):
 <nav aria-label="Footer"><a href="{link(r, "list-your-tool/")}">List your tool</a><a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a></nav></div></footer>'''
 
 def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_override=None, scripts=(), mh_extra=None, og="default"):
+    # Google shows the site name above the result, so drop the brand suffix when it would push the title past ~60 characters
+    if title.endswith(" | MustHire") and len(title) > 60:
+        title = title[:-len(" | MustHire")]
     depth = path.count("/")
     r = root_override if root_override is not None else "../" * depth
     mh = {"trackUrl": CFG["trackUrl"], "regionPaths": REGION_PAGES, "regionNames": {k: v[1] for k, v in REGION_PAGE.items()}, **(mh_extra or {})}
@@ -422,7 +439,7 @@ def region_page(reg):
 {"".join(sections)}
 {related(r, [], "find")}
 {list_cta(r)}'''
-    write(path, f"Job boards in {name}: {n} local sites ({YEAR}) | MustHire",
+    write(path, f"Job boards in {name.replace(' and ', ' & ')}: {n} local sites ({YEAR})",
           f"{n} job boards for finding work in {name}: local sites, government portals and specialist boards. Updated {MONTH}.",
           body, [crumb_ld, itemlist(h1, local + spec + grads, path)], kind="Job boards by country")
 
@@ -468,15 +485,14 @@ def calc_pages():
     # hub
     r = "../"
     crumb_html, crumb_ld = crumbs(r, [("Calculators", "calculators/")])
-    calcs = ["calc:salary-hike", "offer-comparison", "epf-calculator", "gratuity-calculator", "hra-calculator", "real-hourly-wage-calculator", "hourly-to-salary",
-             "meeting-cost-calculator", "calc:notice-period", "working-days-calculator", "work-experience-calculator", "long-weekend-planner"]
     body = f'''{crumb_html}
-{page_head("calc", "Work calculators", "Quick answers before you negotiate, accept an offer, book leave or hand in your notice. All free.", 0, upd="Every calculator runs in your browser. No sign-up, and nothing you type is uploaded.")}
-<section class="sect"><div class="cats">{"".join(tile(r, x, h="h2") for x in calcs)}</div></section>
+{page_head("calc", "Work calculators", f"{len(CALC_LIST)} free calculators for take-home pay, pensions, redundancy, raises and leave, with rules for the UK, US, Canada, Australia, New Zealand, Ireland, Singapore, the UAE and India.", 0, upd="Every calculator runs in your browser. No sign-up, and nothing you type is uploaded.")}
+<nav class="actions" aria-label="Jump to">{"".join(f'<a class="pill" href="#c{i}">{e(n)}</a>' for i, (n, _, _) in enumerate(CALC_GROUPS))}</nav>
+{"".join(f'<section class="sect" id="c{i}" aria-labelledby="c{i}h"><h2 class="x" id="c{i}h">{e(n)}</h2><p>{e(d)}</p><div class="cats">{"".join(tile(r, x) for x in xs)}</div></section>' for i, (n, d, xs) in enumerate(CALC_GROUPS))}
 <section class="sect"><h2 class="x">More tools</h2><p>Resume, LinkedIn and interview tools, plus the office Secret Santa.</p><div class="cats">{"".join(tile(r, x) for x in ("secret-santa-generator", "work-wrapped", "ats-resume-checker", "interview-practice"))}</div></section>
 {list_cta(r)}'''
-    write("calculators/", f"Free work calculators: salary hike, offers, meeting cost, notice period ({YEAR}) | MustHire",
-          "Free calculators for 9-5 workers: salary hike, job offer comparison, real hourly wage, meeting cost, last working day and a 2027 long weekend planner. Nothing leaves your browser.", body, [crumb_ld], kind="Calculators")
+    write("calculators/", "Free salary, tax and pension calculators | MustHire",
+          "Free take-home pay, tax, pension and redundancy calculators for the UK, Australia, New Zealand, Ireland, Singapore and more, plus raise and leave tools. No sign-up.", body, [crumb_ld], kind="Calculators")
 
     # salary hike
     path = CALCS["salary-hike"]; r = "../../"
@@ -515,7 +531,7 @@ def calc_pages():
 <p>That depends on your role, level, city and the market, so compare against real pay data rather than a rule of thumb. <a href="{link(r, PAGES["salary-company-research"][0])}">Salary research sites</a> such as Levels.fyi, Glassdoor and AmbitionBox show what people at the same level are paid.</p>
 </article>
 {list_cta(r)}'''
-    write(path, f"Salary hike calculator: percentage increase between two salaries | MustHire",
+    write(path, f"Salary hike calculator: % increase between two salaries",
           "Free salary hike calculator. Find the percentage increase between your current salary and a new offer, or your new salary after a hike, in 11 currencies.",
           body, [crumb_ld, app_ld], kind="Calculator")
 
@@ -623,13 +639,13 @@ def home():
     regions = "".join(f'<a class="pill" href="{p}">{e(REGION_PAGE[k][1].replace("the ", ""))}</a>' for k, p in REGION_PAGES.items())
     body = f'''<div class="hero">
 <div><div class="h1w"><h1 class="x">Everything you need to survive a 9-5 job.</h1>
-<div class="stats"><div><span>Tools on this site</span><b>{N_FREE}</b></div><div><span>Job sites and tools listed</span><b>{len(TOOLS)}</b></div><div><span>Regions with local boards</span><b>{regions_n}</b></div></div></div>
+<ul class="promise" aria-label="What you get"><li>{ic("check")}100% free</li><li>{ic("check")}No sign-up</li><li>{ic("check")}Runs in your browser. Files never uploaded</li></ul>
+<div class="stats"><div><span>Free tools</span><b>{N_FREE}</b></div><div><span>Job boards</span><b>{N_JOB}</b></div><div><span>Countries</span><b>{len(COUNTRIES)}</b></div></div></div>
 <form class="finder panel" id="finder" role="search"><div class="stamp x" aria-hidden="true">Free forever</div><h2 class="x">Stop paying for petty job tools.</h2>
-<p class="lede" style="color:inherit">Tools to get you hired, paid fairly and out on a long weekend: check your resume, practise interviews, compare offers, plan your leave and run the office Secret Santa. Plus {len(TOOLS)} hand-picked job boards for when you're ready to move. All free, no sign-up, and nothing you type leaves your browser.</p>
+<p class="lede" style="color:inherit">Tools to get you hired, paid fairly and out on a long weekend: check your resume, practise interviews, compare offers, plan your leave and run the office Secret Santa. Plus {N_JOB} hand-picked job boards for when you're ready to move.</p>
 <label class="sbox"><span class="sr">Search tools</span>{ic("search")}<input id="heroQ" type="search" placeholder="Try “ATS checker”, “UK jobs”, “STAR”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
 <div class="chips">{"".join(f'<a class="pill" href="{p}">{n}</a>' for n, p in quick)}</div></form></div>
-<div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div>
-<div class="ad dark"><h3 class="x">Put your tool in front of job seekers</h3><p>Featured slots on the homepage and at the top of your category page. Clicks reach your site with UTM tags.</p><a class="pill" href="list-your-tool/">See listing plans</a></div></div>
+<div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div></div>
 </div>
 <section aria-labelledby="toolsH"><div class="hd"><h2 class="x" id="toolsH">Free tools for every working day</h2><p>The things other sites put behind a monthly plan. Use them right here, as often as you like.</p></div><div class="cats">{"".join(tile("", x) for x in HOME_PICKS)}</div><div class="actions" style="margin-top:22px">{"".join(f'<a class="pill" href="tools/#{k}">{e(n)}</a>' for k, n, _, _ in TOOL_CATS)}<a class="pill k" href="tools/">See all {N_FREE} tools</a></div></section>
 <section aria-labelledby="pathH"><div class="hd"><h2 class="x" id="pathH">Your job hunt in four steps</h2><p>Jump to the stage you're at.</p></div><div class="path">{steps}</div></section>
@@ -638,7 +654,7 @@ def home():
 '''
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "MustHire", "url": f"{BASE}/",
            "description": "Free career tools for people who work a 9-5: resume, interview, offer and notice-period tools, plus hand-picked job boards."}]
-    write("", "MustHire: everything you need to survive a 9-5 job", f"Free tools to get you hired, paid fairly and out on a long weekend: ATS resume checker, interview practice, salary and offer calculators, a 2027 leave planner and office Secret Santa, plus {len(TOOLS)} hand-picked job boards. No sign-up.", body, ld)
+    write("", "MustHire: everything you need to survive a 9-5 job", f"{N_FREE} free tools for 9-5 workers: take-home pay and pension calculators, PDF and photo tools, an ATS resume checker, a 2027 leave planner and Secret Santa. No sign-up.", body, ld)
 
 # ---------------------------------------------------------------- free tools
 LIBS = {"pdf-lib": ["assets/vendor/pdf-lib.min.js"], "pdfjs": ["assets/vendor/pdfjs/pdf.min.js"], "jszip": ["assets/vendor/jszip.min.js"],
@@ -669,7 +685,7 @@ def tool_page(t):
     crumb_html, crumb_ld = crumbs(r, [("Tools", "tools/"), (t["name"], path)])
     app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": f"{BASE}/{path}",
               "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
-              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": t["desc"]}
+              "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": t["desc"], **({"dateModified": "2026-12-04"} if t.get("ctry") else {})}
     head = (f'<header class="phead"><span class="sq" style="--c:{t["color"]}">{ic(t["icon"])}</span><h1 class="x">{e(t["h1"])}</h1></header>'
             f'<p class="intro">{e(t["intro"])}</p>')
     if t.get("ctry"):
@@ -680,7 +696,7 @@ def tool_page(t):
                 f'<small>{N_FREE} tools</small></div><h3>All tools</h3><p>Office fun, leave, salary, resume, LinkedIn and interview tools.</p></a>')
     body = "\n".join([
         crumb_html, head, t["widget"],
-        f'<article class="prose">{t["guide"]}</article>',
+        f'<article class="prose">{t["guide"]}{"" if not t.get("ctry") or "Rules checked" in t["guide"] else f'<p class="note">Rules checked {RULES_CHECKED}. Rates and limits change most years, so check the official source before you rely on the numbers.</p>'}</article>',
         f'<section class="related" aria-labelledby="relH"><h2 class="x" id="relH">More tools</h2><p class="sub2">Free, and they run in your browser.</p><div class="cats">{rel}{all_tile}</div></section>',
         list_cta(r)])
     scripts, extra = [], {}
@@ -710,7 +726,7 @@ def tools_hub():
     nm = lambda x: CALC_T[x[5:]][0] if x.startswith("calc:") else TP[x]["name"]
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Tools for your 9-5", "url": f"{BASE}/{path}",
           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": nm(x), "url": url(x)} for i, x in enumerate(items)]}}
-    write(path, f"Free tools for 9-5 workers: Secret Santa, leave planner, salary and resume tools ({YEAR}) | MustHire",
+    write(path, f"{N_FREE} free tools for 9-5 workers ({YEAR}) | MustHire",
           f"{N_FREE} free tools for people who work a 9-5: office Secret Santa, long weekend planner, meeting cost, salary hike, real hourly wage, ATS resume checker and interview practice.",
           body, [crumb_ld, ld], kind="Tools")
 

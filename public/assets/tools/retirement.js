@@ -60,5 +60,29 @@ const ca = () => {
   stats($("#rtStats"), [[money(c1, "CAD", 2), `CPP at ${(k.r1 * 100).toFixed(2)}% (between $3,500 and $${k.ympe.toLocaleString()})`], [money(c2, "CAD", 2), `CPP2 at 4% (between $${k.ympe.toLocaleString()} and $${k.yampe.toLocaleString()})`],
     [money(ei, "CAD", 2), `EI at ${(k.ei * 100).toFixed(2)}% (up to $${k.mie.toLocaleString()})`], [money(c1 + c2 + ei * 1.4, "CAD", 0), "your employer pays (same CPP, 1.4 × EI)"]]);
 };
-bind({us, uk, au, sg, ca}[C]);
+const nz = () => {
+  const sal = n("#rtSalary"), pct = +$("#rtKs").value / 100, age = Math.round(n("#rtAge", 16, 80)), ret = Math.max(age + 1, Math.round(n("#rtRet", 17, 85)));
+  const r = n("#rtReturn", 0, 20) / 100, g = n("#rtGrow", 0, 20) / 100, bal = n("#rtBal");
+  const esct = x => x <= 18720 ? 0.105 : x <= 64200 ? 0.175 : x <= 93720 ? 0.30 : x <= 216000 ? 0.33 : 0.39;   // on salary + employer contributions
+  const yr = s => { const me = s * pct, erGross = s * 0.035, er = erGross * (1 - esct(s + erGross)), gov = s <= 180000 && age < 65 ? Math.min(me * 0.25, 260.72) : 0; return {me, er, erGross, gov}; };
+  const y0 = yr(sal), {pot, rows} = project(bal, ret - age, r, i => { const y = yr(sal * Math.pow(1 + g, i)); return y.me + y.er + (age + i < 65 ? y.gov : 0); });
+  $("#rtHead").textContent = big(pot, "NZD");
+  $("#rtSub").textContent = `in your KiwiSaver at ${ret}, at ${(r * 100).toFixed(1)}% a year after fund fees and tax. Not adjusted for inflation.`;
+  stats($("#rtStats"), [[big(y0.me, "NZD"), `you put in each year (${$("#rtKs").value}%)`], [big(y0.er, "NZD"), `your employer puts in, after ESCT (3.5% before tax: ${big(y0.erGross, "NZD")})`],
+    [big(y0.gov, "NZD"), y0.gov ? "government contribution each year (25c per $1, up to $260.72)" : "no government contribution (income over $180,000)"], [big(y0.me + y0.er + y0.gov, "NZD"), "total going in this year", true]]);
+  tableRows($("#rtTable"), rows, age, "NZD");
+};
+const AE = y => y <= 2028 ? [0.015, 0.015, 0.005] : y <= 2031 ? [0.03, 0.03, 0.01] : y <= 2034 ? [0.045, 0.045, 0.015] : [0.06, 0.06, 0.02];
+const ie = () => {
+  const sal = n("#rtSalary"), age = Math.round(n("#rtAge", 16, 80)), ret = Math.max(age + 1, Math.round(n("#rtRet", 17, 85))), start = 2027;
+  const r = n("#rtReturn", 0, 20) / 100, g = n("#rtGrow", 0, 20) / 100, bal = n("#rtBal");
+  const yr = (s, y) => { const [ee, er, st] = AE(y), cap = Math.min(s, 80000); return {me: s * ee, er: cap * er, st: cap * st, ee}; };
+  const y0 = yr(sal, start), {pot, rows} = project(bal, ret - age, r, i => { const y = yr(sal * Math.pow(1 + g, i), start + i); return y.me + y.er + y.st; });
+  $("#rtHead").textContent = big(pot, "EUR");
+  $("#rtSub").textContent = `in MyFutureFund at ${ret}, with contributions rising from 1.5% to 6% by 2035, at ${(r * 100).toFixed(1)}% a year. Not adjusted for inflation.`;
+  stats($("#rtStats"), [[big(y0.me, "EUR"), `you put in during ${start} (${y0.ee * 100}%)`], [big(y0.er, "EUR"), "your employer matches"], [big(y0.st, "EUR"), "the State adds (€1 for every €3 you pay)"],
+    [sal > 80000 ? "Capped" : "Full match", sal > 80000 ? "employer and State only count the first €80,000 of pay" : "on all of your pay", true]]);
+  tableRows($("#rtTable"), rows, age, "EUR");
+};
+bind({us, uk, au, sg, ca, nz, ie}[C]);
 })();

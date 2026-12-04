@@ -69,7 +69,7 @@ Job offer comparison,Pay and PF,"Compare base, bonus, equity, sign-on and benefi
 In-hand salary calculator (India),Pay and PF,CTC to monthly take-home under new and old tax regimes,Checking what an offer pays each month,ctc to in hand salary calculator,browser,plain JS + yearly tax tables,L,P1,india,planned
 CTC breakup builder (India),Pay and PF,"Split a CTC into basic, HRA, allowances, PF and gratuity",Understanding or negotiating a salary structure,ctc breakup calculator,browser,plain JS,M,P1,india,planned
 Take-home pay calculator (US),Pay and PF,Gross to net pay with federal and state tax,Comparing offers in different states,take home pay calculator,browser,plain JS + yearly tax tables,L,P2,us,planned
-Take-home pay calculator (UK),Pay and PF,"Gross to net with income tax, NI and pension",Checking a new salary,take home pay calculator uk,browser,plain JS + yearly tax tables,L,P2,uk,planned
+Take-home pay calculator (UK),Pay and PF,"Gross to net with income tax, NI and pension",Checking a new salary,take home pay calculator uk,browser,plain JS + yearly tax tables,L,P1,uk,live
 EPF calculator,Pay and PF,"Project EPF balance from salary, contributions and interest rate",Seeing what your PF will grow to,epf calculator,browser,plain JS,S,P1,india,live
 EPF passbook analyser,Pay and PF,"Read the passbook PDF and total employee, employer and interest by year",Checking your employer actually deposited PF,epf passbook,browser,pdf.js,M,P1,india,planned
 How to check your PF balance,Pay and PF,"Step-by-step guide: EPFO portal, UMANG, SMS and missed call",Wondering how much PF you have,how to check pf balance,guide,static page,S,P1,india,planned
@@ -93,6 +93,15 @@ UK workplace pension calculator,Pay and PF,Auto-enrolment contributions and pot,
 Australia super calculator,Pay and PF,"Super guarantee, salary sacrifice and cap",Deciding on salary sacrifice,super calculator,browser,plain JS,S,P1,australia,live
 Singapore CPF calculator,Pay and PF,CPF contributions and take-home pay,Checking a payslip or an offer,cpf contribution calculator,browser,plain JS,S,P1,apac,live
 Canada CPP and EI calculator,Pay and PF,"CPP, CPP2 and EI deductions",Understanding a paycheque,cpp calculator,browser,plain JS,S,P1,canada,live
+Take-home pay calculator (Australia),Pay and PF,"Tax, LITO and Medicare levy with super on top",Checking a new salary or a package that includes super,pay calculator australia,browser,plain JS,M,P1,australia,live
+PAYE calculator (New Zealand),Pay and PF,"PAYE, ACC levy and KiwiSaver",Checking a new salary,paye calculator nz,browser,plain JS,M,P1,australia,live
+Take-home pay calculator (Ireland),Pay and PF,"Income tax, USC, PRSI and MyFutureFund for 2026 and 2027",Checking a new salary after the Budget,take home pay calculator ireland,browser,plain JS,M,P1,europe,live
+Singapore income tax calculator,Pay and PF,Resident tax after CPF and earned income relief,Setting aside next year's tax bill,singapore income tax calculator,browser,plain JS,M,P1,apac,live
+KiwiSaver calculator,Pay and PF,KiwiSaver at 65 with ESCT and the government contribution,Choosing a contribution rate,kiwisaver calculator,browser,plain JS,S,P1,australia,live
+Ireland auto-enrolment calculator,Pay and PF,"MyFutureFund contributions from you, your employer and the State",Seeing what auto-enrolment costs and adds,auto enrolment calculator ireland,browser,plain JS,S,P1,europe,live
+Ireland redundancy calculator,Pay and PF,"Two weeks per year plus a bonus week, capped at 600 euros a week",Checking a redundancy offer,redundancy calculator ireland,browser,plain JS,S,P1,europe,live
+NZ redundancy and holiday pay calculator,Pay and PF,Holiday pay owed when you leave (8% or average weekly earnings),Checking a final pay,holiday pay calculator nz,browser,plain JS,M,P2,australia,planned
+Singapore retrenchment benefit calculator,Pay and PF,Customary 2 weeks to 1 month per year of service,Checking a retrenchment offer,retrenchment benefit singapore,browser,plain JS,S,P2,apac,planned
 Last working day calculator,Time and leave,End of notice period in calendar or working days,Resigning,last working day calculator,browser,plain JS,S,P1,global,live
 Working days calculator,Time and leave,"Working days between dates, excluding weekends and chosen holidays",Planning a project or leave,working days calculator,browser,plain JS,S,P1,global,live
 Long weekend planner,Time and leave,"Fewest leave days for the longest breaks, from your holiday list",Planning the year's leave in January,long weekend planner,browser,plain JS,M,P1,global,live

@@ -14,7 +14,7 @@ TOOL_PAGES = [
 dict(
     slug="ats-resume-checker", tile="Match your resume against a job description and see the missing keywords.", icon="scan", color="#4BD35E", group="Resume",
     name="ATS resume checker", h1="ATS resume checker",
-    title="Free ATS resume checker: match your resume to a job description",
+    title="Free ATS resume checker: match a job description",
     desc="Free ATS resume checker. Upload your resume PDF and paste a job description to see your keyword match score, missing keywords and formatting problems. Runs in your browser.",
     intro="See how well your resume matches a job description before you apply: a keyword match score, the skills and terms you're missing, and the formatting problems that trip up applicant tracking systems.",
     vendor_pdf=True,
@@ -76,7 +76,7 @@ dict(
 dict(
     slug="ai-slop-checker", tile="Highlight stock, AI-sounding phrases before you send.", icon="spark", color="#B48CFF", group="Writing",
     name="AI slop checker", h1="AI slop checker for resumes and cover letters",
-    title="AI slop checker: find AI-sounding phrases in your resume or cover letter",
+    title="AI slop checker: find AI-sounding phrases in your resume",
     desc="Paste your cover letter, resume or LinkedIn post to highlight the overused, AI-sounding words and phrases recruiters have learned to skim past, with plainer alternatives.",
     intro="Recruiters now read a lot of AI-written applications, and the same words keep showing up. Paste your cover letter, resume bullets or LinkedIn post to highlight the phrases that make writing sound generic, with plainer alternatives.",
     widget=f'''<div class="tool-ui">
@@ -131,7 +131,7 @@ dict(
 dict(
     slug="star-answer-builder", tile="Structure answers to 'tell me about a time…' questions.", icon="trophy", color="#FFD43B", group="Interview",
     name="STAR answer builder", h1="STAR method answer builder",
-    title="STAR method answer builder for behavioural interview questions",
+    title="STAR method answer builder for interview questions",
     desc="Build structured answers to behavioural interview questions with the STAR method: Situation, Task, Action, Result. Live word counts, speaking time and balance checks.",
     intro="Behavioural questions like \"Tell me about a time you handled a conflict\" are easier with a structure. Write your answer in four parts, check the balance and speaking time, and copy the finished answer to practise out loud.",
     widget=f'''<div class="tool-ui">
@@ -161,7 +161,7 @@ dict(
 dict(
     slug="interview-practice", tile="Random questions, a timer, and a private recording to play back.", icon="mic", color="#FF8A70", group="Interview",
     name="Interview practice recorder", h1="Interview practice: questions, timer and recorder",
-    title="Free interview practice tool: random questions, timer and video recorder",
+    title="Free interview practice: questions, timer and recorder",
     desc="Practise interview answers out loud: get a random question, think for 30 seconds, answer against a timer and record yourself on camera. Recordings never leave your device.",
     intro="Get a random interview question, take a moment to think, then answer against the clock. Record yourself with your camera or microphone and play it back. The recording stays on your device.",
     widget=f'''<div class="tool-ui">
@@ -190,7 +190,7 @@ dict(
 dict(
     slug="offer-comparison", tile="Compare base, bonus, equity and benefits across two or three offers.", icon="coins", color="#57D68D", group="Offer",
     name="Job offer comparison", h1="Job offer comparison calculator",
-    title="Job offer comparison calculator: base, bonus, equity and sign-on",
+    title="Job offer comparison calculator: base, bonus and equity",
     desc="Compare two or three job offers side by side: base salary, bonus, equity, sign-on bonus, retirement match and benefits, in first-year and yearly-average totals.",
     intro="Two offers with different salaries, bonuses and equity are hard to compare in your head. Enter each package to see first-year pay and the yearly average over the vesting period, side by side.",
     widget=f'''<div class="tool-ui">
@@ -219,8 +219,8 @@ dict(
 dict(
     slug="job-email-templates", tile="Follow-up, thank-you, negotiation and resignation emails to copy.", icon="file", color="#FF9F5A", group="Writing",
     name="Job search email templates", h1="Job search email templates",
-    title="Job search email templates: follow-up, thank-you, negotiation, resignation",
-    desc="Free email templates for every step of a job search: application follow-up, interview thank-you, referral request, salary negotiation, accepting or declining an offer and resignation.",
+    title="Job email templates: follow-up, thank-you, resignation",
+    desc="Free email templates for every step of a job search: follow-up, interview thank-you, referral request, salary negotiation, offer reply and resignation.",
     intro="Pick the email you need, fill in a few details, and copy a short, professional draft. Then make it yours: add one specific detail about the conversation or the company.",
     widget=f'''<div class="tool-ui">
 <div class="tpls" id="emList" role="tablist" aria-label="Email type"></div>
@@ -250,7 +250,7 @@ WORK_PAGES = [
 dict(
     slug="secret-santa-generator", tile="Draw names for the office. Everyone gets a private link to their match.", icon="gift", color="#FF8AA4", group="Work",
     name="Office Secret Santa", h1="Office Secret Santa generator",
-    title="Free office Secret Santa generator: private links, no sign-up",
+    title="Free Secret Santa generator for the office, no sign-up",
     desc="Draw names for your office Secret Santa. Everyone gets a private link showing only who they're buying for. Set a budget and pairing rules. Free, no sign-up.",
     intro="Add your team's names and draw. Everyone gets their own private link that reveals only who they're buying for, so even the organiser can join in. No sign-up, no email addresses.",
     widget=f'''<div class="tool-ui" id="try">
@@ -291,8 +291,8 @@ dict(
 dict(
     slug="long-weekend-planner", libs=["holidays"], tile="Turn your leave into the longest breaks of 2027, around public holidays.", icon="cal", color="#FFD43B", group="Work",
     name="Long weekend planner 2027", h1="Long weekend planner 2027",
-    title="Long weekend planner 2027: most days off for the fewest leaves",
-    desc="Plan your 2027 leave: enter how many leave days you have and get the dates that turn them into the most days off, using the 2027 public holidays for India, the US, the UK, Canada, Australia, Singapore or the UAE, or your own list.",
+    title="Long weekend planner 2027: most days off, fewest leaves",
+    desc="Turn your 2027 leave into the most days off, using public holidays for the UK, US, Canada, Australia, New Zealand, Ireland, Singapore, the UAE or India.",
     intro="Tell it how many leave days you have. It finds the dates that bridge public holidays and weekends, so your leave turns into the longest possible breaks in 2027.",
     widget=f'''<div class="tool-ui" id="try">
 <div class="two">
@@ -323,7 +323,7 @@ dict(
 <ul><li><b>Canada:</b> the ten holidays in the Canada Labour Code plus Family Day. Provinces differ, so untick what yours doesn't give.</li>
 <li><b>Australia:</b> the national holidays with their observed weekdays, plus the King's Birthday in June (Queensland and Western Australia hold it later).</li>
 <li><b>Singapore:</b> the 11 gazetted holidays from the Ministry of Manpower, with Monday 8 February in lieu of Chinese New Year's second day.</li>
-<li><b>UAE:</b> the holidays in Cabinet Resolution 27 of 2024. Eid and other Islamic dates are expected dates and may move by a day after the moon sighting.</li></ul>
+<li><b>New Zealand:</b> the 11 national holidays with Mondayised dates, including Matariki on 25 June. Provincial anniversary days aren't included, so add yours.</li><li><b>Ireland:</b> the ten public holidays, including St Brigid's Day on 1 February. Christmas and St Stephen's Day fall on a weekend in 2027, so most employers give 27 and 28 December instead.</li><li><b>UAE:</b> the holidays in Cabinet Resolution 27 of 2024. Eid and other Islamic dates are expected dates and may move by a day after the moon sighting.</li></ul>
 <p>Islamic holidays depend on the sighting of the moon and can move by a day. Check your company's final list before you book anything.</p>
 <h2 class="x">Tips for getting your leave approved</h2>
 <ul><li><b>Ask early.</b> Bridge days are popular. The first person to apply usually gets them.</li>
@@ -336,7 +336,7 @@ dict(
     slug="work-wrapped", tile="Hours worked, days lost to meetings, cups of chai. Your year as a card to post.", icon="spark", color="#CDB6F2", group="Work",
     name="Your 2026 at work", h1="Your 2026 at work, wrapped",
     title="Work wrapped 2026: your year at work in numbers",
-    desc="Your year at work in numbers: hours worked, days lost to meetings, time spent commuting, leave taken and cups of coffee. Get a shareable card in under a minute. Free, nothing uploaded.",
+    desc="Your year at work in numbers: hours worked, days lost to meetings, commuting, leave and coffee. Get a shareable card in under a minute. Free.",
     intro="Answer eight quick questions about your working year. Get the numbers behind it, from hours in meetings to cups of chai, as a card you can post.",
     widget=f'''<div class="tool-ui" id="try">
 <div class="two">
@@ -375,7 +375,7 @@ dict(
     slug="meeting-cost-calculator", tile="What a meeting costs in salary, with a live ticker to run during the call.", icon="users", color="#FF9F5A", group="Work",
     name="Meeting cost calculator", h1="Meeting cost calculator",
     title="Meeting cost calculator: what does this meeting really cost?",
-    desc="Work out what a meeting costs from the number of people, their average salary and its length, or run a live cost ticker during the meeting. See the yearly cost of recurring meetings too.",
+    desc="Work out what a meeting costs from headcount, average salary and length, or run a live cost ticker. See what recurring meetings cost a year too.",
     intro="Enter who's in the room and for how long to see what the meeting costs in salary, and what a weekly or daily one costs over a year. Or start the live ticker when the meeting starts.",
     widget=f'''<div class="tool-ui" id="try">
 <div class="two">
@@ -408,7 +408,7 @@ dict(
     slug="real-hourly-wage-calculator", tile="What you really earn per hour once the commute and overtime count.", icon="wallet", color="#9FE3B9", group="Work",
     name="Real hourly wage calculator", h1="Real hourly wage calculator",
     title="Real hourly wage calculator: what you really earn per hour",
-    desc="Your payslip assumes you work your contracted hours. Add unpaid overtime, commuting, getting ready and work costs to see what you really earn per hour, and how much lower it is.",
+    desc="Add unpaid overtime, commuting and work costs to your salary to see what you really earn per hour, and how far below your contract rate it is.",
     intro="Your payslip counts the hours in your contract. This counts all the time work takes, including the commute and the evening emails, and takes off what work costs you, to show your real hourly rate.",
     widget=f'''<div class="tool-ui" id="try">
 <div class="two">
@@ -449,4 +449,5 @@ TOOL_PAGES = WORK_PAGES + TOOL_PAGES
 
 from tool_pages_2 import BATCH2
 from tool_pages_3 import COUNTRY_PAGES
-TOOL_PAGES = TOOL_PAGES + BATCH2 + COUNTRY_PAGES
+from tool_pages_4 import PAGES_4
+TOOL_PAGES = TOOL_PAGES + BATCH2 + COUNTRY_PAGES + PAGES_4

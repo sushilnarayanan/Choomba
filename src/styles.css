@@ -462,3 +462,17 @@ details.more[open]{display:grid;gap:12px}
 .ctry .pill.on{background:var(--blk);color:#fff}
 .ctry .pill.you{background:var(--lime)}
 .ctry small{font-size:12px}
+
+/* take-home split bar */
+.split{display:flex;height:34px;border:2.5px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 3px 0 var(--line);background:var(--paper)}
+.split span{display:block;height:100%;min-width:0;border-right:2px solid var(--line)}
+.split span:last-child{border-right:0}
+/* homepage promise row */
+.promise{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.promise li{display:inline-flex;align-items:center;gap:8px;background:var(--mint);border:2.5px solid var(--line);border-radius:999px;padding:7px 16px 7px 10px;font-weight:700;font-size:16px;box-shadow:0 3px 0 var(--line)}
+.promise li:nth-child(-n+2){color:#121014}
+.promise li:nth-child(2){background:var(--yel)}
+.promise li:nth-child(3){background:var(--paper)}
+.promise svg{width:18px;height:18px;flex:none}
+.h1w .stats{margin-top:22px}
+@media(max-width:640px){.promise li{font-size:14px;padding:6px 12px 6px 8px}}

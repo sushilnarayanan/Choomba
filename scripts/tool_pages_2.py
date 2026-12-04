@@ -170,7 +170,7 @@ def img_widget(mode, kb=None):
 
 IMG_PAGES = [
 dict(slug="image-compressor", icon="shrink", color="#57D68D", name="Compress image to KB", h1="Compress an image to 20, 50 or 100 KB",
-  title="Compress image to 50 KB, 100 KB or any size, free and private", tile="Shrink photos and signatures under a limit like 50 KB for forms.", script="image-batch",
+  title="Compress image to 50 KB, 100 KB or any size, free", tile="Shrink photos and signatures under a limit like 50 KB for forms.", script="image-batch",
   desc="Reduce JPG, PNG and WebP images to an exact size limit like 20 KB, 50 KB or 100 KB for job and government forms, or pick a quality. Batch, free, nothing uploaded.",
   intro="Application forms love limits like “photo under 50 KB”. Type the limit and it finds the best quality that fits, or pick a quality yourself.",
   libs=IMG_LIBS, widget=img_widget("compress"),
@@ -207,8 +207,8 @@ dict(slug="linkedin-photo-maker", icon="person", color="#7CD3FF", name="LinkedIn
 <h2 class="x">LinkedIn photo size</h2><p>LinkedIn recommends 400 × 400 pixels. It shows the photo as a circle, so keep your face in the middle. For the banner behind it, use 1584 × 396 pixels with the <a href="../image-resizer/">image resizer</a>.</p>''',
   related=["image-resizer", "linkedin-text-formatter"]),
 dict(slug="passport-photo-maker", icon="camera", color="#FFD43B", name="Passport photo maker", h1="Passport size photo maker",
-  title="Passport size photo maker: India 630 × 810, US 2 × 2, UK and Schengen", tile="Crop to passport sizes for India, US, UK and more, plus a print sheet.",
-  desc="Make passport and visa photos at home: crop to the right size for India (630 × 810 upload, 35 × 45 mm), the US (2 × 2 inch), UK, Schengen, Canada and Australia. Download the digital file or a 6 × 4 print sheet.",
+  title="Passport size photo maker: India, US, UK and Schengen", tile="Crop to passport sizes for India, US, UK and more, plus a print sheet.",
+  desc="Make passport and visa photos at home for India (630 × 810), the US (2 × 2 inch), UK, Schengen, Canada and Australia. Download a digital file or a print sheet.",
   intro="Take a photo against a plain white wall, line your face up with the oval, and download the digital file or a sheet of prints to cut out.",
   libs=[], widget=f'''<div class="tool-ui" id="try"><label class="f">Photo type<select class="inp" id="ppSpec"><option value="in-upload">India passport: Passport Seva upload</option><option value="in-print">India passport: printed 35 × 45 mm</option><option value="us">US passport or visa: 2 × 2 inch</option><option value="uk">UK passport</option><option value="schengen">Schengen visa or EU</option><option value="ca">Canada passport</option><option value="au">Australia passport</option></select></label>
 <p class="note" id="ppSpecTxt"></p>
@@ -222,7 +222,7 @@ dict(slug="passport-photo-maker", icon="camera", color="#FFD43B", name="Passport
   related=["image-compressor", "signature-maker"]),
 dict(slug="signature-maker", icon="pen", color="#B48CFF", name="Signature maker", h1="Online signature maker",
   title="Create your signature online: draw or type, transparent PNG", tile="Draw or type a signature and download it as a transparent PNG.",
-  desc="Draw your signature with a mouse or finger, or type it in a handwriting font. Download a transparent PNG for documents, or a JPG resized for application forms. Free, private.",
+  desc="Draw your signature with a mouse or finger, or type it in a handwriting font. Download a transparent PNG, or a JPG sized for application forms. Free.",
   intro="Draw your signature with your finger or mouse, or type your name in a handwriting style. Download a clean PNG to place on documents.",
   libs=[], widget=f'''<div class="tool-ui" id="try"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Dancing+Script:wght@600&family=Great+Vibes&family=Homemade+Apple&display=swap">
 <div class="actions" role="group" aria-label="Signature type"><button class="pill" type="button" data-sgtab="draw" aria-pressed="true">Draw</button><button class="pill" type="button" data-sgtab="type" aria-pressed="false">Type</button></div>
@@ -308,7 +308,7 @@ dict(slug="epf-calculator", ctry="retire", icon="coins", color="#57D68D", name="
 <h2 class="x">Check your real balance</h2><p>Log in to the EPFO member portal with your UAN, or use the UMANG app, to see your passbook. Your basic pay is on your payslip.</p>''',
   related=["gratuity-calculator", "hra-calculator"]),
 dict(slug="gratuity-calculator", ctry="eos", icon="coins", color="#FFD43B", name="Gratuity calculator (India)", h1="Gratuity calculator",
-  title="Gratuity calculator 2026: new labour code rules, 15/26 formula", tile="Gratuity from your last salary and years of service, under the 2025 labour codes.",
+  title="Gratuity calculator 2026: new labour code, 15/26 formula", tile="Gratuity from your last salary and years of service, under the 2025 labour codes.",
   desc="Calculate your gratuity with the 15/26 formula under the new labour codes in force since 21 November 2025, including the one-year rule for fixed-term employees. Free.",
   intro="Work out the gratuity you're due when you leave, from your last basic pay and how long you've worked there.",
   libs=[], widget='''<div class="tool-ui" id="try"><div class="two"><div style="display:grid;gap:12px;align-content:start">
@@ -369,7 +369,7 @@ dict(slug="working-days-calculator", icon="cal", color="#FFD43B", name="Working 
 <p>The 2027 holiday lists are the same ones used in the <a href="../long-weekend-planner/">long weekend planner</a>. For 2026 dates or your company's own holidays, type them into the box. Use a minus number to count working days backwards.</p>''',
   related=["long-weekend-planner", "calc:notice-period"]),
 dict(slug="work-experience-calculator", icon="briefcase", color="#7CD3FF", name="Work experience calculator", h1="Work experience calculator",
-  title="Work experience calculator: total years and months from job dates", tile="Total experience in years and months from your job dates.",
+  title="Work experience calculator: total years and months", tile="Total experience in years and months from your job dates.",
   desc="Add up your total work experience in years and months from each job's start and end dates. Overlapping jobs are counted once and career gaps are shown. Free.",
   intro="Enter when you joined and left each job to get your total experience in years and months, the figure every application form asks for.",
   libs=[], widget='''<div class="tool-ui" id="try"><div id="weRows" class="werows"></div><div class="actions"><button class="pill" type="button" id="weAdd">Add another job</button></div>

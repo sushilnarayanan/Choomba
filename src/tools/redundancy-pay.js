@@ -27,5 +27,13 @@ const au = () => {
   $("#rpSub").textContent = `${band[1]} weeks at your base rate of ${money(wk, "AUD", 0)} a week, for ${Math.floor(y)} year${Math.floor(y) === 1 ? "" : "s"} of service.`;
   stats($("#rpStats"), AU.map(([min, w], i) => [`${w} weeks`, i < AU.length - 1 ? `${min} to ${min + 1} years` : "10 years or more", band[0] === min]));
 };
-bind(C === "uk" ? uk : au);
+const ie = () => {
+  const y = n("#rpYears", 0, 60) + n("#rpDays", 0, 364) / 365, wk = n("#rpWeek"), pay = Math.min(wk, 600);
+  if (y < 2) { $("#rpHead").textContent = "Not eligible"; $("#rpSub").textContent = "You need at least 104 weeks (2 years) of continuous service with this employer."; $("#rpStats").innerHTML = ""; return; }
+  const weeks = 2 * y + 1, amt = weeks * pay;
+  $("#rpHead").textContent = money(amt, "EUR", 0);
+  $("#rpSub").textContent = `${weeks.toFixed(2)} weeks' pay × ${money(pay, "EUR", 0)} a week${wk > 600 ? " (your pay is capped at €600)" : ""}. Statutory redundancy is tax-free.`;
+  stats($("#rpStats"), [[`${(2 * y).toFixed(2)} weeks`, `2 weeks for each of your ${y.toFixed(2)} years`], ["1 week", "the bonus week everyone gets"], [money(pay, "EUR", 0), "weekly pay used (capped at €600)"], [money(amt, "EUR", 0), "total, tax-free", true]]);
+};
+bind({uk, au, ie}[C]);
 })();

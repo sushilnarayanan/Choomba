@@ -19,8 +19,8 @@ def rt(country, fields, extra_note=""):
 COUNTRY_PAGES = [
 # ------------------------------------------------------------------ end of service
 dict(slug="uae-gratuity-calculator", icon="coins", color="#FFD43B", name="UAE gratuity calculator", h1="UAE gratuity calculator",
-  title="UAE gratuity calculator 2026: end-of-service pay under the new labour law", tile="End-of-service gratuity under UAE Labour Law: 21 then 30 days a year.", ctry="eos", libs=["pay"],
-  desc="Work out your UAE end-of-service gratuity under Federal Decree-Law 33 of 2021: 21 days' basic pay a year for the first five years, 30 days after that, capped at two years' pay. Free.",
+  title="UAE gratuity calculator 2026: end-of-service pay", tile="End-of-service gratuity under UAE Labour Law: 21 then 30 days a year.", ctry="eos", libs=["pay"],
+  desc="Work out your UAE end-of-service gratuity under the 2021 Labour Law: 21 days' basic pay a year for five years, then 30 days, capped at two years' pay.",
   intro="Enter your basic salary and your dates to see the end-of-service gratuity you're owed under the UAE Labour Law, whether you resign or are let go.",
   widget=f'''<div class="tool-ui" id="try"><div class="three">{num("ugBasic", "Basic salary a month (AED)", 10000)}<label class="f">Joining date<input class="inp" type="date" id="ugStart" value="2019-03-01"></label><label class="f">Last working day<input class="inp" type="date" id="ugEnd"></label></div>
 <div class="three">{num("ugUnpaid", "Unpaid leave days (not counted)", 0, "1")}</div>{result("ug", "Your gratuity")}</div>''',
@@ -30,7 +30,7 @@ dict(slug="uae-gratuity-calculator", icon="coins", color="#FFD43B", name="UAE gr
   related=["gratuity-calculator", "calc:notice-period"]),
 dict(slug="uk-redundancy-pay-calculator", icon="coins", color="#7CD3FF", name="UK redundancy pay calculator", h1="UK statutory redundancy pay calculator",
   title="UK redundancy pay calculator 2026/27: £751 weekly cap", tile="Statutory redundancy pay from your age, years of service and weekly pay.", ctry="eos", libs=["pay"], script="redundancy-pay",
-  desc="Work out your statutory redundancy pay in the UK from your age, years of service and weekly pay, with the £751 weekly cap from 6 April 2026 (£783 in Northern Ireland). Free.",
+  desc="Work out UK statutory redundancy pay from your age, years of service and weekly pay, with the £751 weekly cap from April 2026 (£783 in Northern Ireland).",
   intro="See the minimum redundancy pay the law says you're owed, based on your age, your years with the employer and your weekly pay.",
   widget=f'''<div class="tool-ui" id="try"><div id="rpTool" data-country="uk" hidden></div><div class="three">{num("rpAge", "Your age now", 35, "1", "16", "80")}{num("rpYears", "Full years with this employer", 6, "1", "0", "60")}{num("rpWeek", "Weekly pay before tax (£)", 700)}</div>
 <div class="three"><label class="f">Where you work<select class="inp" id="rpRegion"><option value="gb">England, Scotland or Wales</option><option value="ni">Northern Ireland</option></select></label></div>{result("rp", "Statutory redundancy pay")}</div>''',
@@ -38,8 +38,8 @@ dict(slug="uk-redundancy-pay-calculator", icon="coins", color="#7CD3FF", name="U
 <h2 class="x">Tax and extras</h2><p>The first £30,000 of redundancy pay is usually tax-free. Your employer may offer more than the statutory amount (enhanced redundancy pay), and your notice pay and unused holiday are paid on top. This is an estimate, not legal advice.</p>''',
   related=["uk-pension-calculator", "calc:notice-period"]),
 dict(slug="australia-redundancy-pay-calculator", icon="coins", color="#9FE3B9", name="Australia redundancy pay calculator", h1="Australia redundancy pay calculator",
-  title="Redundancy pay calculator Australia: NES weeks by years of service", tile="Minimum redundancy pay under the National Employment Standards.", ctry="eos", libs=["pay"], script="redundancy-pay",
-  desc="Work out your minimum redundancy pay in Australia under the National Employment Standards: 4 to 16 weeks' pay depending on your years of service. Checks the small business and casual rules. Free.",
+  title="Redundancy pay calculator Australia (NES) 2026", tile="Minimum redundancy pay under the National Employment Standards.", ctry="eos", libs=["pay"], script="redundancy-pay",
+  desc="Work out minimum redundancy pay in Australia under the National Employment Standards: 4 to 16 weeks' pay by years of service, with the small business rule.",
   intro="Find the minimum redundancy pay under the National Employment Standards (NES), from your years of service and your weekly base pay.",
   widget=f'''<div class="tool-ui" id="try"><div id="rpTool" data-country="au" hidden></div><div class="three">{num("rpYears", "Years of continuous service", 4, "1", "0", "60")}{num("rpMonths", "Extra months", 3, "1", "0", "11")}{num("rpWeek", "Weekly base pay before tax ($)", 1800)}</div>
 <div class="actions"><label class="tick"><input type="checkbox" id="rpSmall"> My employer has fewer than 15 employees</label><label class="tick"><input type="checkbox" id="rpCasual"> I'm a casual employee</label></div>{result("rp", "Minimum redundancy pay")}</div>''',
@@ -49,7 +49,7 @@ dict(slug="australia-redundancy-pay-calculator", icon="coins", color="#9FE3B9", 
 # ------------------------------------------------------------------ retirement
 dict(slug="401k-calculator", icon="trend", color="#7CD3FF", name="401(k) calculator", h1="401(k) calculator",
   title="401(k) calculator 2026: employer match and the $24,500 limit", tile="Your 401(k) at retirement, with employer match and 2026 limits.", ctry="retire", libs=["pay"], script="retirement",
-  desc="Project your 401(k) balance at retirement with your contribution, your employer's match and the 2026 IRS limits: $24,500, plus $8,000 catch-up at 50 and $11,250 at 60 to 63. Free.",
+  desc="Project your 401(k) at retirement with your employer's match and the 2026 IRS limits: $24,500, plus $8,000 catch-up at 50 and $11,250 at 60 to 63.",
   intro="See what your 401(k) could grow to, whether you're getting your full employer match, and how close you are to this year's limit.",
   widget=rt("us", num("rtSalary", "Yearly salary ($)", 85000) + num("rtPct", "You contribute (% of pay)", 6, "0.5", "0", "100") + num("rtMatch", "Employer matches (%)", 50, "5", "0", "200")
      + num("rtUpTo", "…of your pay up to (%)", 6, "0.5", "0", "100") + PROJ),
@@ -57,8 +57,8 @@ dict(slug="401k-calculator", icon="trend", color="#7CD3FF", name="401(k) calcula
 <h2 class="x">Don't leave the match behind</h2><p>A common match is 50% of what you put in, up to 6% of your pay. If you only contribute 3%, you miss half of the free money. Raise your contribution to at least the match limit before anything else.</p>''' + NOT_ADVICE,
   related=["hourly-to-salary", "real-hourly-wage-calculator"]),
 dict(slug="uk-pension-calculator", icon="trend", color="#B48CFF", name="UK workplace pension calculator", h1="UK workplace pension calculator",
-  title="UK workplace pension calculator 2026/27: auto-enrolment contributions", tile="Auto-enrolment pension contributions and what your pot could grow to.", ctry="retire", libs=["pay"], script="retirement",
-  desc="Work out your auto-enrolment pension contributions for 2026/27 on qualifying earnings between £6,240 and £50,270, what they cost after tax relief, and what your pot could grow to. Free.",
+  title="UK workplace pension calculator 2026/27", tile="Auto-enrolment pension contributions and what your pot could grow to.", ctry="retire", libs=["pay"], script="retirement",
+  desc="Work out your 2026/27 auto-enrolment pension contributions on earnings between £6,240 and £50,270, the cost after tax relief, and what your pot could grow to.",
   intro="See what goes into your workplace pension each year, what it really costs you after tax relief, and what your pot could be worth when you retire.",
   widget=rt("uk", num("rtSalary", "Yearly salary (£)", 38000) + num("rtPct", "You pay (%)", 5, "0.5", "0", "100") + num("rtEr", "Employer pays (%)", 3, "0.5", "0", "100")
      + '<label class="f">Worked out on<select class="inp" id="rtBasis"><option value="qe">Qualifying earnings (£6,240 to £50,270)</option><option value="full">My full salary</option></select></label>' + PROJ.replace('value="65"', 'value="67"')),
@@ -66,7 +66,7 @@ dict(slug="uk-pension-calculator", icon="trend", color="#B48CFF", name="UK workp
 <h2 class="x">Tax relief</h2><p>Pension contributions get tax relief at your highest rate. On a basic-rate taxpayer's "relief at source" scheme, every £100 that goes in costs you £80. Higher-rate taxpayers can claim more back through self-assessment. Many employers also offer salary sacrifice, which saves National Insurance too.</p>''' + NOT_ADVICE,
   related=["uk-redundancy-pay-calculator", "real-hourly-wage-calculator"]),
 dict(slug="super-calculator", icon="trend", color="#FF9F5A", name="Australia super calculator", h1="Australian super calculator",
-  title="Super calculator 2026-27: 12% super guarantee and the $32,500 cap", tile="Super at retirement with the 12% guarantee and salary sacrifice.", ctry="retire", libs=["pay"], script="retirement",
+  title="Super calculator 2026-27: 12% guarantee, $32,500 cap", tile="Super at retirement with the 12% guarantee and salary sacrifice.", ctry="retire", libs=["pay"], script="retirement",
   desc="Project your Australian superannuation with the 12% super guarantee, salary sacrifice and the $32,500 concessional cap for 2026-27, after 15% contributions tax. Free.",
   intro="See what your super could grow to with the 12% your employer pays plus any salary sacrifice, and how close you are to the concessional cap.",
   widget=rt("au", num("rtSalary", "Yearly salary, not including super ($)", 95000) + num("rtExtra", "Extra salary sacrifice a year ($)", 0) + PROJ.replace('value="65"', 'value="67"')),
@@ -74,15 +74,15 @@ dict(slug="super-calculator", icon="trend", color="#FF9F5A", name="Australia sup
 <p>From 1 July 2026, under Payday Super, employers pay super at the same time as wages. Check your fund statement to make sure it's arriving.</p>''' + NOT_ADVICE,
   related=["australia-redundancy-pay-calculator", "hourly-to-salary"]),
 dict(slug="cpf-contribution-calculator", icon="trend", color="#FF5C8A", name="Singapore CPF calculator", h1="CPF contribution calculator",
-  title="CPF contribution calculator 2026 and 2027: take-home pay after CPF", tile="Your CPF, your employer's share and take-home pay, with 2027 rates.", ctry="retire", libs=["pay"], script="retirement",
-  desc="Work out your monthly CPF contribution, your employer's share and your take-home pay in Singapore, with the 2026 rates, the new 2027 rates for senior workers and the $8,000 wage ceiling. Free.",
+  title="CPF contribution calculator 2026 and 2027 (Singapore)", tile="Your CPF, your employer's share and take-home pay, with 2027 rates.", ctry="retire", libs=["pay"], script="retirement",
+  desc="Work out your monthly CPF, your employer's share and take-home pay in Singapore, with 2026 and 2027 rates and the $8,000 wage ceiling.",
   intro="See how much CPF comes off your salary each month, what your employer adds, and what you take home, including the new rates from January 2027.",
   widget=f'''<div class="tool-ui" id="try"><div id="rtTool" data-country="sg" hidden></div><div class="three">{num("rtSalary", "Monthly salary (S$)", 6000)}{num("rtAge", "Your age", 35, "1", "15", "99")}<label class="f">Year<select class="inp" id="rtYear"><option value="2026">2026</option><option value="2027">2027</option></select></label></div>{result()}</div>''',
   guide='''<h2 class="x">CPF rates</h2><p>For monthly wages above $750, the total rate is 37% (17% from your employer, 20% from you) if you're 55 or younger. Rates are lower for older workers, and they rise again from 1 January 2027 for people aged above 55 to 65.</p><p>Only the first <b>$8,000</b> of your monthly ordinary wages attracts CPF in 2026, and the annual salary ceiling is $102,000 including bonuses.</p>
 <p>This covers Singapore citizens and permanent residents from their third year. First- and second-year PRs, wages of $750 or less, and bonuses (additional wages) follow different rules, so check the CPF Board's own calculator for those. Income tax isn't included.</p>''',
   related=["hourly-to-salary", "offer-comparison"]),
 dict(slug="cpp-ei-calculator", icon="trend", color="#FFC9D7", name="Canada CPP and EI calculator", h1="CPP and EI contribution calculator",
-  title="CPP and EI calculator 2026 and 2027: what comes off your paycheque", tile="CPP, CPP2 and EI deductions from your salary, for 2026 and 2027.", ctry="retire", libs=["pay"], script="retirement",
+  title="CPP and EI calculator 2026 and 2027 (Canada)", tile="CPP, CPP2 and EI deductions from your salary, for 2026 and 2027.", ctry="retire", libs=["pay"], script="retirement",
   desc="Work out the CPP, CPP2 and EI that come off your salary in Canada for 2026 and 2027, and what your employer pays, using the official maximums. Free.",
   intro="See how much Canada Pension Plan and Employment Insurance comes off your pay each year and month, and what your employer adds.",
   widget=f'''<div class="tool-ui" id="try"><div id="rtTool" data-country="ca" hidden></div><div class="three">{num("rtSalary", "Yearly salary ($)", 80000)}<label class="f">Year<select class="inp" id="rtYear"><option value="2026">2026</option><option value="2027">2027</option></select></label></div>{result()}</div>''',
