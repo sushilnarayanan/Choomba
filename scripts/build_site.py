@@ -298,12 +298,17 @@ def footer(r):
         if st["slug"] == "find":
             items += [("job-boards/", "Job boards"), ("job-boards/remote/", "Remote and freelance")]
         items += [(PAGES[c["slug"]][0], PAGES[c["slug"]][1]) for c in CATS if c["stage"] == st["slug"] and c["slug"] in PAGES]
-        cols.append(f'<div><h2>{e(st["name"])}</h2><ul>{"".join(f"<li><a href=\"{link(r, p)}\">{e(n)}</a></li>" for p, n in items)}</ul></div>')
+        cols.append(f'<div><h2>{e(st["name"])}</h2><ul>{"".join(f"<li><a href=\"{link(r, p)}\">{e(n)}</a></li>" for p, n in items)}</ul>')
     regs = "".join(f'<li><a href="{link(r, p)}">{e(REGION_PAGE[k][1].replace("the ", "").replace("The ", ""))}</a></li>' for k, p in REGION_PAGES.items())
-    cols.append(f'<div><h2>Job boards by country</h2><ul>{regs}</ul></div>')
+    calc_links = [(f"tools/{x}/", TP[x]["name"]) for x in ["in-hand-salary-calculator", "uk-salary-calculator", "australia-pay-calculator", "nz-paye-calculator", "ireland-take-home-pay-calculator", "singapore-income-tax-calculator"]]
+    calc_links += [(CALCS["salary-hike"], "Salary hike calculator"), (CALCS["notice-period"], "Last working day calculator"), ("calculators/", f"All {len(CALC_LIST)} calculators")]
+    calcs = "".join(f'<li><a href="{link(r, p)}">{e(n)}</a></li>' for p, n in calc_links)
+    # stack the short lists under the stage columns so the footer stays one row
+    cols[0] += f'<h2>Job boards by country</h2><ul>{regs}</ul>'
+    cols[1] += f'<h2>Calculators</h2><ul>{calcs}</ul>'
+    cols = [c + "</div>" for c in cols]
     tool_links = "".join(f'<li><a href="{link(r, "tools/" + t["slug"] + "/")}">{e(t["name"])}</a></li>' for t in TOOL_PAGES)
-    cols.insert(0, f'<div><h2>Tools</h2><ul>{tool_links}</ul></div>')
-    cols.append(f'<div><h2>Calculators</h2><ul><li><a href="{link(r, CALCS["salary-hike"])}">Salary hike calculator</a></li><li><a href="{link(r, CALCS["notice-period"])}">Last working day calculator</a></li><li><a href="{link(r, "calculators/")}">All calculators</a></li></ul></div>')
+    cols.insert(0, f'<div class="fwide"><h2>Tools</h2><ul>{tool_links}</ul></div>')
     aff = " Some links are affiliate links; we may earn a commission at no cost to you." if any(t["affiliate_url"] for t in TOOLS) else ""
     return f'''<footer><div class="fcols">{"".join(cols)}</div>
 <div class="fl"><span>© {YEAR} MustHire. Links carry UTM tags so tool makers can see where visits come from.{aff}</span>
@@ -657,7 +662,7 @@ def home():
     body = f'''<div class="hero">
 <div><div class="h1w"><h1 class="x">Everything you need to survive a 9-5 job.</h1>
 <ul class="promise" aria-label="What you get"><li>{ic("check")}100% free</li><li>{ic("check")}No sign-up</li><li>{ic("check")}Runs in your browser. Files never uploaded</li></ul>
-<div class="stats"><div><span>Free tools</span><b>{N_FREE}</b></div><div><span>Calculators</span><b>{len(CALC_LIST)}</b></div><div><span>Job boards</span><b>{N_JOB}</b></div><div><span>Countries</span><b>{len(COUNTRIES)}</b></div><div><span>Sign-ups</span><b>0</b></div></div></div>
+<div class="stats"><div><span>Free tools</span><b>{N_FREE}</b></div><div><span>Calculators</span><b>{len(CALC_LIST)}</b></div><div><span>Job boards</span><b>{N_JOB}</b></div><div><span>Countries</span><b>{len(COUNTRIES)}</b></div><div><span>Sites listed</span><b>{len(TOOLS)}</b></div></div></div>
 <form class="finder panel" id="finder" role="search"><div class="stamp x" aria-hidden="true">Free forever</div><h2 class="x">Stop paying for petty job tools.</h2>
 <p class="lede" style="color:inherit">Tools to get you hired, paid fairly and out on a long weekend: check your resume, practise interviews, compare offers, plan your leave and run the office Secret Santa. Plus {N_JOB} hand-picked job boards for when you're ready to move.</p>
 <label class="sbox"><span class="sr">Search tools</span>{ic("search")}<input id="heroQ" type="search" placeholder="Try “ATS checker”, “UK jobs”, “STAR”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
