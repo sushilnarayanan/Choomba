@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://musthire.pro/sitemap.xml
+Sitemap: https://choomba.site/sitemap.xml

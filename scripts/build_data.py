@@ -1,4 +1,4 @@
-"""Source of truth for MustHire tools. Edit the lists below, then run:
+"""Source of truth for Choomba tools. Edit the lists below, then run:
     python3 scripts/build_data.py && python3 scripts/build_site.py
 Writes data/tools.json and data/tools.csv, after validating every entry."""
 import csv, json, re, sys
@@ -416,7 +416,7 @@ def add_utm(url, campaign):
     """Merge UTM params into url, preserving any existing query (e.g. HN ?id=)."""
     p = urlsplit(url)
     q = [(k, v) for k, v in parse_qsl(p.query, keep_blank_values=True) if not k.startswith("utm_")]
-    q += [("utm_source", "musthire.pro"), ("utm_medium", "directory"), ("utm_campaign", campaign)]
+    q += [("utm_source", "choomba.site"), ("utm_medium", "directory"), ("utm_campaign", campaign)]
     return urlunsplit((p.scheme, p.netloc, p.path, urlencode(q), p.fragment))
 
 REGIONS = ["global", "remote", "us", "uk", "europe", "canada", "australia", "apac", "middle-east", "latam", "africa", "india"]

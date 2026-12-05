@@ -1,4 +1,4 @@
-"""Builds the MustHire static site into public/.
+"""Builds the Choomba static site into public/.
 
     python3 scripts/build_site.py
 
@@ -294,7 +294,7 @@ def sidebar(r, path):
         rows += [nl(PAGES[c["slug"]][0], PAGES[c["slug"]][1], len(in_cat(c["slug"])), STYLE[c["slug"]][0]) for c in CATS if c["stage"] == st["slug"] and c["slug"] in PAGES]
         groups.append(f'<h2>{e(st["name"])}</h2>' + "".join(rows))
     return f'''<aside class="side" id="side">
-<a class="brand" href="{link(r, "")}"><span class="mark">{ic("check")}</span><b class="x">musthire</b></a>
+<a class="brand" href="{link(r, "")}"><span class="mark">{ic("check")}</span><b class="x">choomba</b></a>
 <button class="pill srch openSearch" type="button">{ic("search")}Search tools<kbd>Ctrl K</kbd></button>
 <nav aria-label="Main">
 {nl("", "Home", icon="home") if path else f'<a class="nl on" href="./" aria-current="page">{ic("home")}Home</a>'}
@@ -326,13 +326,13 @@ def footer(r):
     cols.insert(0, f'<div class="fwide"><h2>Tools</h2><ul>{tool_links}</ul></div>')
     aff = " Some links are affiliate links; we may earn a commission at no cost to you." if any(t["affiliate_url"] for t in TOOLS) else ""
     return f'''<footer><div class="fcols">{"".join(cols)}</div>
-<div class="fl"><span>© {YEAR} MustHire. Links carry UTM tags so tool makers can see where visits come from.{aff}</span>
+<div class="fl"><span>© {YEAR} Choomba. Links carry UTM tags so tool makers can see where visits come from.{aff}</span>
 <nav aria-label="Footer"><a href="{link(r, "privacy/")}">Privacy</a><a href="{link(r, "list-your-tool/")}">List your tool</a><a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a></nav></div></footer>'''
 
 def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_override=None, scripts=(), mh_extra=None, og="default"):
     # Google shows the site name above the result, so drop the brand suffix when it would push the title past ~60 characters
-    if title.endswith(" | MustHire") and len(title) > 60:
-        title = title[:-len(" | MustHire")]
+    if title.endswith(" | Choomba") and len(title) > 60:
+        title = title[:-len(" | Choomba")]
     depth = path.count("/")
     r = root_override if root_override is not None else "../" * depth
     mh = {"trackUrl": CFG["trackUrl"], "regionPaths": REGION_PAGES, "regionNames": {k: v[1] for k, v in REGION_PAGE.items()}, **(mh_extra or {})}
@@ -346,7 +346,7 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}/{path}">{robots}
-<meta property="og:type" content="website"><meta property="og:site_name" content="MustHire"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE}/{path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Choomba"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE}/{path}">
 <meta property="og:image" content="{BASE}/assets/og/{og}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE}/assets/og/{og}.png">
 <link rel="icon" href="{FAVICON}">
@@ -358,7 +358,7 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 </head>
 <body>
 {ICONS}
-<div class="top"><a class="brand" href="{link(r, "")}"><span class="mark">{ic("check")}</span><b class="x">musthire</b></a><button class="rb" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
+<div class="top"><a class="brand" href="{link(r, "")}"><span class="mark">{ic("check")}</span><b class="x">choomba</b></a><button class="rb" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
 <div class="app">
 {sidebar(r, path)}
 <main id="main">
@@ -385,7 +385,7 @@ def category_page(slug):
     path, h1, title_pat, intro = PAGES[slug]
     r = "../" * path.count("/")
     items = by_featured(in_cat(slug))
-    title = title_pat.format(n=len(items), y=YEAR) + " | MustHire"
+    title = title_pat.format(n=len(items), y=YEAR) + " | Choomba"
     desc = f"{intro} {len(items)} tools, updated {MONTH}."
     crumb_html, crumb_ld = crumbs(r, [(h1, path)])
     caution = ""
@@ -408,7 +408,7 @@ def job_boards_hub():
     remote = by_featured(in_cat("remote-freelance"))
     all_items = general + local + industry + remote
     n = len(general) + len(local) + len(industry)
-    title = f"Job boards: {n} sites, by country and industry ({YEAR}) | MustHire"
+    title = f"Job boards: {n} sites, by country and industry ({YEAR}) | Choomba"
     intro = (f"{n} job boards in one place: the big general sites, local boards and government portals for {len(REGION_PAGES)} regions, "
              f"and specialist boards for healthcare, law, finance, education and more. Looking to work from anywhere? See the "
              f'<a href="remote/">{len(remote)} remote and freelance boards</a>.')
@@ -482,7 +482,7 @@ def industry_page(k):
 <section class="sect" data-list aria-label="{e(h1)}">{tools_grid(items, show_industry=False)}</section>
 {related(r, [], "find")}
 {list_cta(r)}'''
-    write(path, f"{h1} ({len(items)} picks, {YEAR}) | MustHire",
+    write(path, f"{h1} ({len(items)} picks, {YEAR}) | Choomba",
           f"{len(items)} job boards for {label.lower()} jobs, international and local. Updated {MONTH}.",
           body, [crumb_ld, itemlist(h1, items, path)], kind="Job boards by industry")
 
@@ -499,7 +499,7 @@ def remote_page():
 <section class="sect" data-list aria-label="{e(h1)}">{tools_grid(items)}</section>
 {related(r, ["job-boards/remote/"], "find")}
 {list_cta(r)}'''
-    write(path, f"Remote job boards and freelance sites ({len(items)} picks, {YEAR}) | MustHire",
+    write(path, f"Remote job boards and freelance sites ({len(items)} picks, {YEAR}) | Choomba",
           f"{len(items)} remote job boards and freelance marketplaces. Updated {MONTH}.", body, [crumb_ld, itemlist(h1, items, path)], kind="Job boards")
 
 def money(n):
@@ -515,7 +515,7 @@ def calc_pages():
 {"".join(f'<section class="sect" id="c{i}" aria-labelledby="c{i}h"><h2 class="x" id="c{i}h">{e(n)}</h2><p>{e(d)}</p><div class="cats">{"".join(tile(r, x) for x in xs)}</div></section>' for i, (n, d, xs) in enumerate(CALC_GROUPS))}
 <section class="sect"><h2 class="x">More tools</h2><p>Resume, LinkedIn and interview tools, plus the office Secret Santa.</p><div class="cats">{"".join(tile(r, x) for x in ("secret-santa-generator", "work-wrapped", "ats-resume-checker", "interview-practice"))}</div></section>
 {list_cta(r)}'''
-    write("calculators/", "Free salary, tax and pension calculators | MustHire",
+    write("calculators/", "Free salary, tax and pension calculators | Choomba",
           "Free take-home pay, tax, pension and redundancy calculators for the UK, Australia, New Zealand, Ireland, Singapore and more, plus raise and leave tools. No sign-up.", body, [crumb_ld], kind="Calculators")
 
     # salary hike
@@ -605,7 +605,7 @@ def calc_pages():
 <p>They vary by country and level. In the US most jobs are at-will and two weeks is customary. In the UK and much of Europe, one to three months is common for salaried roles. In India, 30 to 90 days is common in tech. Your contract is what counts.</p>
 </article>
 {list_cta(r)}'''
-    write(path, "Last working day calculator: notice period end date | MustHire",
+    write(path, "Last working day calculator: notice period end date | Choomba",
           "Free notice period calculator. Find your last working day from your resignation date in calendar days or working days.",
           body, [crumb_ld, app_ld], kind="Calculator")
 
@@ -617,7 +617,7 @@ def list_page():
         # every plan goes to an X DM (or email until the handle is set); pricing is shared in the conversation
         if xh:
             xid = CFG.get("x_user_id", "")
-            dm = f"https://x.com/messages/compose?recipient_id={xid}&text=" + f"Hi, I'd like a {subject.lower()} on MustHire.".replace(" ", "%20") if xid else f"https://x.com/{xh}"
+            dm = f"https://x.com/messages/compose?recipient_id={xid}&text=" + f"Hi, I'd like a {subject.lower()} on Choomba.".replace(" ", "%20") if xid else f"https://x.com/{xh}"
             return f'<a class="pill {cls}" href="{e(dm)}" target="_blank" rel="noopener">{label}</a>'
         return f'<a class="pill {cls}" href="mailto:{e(CFG["email"])}?subject={subject.replace(" ", "%20")}">{label}</a>'
     plans = f'''<div class="plans">
@@ -625,10 +625,10 @@ def list_page():
 <div class="plan panel"><h2 class="h3">Featured</h2><div class="p ask">Launch pricing, on request</div><ul><li>Pinned to the top of your category page</li><li>Highlighted card and Featured badge</li><li>Shown first in site search</li></ul>{btn("Message us", "o", "Featured listing")}</div>
 <div class="plan dark"><h2 class="h3">Homepage slot</h2><div class="p ask">Launch pricing, on request</div><ul><li>One of three slots on the homepage</li><li>Seen by every visitor first</li><li>Three slots only</li></ul>{btn("Message us", "on", "Homepage slot")}</div></div>'''
     body = f'''{crumb_html}
-{page_head("plus", "List your tool on MustHire", f"Built something for job seekers? MustHire lists {len(TOOLS)} tools across {len(PAGES) + 2} pages. Every outbound click carries UTM tags, so visits from MustHire show up in your analytics.", 0, upd="We're just launching, so early partners get launch pricing. Message us and we'll reply within a day.")}
+{page_head("plus", "List your tool on Choomba", f"Built something for job seekers? Choomba lists {len(TOOLS)} tools across {len(PAGES) + 2} pages. Every outbound click carries UTM tags, so visits from Choomba show up in your analytics.", 0, upd="We're just launching, so early partners get launch pricing. Message us and we'll reply within a day.")}
 <section class="sect">{plans}</section>
 <p class="note" style="margin-top:20px">{f'DM <a href="https://x.com/{e(xh)}" target="_blank" rel="noopener">@{e(xh)}</a> on X, or email' if xh else "Email"} <a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a> and we'll reply with launch pricing.</p>'''
-    write(path, "List your tool on MustHire | MustHire", "Get your tool in front of job seekers: free listing, featured placement or a homepage slot.", body, [crumb_ld], kind="Page")
+    write(path, "List your tool on Choomba | Choomba", "Get your tool in front of job seekers: free listing, featured placement or a homepage slot.", body, [crumb_ld], kind="Page")
 
 def saved_page():
     path = "saved/"; r = "../"
@@ -636,7 +636,7 @@ def saved_page():
     body = f'''{crumb_html}
 {page_head("star", "Saved tools", "Tools you starred, kept in this browser only. Nothing is stored on a server.", 0, upd="Tap Save on any tool page, or the star on any listed site.")}
 <div class="tools" id="savedList" style="margin-top:28px"><p>Loading your saved tools…</p></div>'''
-    write(path, "Saved tools | MustHire", "Your saved job tools.", body, noindex=True)
+    write(path, "Saved tools | Choomba", "Your saved job tools.", body, noindex=True)
 
 def privacy_page():
     path = "privacy/"; r = "../"
@@ -654,12 +654,12 @@ def privacy_page():
 <p><button class="pill o" type="button" id="phToggle">Turn off measurement</button> <span class="note" id="phState" aria-live="polite"></span></p>
 <h2 class="x">Links to other sites</h2><p>Links to listed sites carry UTM tags so their owners can see a visit came from here. Those sites have their own privacy policies.</p>
 <h2 class="x">Contact</h2><p>Questions or a request about your data: <a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a>.</p></article>'''
-    write(path, "Privacy | MustHire", "How MustHire handles your data: tools run in your browser, files are never uploaded, and visits are counted without cookies.", body, [crumb_ld])
+    write(path, "Privacy | Choomba", "How Choomba handles your data: tools run in your browser, files are never uploaded, and visits are counted without cookies.", body, [crumb_ld])
 
 def not_found():
     body = f'''{page_head("search", "Page not found", "That page doesn't exist or has moved. Try search, or start from the homepage.", 0)}
 <div class="linkrow"><a class="pill o" href="/">Go to the homepage</a><button class="pill openSearch" type="button">{ic("search")}Search tools</button></div>'''
-    write("404.html", "Page not found | MustHire", "Page not found.", body, noindex=True, root_override="/")
+    write("404.html", "Page not found | Choomba", "Page not found.", body, noindex=True, root_override="/")
 
 def xcard():
     h = CFG.get("x_handle", "").lstrip("@")
@@ -667,7 +667,7 @@ def xcard():
         return ""
     return f'''<aside class="xcard panel" aria-label="Follow the maker on X"><div class="xtop"><span class="xav" aria-hidden="true">S</span><div><b>Sushil</b><a href="https://x.com/{e(h)}" target="_blank" rel="noopener me">@{e(h)}</a></div>
 <svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 2H22l-6.8 7.8L23 22h-6.2l-4.8-6.3L6.4 22H3.3l7.3-8.3L1 2h6.3l4.4 5.8L18.9 2Zm-1.1 18.1h1.7L6.3 3.8H4.5l13.3 16.3Z"/></svg></div>
-<p>I'm building MustHire in public: a new free tool for 9-5 workers most weeks. Follow along, or tell me which tool you want next.</p>
+<p>I'm building Choomba in public: a new free tool for 9-5 workers most weeks. Follow along, or tell me which tool you want next.</p>
 <div class="xbtns"><a class="pill k" href="https://x.com/intent/follow?screen_name={e(h)}" target="_blank" rel="noopener">Follow @{e(h)}</a><a class="pill" href="https://x.com/{e(h)}" target="_blank" rel="noopener">Request a tool</a></div></aside>'''
 
 def home():
@@ -707,9 +707,9 @@ def home():
 <section aria-labelledby="catH"><div class="hd"><h2 class="x" id="catH">Browse {len(TOOLS)} tools</h2><p>Picked by hand and filed into folders. Open one to see its tools.</p></div><div class="cats">{folder_html}</div>
 <div class="linkrow" style="margin-top:28px"><h2>Job boards by country</h2>{regions}</div></section>
 '''
-    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "MustHire", "url": f"{BASE}/",
+    ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Choomba", "url": f"{BASE}/",
            "description": "Free career tools for people who work a 9-5: resume, interview, offer and notice-period tools, plus hand-picked job boards."}]
-    write("", "MustHire: everything you need to survive a 9-5 job", f"{N_FREE} free tools for 9-5 workers: take-home pay and pension calculators, PDF and photo tools, an ATS resume checker, a 2027 leave planner and Secret Santa. No sign-up.", body, ld)
+    write("", "Choomba: everything you need to survive a 9-5 job", f"{N_FREE} free tools for 9-5 workers: take-home pay and pension calculators, PDF and photo tools, an ATS resume checker, a 2027 leave planner and Secret Santa. No sign-up.", body, ld)
 
 # ---------------------------------------------------------------- free tools
 LIBS = {"pdf-lib": ["assets/vendor/pdf-lib.min.js"], "pdfjs": ["assets/vendor/pdfjs/pdf.min.js"], "jszip": ["assets/vendor/jszip.min.js"],
@@ -765,7 +765,7 @@ def tool_page(t):
             if lib == "pdfjs": extra = {"pdfWorker": "assets/vendor/pdfjs/pdf.worker.min.js"}
         scripts.append("assets/tools/_kit.js")
     scripts.append(f'assets/tools/{t.get("script", t["slug"])}.js')
-    write(path, t["title"] + " | MustHire", t["desc"], body, [crumb_ld, app_ld], kind=CAT_OF[t["slug"]], scripts=scripts, mh_extra=extra, og=t["slug"])
+    write(path, t["title"] + " | Choomba", t["desc"], body, [crumb_ld, app_ld], kind=CAT_OF[t["slug"]], scripts=scripts, mh_extra=extra, og=t["slug"])
 
 def tools_hub():
     path = "tools/"; r = "../"
@@ -781,7 +781,7 @@ def tools_hub():
     nm = lambda x: CALC_T[x[5:]][0] if x.startswith("calc:") else TP[x]["name"]
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "Tools for your 9-5", "url": f"{BASE}/{path}",
           "mainEntity": {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": nm(x), "url": url(x)} for i, x in enumerate(items)]}}
-    write(path, f"{N_FREE} free tools for 9-5 workers ({YEAR}) | MustHire",
+    write(path, f"{N_FREE} free tools for 9-5 workers ({YEAR}) | Choomba",
           f"{N_FREE} free tools for people who work a 9-5: office Secret Santa, long weekend planner, meeting cost, salary hike, real hourly wage, ATS resume checker and interview practice.",
           body, [crumb_ld, ld], kind="Tools")
 
@@ -798,7 +798,7 @@ def og_images(out):
     def card(name, title, hook, color):
         im = Image.new("RGB", (1200, 630), "#FFF8EC"); d = ImageDraw.Draw(im)
         d.rounded_rectangle((58, 58, 1150, 580), 44, fill="#000"); d.rounded_rectangle((48, 48, 1140, 570), 44, fill=color, outline="#000", width=6)
-        d.text((100, 100), "musthire.pro", font=F(600, 34), fill="#000")
+        d.text((100, 100), "choomba.site", font=F(600, 34), fill="#000")
         size = 92
         while size > 48:
             f = F(800, size); words, lines, cur = title.split(), [], ""

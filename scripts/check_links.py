@@ -3,7 +3,7 @@ import json, sys, concurrent.futures, urllib.request, ssl
 
 path = sys.argv[1] if len(sys.argv) > 1 else "data/tools.json"
 tools = json.load(open(path))["tools"]
-UA = {"User-Agent": "Mozilla/5.0 (musthire link checker)"}
+UA = {"User-Agent": "Mozilla/5.0 (choomba link checker)"}
 
 def check(t):
     for method in ("HEAD", "GET"):

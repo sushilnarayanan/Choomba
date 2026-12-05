@@ -1,4 +1,4 @@
-/* MustHire client script. Pages are fully rendered at build time; this only adds behaviour. */
+/* Choomba client script. Pages are fully rendered at build time; this only adds behaviour. */
 (() => {
 const MH = window.MH || {};
 const ROOT = document.documentElement.dataset.root || "";
@@ -272,7 +272,7 @@ const drawCard = async o => {
   }
   ctx.fillStyle = "#121014"; rrect(ctx, 60, H - 150, W - 120, 96, 48); ctx.fill();
   ctx.fillStyle = "#fff"; ctx.font = F(600, 34); ctx.fillText(o.foot || "Made free at", 110, H - 90);
-  ctx.fillStyle = "#DDF35A"; ctx.font = F(800, 36); const site = "musthire.pro"; ctx.fillText(site, W - 110 - ctx.measureText(site).width, H - 90);
+  ctx.fillStyle = "#DDF35A"; ctx.font = F(800, 36); const site = "choomba.site"; ctx.fillText(site, W - 110 - ctx.measureText(site).width, H - 90);
   return c;
 };
 const toBlob = c => new Promise(r => c.toBlob(r, "image/png"));
@@ -297,7 +297,7 @@ const shareBar = (el, get) => {
     const b = e.target.closest("[data-s]"); if (!b) return; const d = get(); if (!d) return;
     if (b.dataset.s === "link") { if (await copyText(d.url)) toast("Link copied"); return; }
     if (b.dataset.s !== "img" && b.dataset.s !== "dl") return;
-    const blob = await toBlob(await drawCard(d.card)), name = (d.file || "musthire") + ".png";
+    const blob = await toBlob(await drawCard(d.card)), name = (d.file || "choomba") + ".png";
     if (b.dataset.s === "img") {
       const file = new File([blob], name, {type: "image/png"});
       if (navigator.canShare && navigator.canShare({files: [file]})) { try { await navigator.share({files: [file], text: d.text + " " + d.url}); return; } catch (err) { if (err.name === "AbortError") return; } }

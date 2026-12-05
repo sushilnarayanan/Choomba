@@ -1,4 +1,4 @@
-"""MustHire tool roadmap: writes docs/tool-roadmap.csv.
+"""Choomba tool roadmap: writes docs/tool-roadmap.csv.
 
 Columns
   tool, category, what_it_does, the_9to5_moment, example_search, build (browser | server | guide),
