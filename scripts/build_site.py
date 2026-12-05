@@ -348,7 +348,7 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}/{path}">{robots}
-<link rel="icon" href="{r}favicon.svg" type="image/svg+xml"><link rel="icon" href="{r}favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
+<link rel="icon" href="{r}favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="{r}favicon-48.png?v=3" sizes="48x48" type="image/png"><link rel="icon" href="{r}favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png?v=3">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Choomba"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE}/{path}">
 <meta property="og:image" content="{BASE}/assets/og/{og}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE}/assets/og/{og}.png">
@@ -686,6 +686,17 @@ def home():
             slots.append(f'<a class="slot card press" href="{e(t["link"])}" target="_blank" rel="noopener sponsored" data-slug="{e(t["slug"])}">{fav(t)}<span><b>{e(t["name"])}</b><small>{e(t["description"])}</small></span><span class="go">{ic("out")}</span></a>')
         else:
             slots.append(f'<a class="slot panel press" href="list-your-tool/" style="border-radius:22px"><span class="ph">{ic("plus")}</span><span><b>Your tool here</b><small>Homepage slot</small></span><span class="rb" aria-hidden="true">{ic("out")}</span></a>')
+    cat_n = {k: len(xs) for k, _, _, xs in TOOL_CATS}
+    first_icon = lambda k: next(TP[x]["icon"] for kk, _, _, xs in TOOL_CATS if kk == k for x in xs if x in TP)
+    MODS = [("Pay and tax", "calculators/", "calc", f"{len(CALC_LIST)} calculators"),
+            ("PDF tools", "tools/#pdf-tools", first_icon("pdf-tools"), f"{cat_n['pdf-tools']} tools"),
+            ("Photos", "tools/#photos-and-images", first_icon("photos-and-images"), f"{cat_n['photos-and-images']} tools"),
+            ("Excel and CSV", "tools/#excel-and-csv", "table", f"{cat_n['excel-and-csv']} tools"),
+            ("Resume", "tools/#resume-and-linkedin", first_icon("resume-and-linkedin"), f"{cat_n['resume-and-linkedin']} tools"),
+            ("Interviews", "tools/#interviews-and-emails", "mic", f"{cat_n['interviews-and-emails']} tools"),
+            ("Leave", "tools/#leave-and-dates", "cal", f"{cat_n['leave-and-dates']} tools"),
+            ("Office fun", "tools/#office-fun", "gift", f"{cat_n['office-fun']} tools"),
+            ("Job boards", "job-boards/", "briefcase", f"{N_JOB} sites")]
     quick = [("Long weekends 2027", "tools/long-weekend-planner/"), ("Secret Santa", "tools/secret-santa-generator/"), ("ATS checker", "tools/ats-resume-checker/"), ("Interview practice", "tools/interview-practice/"), ("Job boards", "job-boards/"), ("Remote jobs", "job-boards/remote/"), ("Resume builders", "resume-builders/"), ("Mock interviews", "mock-interviews/"),
              ("Internships", "internships/"), ("Coding prep", "coding-interview-prep/"), ("Salary data", "salary-research/")]
     stage_link = {"find": "job-boards/", "profile": "resume-builders/", "prepare": "mock-interviews/", "offer": "salary-research/"}
@@ -700,10 +711,13 @@ def home():
 <div><div class="h1w"><h1 class="x">Everything you need to survive a 9-5 job.</h1>
 <ul class="promise" aria-label="What you get"><li>{ic("check")}100% free</li><li>{ic("check")}No sign-up</li><li>{ic("check")}Runs in your browser. Files never uploaded</li></ul>
 <div class="stats"><div><span>Free tools</span><b>{N_FREE}</b></div><div><span>Calculators</span><b>{len(CALC_LIST)}</b></div><div><span>Job boards</span><b>{N_JOB}</b></div><div><span>Countries</span><b>{len(COUNTRIES)}</b></div><div><span>Sites listed</span><b>{len(TOOLS)}</b></div></div></div>
-<form class="finder panel" id="finder" role="search"><button class="perch" type="button" id="palBtn" data-n="{N_FREE}" aria-label="Say hi to Choomba">{PAL_SVG}</button><p class="bubble" id="palSay" role="status" hidden></p><div class="stamp x" aria-hidden="true">Free forever</div><h2 class="x">Stop paying for petty job tools.</h2>
-<p class="lede" style="color:inherit">Tools to get you hired, paid fairly and out on a long weekend: check your resume, practise interviews, compare offers, plan your leave and run the office Secret Santa. Plus {N_JOB} hand-picked job boards for when you're ready to move.</p>
-<label class="sbox"><span class="sr">Search tools</span>{ic("search")}<input id="heroQ" type="search" placeholder="Try “ATS checker”, “UK jobs”, “STAR”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
-<div class="chips">{"".join(f'<a class="pill" href="{p}">{n}</a>' for n, p in quick)}</div></form></div>
+<div class="finder-wrap"><button class="perch" type="button" id="palBtn" data-n="{N_FREE}" aria-label="Say hi to Choomba">{PAL_SVG}</button><p class="bubble" id="palSay" role="status" hidden></p><div class="stamp x" aria-hidden="true">Free forever</div>
+<div class="console"><form class="finder" id="finder" role="search"><div class="con-in">
+<div class="con-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="con-path">choomba://toolbox</span><span class="con-on">{N_FREE} tools online</span></div>
+<div class="con-body"><h2 class="x">One toolbox for your whole 9-5.</h2>
+<p class="lede" style="color:inherit">Payslip and tax calculators for {len(COUNTRIES)} countries, PDF and photo tools, resume and interview help, leave planning and office fun. Plus {N_JOB} job boards for when you're ready to move.</p>
+<label class="sbox"><span class="sr">Search tools</span><span class="prompt" aria-hidden="true">&gt;</span><input id="heroQ" type="search" placeholder="Try “merge PDF” or “take-home pay”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
+<nav class="mods" aria-label="What's inside">{"".join(f'<a class="mod" href="{p}">{ic(i)}<b>{e(n)}</b><small>{c}</small></a>' for n, p, i, c in MODS)}</nav></div></div></form></div></div></div>
 <div class="side-col"><div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div></div>{xcard()}</div>
 </div>
 <section aria-labelledby="toolsH"><div class="hd"><h2 class="x" id="toolsH">Free tools for every working day</h2><p>The things other sites put behind a monthly plan. Use them right here, as often as you like.</p></div><div class="cats">{"".join(tile("", x) for x in HOME_PICKS)}</div><div class="actions" style="margin-top:22px">{"".join(f'<a class="pill" href="tools/#{k}">{e(n)}</a>' for k, n, _, _ in TOOL_CATS)}<a class="pill k" href="tools/">See all {N_FREE} tools</a></div></section>
@@ -821,9 +835,10 @@ def og_images(out):
         d.text((128, 478), "Free, no sign-up", font=F(600, 30), fill="#DDF35A")
         im.save(out / f"{name}.png", optimize=True)
     # favicons from the mascot
-    (OUT / "favicon.svg").write_text(mascot.svg("idle", "", "Choomba"))
-    mascot.png(OUT / "favicon-32.png", 32, "idle")
-    mascot.png(OUT / "apple-touch-icon.png", 180, "idle", bg="#FFF8EC", pad=2)
+    (OUT / "favicon.svg").write_text(mascot.svg("head", "", "Choomba"))
+    mascot.png(OUT / "favicon-32.png", 32, "head")
+    mascot.png(OUT / "favicon-48.png", 48, "head")
+    mascot.png(OUT / "apple-touch-icon.png", 180, "head", bg="#CDB6F2", pad=2)
     card("default", "Everything you need to survive a 9-5 job.", "Get hired, get paid, get time off. All free.", "#CDB6F2")
     for t in TOOL_PAGES:
         card(t["slug"], t["name"], OG_HOOK.get(t["slug"], "Free, and it runs in your browser."), t["color"])

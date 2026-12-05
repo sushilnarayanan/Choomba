@@ -44,7 +44,9 @@ BLINK = _swap(IDLE, {6: "KLKVVVVVVVVVVKLK", 7: "KLKVCCVVVVCCVKLK"})
 SAD = _swap(IDLE, {0: "......KMMK......", 6: "KLKVVVVVVVVVVKLK", 7: "KLKVPPVVVVPPVKLK", 10: ".KGGGKKKKKKGGGK."})
 ANT_OFF = ["......KMMK......"] + ["................"] * 15   # antenna light switched off (blinks)
 
-FRAMES = {"idle": IDLE, "blink": BLINK, "sad": SAD}
+# favicon: just the head, centred, so it still reads at 16px
+HEAD = ["." * 16] * 2 + IDLE[:12] + ["." * 16] * 2
+FRAMES = {"idle": IDLE, "blink": BLINK, "sad": SAD, "head": HEAD}
 
 
 def rects(frame, ox=0, oy=0):
