@@ -66,6 +66,7 @@ if (bar) {
     $$(".group,.sect[data-list]").forEach(g => { g.hidden = !g.querySelector(".tool:not([hidden])"); });
     const empty = $("#empty"); if (empty) { empty.hidden = shown > 0; $("#emptyMsg").textContent = state.saved ? "You haven't saved any tools on this page yet. Tap the star on a tool to keep it." : "Try a shorter search, or a different region, industry or price."; }
     $("#fSaved")?.setAttribute("aria-pressed", state.saved);
+    if (q) searchLog("list", shown);
     near?.setAttribute("aria-pressed", !!state.reg && state.reg === tzRegion);
     const n = $("#shownCount"); if (n) n.textContent = shown;
   };
@@ -102,6 +103,7 @@ const drawRes = async () => {
   hits = [...pages.map(p => ({href: ROOT + p.path, html: `<span class="fav" style="--c:var(--mint)">→</span><span><b>${esc(p.title)}</b><small>${esc(p.kind)}</small></span>`, page: true})),
           ...tools.map(t => ({href: t.link, slug: t.slug, html: `${fav(t)}<span><b>${esc(t.name)}</b><small>${esc(t.cat)}: ${esc(t.desc)}</small></span>`}))];
   sel = Math.min(sel, Math.max(hits.length - 1, 0));
+  if (q) searchLog("dialog", hits.length);
   dres.innerHTML = hits.length ? hits.map((h, i) => `<li><a role="option" aria-selected="${i === sel}" href="${esc(h.href)}"${h.page ? "" : ` target="_blank" rel="noopener" data-slug="${esc(h.slug)}"`}>${h.html}</a></li>`).join("")
     : `<li style="padding:14px">Nothing matches “${esc(dq.value)}”. Try resume, salary, remote or a country.</li>`;
 };
@@ -351,6 +353,8 @@ if (PH_KEY && !phOff()) {
   const idle = () => (window.requestIdleCallback || (f => setTimeout(f, 1200)))(boot, {timeout: 4000});
   document.readyState === "complete" ? idle() : addEventListener("load", idle);
 }
+// search: only whether it found anything and how many results, never the words typed (logged once typing pauses)
+let srT; function searchLog(place, n) { clearTimeout(srT); srT = setTimeout(() => track("search_done", {place, found: n > 0, results: n, page: PAGE || location.pathname.split("/")[1] || "home"}), 1500); }
 // what we count: tool use (once per page), files added (count and type only), shares, saves, outbound and sponsor clicks
 if (PAGE && $(".tool-ui")) {
   let used = false;
@@ -365,6 +369,14 @@ document.addEventListener("click", e => {
   if (t.matches("[data-save]")) return track("tool_saved", {item: t.dataset.save, on: t.getAttribute("aria-pressed") !== "true"});
   if (t.closest(".sharebar") && t.dataset.s) return track("result_shared", {tool: PAGE, method: t.dataset.s});
   if (t.matches(".slot")) return track("sponsor_slot_click", {slot: t.dataset.slug || "open"});
+  if (t.closest(".ctry") && t.matches("a")) return track("country_switch", {from: PAGE, to: (t.getAttribute("href").match(/([^/]+)\/?$/) || [])[1], yours: t.classList.contains("you")});
+  // every file a tool gives back goes through an <a download> (the tools' download helpers click one); only the file type is sent
+  if (t.matches("a[download]")) return track("result_downloaded", {tool: PAGE, type: (t.getAttribute("download").match(/\.([a-z0-9]{2,5})$/i) || [, "file"])[1].toLowerCase()});
+  // copy buttons in a tool (the label is read here, never sent)
+  if (PAGE && t.closest(".tool-ui") && /copy/i.test((t.textContent || "") + " " + (t.getAttribute("aria-label") || ""))) track("result_copied", {tool: PAGE});
+  // moving from one of our tools to another: which links send people on
+  const nx = (t.getAttribute("href") || "").match(/(?:^|\/)(tools|calculators)\/([^/#?]+)\/?$/);
+  if (PAGE && nx && nx[2] !== PAGE && !t.closest(".ctry")) track("next_tool", {from: PAGE, to: nx[2], where: t.closest(".related, .rel") ? "related" : t.closest("nav, .side") ? "menu" : t.closest("footer") ? "footer" : "page"});
   const href = t.getAttribute("href") || "";
   if (/x\.com\/(intent\/follow|messages)|x\.com\/thesingularitea/.test(href)) return track("x_click", {where: t.closest(".xcard") ? "home_card" : t.closest(".plan") ? "plans" : "other"});
   if (t.target === "_blank" && /^https?:/.test(href) && !href.startsWith(location.origin)) {
