@@ -66,6 +66,18 @@ CALC_LIST = [x for _, _, xs in CALC_GROUPS for x in xs]
 RULES_CHECKED = "4 December 2026"
 # PostHog: loaded only when a project key is set; events go through the /ingest proxy (functions/ingest) so ad blockers don't drop them
 PH_KEY, PH_REGION = CFG.get("posthog_key", ""), CFG.get("posthog_region", "us")
+GA_ID = CFG.get("ga_id", "")
+# Google Analytics 4. Consent Mode: storage denied by default in the EEA, UK and Switzerland (no cookie banner, so Google gets cookieless pings there);
+# ads storage is denied everywhere. Skipped on localhost, with Do Not Track / GPC, or when the visitor turned measurement off on /privacy/.
+GA_TAG = f"""
+<script>
+(function(){{var off=/^(localhost|127\\.|0\\.0\\.0\\.0)/.test(location.hostname)||navigator.doNotTrack==="1"||navigator.globalPrivacyControl===true;try{{off=off||localStorage.getItem("mh-no-analytics")==="true"}}catch(e){{}}
+if(off)return;window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}window.gtag=gtag;
+gtag("consent","default",{{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IS","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","GB","CH"]}});
+gtag("consent","default",{{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"}});
+gtag("js",new Date());gtag("config","{GA_ID}");
+var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id={GA_ID}";document.head.appendChild(s);}})();
+</script>""" if GA_ID else ""
 PH_ATTR = f' data-ph="{PH_KEY}" data-ph-ui="https://{PH_REGION}.posthog.com"' if PH_KEY else ""
 COUNTRIES = ["India", "United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland", "Singapore", "UAE"]
 HOME_PICKS = ["secret-santa-generator", "long-weekend-planner", "compress-pdf", "merge-pdf", "passport-photo-maker", "image-compressor",
@@ -330,7 +342,7 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 <html lang="en" data-root="{r}"{PH_ATTR}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">{GA_TAG}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}/{path}">{robots}
@@ -630,13 +642,14 @@ def privacy_page():
     path = "privacy/"; r = "../"
     crumb_html, crumb_ld = crumbs(r, [("Privacy", path)])
     body = f'''{crumb_html}
-{page_head("check", "Privacy", "Short version: what you type and the files you open stay in your browser. We count visits to see which tools people use, without cookies.", 0, upd="Updated 4 December 2026.")}
+{page_head("check", "Privacy", "Short version: what you type and the files you open stay in your browser. We count visits to see which tools people use.", 0, upd="Updated 4 December 2026.")}
 <article class="prose" style="margin-top:28px">
 <h2 class="x">Your files and what you type</h2><p>Every tool runs in your browser. PDFs, photos, spreadsheets, resumes and the numbers you enter in calculators are processed on your device and are never uploaded. Saved tools and preferences are kept in your browser's local storage, which only you can see.</p>
-<h2 class="x">What we measure</h2><p>We use PostHog to count page views and see which tools get used, so we know what to build next. It runs in cookieless mode: no cookies and nothing stored on your device. Visitors are counted with a hash that PostHog makes on its servers and that can't be traced back to you.</p>
+<h2 class="x">What we measure</h2><p>We use PostHog to count page views and see which tools get used, so we know what to build next. PostHog runs in cookieless mode: no cookies and nothing stored on your device. Visitors are counted with a hash that PostHog makes on its servers and that can't be traced back to you.</p>
 <ul><li><b>Recorded:</b> the page you opened, the site you came from, your country, device type, and events such as "used a tool", "added a file" (the count and file type, never its name or content), "saved a tool" or "clicked a listed site".</li>
 <li><b>Never recorded:</b> anything you type, file names or contents, calculator inputs or results, search terms, and the data inside share links. Text on the page is masked before anything is sent, and the part of a link after # or ? is removed.</li>
 <li><b>Not used:</b> session recordings, advertising cookies, or selling data to anyone.</li></ul>
+<p>We also use Google Analytics to see how people find the site through Google Search. Outside the EU, UK and Switzerland it sets first-party cookies (named <code>_ga</code>) to count returning visitors. In the EU, UK and Switzerland it runs without cookies. Google's advertising features are switched off everywhere.</p>
 <p>We respect your browser's Do Not Track setting. You can also switch measurement off for this browser:</p>
 <p><button class="pill o" type="button" id="phToggle">Turn off measurement</button> <span class="note" id="phState" aria-live="polite"></span></p>
 <h2 class="x">Links to other sites</h2><p>Links to listed sites carry UTM tags so their owners can see a visit came from here. Those sites have their own privacy policies.</p>
