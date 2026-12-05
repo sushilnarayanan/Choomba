@@ -26,6 +26,8 @@ YEAR, MONTH = TODAY.year, TODAY.strftime("%B %Y")
 TOOLS, CATS, STAGES, UTILS = DATA["tools"], DATA["categories"], DATA["stages"], DATA["utilities"]
 sys.path.insert(0, str(ROOT / "scripts"))
 from tool_pages import TOOL_PAGES  # noqa: E402
+import mascot  # noqa: E402
+PAL_SVG = mascot.animated_svg("pal", "Choomba")
 TP = {t["slug"]: t for t in TOOL_PAGES}
 N_FREE = len(TOOL_PAGES) + 2  # + the two calculators
 # Tool categories, named the way people search for them. "calc:" items are the two calculator pages.
@@ -294,7 +296,7 @@ def sidebar(r, path):
         rows += [nl(PAGES[c["slug"]][0], PAGES[c["slug"]][1], len(in_cat(c["slug"])), STYLE[c["slug"]][0]) for c in CATS if c["stage"] == st["slug"] and c["slug"] in PAGES]
         groups.append(f'<h2>{e(st["name"])}</h2>' + "".join(rows))
     return f'''<aside class="side" id="side">
-<a class="brand" href="{link(r, "")}"><span class="mark">{ic("check")}</span><b class="x">choomba</b></a>
+<a class="brand" href="{link(r, "")}"><span class="mark">{PAL_SVG}</span><b class="x">choomba</b></a>
 <button class="pill srch openSearch" type="button">{ic("search")}Search tools<kbd>Ctrl K</kbd></button>
 <nav aria-label="Main">
 {nl("", "Home", icon="home") if path else f'<a class="nl on" href="./" aria-current="page">{ic("home")}Home</a>'}
@@ -346,6 +348,7 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}/{path}">{robots}
+<link rel="icon" href="{r}favicon.svg" type="image/svg+xml"><link rel="icon" href="{r}favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Choomba"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE}/{path}">
 <meta property="og:image" content="{BASE}/assets/og/{og}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE}/assets/og/{og}.png">
@@ -358,7 +361,7 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 </head>
 <body>
 {ICONS}
-<div class="top"><a class="brand" href="{link(r, "")}"><span class="mark">{ic("check")}</span><b class="x">choomba</b></a><button class="rb" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
+<div class="top"><a class="brand" href="{link(r, "")}"><span class="mark">{PAL_SVG}</span><b class="x">choomba</b></a><button class="rb" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
 <div class="app">
 {sidebar(r, path)}
 <main id="main">
@@ -657,7 +660,8 @@ def privacy_page():
     write(path, "Privacy | Choomba", "How Choomba handles your data: tools run in your browser, files are never uploaded, and visits are counted without cookies.", body, [crumb_ld])
 
 def not_found():
-    body = f'''{page_head("search", "Page not found", "That page doesn't exist or has moved. Try search, or start from the homepage.", 0)}
+    body = f'''{page_head("search", "Page not found", "That page doesn't exist or has moved. Try search, or start from the homepage.", 0, upd="Error 404.")}
+<div class="lost">{mascot.svg("sad", "pal big", "Choomba looking lost")}<p>Choomba looked everywhere. This page isn't here.</p></div>
 <div class="linkrow"><a class="pill o" href="/">Go to the homepage</a><button class="pill openSearch" type="button">{ic("search")}Search tools</button></div>'''
     write("404.html", "Page not found | Choomba", "Page not found.", body, noindex=True, root_override="/")
 
@@ -696,7 +700,7 @@ def home():
 <div><div class="h1w"><h1 class="x">Everything you need to survive a 9-5 job.</h1>
 <ul class="promise" aria-label="What you get"><li>{ic("check")}100% free</li><li>{ic("check")}No sign-up</li><li>{ic("check")}Runs in your browser. Files never uploaded</li></ul>
 <div class="stats"><div><span>Free tools</span><b>{N_FREE}</b></div><div><span>Calculators</span><b>{len(CALC_LIST)}</b></div><div><span>Job boards</span><b>{N_JOB}</b></div><div><span>Countries</span><b>{len(COUNTRIES)}</b></div><div><span>Sites listed</span><b>{len(TOOLS)}</b></div></div></div>
-<form class="finder panel" id="finder" role="search"><div class="stamp x" aria-hidden="true">Free forever</div><h2 class="x">Stop paying for petty job tools.</h2>
+<form class="finder panel" id="finder" role="search"><button class="perch" type="button" id="palBtn" aria-label="Say hi to Choomba">{PAL_SVG}</button><p class="bubble" id="palSay" role="status" hidden></p><div class="stamp x" aria-hidden="true">Free forever</div><h2 class="x">Stop paying for petty job tools.</h2>
 <p class="lede" style="color:inherit">Tools to get you hired, paid fairly and out on a long weekend: check your resume, practise interviews, compare offers, plan your leave and run the office Secret Santa. Plus {N_JOB} hand-picked job boards for when you're ready to move.</p>
 <label class="sbox"><span class="sr">Search tools</span>{ic("search")}<input id="heroQ" type="search" placeholder="Try “ATS checker”, “UK jobs”, “STAR”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
 <div class="chips">{"".join(f'<a class="pill" href="{p}">{n}</a>' for n, p in quick)}</div></form></div>
@@ -799,6 +803,7 @@ def og_images(out):
         im = Image.new("RGB", (1200, 630), "#FFF8EC"); d = ImageDraw.Draw(im)
         d.rounded_rectangle((58, 58, 1150, 580), 44, fill="#000"); d.rounded_rectangle((48, 48, 1140, 570), 44, fill=color, outline="#000", width=6)
         d.text((100, 100), "choomba.site", font=F(600, 34), fill="#000")
+        mascot.paste(im, "idle", (916, 362), 12)
         size = 92
         while size > 48:
             f = F(800, size); words, lines, cur = title.split(), [], ""
@@ -815,6 +820,10 @@ def og_images(out):
         d.rounded_rectangle((100, 466, 100 + d.textlength("Free, no sign-up", font=F(600, 30)) + 56, 528), 31, fill="#121014")
         d.text((128, 478), "Free, no sign-up", font=F(600, 30), fill="#DDF35A")
         im.save(out / f"{name}.png", optimize=True)
+    # favicons from the mascot
+    (OUT / "favicon.svg").write_text(mascot.svg("idle", "", "Choomba"))
+    mascot.png(OUT / "favicon-32.png", 32, "idle")
+    mascot.png(OUT / "apple-touch-icon.png", 180, "idle", bg="#FFF8EC", pad=2)
     card("default", "Everything you need to survive a 9-5 job.", "Get hired, get paid, get time off. All free.", "#CDB6F2")
     for t in TOOL_PAGES:
         card(t["slug"], t["name"], OG_HOOK.get(t["slug"], "Free, and it runs in your browser."), t["color"])

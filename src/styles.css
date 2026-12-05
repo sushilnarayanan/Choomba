@@ -37,7 +37,7 @@ kbd{font:600 12px/1 Outfit,sans-serif;border:2px solid currentColor;border-radiu
 .app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:2.5px solid var(--line);background:var(--bg);display:flex;flex-direction:column;z-index:30}
 .brand{display:flex;align-items:center;gap:12px;padding:20px;text-decoration:none}
-.mark{width:42px;height:42px;border:2.5px solid var(--line);border-radius:50%;background:var(--mint);display:grid;place-items:center;box-shadow:0 3px 0 var(--line);color:#000}
+.mark{width:46px;height:46px;display:grid;place-items:center;flex:none}
 .brand b{font-size:24px}
 .side nav{padding:4px 14px 14px;display:grid;gap:4px}
 .side h2{font-size:14px;font-weight:600;color:var(--muted);margin:16px 12px 4px}
@@ -522,3 +522,28 @@ html{scrollbar-gutter:stable}
 
 /* footer: the long tools list runs in two columns on wide screens */
 @media(min-width:1100px){.fcols{grid-template-columns:repeat(6,minmax(0,1fr))}.fwide{grid-column:span 2}.fwide ul{display:block;columns:2;column-gap:24px}.fwide li{break-inside:avoid;margin-bottom:5px}}
+
+/* Choomba, the pixel mascot: idle frame with a blink every few seconds */
+.pal{width:100%;height:100%;display:block;image-rendering:pixelated;overflow:visible}
+.pal .f-sad{display:none}
+.pal .f-blink{visibility:hidden}
+.pal .f-idle{animation:palIdle 4.6s steps(1) infinite}
+.pal .f-blink{animation:palBlink 4.6s steps(1) infinite}
+@keyframes palIdle{0%,93%{visibility:visible}94%,97%{visibility:hidden}98%{visibility:visible}}
+@keyframes palBlink{0%,93%{visibility:hidden}94%,97%{visibility:visible}98%{visibility:hidden}}
+.brand:hover .mark .pal,.perch.hop .pal{animation:palHop .45s steps(3) 1}
+@keyframes palHop{0%{transform:translateY(0)}40%{transform:translateY(-22%)}100%{transform:translateY(0)}}
+/* homepage: Choomba perches on the finder panel */
+.finder{position:relative}
+.perch{position:absolute;top:-62px;left:34px;width:64px;height:64px;padding:0;border:0;background:none;cursor:pointer;z-index:2}
+.perch .pal{animation:palBob 1.4s steps(1) infinite}
+@keyframes palBob{0%,49%{transform:translateY(0)}50%,100%{transform:translateY(-3px)}}
+.perch:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:8px}
+.bubble{position:absolute;top:-70px;left:108px;max-width:min(290px,calc(100% - 130px));margin:0;background:var(--paper);border:2.5px solid var(--line);border-radius:16px;padding:9px 14px;font-weight:600;font-size:15px;line-height:1.35;box-shadow:0 3px 0 var(--line);z-index:3}
+.bubble::before{content:"";position:absolute;left:-10px;top:18px;width:14px;height:14px;background:var(--paper);border-left:2.5px solid var(--line);border-bottom:2.5px solid var(--line);transform:rotate(45deg)}
+.h1w{padding-bottom:84px}
+.lost{display:flex;align-items:center;gap:20px;margin:24px 0}
+.lost .pal{width:120px;height:120px}
+.lost p{font-size:20px;font-weight:600;margin:0;max-width:30ch}
+@media(max-width:640px){.perch{width:52px;height:52px;top:-50px;left:20px}.bubble{left:82px;top:-62px;font-size:13px}.h1w{padding-bottom:70px}}
+@media(prefers-reduced-motion:reduce){.pal .f-idle,.pal .f-blink,.perch .pal,.brand:hover .mark .pal,.perch.hop .pal{animation:none}}
