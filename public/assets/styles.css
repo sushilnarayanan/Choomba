@@ -548,5 +548,8 @@ html{scrollbar-gutter:stable}
 .lost p{font-size:20px;font-weight:600;margin:0;max-width:30ch}
 @media(max-width:640px){.perch{width:52px;height:52px;top:-50px;left:20px}.bubble{left:82px;top:-62px;font-size:13px}.h1w{padding-bottom:70px}}
 @media(prefers-reduced-motion:reduce){.pal .f-idle,.pal .f-blink,.pal .f-ant,.perch .pal,.brand:hover .mark .pal,.perch.hop .pal{animation:none}}
+.bubble:not([hidden]){animation:bubIn .25s steps(3)}
+@keyframes bubIn{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.bubble:not([hidden]){animation:none}}
 
 .h4{margin:0;font-size:18px;font-weight:700;line-height:1.2}.h4 a{text-decoration:none}.h4 a::after{content:"";position:absolute;inset:0;border-radius:18px}.h3{margin:0;font-size:19px;line-height:1.2}.tw{font-size:13px!important;color:var(--muted)}.sub2{margin:0 0 18px;color:var(--muted)}

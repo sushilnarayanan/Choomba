@@ -322,15 +322,17 @@ const share = {pack, unpack, linkWith, fromLink, drawCard, shareBar, pageUrl};
 // Country versions of a tool: point out the visitor's own country.
 (() => { const nav = $(".ctry"); if (!nav) return; const me = /Singapore/.test(tz) ? "sg" : /Dubai|Muscat/.test(tz) ? "ae" : /Dublin/.test(tz) ? "ie" : /Auckland|Chatham/.test(tz) ? "nz" : tzRegion;
   const a = nav.querySelector(`[data-reg="${me}"]`); if (a && !a.classList.contains("on")) { a.classList.add("you"); a.insertAdjacentHTML("beforeend", " <small>(yours)</small>"); } })();
-// ---- Choomba on the homepage: tap for a line (and a hop)
+// ---- Choomba on the homepage: says hi on its own, then cycles tips; tap for the next one (and a hop)
 (() => { const b = $("#palBtn"), say = $("#palSay"); if (!b) return;
-  const lines = ["Choomba online. Everything here is free. No sign-up, ever.", "Payslip looks off? The take-home calculators will tell you why.",
-    "Long weekends in 2027: calculated. Want them?", "Your files never leave your browser. I ran the scan.", "Need a PDF merged? I've got you.",
-    "Is this meeting worth it? I can price it.", "Pro tip: tap Save on a tool and I'll keep it for you."];
-  let i = Math.floor(Math.random() * lines.length), t;
-  b.addEventListener("click", () => { b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop");
-    say.textContent = lines[i++ % lines.length]; say.hidden = false; clearTimeout(t); t = setTimeout(() => { say.hidden = true; }, 5000);
-    track("mascot_click"); });
+  const lines = [`Hi, I'm Choomba. ${b.dataset.n || "50+"} free tools for your 9-5. Tap me for tips.`, "Everything here is free. No sign-up, ever.",
+    "Payslip looks off? The take-home calculators will tell you why.", "Long weekends in 2027: calculated. Want them?",
+    "Your files never leave your browser. I ran the scan.", "Need a PDF merged? I've got you.", "Is this meeting worth it? I can price it.",
+    "Tap Save on any tool and I'll keep it for you."];
+  let i = 0, timer;
+  const show = () => { say.textContent = lines[i++ % lines.length]; say.hidden = false; };
+  const loop = () => { clearInterval(timer); if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => { if (!document.hidden) show(); }, 7000); };
+  setTimeout(() => { show(); loop(); }, 900);
+  b.addEventListener("click", () => { b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop"); show(); loop(); track("mascot_click"); });
 })();
 // ---- analytics: PostHog in cookieless mode, loaded after the page is idle. Never sends typed text, file names, results or share-link data.
 const PH_KEY = document.documentElement.dataset.ph, phQ = [];
