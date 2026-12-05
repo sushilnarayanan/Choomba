@@ -348,7 +348,7 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}/{path}">{robots}
-<link rel="icon" href="{r}favicon.svg?v=3" type="image/svg+xml"><link rel="icon" href="{r}favicon-48.png?v=3" sizes="48x48" type="image/png"><link rel="icon" href="{r}favicon-32.png?v=3" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png?v=3">
+<link rel="icon" href="{r}favicon.ico?v=4" sizes="any"><link rel="icon" href="{r}favicon.svg?v=4" type="image/svg+xml"><link rel="icon" href="{r}favicon-48.png?v=4" sizes="48x48" type="image/png"><link rel="icon" href="{r}favicon-32.png?v=4" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="{r}apple-touch-icon.png?v=4">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Choomba"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE}/{path}">
 <meta property="og:image" content="{BASE}/assets/og/{og}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE}/assets/og/{og}.png">
@@ -838,6 +838,11 @@ def og_images(out):
     (OUT / "favicon.svg").write_text(mascot.svg("head", "", "Choomba"))
     mascot.png(OUT / "favicon-32.png", 32, "head")
     mascot.png(OUT / "favicon-48.png", 48, "head")
+    # favicon.ico at the root: browsers and Google ask for /favicon.ico before reading <link rel="icon">
+    from PIL import Image as _I
+    mascot.png(OUT / "_fav256.png", 256, "head")
+    _I.open(OUT / "_fav256.png").save(OUT / "favicon.ico", sizes=[(16, 16), (32, 32), (48, 48), (64, 64)])
+    (OUT / "_fav256.png").unlink()
     mascot.png(OUT / "apple-touch-icon.png", 180, "head", bg="#CDB6F2", pad=2)
     card("default", "Everything you need to survive a 9-5 job.", "Get hired, get paid, get time off. All free.", "#CDB6F2")
     for t in TOOL_PAGES:
