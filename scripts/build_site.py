@@ -81,6 +81,19 @@ gtag("js",new Date());gtag("config","{GA_ID}");
 var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id={GA_ID}";document.head.appendChild(s);}})();
 </script>""" if GA_ID else ""
 PH_ATTR = f' data-ph="{PH_KEY}" data-ph-ui="https://{PH_REGION}.posthog.com"' if PH_KEY else ""
+# PostHog's own loader snippet, in <head> on every page. Cookieless, no recordings/surveys/flags, text masked, ? and # stripped from URLs.
+PH_TAG = ("""
+<script>
+(function(){var off=/^(localhost|127\\.|0\\.0\\.0\\.0)/.test(location.hostname)||navigator.doNotTrack==="1"||navigator.globalPrivacyControl===true;try{off=off||localStorage.getItem("mh-no-analytics")==="true"}catch(e){}if(off)return;
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+var clean=function(u){return typeof u==="string"?u.replace(/[?#].*$/,""):u},m=location.pathname.match(/\\/(tools|calculators)\\/([^/]+)\\//);
+posthog.init("%KEY%",{api_host:"https://%REGION%.i.posthog.com",defaults:"2026-08-30",cookieless_mode:"always",person_profiles:"identified_only",respect_dnt:true,
+disable_session_recording:true,disable_surveys:true,advanced_disable_flags:true,disable_web_experiments:true,capture_dead_clicks:false,capture_exceptions:false,capture_performance:false,capture_heatmaps:false,
+mask_all_text:true,mask_all_element_attributes:true,autocapture:{dom_event_allowlist:["click"],element_allowlist:["a","button"]},
+before_send:function(ev){var p=ev&&ev.properties;if(!p)return ev;for(var k in p)if(/url|referrer/i.test(k))p[k]=clean(p[k]);if(ev.$set_once)for(var k2 in ev.$set_once)if(/url|referrer/i.test(k2))ev.$set_once[k2]=clean(ev.$set_once[k2]);return ev},
+loaded:function(ph){if(m)ph.register({site_page:m[2]})}});
+})();
+</script>""".replace("%KEY%", PH_KEY).replace("%REGION%", PH_REGION)) if PH_KEY else ""
 COUNTRIES = ["India", "United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland", "Singapore", "UAE"]
 HOME_PICKS = ["secret-santa-generator", "long-weekend-planner", "compress-pdf", "merge-pdf", "passport-photo-maker", "image-compressor",
               "epf-calculator", "calc:salary-hike", "ats-resume-checker", "linkedin-photo-maker", "work-wrapped", "csv-to-excel"]
@@ -343,7 +356,7 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 <html lang="en" data-root="{r}"{PH_ATTR}>
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">{GA_TAG}
+<meta name="viewport" content="width=device-width,initial-scale=1">{GA_TAG}{PH_TAG}
 <title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}/{path}">{robots}
@@ -882,23 +895,6 @@ def main():
     urls = "".join(f"<url><loc>{BASE}/{p}</loc><lastmod>{TODAY.isoformat()}</lastmod></url>" for p in SITEMAP)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
-    # Cloudflare Pages Function that forwards /ingest/* to PostHog (same-origin, so blockers don't drop events)
-    fn = ROOT / "functions" / "ingest"
-    fn.mkdir(parents=True, exist_ok=True)
-    (fn / "[[path]].js").write_text(f"""// Generated by scripts/build_site.py. Forwards /ingest/* to PostHog ({PH_REGION.upper()} cloud).
-const API = "{PH_REGION}.i.posthog.com", ASSETS = "{PH_REGION}-assets.i.posthog.com";
-export async function onRequest({{ request }}) {{
-  const url = new URL(request.url);
-  const path = url.pathname.replace(/^\\/ingest/, "") || "/";
-  url.hostname = path.startsWith("/static/") ? ASSETS : API;
-  url.protocol = "https:"; url.port = ""; url.pathname = path;
-  const headers = new Headers(request.headers);
-  headers.delete("cookie");
-  const ip = request.headers.get("cf-connecting-ip");
-  if (ip) headers.set("x-forwarded-for", ip);   // keeps country lookup and cookieless visitor counts accurate
-  return fetch(url.toString(), {{ method: request.method, headers, body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body, redirect: "manual" }});
-}}
-""")
     # Cloudflare Pages: security headers, caching, and keep the *.pages.dev preview copy out of Google
     (OUT / "_headers").write_text("""/*
   X-Content-Type-Options: nosniff

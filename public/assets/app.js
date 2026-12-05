@@ -335,36 +335,11 @@ const share = {pack, unpack, linkWith, fromLink, drawCard, shareBar, pageUrl};
   b.addEventListener("click", () => { b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop"); show(); loop(); track("mascot_click"); });
 })();
 // ---- analytics: PostHog in cookieless mode, loaded after the page is idle. Never sends typed text, file names, results or share-link data.
-const PH_KEY = document.documentElement.dataset.ph, phQ = [];
+const PH_KEY = document.documentElement.dataset.ph;
 const phOff = () => store.get("no-analytics", false) || navigator.doNotTrack === "1" || navigator.globalPrivacyControl === true || /^(localhost|127\.|0\.0\.0\.0)/.test(location.hostname);
-const track = (ev, props = {}) => { if (!PH_KEY || phOff()) return; const p = window.posthog; p && p.__loaded ? p.capture(ev, props) : phQ.push([ev, props]); };
-const cleanUrl = u => typeof u === "string" ? u.replace(/[?#].*$/, "") : u;
+// PostHog itself is set up by the snippet in <head> (queues calls until its script loads)
+const track = (ev, props = {}) => { if (!PH_KEY || phOff() || !window.posthog || !window.posthog.capture) return; try { window.posthog.capture(ev, props); } catch (e) {} };
 const PAGE = (location.pathname.match(/\/(tools|calculators)\/([^/]+)\//) || [])[2] || "";
-if (PH_KEY && !phOff()) {
-  const boot = () => {
-    const sc = document.createElement("script"); sc.src = ROOT + "assets/vendor/posthog.js"; sc.async = true;
-    sc.onload = () => {
-      window.posthog.init(PH_KEY, {
-        api_host: location.origin + "/ingest", ui_host: document.documentElement.dataset.phUi, defaults: "2026-05-30",
-        cookieless_mode: "always", person_profiles: "identified_only", respect_dnt: true,
-        disable_session_recording: true, disable_surveys: true, advanced_disable_flags: true, disable_web_experiments: true,
-        disable_external_dependency_loading: true, capture_dead_clicks: false, capture_exceptions: false, capture_performance: false, capture_heatmaps: false,
-        mask_all_text: true, mask_all_element_attributes: true,
-        autocapture: {dom_event_allowlist: ["click"], element_allowlist: ["a", "button"]},
-        before_send: ev => {
-          const pr = ev && ev.properties; if (!pr) return ev;
-          for (const k of Object.keys(pr)) if (/url|referrer/i.test(k)) pr[k] = cleanUrl(pr[k]);
-          if (ev.$set_once) for (const k of Object.keys(ev.$set_once)) if (/url|referrer/i.test(k)) ev.$set_once[k] = cleanUrl(ev.$set_once[k]);
-          return ev;
-        },
-        loaded: ph => { ph.register({site_page: PAGE || undefined}); phQ.splice(0).forEach(([e, p]) => ph.capture(e, p)); }
-      });
-    };
-    document.head.appendChild(sc);
-  };
-  const idle = () => (window.requestIdleCallback || (f => setTimeout(f, 1200)))(boot, {timeout: 4000});
-  document.readyState === "complete" ? idle() : addEventListener("load", idle);
-}
 // search: only whether it found anything and how many results, never the words typed (logged once typing pauses)
 let srT; function searchLog(place, n) { clearTimeout(srT); srT = setTimeout(() => track("search_done", {place, found: n > 0, results: n, page: PAGE || location.pathname.split("/")[1] || "home"}), 1500); }
 // what we count: tool use (once per page), files added (count and type only), shares, saves, outbound and sponsor clicks
