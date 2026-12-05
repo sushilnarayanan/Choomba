@@ -1,35 +1,37 @@
-"""Choomba, the site's mascot: a small pixel-art office buddy with a lanyard badge.
+"""Choomba, the site's mascot: a small pixel-art robot with a glowing visor, an antenna light and an office ID badge.
 Each frame is a 16x16 grid: one letter per pixel, "." is transparent. svg() turns frames into crisp SVG
 (runs of the same colour merged into one <rect>), png() draws them for the OG images and favicons."""
 
 PAL = {
     "K": "#121014",  # outline
-    "L": "#B48CFF",  # body
-    "D": "#8A5CF0",  # shade
-    "H": "#DCC8FF",  # highlight
-    "W": "#FFFFFF",  # eye white
-    "P": "#FF8FB1",  # cheek
-    "Y": "#FFD43B",  # badge
-    "R": "#FF5C8A",  # lanyard
+    "G": "#3A3550",  # gunmetal shell
+    "M": "#5C5578",  # mid metal
+    "S": "#9A92BE",  # top highlight
+    "V": "#1B1830",  # visor glass
+    "C": "#39F5E8",  # eye glow
+    "B": "#C8FFFB",  # eye glint
+    "P": "#FF5C8A",  # antenna light / error eyes
+    "L": "#B48CFF",  # side bolts (brand lavender)
+    "Y": "#FFD43B",  # ID badge
 }
 
 IDLE = [
-    "................",
-    "..KK........KK..",
-    ".KLLK......KLLK.",
-    ".KLLLKKKKKKLLLK.",
-    "KLHHLLLLLLLLLLLK",
-    "KLHLLLLLLLLLLLLK",
-    "KLLKKLLLLLLKKLLK",
-    "KLLKWLLLLLLKWLLK",
-    "KLLKKLLLLLLKKLLK",
-    "KLPPLLKLLKLLPPLK",
-    "KLLLLLLKKLLLLLLK",
-    "KDLLLRLLLLRLLLDK",
-    ".KDLLLRLLRLLLDK.",
-    ".KDDDDKYYKDDDDK.",
-    "..KDDKKKKKKDDK..",
-    "..KKKK....KKKK..",
+    "......KPPK......",
+    ".......KK.......",
+    "...KKKKKKKKKK...",
+    "..KSSSSSSSSSSK..",
+    ".KMGGGGGGGGGGMK.",
+    "KLKVVVVVVVVVVKLK",
+    "KLKVBCVVVVCBVKLK",
+    "KLKVCCVVVVCCVKLK",
+    ".KMVVVVVVVVVVMK.",
+    ".KGGGGGGGGGGGGK.",
+    ".KGGMKMKKMKMGGK.",
+    "..KGGGGGGGGGGK..",
+    "...KKKGGGGKKK...",
+    "..KMMMKYYKMMMK..",
+    ".KMGGGKYYKGGGMK.",
+    ".KKKKKKKKKKKKKK.",
 ]
 
 def _swap(frame, rows):
@@ -38,8 +40,9 @@ def _swap(frame, rows):
         f[i] = r
     return f
 
-BLINK = _swap(IDLE, {6: "KLLLLLLLLLLLLLLK", 7: "KLLKKLLLLLLKKLLK", 8: "KLLLLLLLLLLLLLLK"})
-SAD = _swap(IDLE, {9: "KLPPLLLKKLLLPPLK", 10: "KLLLLLKLLKLLLLLK"})
+BLINK = _swap(IDLE, {6: "KLKVVVVVVVVVVKLK", 7: "KLKVCCVVVVCCVKLK"})
+SAD = _swap(IDLE, {0: "......KMMK......", 6: "KLKVVVVVVVVVVKLK", 7: "KLKVPPVVVVPPVKLK", 10: ".KGGGKKKKKKGGGK."})
+ANT_OFF = ["......KMMK......"] + ["................"] * 15   # antenna light switched off (blinks)
 
 FRAMES = {"idle": IDLE, "blink": BLINK, "sad": SAD}
 
@@ -70,7 +73,7 @@ def svg(frame="idle", cls="", title="Choomba", extra=""):
 def animated_svg(cls="pal", title="Choomba"):
     """Idle and blink frames stacked; CSS shows one at a time (blink every few seconds)."""
     return (f'<svg class="{cls}" viewBox="0 0 16 16" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{title}">'
-            f'<g class="f-idle">{rects(IDLE)}</g><g class="f-blink">{rects(BLINK)}</g><g class="f-sad">{rects(SAD)}</g></svg>')
+            f'<g class="f-idle">{rects(IDLE)}</g><g class="f-blink">{rects(BLINK)}</g><g class="f-ant">{rects(ANT_OFF)}</g></svg>')
 
 
 def png(path, size=512, frame="idle", bg=None, pad=0):

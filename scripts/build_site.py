@@ -661,7 +661,7 @@ def privacy_page():
 
 def not_found():
     body = f'''{page_head("search", "Page not found", "That page doesn't exist or has moved. Try search, or start from the homepage.", 0, upd="Error 404.")}
-<div class="lost">{mascot.svg("sad", "pal big", "Choomba looking lost")}<p>Choomba looked everywhere. This page isn't here.</p></div>
+<div class="lost">{mascot.svg("sad", "pal big", "Choomba looking lost")}<p>Choomba scanned everywhere. Error 404: this page isn't here.</p></div>
 <div class="linkrow"><a class="pill o" href="/">Go to the homepage</a><button class="pill openSearch" type="button">{ic("search")}Search tools</button></div>'''
     write("404.html", "Page not found | Choomba", "Page not found.", body, noindex=True, root_override="/")
 

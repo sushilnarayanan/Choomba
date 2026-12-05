@@ -324,8 +324,8 @@ const share = {pack, unpack, linkWith, fromLink, drawCard, shareBar, pageUrl};
   const a = nav.querySelector(`[data-reg="${me}"]`); if (a && !a.classList.contains("on")) { a.classList.add("you"); a.insertAdjacentHTML("beforeend", " <small>(yours)</small>"); } })();
 // ---- Choomba on the homepage: tap for a line (and a hop)
 (() => { const b = $("#palBtn"), say = $("#palSay"); if (!b) return;
-  const lines = ["Hey choom! Everything here is free. No sign-up, ever.", "Payslip looks off? The take-home calculators will tell you why.",
-    "I found the long weekends in 2027. Want them?", "Your files never leave your browser. I checked.", "Need a PDF merged? I've got you.",
+  const lines = ["Choomba online. Everything here is free. No sign-up, ever.", "Payslip looks off? The take-home calculators will tell you why.",
+    "Long weekends in 2027: calculated. Want them?", "Your files never leave your browser. I ran the scan.", "Need a PDF merged? I've got you.",
     "Is this meeting worth it? I can price it.", "Pro tip: tap Save on a tool and I'll keep it for you."];
   let i = Math.floor(Math.random() * lines.length), t;
   b.addEventListener("click", () => { b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop");

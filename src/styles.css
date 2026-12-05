@@ -37,7 +37,7 @@ kbd{font:600 12px/1 Outfit,sans-serif;border:2px solid currentColor;border-radiu
 .app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
 .side{position:sticky;top:0;height:100vh;overflow-y:auto;border-right:2.5px solid var(--line);background:var(--bg);display:flex;flex-direction:column;z-index:30}
 .brand{display:flex;align-items:center;gap:12px;padding:20px;text-decoration:none}
-.mark{width:46px;height:46px;display:grid;place-items:center;flex:none}
+.mark{width:50px;height:50px;display:grid;place-items:center;flex:none}
 .brand b{font-size:24px}
 .side nav{padding:4px 14px 14px;display:grid;gap:4px}
 .side h2{font-size:14px;font-weight:600;color:var(--muted);margin:16px 12px 4px}
@@ -525,7 +525,8 @@ html{scrollbar-gutter:stable}
 
 /* Choomba, the pixel mascot: idle frame with a blink every few seconds */
 .pal{width:100%;height:100%;display:block;image-rendering:pixelated;overflow:visible}
-.pal .f-sad{display:none}
+.pal .f-ant{animation:palAnt 1.8s steps(1) infinite}
+@keyframes palAnt{0%,59%{visibility:hidden}60%,100%{visibility:visible}}
 .pal .f-blink{visibility:hidden}
 .pal .f-idle{animation:palIdle 4.6s steps(1) infinite}
 .pal .f-blink{animation:palBlink 4.6s steps(1) infinite}
@@ -543,7 +544,7 @@ html{scrollbar-gutter:stable}
 .bubble::before{content:"";position:absolute;left:-10px;top:18px;width:14px;height:14px;background:var(--paper);border-left:2.5px solid var(--line);border-bottom:2.5px solid var(--line);transform:rotate(45deg)}
 .h1w{padding-bottom:84px}
 .lost{display:flex;align-items:center;gap:20px;margin:24px 0}
-.lost .pal{width:120px;height:120px}
+.lost .pal{width:120px;height:120px;flex:none}
 .lost p{font-size:20px;font-weight:600;margin:0;max-width:30ch}
 @media(max-width:640px){.perch{width:52px;height:52px;top:-50px;left:20px}.bubble{left:82px;top:-62px;font-size:13px}.h1w{padding-bottom:70px}}
-@media(prefers-reduced-motion:reduce){.pal .f-idle,.pal .f-blink,.perch .pal,.brand:hover .mark .pal,.perch.hop .pal{animation:none}}
+@media(prefers-reduced-motion:reduce){.pal .f-idle,.pal .f-blink,.pal .f-ant,.perch .pal,.brand:hover .mark .pal,.perch.hop .pal{animation:none}}
