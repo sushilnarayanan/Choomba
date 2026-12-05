@@ -280,7 +280,6 @@ EXTRA_ICONS = '''<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" 
 <symbol id="laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>'''
 if 'id="globe"' not in ICONS:
     ICONS = ICONS.replace("</defs>", EXTRA_ICONS + "\n</defs>")
-FAVICON = "data:image/svg+xml," + "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%239FE3B9' stroke='%23000' stroke-width='5'/%3E%3Cpath d='M19 33l9 9 17-19' fill='none' stroke='%23000' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
 
 def sidebar(r, path):
     def nl(href, label, count=None, color=None, icon=None):
@@ -352,7 +351,6 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 <meta property="og:type" content="website"><meta property="og:site_name" content="Choomba"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE}/{path}">
 <meta property="og:image" content="{BASE}/assets/og/{og}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE}/assets/og/{og}.png">
-<link rel="icon" href="{FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/styles.css">
