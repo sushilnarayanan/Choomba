@@ -181,6 +181,18 @@ R = [
 ("Unit converter", "Utilities", "Length, weight, temperature and more", "Reading a spec from another country", "unit converter", "browser", "plain JS", "S", "P3", "global"),
 ("Percentage calculator", "Utilities", "Percent of, change and difference", "Quick maths for a report", "percentage calculator", "browser", "plain JS", "S", "P2", "global"),
 ("EMI calculator", "Utilities", "Loan EMI, total interest and schedule", "Planning a car or home loan on a new salary", "emi calculator", "browser", "plain JS", "S", "P2", "global"),
+("Token counter", "AI builders", "Exact GPT tokens, Claude estimates and cost per call", "Checking a prompt fits and what it costs", "token counter", "browser", "gpt-tokenizer", "M", "P1", "global", LIVE),
+("LLM API cost calculator", "AI builders", "Monthly cost of an AI feature or agent across models, with caching and batch", "Budgeting an AI feature", "llm api cost calculator", "browser", "plain JS", "S", "P1", "global", LIVE),
+("Repo to prompt", "AI builders", "Pack a folder or ZIP of code into one prompt, respecting .gitignore", "Asking a chat model about a whole codebase", "repo to prompt", "browser", "JSZip + gpt-tokenizer", "M", "P1", "global", LIVE),
+("JSON to TOON", "AI builders", "Convert JSON to TOON and compare token counts", "Cutting tokens on tabular prompt data", "json to toon", "browser", "plain JS", "S", "P1", "global", LIVE),
+("JSON repair", "AI builders", "Fix broken JSON from LLM replies", "A model returned invalid JSON", "json repair", "browser", "plain JS", "S", "P1", "global", LIVE),
+("JSONL dataset validator", "AI builders", "Validate fine-tuning and eval JSONL; convert CSV to JSONL", "Before paying for fine-tuning", "jsonl validator", "browser", "SheetJS + gpt-tokenizer", "M", "P1", "global", LIVE),
+("MCP config generator", "AI builders", "One server list, configs for Claude Code, Desktop, Cursor, VS Code, Windsurf", "Setting up MCP servers in a new app", "mcp config generator", "browser", "plain JS", "M", "P1", "global", LIVE),
+("AGENTS.md converter", "AI builders", "Convert agent rules between AGENTS.md, CLAUDE.md, Cursor, Copilot, Gemini, Windsurf", "Using more than one coding agent", "agents.md to claude.md", "browser", "JSZip", "S", "P1", "global", LIVE),
+("Last frame extractor", "AI video", "Full-resolution last frame of a clip", "Chaining AI video clips with image-to-video", "extract last frame of video", "browser", "plain JS", "S", "P1", "global", LIVE),
+("Video to frames", "AI video", "Frames every N seconds or N in total, as a ZIP", "Storyboards and reference images", "video to frames", "browser", "JSZip", "S", "P1", "global", LIVE),
+("Video to GIF", "AI video", "Trim, size and frame rate, no watermark", "Sharing a demo in Slack or a README", "video to gif", "browser", "gifenc", "M", "P1", "global", LIVE),
+("Crop video to 9:16", "AI video", "Reframe and trim for Reels, Shorts, TikTok", "Posting a 16:9 clip vertically", "crop video 9:16", "browser", "MediaRecorder", "M", "P1", "global", LIVE),
 ]
 
 def main():

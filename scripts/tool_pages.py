@@ -450,4 +450,5 @@ TOOL_PAGES = WORK_PAGES + TOOL_PAGES
 from tool_pages_2 import BATCH2
 from tool_pages_3 import COUNTRY_PAGES
 from tool_pages_4 import PAGES_4
-TOOL_PAGES = TOOL_PAGES + BATCH2 + COUNTRY_PAGES + PAGES_4
+from tool_pages_5 import PAGES_5
+TOOL_PAGES = TOOL_PAGES + BATCH2 + COUNTRY_PAGES + PAGES_4 + PAGES_5

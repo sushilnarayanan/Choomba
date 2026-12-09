@@ -597,4 +597,25 @@ html{scrollbar-gutter:stable}
 .brandrow .mark{width:44px;height:44px}
 .brandrow .ghstar{padding:0 9px;gap:5px}
 
+/* AI tools */
+.mono,textarea.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;line-height:1.5}
+pre.code{margin:0;max-height:360px;overflow:auto;background:var(--blk);color:#E8E2F5;border:2.5px solid var(--line);border-radius:14px;padding:14px 16px;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word}
+.segbtns{display:flex;flex-wrap:wrap;gap:8px}
+.segbtns .pill[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.fixes{margin:0;padding-left:20px;display:grid;gap:4px}
+.fixes li.err{color:var(--pink);font-weight:700}.fixes li.ok{color:inherit}
+.rpdrop{display:grid;justify-items:center;gap:6px;text-align:center}
+.rpdrop .pill{cursor:pointer}
+.rpfiles{display:grid;gap:4px;max-height:360px;overflow:auto;border:2.5px solid var(--line);border-radius:14px;padding:8px;background:var(--paper)}
+.rpf{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:4px 8px;border-radius:8px;font:13px/1.3 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden;cursor:pointer}
+.rpf span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:1}
+.rpf b{position:relative;z-index:1}.rpf input{position:relative;z-index:1}
+.rpf i{position:absolute;left:0;top:0;bottom:0;background:var(--lav);opacity:.35;z-index:0}
+.mcs{border:2.5px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:10px;background:var(--paper)}
+.mcs .pill{justify-self:start}
+#lcTable tr.best td{background:var(--mint);color:#121014}
+#lcTable small{display:block;font-size:12px;opacity:.8}
+#jvHead[data-kind="err"]{color:var(--pink)}
+.srcs{padding-left:20px}
+
 .h4{margin:0;font-size:18px;font-weight:700;line-height:1.2}.h4 a{text-decoration:none}.h4 a::after{content:"";position:absolute;inset:0;border-radius:18px}.h3{margin:0;font-size:19px;line-height:1.2}.tw{font-size:13px!important;color:var(--muted)}.sub2{margin:0 0 18px;color:var(--muted)}

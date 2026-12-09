@@ -32,6 +32,10 @@ TP = {t["slug"]: t for t in TOOL_PAGES}
 N_FREE = len(TOOL_PAGES) + 2  # + the two calculators
 # Tool categories, named the way people search for them. "calc:" items are the two calculator pages.
 TOOL_CATS = [
+    ("ai-builders", "AI builders", "Stop burning tokens and credits: count and cost prompts, pack a repo for an LLM, fix model JSON and set up MCP and agent rules.",
+     ["repo-to-prompt", "llm-token-counter", "llm-cost-calculator", "json-to-toon", "json-repair", "jsonl-validator", "mcp-config-generator", "agent-rules-converter"]),
+    ("ai-video", "AI video", "Chain AI video clips from the last frame, pull frames, make GIFs and crop to 9:16 without paying for another tool.",
+     ["video-last-frame", "video-to-frames", "video-to-gif", "video-crop-9-16"]),
     ("office-fun", "Office fun", "Secret Santa, your year at work and the true cost of that meeting.", ["secret-santa-generator", "work-wrapped", "meeting-cost-calculator"]),
     ("pdf-tools", "PDF tools", "Merge, split, compress, rotate and stamp PDFs without uploading them anywhere.",
      ["merge-pdf", "compress-pdf", "split-pdf", "jpg-to-pdf", "pdf-to-jpg", "rotate-pdf", "delete-pdf-pages", "extract-pdf-pages", "watermark-pdf", "add-page-numbers"]),
@@ -706,7 +710,9 @@ def home():
             slots.append(f'<a class="slot panel press" href="list-your-tool/" style="border-radius:22px"><span class="ph">{ic("plus")}</span><span><b>Your tool here</b><small>Homepage slot</small></span><span class="rb" aria-hidden="true">{ic("out")}</span></a>')
     cat_n = {k: len(xs) for k, _, _, xs in TOOL_CATS}
     first_icon = lambda k: next(TP[x]["icon"] for kk, _, _, xs in TOOL_CATS if kk == k for x in xs if x in TP)
-    MODS = [("Pay and tax", "calculators/", "calc", f"{len(CALC_LIST)} calculators"),
+    MODS = [("AI builders", "tools/#ai-builders", "bot", f"{cat_n['ai-builders']} tools"),
+            ("AI video", "tools/#ai-video", "film", f"{cat_n['ai-video']} tools"),
+            ("Pay and tax", "calculators/", "calc", f"{len(CALC_LIST)} calculators"),
             ("PDF tools", "tools/#pdf-tools", first_icon("pdf-tools"), f"{cat_n['pdf-tools']} tools"),
             ("Photos", "tools/#photos-and-images", first_icon("photos-and-images"), f"{cat_n['photos-and-images']} tools"),
             ("Excel and CSV", "tools/#excel-and-csv", "table", f"{cat_n['excel-and-csv']} tools"),
@@ -714,8 +720,9 @@ def home():
             ("Interviews", "tools/#interviews-and-emails", "mic", f"{cat_n['interviews-and-emails']} tools"),
             ("Leave", "tools/#leave-and-dates", "cal", f"{cat_n['leave-and-dates']} tools"),
             ("Office fun", "tools/#office-fun", "gift", f"{cat_n['office-fun']} tools"),
-            ("Job boards", "job-boards/", "briefcase", f"{N_JOB} sites")]
-    quick = [("Long weekends 2027", "tools/long-weekend-planner/"), ("Secret Santa", "tools/secret-santa-generator/"), ("ATS checker", "tools/ats-resume-checker/"), ("Interview practice", "tools/interview-practice/"), ("Job boards", "job-boards/"), ("Remote jobs", "job-boards/remote/"), ("Resume builders", "resume-builders/"), ("Mock interviews", "mock-interviews/"),
+            ("Job boards", "job-boards/", "briefcase", f"{N_JOB} sites"),
+            ("All tools", "tools/", "spark", f"{N_FREE} free tools")]
+    quick = [("Repo to prompt", "tools/repo-to-prompt/"), ("Token counter", "tools/llm-token-counter/"), ("Last frame of a video", "tools/video-last-frame/"), ("Long weekends 2027", "tools/long-weekend-planner/"), ("Secret Santa", "tools/secret-santa-generator/"), ("ATS checker", "tools/ats-resume-checker/"), ("Interview practice", "tools/interview-practice/"), ("Job boards", "job-boards/"), ("Remote jobs", "job-boards/remote/"), ("Resume builders", "resume-builders/"), ("Mock interviews", "mock-interviews/"),
              ("Internships", "internships/"), ("Coding prep", "coding-interview-prep/"), ("Salary data", "salary-research/")]
     stage_link = {"find": "job-boards/", "profile": "resume-builders/", "prepare": "mock-interviews/", "offer": "salary-research/"}
     stage_d = {"find": "Job boards by country and industry, remote work, internships and auto-apply.", "profile": "Resume, ATS checks, LinkedIn and portfolio.",
@@ -733,7 +740,7 @@ def home():
 <div class="console"><form class="finder" id="finder" role="search"><div class="con-in">
 <div class="con-bar" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="con-path">choomba://toolbox</span><span class="con-on">{N_FREE} tools online</span></div>
 <div class="con-body"><h2 class="x">One toolbox for your whole 9-5.</h2>
-<p class="lede" style="color:inherit">Payslip and tax calculators for {len(COUNTRIES)} countries, PDF and photo tools, resume and interview help, leave planning and office fun. Plus {N_JOB} job boards for when you're ready to move.</p>
+<p class="lede" style="color:inherit">Tools for AI builders and AI video, payslip and tax calculators for {len(COUNTRIES)} countries, PDF and photo tools, resume and interview help, leave planning and office fun. Plus {N_JOB} job boards for when you're ready to move.</p>
 <label class="sbox"><span class="sr">Search tools</span><span class="prompt" aria-hidden="true">&gt;</span><input id="heroQ" type="search" placeholder="Try “merge PDF” or “take-home pay”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
 <nav class="mods" aria-label="What's inside">{"".join(f'<a class="mod" href="{p}">{ic(i)}<b>{e(n)}</b><small>{c}</small></a>' for n, p, i, c in MODS)}</nav></div></div></form></div></div></div>
 <div class="side-col"><div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div></div>{xcard()}</div>
@@ -748,7 +755,8 @@ def home():
     write("", "Choomba: everything you need to survive a 9-5 job", f"{N_FREE} free tools for 9-5 workers: take-home pay and pension calculators, PDF and photo tools, an ATS resume checker, a 2027 leave planner and Secret Santa. No sign-up.", body, ld)
 
 # ---------------------------------------------------------------- free tools
-LIBS = {"pdf-lib": ["assets/vendor/pdf-lib.min.js"], "pdfjs": ["assets/vendor/pdfjs/pdf.min.js"], "jszip": ["assets/vendor/jszip.min.js"],
+LIBS = {"ai": ["assets/tools/_ai.js"], "gifenc": ["assets/vendor/gifenc.min.js"], "kit": [],
+        "pdf-lib": ["assets/vendor/pdf-lib.min.js"], "pdfjs": ["assets/vendor/pdfjs/pdf.min.js"], "jszip": ["assets/vendor/jszip.min.js"],
         "xlsx": ["assets/vendor/xlsx.min.js"], "pay": ["assets/tools/_pay.js"], "holidays": ["assets/tools/_holidays.js"], "jspdf": ["assets/vendor/jspdf.umd.min.js", "assets/vendor/jspdf.plugin.autotable.min.js"]}
 CALC_T = {"salary-hike": ("Salary hike calculator", "Percentage increase between two salaries, or a new salary from a hike, in 11 currencies.", "trend", "#9FE3B9"),
           "notice-period": ("Last working day calculator", "When your notice period ends, in calendar or working days.", "clock", "#FFD43B")}
