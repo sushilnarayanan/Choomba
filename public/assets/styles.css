@@ -578,4 +578,23 @@ html{scrollbar-gutter:stable}
 @media(prefers-reduced-motion:reduce){.con-on::before{animation:none}.mod{transition:none}}
 @media(max-width:640px){.bubble{top:-78px}}
 
+/* GitHub star button (open source) */
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:16px}
+.ghstar{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:2.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:13.5px;text-decoration:none;box-shadow:0 3px 0 var(--line);white-space:nowrap;flex:none}
+.ghstar svg{width:16px;height:16px}
+.ghstar b{border-left:2px solid var(--line);padding-left:7px;margin-left:2px}
+.ghstar:hover{background:var(--yel);color:#121014}
+.ghstar:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.ghstar:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.top .ghstar{margin-left:auto}
+@media(max-width:380px){.ghstar.sm span{display:none}}
+.brandrow .brand{padding-right:4px;min-width:0}
+.brandrow .ghstar span{display:none}
+.brandrow .ghstar b{border-left:0;padding-left:0;margin-left:0}
+.brandrow .ghstar b::before{content:"★ "}
+.brandrow{padding-right:14px}
+.brandrow .brand{padding:18px 0 18px 14px;gap:8px}
+.brandrow .mark{width:44px;height:44px}
+.brandrow .ghstar{padding:0 9px;gap:5px}
+
 .h4{margin:0;font-size:18px;font-weight:700;line-height:1.2}.h4 a{text-decoration:none}.h4 a::after{content:"";position:absolute;inset:0;border-radius:18px}.h3{margin:0;font-size:19px;line-height:1.2}.tw{font-size:13px!important;color:var(--muted)}.sub2{margin:0 0 18px;color:var(--muted)}

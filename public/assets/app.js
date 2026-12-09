@@ -322,6 +322,14 @@ const share = {pack, unpack, linkWith, fromLink, drawCard, shareBar, pageUrl};
 // Country versions of a tool: point out the visitor's own country.
 (() => { const nav = $(".ctry"); if (!nav) return; const me = /Singapore/.test(tz) ? "sg" : /Dubai|Muscat/.test(tz) ? "ae" : /Dublin/.test(tz) ? "ie" : /Auckland|Chatham/.test(tz) ? "nz" : tzRegion;
   const a = nav.querySelector(`[data-reg="${me}"]`); if (a && !a.classList.contains("on")) { a.classList.add("you"); a.insertAdjacentHTML("beforeend", " <small>(yours)</small>"); } })();
+// ---- GitHub star count (cached for an hour; hidden if GitHub can't be reached)
+(() => { const links = $$("[data-gh]"); if (!links.length) return;
+  const repo = links[0].dataset.gh, key = "gh-stars", put = n => links.forEach(l => { const b = l.querySelector(".ghn"); if (b && n != null) { b.textContent = n >= 1000 ? (n / 1000).toFixed(1) + "k" : n; b.hidden = false; } });
+  let c = null; try { c = JSON.parse(sessionStorage.getItem(key) || "null"); } catch (e) {}
+  if (c && Date.now() - c.t < 36e5) return put(c.n);
+  fetch("https://api.github.com/repos/" + repo).then(r => r.ok ? r.json() : null).then(d => { if (!d || typeof d.stargazers_count !== "number") return; put(d.stargazers_count); try { sessionStorage.setItem(key, JSON.stringify({n: d.stargazers_count, t: Date.now()})); } catch (e) {} }).catch(() => {});
+  links.forEach(l => l.addEventListener("click", () => track("github_click")));
+})();
 // ---- Choomba on the homepage: says hi on its own, then cycles tips; tap for the next one (and a hop)
 (() => { const b = $("#palBtn"), say = $("#palSay"); if (!b) return;
   const lines = [`Hi, I'm Choomba. ${b.dataset.n || "50+"} free tools for your 9-5. Tap me for tips.`, "Everything here is free. No sign-up, ever.",
@@ -368,7 +376,7 @@ document.addEventListener("click", e => {
   if (/x\.com\/(intent\/follow|messages)|x\.com\/thesingularitea/.test(href)) return track("x_click", {where: t.closest(".xcard") ? "home_card" : t.closest(".plan") ? "plans" : "other"});
   if (t.target === "_blank" && /^https?:/.test(href) && !href.startsWith(location.origin)) {
     let host = ""; try { host = new URL(href).hostname.replace(/^www\./, ""); } catch (err) {}
-    if (!/x\.com|twitter\.com|wa\.me|linkedin\.com\/sharing/.test(host + href)) track("outbound_click", {site: t.dataset.slug || host, domain: host, sponsored: /sponsored/.test(t.rel)});
+    if (!/x\.com|twitter\.com|github\.com|wa\.me|linkedin\.com\/sharing/.test(host + href)) track("outbound_click", {site: t.dataset.slug || host, domain: host, sponsored: /sponsored/.test(t.rel)});
   }
 }, true);
 // privacy page: switch measurement off or on for this browser

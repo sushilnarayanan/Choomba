@@ -577,3 +577,22 @@ html{scrollbar-gutter:stable}
  .finder{clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,24px 100%,0 calc(100% - 24px))}.con-in{clip-path:polygon(0 0,calc(100% - 22.8px) 0,100% 22.8px,100% 100%,22.8px 100%,0 calc(100% - 22.8px))}}
 @media(prefers-reduced-motion:reduce){.con-on::before{animation:none}.mod{transition:none}}
 @media(max-width:640px){.bubble{top:-78px}}
+
+/* GitHub star button (open source) */
+.brandrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:16px}
+.ghstar{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:2.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:700;font-size:13.5px;text-decoration:none;box-shadow:0 3px 0 var(--line);white-space:nowrap;flex:none}
+.ghstar svg{width:16px;height:16px}
+.ghstar b{border-left:2px solid var(--line);padding-left:7px;margin-left:2px}
+.ghstar:hover{background:var(--yel);color:#121014}
+.ghstar:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.ghstar:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.top .ghstar{margin-left:auto}
+@media(max-width:380px){.ghstar.sm span{display:none}}
+.brandrow .brand{padding-right:4px;min-width:0}
+.brandrow .ghstar span{display:none}
+.brandrow .ghstar b{border-left:0;padding-left:0;margin-left:0}
+.brandrow .ghstar b::before{content:"★ "}
+.brandrow{padding-right:14px}
+.brandrow .brand{padding:18px 0 18px 14px;gap:8px}
+.brandrow .mark{width:44px;height:44px}
+.brandrow .ghstar{padding:0 9px;gap:5px}
