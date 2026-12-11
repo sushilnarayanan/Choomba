@@ -617,3 +617,10 @@ pre.code{margin:0;max-height:360px;overflow:auto;background:var(--blk);color:#E8
 #lcTable small{display:block;font-size:12px;opacity:.8}
 #jvHead[data-kind="err"]{color:var(--pink)}
 .srcs{padding-left:20px}
+/* sound sticker maker */
+.ssstart{display:grid;gap:12px;justify-items:center}
+.ssstart .drop{width:100%}
+.ssbig{font-size:1.05rem;padding:14px 26px}
+.ssstage{display:grid;gap:10px;justify-items:center}
+.sscanvas{width:100%;max-width:420px;aspect-ratio:1;border:2.5px solid var(--line);border-radius:22px;background:repeating-conic-gradient(#e9e4f3 0 25%,#fff 0 50%) 0 0/24px 24px;display:block}
+#ssTpl .pill[aria-pressed="true"]{background:var(--ink);color:var(--bg)}

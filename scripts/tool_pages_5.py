@@ -207,37 +207,46 @@ SS_SRC = src(("iGeeksBlog: WhatsApp now lets you create stickers with audio", "h
 SS_RANGE = lambda id_, label, mn, mx, step, val: f'<label class="f">{label} <span class="note" id="{id_}L"></span><input type="range" id="{id_}" min="{mn}" max="{mx}" step="{step}" value="{val}"></label>'
 STICKER_PAGES = [
 dict(slug="whatsapp-sound-sticker-maker", icon="spark", color="#25D366", name="WhatsApp sound sticker maker", h1="WhatsApp sound sticker maker",
-  title="WhatsApp sound sticker maker: free stickers with voice", tile="Make a 5-second video sticker or a 10-second sound for WhatsApp.",
-  desc="Make WhatsApp stickers with sound: cut the perfect 5-second clip as a square video with captions, or a 10-second voice or audio clip with effects as MP3. Free, nothing uploaded.",
-  intro="WhatsApp stickers can now play sound. Drop a video, an audio file or record your voice, cut the exact moment, add a caption or a voice effect, and save a file that's ready to turn into a sound sticker. Nothing leaves your phone or computer.",
+  title="WhatsApp sound sticker maker: your face, your voice, free", tile="Selfie stickers that talk: cut-out, captions, voice effects.",
+  desc="Make WhatsApp sound stickers of yourself: record a 5-second selfie, get cut out with a white sticker border, add a caption and a voice effect, save an MP4. Or turn any clip into a sticker sound. Free, nothing uploaded.",
+  intro="Record 5 seconds of you saying your line. You're cut out with a white sticker border, dropped on a fun background with a caption and a voice effect, and saved as a video WhatsApp turns into a sticker that talks. It all happens on your phone or computer; nothing is uploaded.",
   libs=["kit", "lame"], script="sound-sticker", widget=f'''<div class="tool-ui" id="try">
 <div class="segbtns" id="ssTabs" role="group" aria-label="Sticker type"><button type="button" class="pill" data-m="video">Video sticker (up to 5 s)</button><button type="button" class="pill" data-m="sound">Sound only (up to 10 s)</button></div>
-{drop("ssFile", "video/*,audio/*,.mp4,.mov,.webm,.m4v,.3gp,.mp3,.m4a,.aac,.wav,.ogg,.opus,.amr,.flac", "Drop a video or a sound", "MP4, MOV, WebM, MP3, M4A, WAV, OGG, Opus", icon="upload")}
-<div class="actions" style="justify-content:center"><button class="pill" type="button" id="ssRec">Record your voice</button></div>
-{status("ssStatus")}
-<div id="ssPanel" hidden style="display:grid;gap:12px"><p class="note" id="ssInfo"></p>
-<p class="note" id="ssNeedVideo" hidden>This is a sound, so it can't be a video sticker. Switch to Sound only, or drop a video.</p>
-<div id="ssVideoBox" hidden style="display:grid;gap:12px"><video id="ssVideo" playsinline preload="auto" hidden></video>
-<div class="row2" style="align-items:start"><canvas id="ssPrev" style="width:100%;max-width:320px;aspect-ratio:1;border:2.5px solid var(--line);border-radius:18px;background:#000"></canvas>
-<div style="display:grid;gap:10px">{SS_RANGE("ssStart", "Start at", 0, 1, 0.05, 0)}{SS_RANGE("ssLen", "Length", 0.5, 5, 0.1, 3)}
-<label class="f">Caption on top<input class="inp" id="ssTop" maxlength="40" placeholder="ME ON MONDAY"></label><label class="f">Caption at the bottom<input class="inp" id="ssBottom" maxlength="40" placeholder="optional"></label>
-<details class="more"><summary>Framing and volume</summary><div style="display:grid;gap:10px;padding-top:8px">{SS_RANGE("ssZoom", "Zoom", 1, 3, 0.05, 1)}<label class="f">Left to right<input type="range" id="ssX" min="0" max="100" value="50"></label><label class="f">Top to bottom<input type="range" id="ssY" min="0" max="100" value="50"></label>{SS_RANGE("ssGain", "Volume", 0.5, 3, 0.1, 1.6)}</div></details></div></div>
-<div class="actions"><button class="pill" type="button" id="ssPlayV">Preview</button><button class="pill o" type="button" id="ssGoV">Make video sticker</button><button class="pill" type="button" id="ssShare">Share to WhatsApp</button></div>
-<video id="ssOutV" controls playsinline hidden style="max-width:240px;border-radius:14px;border:2.5px solid var(--line)"></video>
-<p class="note">The clip plays once while it's saved, so a 5-second sticker takes 5 seconds.</p></div>
+<div class="ssstart"><button class="pill o ssbig" type="button" id="ssCam">Make a selfie sticker</button><button class="pill o ssbig" type="button" id="ssRec" hidden>● Record your voice</button>
+{drop("ssFile", "video/*,audio/*,.mp4,.mov,.webm,.m4v,.3gp,.mp3,.m4a,.aac,.wav,.ogg,.opus,.amr,.flac", "Or drop a video or a sound", "MP4, MOV, WebM, MP3, M4A, WAV, OGG", icon="upload")}</div>
+<div id="ssTplWrap"><p class="note" style="margin:0 0 6px">Start from a template, or write your own caption later:</p><div class="actions" id="ssTpl"></div></div>
+<progress id="ssProg" max="1" value="0" hidden style="width:100%"></progress>{status("ssStatus")}<p class="note" id="ssInfo"></p>
+<div id="ssCamBox" hidden class="ssstage"><video id="ssCamV" muted playsinline hidden></video><canvas id="ssLive" class="sscanvas" aria-label="Camera preview"></canvas>
+<div class="actions" style="justify-content:center"><button class="pill o ssbig" type="button" id="ssShoot">● Record</button><button class="pill" type="button" id="ssCamOff">Close camera</button></div>
+<p class="note" style="text-align:center">3, 2, 1, then up to 5 seconds. Say your line loud. The cut-out appears once its model loads.</p></div>
+<div id="ssSrcBox" hidden><video id="ssVideo" playsinline preload="auto" muted hidden></video><div class="row2" style="align-items:start"><canvas id="ssFrame" class="sscanvas" aria-label="Frame preview"></canvas>
+<div style="display:grid;gap:10px">{SS_RANGE("ssStart", "Start at", 0, 1, 0.05, 0)}{SS_RANGE("ssLen", "Length", 0.5, 5, 0.1, 3)}{SS_RANGE("ssZoom", "Zoom", 1, 3, 0.05, 1)}
+<label class="f">Left to right<input type="range" id="ssX" min="0" max="100" value="50"></label><label class="f">Top to bottom<input type="range" id="ssY" min="0" max="100" value="50"></label>
+<button class="pill o ssbig" type="button" id="ssMake">Make my sticker</button></div></div></div>
+<div id="ssEdit" hidden><div class="row2" style="align-items:start"><div class="ssstage"><canvas id="ssPrev" class="sscanvas" aria-label="Sticker preview"></canvas>
+<div class="actions" style="justify-content:center"><button class="pill" type="button" id="ssPlay">▶ Play with sound</button><button class="pill" type="button" id="ssRedo">Redo</button></div></div>
+<div style="display:grid;gap:10px"><label class="tick"><input type="checkbox" id="ssCut" checked> Cut me out (white sticker border)</label><p class="note" id="ssCutNote" hidden>No person found in this clip, so it stays framed.</p>
+<label class="f">Background<select class="inp" id="ssBg"><option value="sunburst">Sunburst</option><option value="confetti">Confetti</option><option value="blur">Blurred original</option><option value="photo">Original</option><option value="green">Green</option><option value="yellow">Yellow</option><option value="pink">Pink</option><option value="purple">Purple</option><option value="sky">Sky</option></select></label>
+<label class="f">Caption<input class="inp" id="ssCap" maxlength="40" placeholder="SALARY CREDITED"></label>
+<div class="three"><label class="f">Style<select class="inp" id="ssCapStyle"><option value="meme">Meme</option><option value="bubble">Speech bubble</option><option value="neon">Neon</option><option value="label">Label</option></select></label>
+<label class="f">Where<select class="inp" id="ssCapPos"><option value="bottom">Bottom</option><option value="top">Top</option></select></label>
+<label class="f">Voice<select class="inp" id="ssFxV"><option value="none">Normal</option><option value="chipmunk">Chipmunk</option><option value="deep">Deep villain</option><option value="robot">Robot</option><option value="echo">Echo</option><option value="radio">Old radio</option><option value="stadium">Stadium</option></select></label></div>
+<div class="actions"><label class="tick"><input type="checkbox" id="ssBounce" checked> Bounce in</label><label class="tick"><input type="checkbox" id="ssMirror"> Mirror</label></div>
+<div class="actions"><button class="pill o ssbig" type="button" id="ssSave">Save sticker</button><button class="pill" type="button" id="ssShare" hidden>Share to WhatsApp</button></div>
+<video id="ssOutV" controls playsinline hidden style="max-width:200px;border-radius:14px;border:2.5px solid var(--line)"></video></div></div></div>
 <div id="ssSoundBox" hidden style="display:grid;gap:12px"><canvas id="ssWave" style="width:100%;height:90px;border:2.5px solid var(--line);border-radius:14px;background:var(--paper);cursor:pointer" title="Click to start here"></canvas>
 <div class="three">{SS_RANGE("ssStartA", "Start at", 0, 1, 0.05, 0)}{SS_RANGE("ssLenA", "Length", 0.5, 10, 0.1, 10)}
 <label class="f">Voice effect<select class="inp" id="ssFx"><option value="none">None</option><option value="chipmunk">Chipmunk</option><option value="deep">Deep villain</option><option value="robot">Robot</option><option value="echo">Echo</option><option value="radio">Old radio</option><option value="stadium">Stadium</option></select></label></div>
 <label class="tick"><input type="checkbox" id="ssBoost" checked> Make it louder and even</label>
-<div class="actions"><button class="pill" type="button" id="ssPlayA">Play</button><button class="pill o" type="button" id="ssMp3">Download MP3</button><button class="pill" type="button" id="ssWav">Download WAV</button></div></div>
-<p class="note" id="ssStepsNote" hidden><b>Next:</b> follow "Add it in WhatsApp" below.</p></div>
-<p class="note">Your files and voice stay on your device. Nothing is uploaded or recorded anywhere else.</p></div>''',
+<div class="actions"><button class="pill" type="button" id="ssPlayA">▶ Play</button><button class="pill o" type="button" id="ssMp3">Download MP3</button><button class="pill" type="button" id="ssWav">Download WAV</button></div></div>
+<p class="note">Your camera, voice and files stay on your device. Nothing is uploaded or stored anywhere else.</p></div>''',
   guide='''<h2 class="x">Add it in WhatsApp</h2><ol><li>Open a chat, tap the sticker icon, then <b>Create</b> (the + tile).</li><li><b>Video sticker:</b> pick the video you saved here from your gallery and keep its original sound.</li><li><b>Sound only:</b> pick any photo or sticker, tap the sound option and choose the MP3 you saved here (or record straight into WhatsApp).</li><li>Preview it and send. Your friends tap the speaker icon on the sticker to hear it.</li></ol>
 <p>WhatsApp started rolling out sound stickers on 24 November 2026, a few accounts at a time. If you don't see the sound option yet, update WhatsApp and check again in a few days.</p>
 <h2 class="x">The limits</h2><div class="tbl"><table><thead><tr><th>Sticker made from</th><th>Sound you can add</th><th>Longest sound</th></tr></thead><tbody>
 <tr><td>A video</td><td>The video's own sound, a built-in effect, a file or your voice</td><td>5 seconds</td></tr>
 <tr><td>A photo or an existing sticker</td><td>A built-in effect, an audio file or your voice</td><td>10 seconds</td></tr></tbody></table></div>
 <p>This tool cuts your clip to fit, makes quiet audio louder and adds a short fade so the sound doesn't click.</p>
+<h2 class="x">How the cut-out works</h2><p>A small model from Google (MediaPipe Selfie Segmentation) finds the person in each frame, right in your browser. It works best with one person, face and shoulders in view, and good light. Pets and objects aren\'t detected, so turn off <b>Cut me out</b> for those and they\'ll sit in a tilted photo frame instead.</p>
 <h2 class="x">Ideas that land in group chats</h2><ul><li>"Who scheduled this meeting?!" in your own voice with the Deep villain effect.</li><li>Your pet's best 3 seconds with a caption.</li><li>A chipmunk "Happy birthday" for the family group.</li><li>A "Salary credited" scream on the 1st of the month.</li></ul>
 <p class="note">Use clips you have the right to share. Movie scenes and songs belong to their owners, so keep those for chats with friends.</p>
 <h2 class="x">Video sticker or sound only?</h2><p>Pick <b>Video sticker</b> when the moment is visual: a reaction, a face, a pet. Pick <b>Sound only</b> when the line is the joke: you get up to 10 seconds and can put it on any sticker you already love.</p>''' + SS_SRC + '<p class="note">WhatsApp details checked 11 December 2026.</p>',
