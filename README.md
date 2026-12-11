@@ -18,6 +18,7 @@ Live at **[choomba.site](https://choomba.site)**. No sign-up, no paywall, and ev
 | Interviews | Interview practice recorder, STAR answer builder, job email templates |
 | Leave and dates | Long weekend planner 2027 (9 countries), working days, notice period, work experience |
 | AI builders | Token counter, LLM API cost calculator, repo to prompt, JSON to TOON, JSON repair, JSONL dataset validator, MCP config generator, AGENTS.md / CLAUDE.md converter |
+| Chat stickers | WhatsApp sound sticker maker (video stickers with captions, voice effects, MP3) |
 | AI video | Last frame extractor (chain AI clips), video to frames, video to GIF, crop to 9:16 |
 | Office fun | Secret Santa with private links, meeting cost ticker, "Your 2026 at work" cards |
 

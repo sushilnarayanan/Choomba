@@ -36,7 +36,7 @@ TOOL_CATS = [
      ["repo-to-prompt", "llm-token-counter", "llm-cost-calculator", "json-to-toon", "json-repair", "jsonl-validator", "mcp-config-generator", "agent-rules-converter"]),
     ("ai-video", "AI video", "Chain AI video clips from the last frame, pull frames, make GIFs and crop to 9:16 without paying for another tool.",
      ["video-last-frame", "video-to-frames", "video-to-gif", "video-crop-9-16"]),
-    ("office-fun", "Office fun", "Secret Santa, your year at work and the true cost of that meeting.", ["secret-santa-generator", "work-wrapped", "meeting-cost-calculator"]),
+    ("office-fun", "Office fun", "WhatsApp sound stickers, Secret Santa, your year at work and the true cost of that meeting.", ["whatsapp-sound-sticker-maker", "secret-santa-generator", "work-wrapped", "meeting-cost-calculator"]),
     ("pdf-tools", "PDF tools", "Merge, split, compress, rotate and stamp PDFs without uploading them anywhere.",
      ["merge-pdf", "compress-pdf", "split-pdf", "jpg-to-pdf", "pdf-to-jpg", "rotate-pdf", "delete-pdf-pages", "extract-pdf-pages", "watermark-pdf", "add-page-numbers"]),
     ("photos-and-images", "Photos and images", "Passport and LinkedIn photos, signatures, and images shrunk to any size limit.",
@@ -722,7 +722,7 @@ def home():
             ("Office fun", "tools/#office-fun", "gift", f"{cat_n['office-fun']} tools"),
             ("Job boards", "job-boards/", "briefcase", f"{N_JOB} sites"),
             ("All tools", "tools/", "spark", f"{N_FREE} free tools")]
-    quick = [("Repo to prompt", "tools/repo-to-prompt/"), ("Token counter", "tools/llm-token-counter/"), ("Last frame of a video", "tools/video-last-frame/"), ("Long weekends 2027", "tools/long-weekend-planner/"), ("Secret Santa", "tools/secret-santa-generator/"), ("ATS checker", "tools/ats-resume-checker/"), ("Interview practice", "tools/interview-practice/"), ("Job boards", "job-boards/"), ("Remote jobs", "job-boards/remote/"), ("Resume builders", "resume-builders/"), ("Mock interviews", "mock-interviews/"),
+    quick = [("WhatsApp sound stickers", "tools/whatsapp-sound-sticker-maker/"), ("Repo to prompt", "tools/repo-to-prompt/"), ("Token counter", "tools/llm-token-counter/"), ("Last frame of a video", "tools/video-last-frame/"), ("Long weekends 2027", "tools/long-weekend-planner/"), ("Secret Santa", "tools/secret-santa-generator/"), ("ATS checker", "tools/ats-resume-checker/"), ("Interview practice", "tools/interview-practice/"), ("Job boards", "job-boards/"), ("Remote jobs", "job-boards/remote/"), ("Resume builders", "resume-builders/"), ("Mock interviews", "mock-interviews/"),
              ("Internships", "internships/"), ("Coding prep", "coding-interview-prep/"), ("Salary data", "salary-research/")]
     stage_link = {"find": "job-boards/", "profile": "resume-builders/", "prepare": "mock-interviews/", "offer": "salary-research/"}
     stage_d = {"find": "Job boards by country and industry, remote work, internships and auto-apply.", "profile": "Resume, ATS checks, LinkedIn and portfolio.",
@@ -755,7 +755,7 @@ def home():
     write("", "Choomba: everything you need to survive a 9-5 job", f"{N_FREE} free tools for 9-5 workers: take-home pay and pension calculators, PDF and photo tools, an ATS resume checker, a 2027 leave planner and Secret Santa. No sign-up.", body, ld)
 
 # ---------------------------------------------------------------- free tools
-LIBS = {"ai": ["assets/tools/_ai.js"], "gifenc": ["assets/vendor/gifenc.min.js"], "kit": [],
+LIBS = {"ai": ["assets/tools/_ai.js"], "gifenc": ["assets/vendor/gifenc.min.js"], "kit": [], "lame": ["assets/vendor/lame.min.js"],
         "pdf-lib": ["assets/vendor/pdf-lib.min.js"], "pdfjs": ["assets/vendor/pdfjs/pdf.min.js"], "jszip": ["assets/vendor/jszip.min.js"],
         "xlsx": ["assets/vendor/xlsx.min.js"], "pay": ["assets/tools/_pay.js"], "holidays": ["assets/tools/_holidays.js"], "jspdf": ["assets/vendor/jspdf.umd.min.js", "assets/vendor/jspdf.plugin.autotable.min.js"]}
 CALC_T = {"salary-hike": ("Salary hike calculator", "Percentage increase between two salaries, or a new salary from a hike, in 11 currencies.", "trend", "#9FE3B9"),

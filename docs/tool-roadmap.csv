@@ -160,6 +160,7 @@ Split the bill,Utilities,"Split a team lunch by item or evenly, with tax and tip
 Unit converter,Utilities,"Length, weight, temperature and more",Reading a spec from another country,unit converter,browser,plain JS,S,P3,global,planned
 Percentage calculator,Utilities,"Percent of, change and difference",Quick maths for a report,percentage calculator,browser,plain JS,S,P2,global,planned
 EMI calculator,Utilities,"Loan EMI, total interest and schedule",Planning a car or home loan on a new salary,emi calculator,browser,plain JS,S,P2,global,planned
+WhatsApp sound sticker maker,Office fun,"5 s square video stickers with captions, or 10 s sounds with voice effects as MP3",WhatsApp added sound stickers on 24 Nov 2026,whatsapp sound sticker,browser,lamejs + MediaRecorder,M,P1,global,live
 Token counter,AI builders,"Exact GPT tokens, Claude estimates and cost per call",Checking a prompt fits and what it costs,token counter,browser,gpt-tokenizer,M,P1,global,live
 LLM API cost calculator,AI builders,"Monthly cost of an AI feature or agent across models, with caching and batch",Budgeting an AI feature,llm api cost calculator,browser,plain JS,S,P1,global,live
 Repo to prompt,AI builders,"Pack a folder or ZIP of code into one prompt, respecting .gitignore",Asking a chat model about a whole codebase,repo to prompt,browser,JSZip + gpt-tokenizer,M,P1,global,live
