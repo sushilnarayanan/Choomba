@@ -22,10 +22,10 @@ FXS = [("none", "Normal", ""), ("chipmunk", "Chipmunk", ""), ("deep", "Villain",
 def rng(id_, label, mn, mx, step, val):
     return f'<label class="fld">{label} <output id="{id_}L"></output><input type="range" id="{id_}" min="{mn}" max="{mx}" step="{step}" value="{val}"></label>'
 
-def body(r, home_href, tools_href):
+def body(r, home_href, tools_href, sponsor=""):
     return f'''
 <header class="sbar"><a class="sbrand" href="{home_href}" aria-label="Choomba home"><img src="{r}favicon.svg?v=4" alt="" width="28" height="28"><span>choomba</span></a>
-<span class="sname">Sticker Studio</span><a class="slink" href="#how">How to add</a></header>
+<span class="sname">Sticker Studio</span><a class="slink" href="#how">How to add</a>{sponsor}</header>
 <main class="studio" id="main">
 <section id="ssHome" class="home">
   <div class="homecopy"><h1>Make a WhatsApp sticker that talks.</h1>

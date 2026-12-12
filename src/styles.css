@@ -624,3 +624,18 @@ pre.code{margin:0;max-height:360px;overflow:auto;background:var(--blk);color:#E8
 .ssstage{display:grid;gap:10px;justify-items:center}
 .sscanvas{width:100%;max-width:420px;aspect-ratio:1;border:2.5px solid var(--line);border-radius:22px;background:repeating-conic-gradient(#e9e4f3 0 25%,#fff 0 50%) 0 0/24px 24px;display:block}
 #ssTpl .pill[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+/* sponsor (Dodo Payments checkout link) */
+.sponsor{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:34px;padding:0 12px;border:2.5px solid var(--line);border-radius:999px;background:#FF5C8A;color:#fff;font-weight:700;font-size:13.5px;text-decoration:none;box-shadow:0 3px 0 var(--line);white-space:nowrap;flex:none}
+.sponsor svg{width:15px;height:15px}
+.sponsor:hover{background:#ff3f77}.sponsor:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.sponsor:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.side .sponsor.side{display:flex;width:100%;height:40px;margin:2px 0 12px}
+.top .sponsor.sm{margin-left:8px;padding:0 10px}
+@media(max-width:420px){.top .sponsor.sm span{display:none}.top .sponsor.sm{width:36px;padding:0}}
+.fsp{display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;border:2.5px solid var(--line);border-radius:20px;padding:16px 18px;margin:18px 0;background:var(--paper)}
+.fsp p{margin:0;max-width:60ch}
+.fsp .sponsor{height:42px;padding:0 18px;font-size:15px}
+.side a.sponsor{flex-direction:row;align-items:center;justify-content:center;gap:8px;font-size:14.5px}
+.side a.sponsor svg{width:16px;height:16px;margin:0;flex:none}
+@media(max-width:420px){.top .ghstar.sm span{display:none}.top .ghstar.sm b{border-left:0;padding-left:0;margin-left:0}}
+.side .sponsor.side{margin:2px 14px 12px;width:auto}

@@ -363,6 +363,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("a, button"); if (!t) return;
   if (t.matches("[data-save]")) return track("tool_saved", {item: t.dataset.save, on: t.getAttribute("aria-pressed") !== "true"});
   if (t.closest(".sharebar") && t.dataset.s) return track("result_shared", {tool: PAGE, method: t.dataset.s});
+  if (t.matches("[data-sponsor]")) return track("sponsor_click", {place: t.dataset.sponsor});
   if (t.matches(".slot")) return track("sponsor_slot_click", {slot: t.dataset.slug || "open"});
   if (t.closest(".ctry") && t.matches("a")) return track("country_switch", {from: PAGE, to: (t.getAttribute("href").match(/([^/]+)\/?$/) || [])[1], yours: t.classList.contains("you")});
   // every file a tool gives back goes through an <a download> (the tools' download helpers click one); only the file type is sent

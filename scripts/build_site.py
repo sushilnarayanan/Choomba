@@ -8,6 +8,7 @@ content without running JavaScript. Links are relative, so the output works on a
 (Vercel, Netlify, Cloudflare Pages, GitHub Pages) and when opened from disk via a local server.
 """
 import json
+from urllib.parse import quote
 import shutil
 import sys
 from datetime import date, timedelta
@@ -72,6 +73,14 @@ CALC_LIST = [x for _, _, xs in CALC_GROUPS for x in xs]
 RULES_CHECKED = "4 December 2026"
 GH_REPO = CFG.get("github_repo", "")
 GH_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>'
+# Sponsor: a Dodo Payments static checkout link (no server needed). Payments are confirmed by Dodo; /thanks/ is only a friendly landing page.
+SPONSOR_ID = CFG.get("sponsor_product", "")
+SPONSOR_URL = f"https://checkout.dodopayments.com/buy/{SPONSOR_ID}?quantity=1&redirect_url={quote(CFG['base_url'] + '/thanks/', safe='')}" if SPONSOR_ID else ""
+HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.4.7-1.2 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z" fill="currentColor"/></svg>'
+def sponsor_btn(cls="", label="Sponsor"):
+    if not SPONSOR_URL:
+        return ""
+    return f'<a class="sponsor {cls}" href="{e(SPONSOR_URL)}" target="_blank" rel="noopener" data-sponsor="{cls or "default"}">{HEART}<span>{label}</span></a>'
 def gh_star(cls=""):
     if not GH_REPO:
         return ""
@@ -320,6 +329,7 @@ def sidebar(r, path):
         groups.append(f'<h2>{e(st["name"])}</h2>' + "".join(rows))
     return f'''<aside class="side" id="side">
 <div class="brandrow"><a class="brand" href="{link(r, "")}"><span class="mark">{PAL_SVG}</span><b class="x">choomba</b></a>{gh_star()}</div>
+{sponsor_btn("side", "Sponsor Choomba")}
 <button class="pill srch openSearch" type="button">{ic("search")}Search tools<kbd>Ctrl K</kbd></button>
 <nav aria-label="Main">
 {nl("", "Home", icon="home") if path else f'<a class="nl on" href="./" aria-current="page">{ic("home")}Home</a>'}
@@ -351,6 +361,7 @@ def footer(r):
     cols.insert(0, f'<div class="fwide"><h2>Tools</h2><ul>{tool_links}</ul></div>')
     aff = " Some links are affiliate links; we may earn a commission at no cost to you." if any(t["affiliate_url"] for t in TOOLS) else ""
     return f'''<footer><div class="fcols">{"".join(cols)}</div>
+<div class="fsp"><p>Choomba is free, open source and built by one person. If it saved you time or made your day better, you can chip in.</p>{sponsor_btn("foot", "Sponsor Choomba")}</div>
 <div class="fl"><span>© {YEAR} Choomba. Links carry UTM tags so tool makers can see where visits come from.{aff}</span>
 <nav aria-label="Footer"><a href="{link(r, "privacy/")}">Privacy</a><a href="{link(r, "list-your-tool/")}">List your tool</a><a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a></nav></div></footer>'''
 
@@ -368,7 +379,7 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/styles.css">'''
         inner = f'''{ICONS}
-<div class="top"><a class="brand" href="{link(r, "")}"><span class="mark">{PAL_SVG}</span><b class="x">choomba</b></a>{gh_star("sm")}<button class="rb" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
+<div class="top"><a class="brand" href="{link(r, "")}"><span class="mark">{PAL_SVG}</span><b class="x">choomba</b></a>{gh_star("sm")}{sponsor_btn("sm", "Sponsor")}<button class="rb" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
 <div class="app">
 {sidebar(r, path)}
 <main id="main">
@@ -669,6 +680,18 @@ def saved_page():
 <div class="tools" id="savedList" style="margin-top:28px"><p>Loading your saved tools…</p></div>'''
     write(path, "Saved tools | Choomba", "Your saved job tools.", body, noindex=True)
 
+def thanks_page():
+    path = "thanks/"; r = "../"
+    body = f'''{page_head("spark", "Thank you!", "Your support keeps Choomba free, ad-free and open source. A receipt is on its way to your email from Dodo Payments.", 0)}
+<article class="prose" style="margin-top:28px" id="thx"><p id="thxMsg"></p>
+<p>Want a shout-out? Reply to the receipt or message <a href="https://x.com/{e(CFG["x_handle"])}" target="_blank" rel="noopener">@{e(CFG["x_handle"])}</a> on X with your name or project, and you'll be listed as a sponsor.</p>
+<p><a class="pill o" href="{link(r, "tools/")}">Back to the tools</a></p></article>
+<script>(function(){{var q=new URLSearchParams(location.search),s=(q.get("status")||"").toLowerCase(),m=document.getElementById("thxMsg");
+if(s&&s!=="succeeded"&&s!=="active"){{m.textContent="It looks like the payment didn't go through (status: "+s+"). Nothing was charged. You can try again from the Sponsor button.";}}
+else{{m.textContent="Payment received. You're officially a Choomba sponsor.";try{{window.posthog&&posthog.capture("sponsor_paid",{{status:s||"unknown"}})}}catch(e){{}}}}
+history.replaceState(null,"",location.pathname);}})();</script>'''
+    write(path, "Thank you | Choomba", "Thanks for sponsoring Choomba.", body, noindex=True)
+
 def privacy_page():
     path = "privacy/"; r = "../"
     crumb_html, crumb_ld = crumbs(r, [("Privacy", path)])
@@ -794,7 +817,7 @@ def tool_page(t):
                   "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": t["desc"]}
         scripts = [x for lib in t["libs"] for x in LIBS[lib]] + ["assets/tools/_kit.js", "assets/tools/sound-sticker.js"]
-        write(path, t["title"], t["desc"], sticker_app.body(r, link(r, ""), link(r, "tools/")), [crumb_ld, app_ld], kind=CAT_OF[t["slug"]],
+        write(path, t["title"], t["desc"], sticker_app.body(r, link(r, ""), link(r, "tools/"), sponsor_btn("studio", "Sponsor")), [crumb_ld, app_ld], kind=CAT_OF[t["slug"]],
               scripts=scripts, og=t["slug"], bare_css=["assets/tools/sticker-studio.css"])
         return
     app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": f"{BASE}/{path}",
@@ -913,7 +936,7 @@ def main():
     for slug in PAGES: category_page(slug)
     tools_hub()
     for t in TOOL_PAGES: tool_page(t)
-    calc_pages(); list_page(); saved_page(); privacy_page(); not_found()
+    calc_pages(); list_page(); saved_page(); privacy_page(); thanks_page(); not_found()
 
     index = {"tools": [{"slug": t["slug"], "name": t["name"], "link": t["link"], "url": t["url"], "cat": CAT[t["category"]]["name"],
                         "desc": t["description"], "c": STYLE[t["category"]][0], "featured": t["featured"],
