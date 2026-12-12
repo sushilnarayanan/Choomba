@@ -9,13 +9,14 @@ def chips(for_id, opts, cls="chip"):
 def select(id_, opts):
     return f'<select id="{id_}" hidden>' + "".join(f'<option value="{v}">{e(l)}</option>' for v, l, _ in opts) + "</select>"
 
-BGS = [("sunburst", "Sunburst", "repeating-conic-gradient(from 0deg at 50% 60%,#FFD23F 0 11.25deg,#FFB020 0 22.5deg)"),
+BGS = [("none", "None", "repeating-conic-gradient(#e6e0f7 0 25%,#fff 0 50%) 0 0/14px 14px"), ("sunburst", "Sunburst", "repeating-conic-gradient(from 0deg at 50% 60%,#FFD23F 0 11.25deg,#FFB020 0 22.5deg)"),
        ("confetti", "Confetti", "radial-gradient(circle at 20% 30%,#FF4F8B 0 3px,transparent 4px),radial-gradient(circle at 70% 60%,#18C964 0 3px,transparent 4px),radial-gradient(circle at 45% 80%,#7CD3FF 0 3px,transparent 4px),#EDE4FF"),
        ("blur", "Blurred", "linear-gradient(135deg,#c9b8a6,#7d6a8a)"),
        ("photo", "Original", "linear-gradient(135deg,#9aa5b1,#4d5966)"),
        ("green", "Green", "#25D366"), ("yellow", "Yellow", "#FFD43B"), ("pink", "Pink", "#FF5C8A"), ("purple", "Purple", "#B48CFF"), ("sky", "Sky", "#7CD3FF")]
 CAPS = [("meme", "Meme", ""), ("bubble", "Bubble", ""), ("neon", "Neon", ""), ("label", "Label", "")]
 POS = [("bottom", "Bottom", ""), ("top", "Top", "")]
+MODELS = [("person", "People (fast)", ""), ("any", "Anything: pets, objects", "")]
 FXS = [("none", "Normal", ""), ("chipmunk", "Chipmunk", ""), ("deep", "Villain", ""), ("robot", "Robot", ""), ("echo", "Echo", ""), ("radio", "Old radio", ""), ("stadium", "Stadium", "")]
 
 def rng(id_, label, mn, mx, step, val):
@@ -32,6 +33,7 @@ def body(r, home_href, tools_href):
   <div class="demos" aria-hidden="true"><canvas class="demo" data-demo="0"></canvas><canvas class="demo" data-demo="1"></canvas><canvas class="demo" data-demo="2"></canvas></div>
   <div class="starts">
     <button type="button" class="start s1" data-go="selfie"><b>Selfie sticker</b><small>Record 5 seconds with your camera</small></button>
+    <label class="start s4 drop" data-go="photo"><input type="file" id="ssFileP" accept="image/*,.heic,.heif" hidden><b>Photo sticker</b><small>Remove the background, add a caption</small></label>
     <label class="start s2 drop" data-go="video"><input type="file" id="ssFile" accept="video/*,audio/*,.mp4,.mov,.webm,.m4v,.3gp,.mp3,.m4a,.aac,.wav,.ogg,.opus,.amr,.flac" hidden><b>From a video</b><small>Pick the moment from any clip</small></label>
     <button type="button" class="start s3" data-go="voice"><b>Just a sound</b><small>Up to 10 seconds for any sticker</small></button>
   </div>
@@ -50,32 +52,39 @@ def body(r, home_href, tools_href):
 </section>
 
 <section id="ssSrcBox" class="stage" hidden>
-  <div class="canvaswrap"><canvas id="ssFrame" class="sheet" aria-label="Frame preview"></canvas><video id="ssVideo" playsinline preload="auto" muted hidden></video></div>
-  <div class="ctrl"><h2>Pick the moment</h2>
-    {rng("ssStart", "Start at", 0, 1, 0.05, 0)}{rng("ssLen", "Length", 0.5, 5, 0.1, 3)}
-    <details class="more"><summary>Frame it</summary>{rng("ssZoom", "Zoom", 1, 3, 0.05, 1)}<label class="fld">Left to right<input type="range" id="ssX" min="0" max="100" value="50"></label><label class="fld">Top to bottom<input type="range" id="ssY" min="0" max="100" value="50"></label></details>
+  <div class="canvaswrap"><canvas id="ssFrame" class="sheet grab" aria-label="Drag to move, pinch or scroll to zoom"></canvas><video id="ssVideo" playsinline preload="auto" muted hidden></video>
+    <p class="hint small">Drag the picture to move it. Pinch or scroll to zoom.</p></div>
+  <div class="ctrl"><h2 class="vonly">Pick the moment</h2><h2 class="ponly">Frame your photo</h2>
+    <div class="trim vonly"><div class="track" id="ssTrack"><canvas id="ssStrip"></canvas><div class="win" id="ssWin"><span class="h l" data-h="a" aria-label="Start"></span><span class="h r" data-h="b" aria-label="End"></span></div><i class="ph" id="ssHead" hidden></i></div>
+      <div class="tscale"><span>0:00.0</span><b><span id="ssTLen">3.0 s</span> selected, up to 5 s</b><span id="ssTEnd"></span></div>
+      <div class="tfine"><div class="tf"><span>Start</span><button type="button" class="nud" data-nudge="a-" aria-label="Start 0.1 s earlier">−</button><input type="number" id="ssT0" step="0.1" min="0" inputmode="decimal" aria-label="Start in seconds"><button type="button" class="nud" data-nudge="a+" aria-label="Start 0.1 s later">+</button></div>
+        <div class="tf"><span>End</span><button type="button" class="nud" data-nudge="b-" aria-label="End 0.1 s earlier">−</button><input type="number" id="ssT1" step="0.1" min="0" inputmode="decimal" aria-label="End in seconds"><button type="button" class="nud" data-nudge="b+" aria-label="End 0.1 s later">+</button></div></div>
+      <button type="button" id="ssPlaySel" class="ghost">▶ Play this part</button></div>
+    {rng("ssZoom", "Zoom", 1, 4, 0.05, 1)}<button type="button" id="ssCenter" class="back" style="justify-self:start">Reset framing</button>
     <div class="row"><button type="button" class="back ssBack">Back</button><button type="button" id="ssMake" class="go">Make my sticker</button></div>
   </div>
 </section>
 
 <section id="ssEdit" class="stage" hidden>
   <div class="canvaswrap"><canvas id="ssPrev" class="sheet" aria-label="Sticker preview"></canvas>
-    <div class="under"><button type="button" id="ssPlay" class="ghost">▶ Play with sound</button><button type="button" id="ssRedo" class="ghost">Record again</button></div></div>
+    <div class="under"><button type="button" id="ssPlay" class="ghost vonly">▶ Play with sound</button><button type="button" id="ssRedo" class="ghost">Record again</button></div></div>
   <div class="ctrl">
     <div class="dock" role="tablist" aria-label="Edit">
-      <button type="button" role="tab" data-tab="tpl" aria-selected="true">Templates</button><button type="button" role="tab" data-tab="cap" aria-selected="false">Caption</button><button type="button" role="tab" data-tab="bg" aria-selected="false">Background</button><button type="button" role="tab" data-tab="voice" aria-selected="false">Voice</button><button type="button" role="tab" data-tab="more" aria-selected="false">More</button>
+      <button type="button" role="tab" data-tab="tpl" aria-selected="true">Templates</button><button type="button" role="tab" data-tab="cap" aria-selected="false">Caption</button><button type="button" role="tab" data-tab="bg" aria-selected="false">Background</button><button type="button" role="tab" data-tab="voice" aria-selected="false" class="vonly">Voice</button><button type="button" role="tab" data-tab="more" aria-selected="false">More</button>
     </div>
     <div class="panel" data-panel="tpl"><div class="tplslot" data-slot="edit"></div></div>
     <div class="panel" data-panel="cap" hidden><label class="fld">Caption<input id="ssCap" maxlength="40" placeholder="SALARY CREDITED" autocomplete="off"></label>
       <p class="lab">Style</p>{chips("ssCapStyle", CAPS, "chip cap")}<p class="lab">Where</p>{chips("ssCapPos", POS)}</div>
-    <div class="panel" data-panel="bg" hidden>{chips("ssBg", BGS, "sw")}</div>
+    <div class="panel" data-panel="bg" hidden><label class="tick big"><input type="checkbox" id="ssCut" checked> Remove background</label>
+      <div class="model"><span>Cut out</span>{chips("ssModel", MODELS)}</div><p class="hint small" id="ssCutNote" hidden>Nothing stood out to cut out. Try the other option above, or turn off Remove background.</p>
+      <p class="lab">New background</p>{chips("ssBg", BGS, "sw")}<p class="hint small ponly">None keeps the background see-through in the PNG.</p></div>
     <div class="panel" data-panel="voice" hidden>{chips("ssFxV", FXS)}<p class="hint small">Chipmunk speeds the clip up and Villain slows it down, so your lips stay in sync.</p></div>
-    <div class="panel" data-panel="more" hidden><label class="tick"><input type="checkbox" id="ssCut" checked> Cut me out with a white border</label><p class="hint small" id="ssCutNote" hidden>No person found in this clip, so it stays in a photo frame. Pets and objects work this way.</p>
-      <label class="tick"><input type="checkbox" id="ssBounce" checked> Bounce in</label><label class="tick"><input type="checkbox" id="ssMirror"> Mirror</label></div>
-    {select("ssCapStyle", CAPS)}{select("ssCapPos", POS)}{select("ssBg", BGS)}{select("ssFxV", FXS)}
-    <div class="savebar"><button type="button" class="back ssBack">Start over</button><button type="button" id="ssSave" class="go">Save sticker</button><button type="button" id="ssShare" class="go alt" hidden>Share to WhatsApp</button></div>
+    <div class="panel" data-panel="more" hidden><label class="tick"><input type="checkbox" id="ssBounce" checked> Bounce in</label><label class="tick"><input type="checkbox" id="ssMirror"> Mirror</label></div>
+    {select("ssCapStyle", CAPS)}{select("ssCapPos", POS)}{select("ssBg", BGS)}{select("ssFxV", FXS)}{select("ssModel", MODELS)}
+    <div class="savebar"><button type="button" class="back ssBack">Start over</button><button type="button" id="ssSavePng" class="go ponly">Save sticker (PNG)</button><button type="button" id="ssSave" class="go vonly">Save sticker</button><button type="button" id="ssAddSound" class="ghost ponly">Add a sound</button><button type="button" id="ssShare" class="go alt" hidden>Share to WhatsApp</button></div>
     <div id="ssDone" class="done" hidden><video id="ssOutV" controls playsinline hidden></video>
-      <ol><li><b>Open WhatsApp</b> and tap the sticker icon in any chat.</li><li><b>Tap Create</b> and pick the video you just saved.</li><li><b>Keep the original sound</b>, then send it. Friends tap the speaker icon to hear it.</li></ol></div>
+      <ol class="vonly"><li><b>Open WhatsApp</b> and tap the sticker icon in any chat.</li><li><b>Tap Create</b> and pick the video you just saved.</li><li><b>Keep the original sound</b>, then send it. Friends tap the speaker icon to hear it.</li></ol>
+      <ol class="ponly"><li><b>Open WhatsApp</b> and tap the sticker icon in any chat.</li><li><b>Tap Create</b> and pick the PNG you just saved.</li><li><b>Want it to talk?</b> Tap Add a sound here first, then pick that MP3 in WhatsApp's sound option.</li></ol></div>
   </div>
 </section>
 

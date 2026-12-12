@@ -34,7 +34,7 @@ const maskOf = async img => { const s = await seg(); const p = new Promise(r => 
 let mode = "video", file = null, buf = null, mirror = false;
 let frames = [], masks = [], srcLen = 0, people = 0;
 const v = $("#ssVideo");
-const S = {cut: true, bg: "sunburst", cap: "", capStyle: "meme", pos: "bottom", fx: "none", bounce: true};
+const S = {cut: true, bg: "sunburst", cap: "", capStyle: "meme", pos: "bottom", fx: "none", bounce: true, model: "person"};
 
 // ---------- templates ----------
 const TPL = [
@@ -53,8 +53,8 @@ TPL.forEach(([name, t]) => { const b = document.createElement("button"); b.type 
   tplBox.appendChild(b); });
 const syncChips = () => document.querySelectorAll(".chips[data-for]").forEach(g => { const sel = document.getElementById(g.dataset.for); if (sel) g.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === sel.value))); });
 document.querySelectorAll(".chips[data-for]").forEach(g => g.addEventListener("click", ev => { const b = ev.target.closest("[data-v]"); if (!b) return; const sel = document.getElementById(g.dataset.for); sel.value = b.dataset.v; sel.dispatchEvent(new Event("input")); syncChips(); }));
-const syncForm = () => { $("#ssCut").checked = S.cut; $("#ssBg").value = S.bg; $("#ssCap").value = S.cap; $("#ssCapStyle").value = S.capStyle; $("#ssCapPos").value = S.pos; $("#ssFxV").value = S.fx; $("#ssBounce").checked = S.bounce; syncChips(); };
-const readForm = () => { S.cut = $("#ssCut").checked; S.bg = $("#ssBg").value; S.cap = $("#ssCap").value; S.capStyle = $("#ssCapStyle").value; S.pos = $("#ssCapPos").value; S.fx = $("#ssFxV").value; S.bounce = $("#ssBounce").checked; };
+const syncForm = () => { $("#ssCut").checked = S.cut; $("#ssBg").value = S.bg; $("#ssCap").value = S.cap; $("#ssCapStyle").value = S.capStyle; $("#ssCapPos").value = S.pos; $("#ssFxV").value = S.fx; $("#ssBounce").checked = S.bounce; $("#ssModel").value = S.model; syncChips(); };
+const readForm = () => { S.cut = $("#ssCut").checked; S.bg = $("#ssBg").value; S.cap = $("#ssCap").value; S.capStyle = $("#ssCapStyle").value; S.pos = $("#ssCapPos").value; S.fx = $("#ssFxV").value; S.bounce = $("#ssBounce").checked; S.model = $("#ssModel").value; };
 ["#ssCut", "#ssBg", "#ssCap", "#ssCapStyle", "#ssCapPos", "#ssFxV", "#ssBounce"].forEach(s => $(s).addEventListener("input", () => { readForm(); afterStyle(); }));
 function afterStyle() { audioOut = null; stopSound(); $("#ssCutNote").hidden = !(S.cut && frames.length && masks.length && !people); }
 
@@ -64,6 +64,7 @@ const BG = {green: "#25D366", yellow: "#FFD43B", pink: "#FF5C8A", purple: "#B48C
 const rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 function drawBg(ctx, t, img) {
   const b = S.bg;
+  if (b === "none") { if (ctx.canvas.dataset.opaque) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, SIZE, SIZE); } return; }
   if (b === "photo" || b === "blur") {
     if (b === "blur") { ctx.filter = "blur(14px) saturate(1.3)"; ctx.drawImage(img, -24, -24, SIZE + 48, SIZE + 48); ctx.filter = "none"; ctx.fillStyle = "rgba(0,0,0,.18)"; ctx.fillRect(0, 0, SIZE, SIZE); }
     else ctx.drawImage(img, 0, 0, SIZE, SIZE);
@@ -160,58 +161,131 @@ async function renderAudio(src, a, len, fxName, boost, maxOut) {
 // ---------- sources ----------
 const isVid = f => /^video\//.test(f.type) || (!/^audio\//.test(f.type) && /\.(mp4|mov|webm|mkv|m4v|3gp)$/i.test(f.name));
 const isAud = f => /^audio\//.test(f.type) || /\.(mp3|m4a|aac|wav|ogg|opus|oga|flac|amr|weba)$/i.test(f.name);
+const isImg = f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|avif|bmp|heic|heif)$/i.test(f.name);
 const decode = async blob => { const ab = await blob.arrayBuffer(); return new Promise((ok, bad) => { const p = ac().decodeAudioData(ab, ok, bad); if (p && p.then) p.then(ok, bad); }); };
+let kind = "video", photo = null;   // kind: "video" | "camera" | "photo"
+const setKind = k => { kind = k; document.body.dataset.kind = k; if (k !== "photo" && S.bg === "none") { S.bg = "sunburst"; syncForm(); } };
 const show = id => { id = id || "#ssHome"; ["#ssHome", "#ssCamBox", "#ssSrcBox", "#ssEdit", "#ssSoundBox"].forEach(s => $(s).hidden = s !== id);
   const slot = id === "#ssCamBox" ? "cam" : id === "#ssEdit" ? "edit" : null; if (slot) $(`[data-slot=${slot}]`).appendChild(tplBox);
   document.body.dataset.screen = id.slice(3).toLowerCase(); if (id !== "#ssHome") scrollTo({top: 0, behavior: "smooth"}); demos(id === "#ssHome"); };
 function setMode(m) {
   mode = m; stopAll(); if (m !== "video") stopCam();
   if (m === "sound") { show("#ssSoundBox"); $("#ssSoundCtl").hidden = !buf; $("#ssWave").hidden = !buf; if (buf) setupSound(); }
-  else if (frames.length) { show("#ssEdit"); startLoop(); } else if (file && isVid(file) && v.videoWidth) { show("#ssSrcBox"); drawSrc(); } else show(null);
+  else if (frames.length) { show("#ssEdit"); startLoop(); } else if (file && (photo || v.videoWidth)) { show("#ssSrcBox"); drawSrc(); } else show(null);
 }
 document.querySelector('[data-go="selfie"]').addEventListener("click", () => { mode = "video"; openCam(); });
 document.querySelector('[data-go="voice"]').addEventListener("click", () => { file = null; buf = null; setMode("sound"); say(""); });
-document.querySelectorAll(".ssBack").forEach(b => b.addEventListener("click", () => { stopCam(); stopAll(); frames = []; masks = []; $("#ssDone").hidden = true; prog(null); say(""); $("#ssInfo").textContent = ""; show(null); }));
+document.querySelectorAll(".ssBack").forEach(b => b.addEventListener("click", () => { stopCam(); stopAll(); stopSel(); frames = []; masks = []; $("#ssDone").hidden = true; prog(null); say(""); $("#ssInfo").textContent = ""; show(null); }));
 document.querySelectorAll(".dock [data-tab]").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".dock [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b)));
   document.querySelectorAll(".panel[data-panel]").forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab); }));
 
 async function openFile(f, fromCam) {
-  if (!isVid(f) && !isAud(f)) return say("Choose a video (MP4, MOV, WebM) or an audio file (MP3, M4A, WAV, OGG, Opus).", "err");
-  stopCam(); stopAll(); file = f; buf = null; frames = []; masks = []; mirror = !!fromCam; $("#ssOutV").hidden = true; $("#ssShare").hidden = true; $("#ssDone").hidden = true;
+  if (!isVid(f) && !isAud(f) && !isImg(f)) return say("Choose a photo, a video (MP4, MOV, WebM) or a sound (MP3, M4A, WAV, OGG).", "err");
+  stopCam(); stopAll(); stopSel(); file = f; buf = null; frames = []; masks = []; photo = null; mirror = !!fromCam; $("#ssOutV").hidden = true; $("#ssShare").hidden = true; $("#ssDone").hidden = true;
+  $("#ssInfo").textContent = fromCam ? "" : `${f.name} · ${FT.size(f.size)}`;
+  if (isImg(f)) {
+    if (mode === "sound") return say("That's a photo. Pick a sound or a video here, or go back and choose Photo sticker.", "err");
+    say("Opening photo…"); try { photo = await createImageBitmap(f); } catch (e) { photo = null; }
+    if (!photo) return say(/heic|heif/i.test(f.name + f.type) ? "This browser can't open HEIC photos. On iPhone, use Safari, or share the photo as JPG first." : "That photo couldn't be opened. Try a JPG or PNG.", "err");
+    setKind("photo"); framing = {z: 1, x: 50, y: 50}; $("#ssZoom").value = 1; $("#ssMake").textContent = "Make my sticker";
+    $("#ssInfo").textContent += ` · ${photo.width}×${photo.height}`; track("file_added", {kind: "photo"});
+    show("#ssSrcBox"); drawSrc(); say("Drag to move the photo, pinch or scroll to zoom, then tap Make my sticker."); return;
+  }
   say(fromCam ? "Got it. Cutting you out…" : "Opening…");
   try { buf = await decode(f); } catch (e) { buf = null; }
-  $("#ssInfo").textContent = fromCam ? "" : `${f.name} · ${FT.size(f.size)}`;
   track("file_added", {kind: fromCam ? "camera" : isVid(f) ? "video" : "audio"});
   if (!isVid(f) || (mode === "sound" && !fromCam)) { if (!buf) return say("This file's sound couldn't be read. Try MP3, M4A or WAV.", "err"); say(""); return setMode("sound"); }
-  if (fromCam) { srcLen = Math.min(VMAX, camSecs || VMAX); framing = {z: 1, x: 50, y: 40}; v.removeAttribute("src"); return make(0, srcLen); }
-  v.src = URL.createObjectURL(f);
+  if (fromCam) { setKind("camera"); srcLen = Math.min(VMAX, camSecs || VMAX); framing = {z: 1, x: 50, y: 40}; v.removeAttribute("src"); return make(0, srcLen); }
+  setKind("video"); v.src = URL.createObjectURL(f);
   try { await new Promise((ok, bad) => { v.onloadedmetadata = ok; v.onerror = bad; }); } catch (e) { return say("This browser can't open that video. iPhone HEVC (.mov) files often open only in Safari; otherwise save it as MP4 first.", "err"); }
   if (!isFinite(v.duration)) { v.currentTime = 1e9; await new Promise(r => v.ondurationchange = r); }
   if (!v.videoWidth) { if (buf) { say("That file has sound but no picture, so here it is as Sound only."); return setMode("sound"); } return say("That video couldn't be read.", "err"); }
   $("#ssInfo").textContent += ` · ${v.videoWidth}×${v.videoHeight} · ${fmt(v.duration)}`;
-  const s = $("#ssStart"); s.max = Math.max(0, v.duration - 0.3).toFixed(2); s.value = 0; $("#ssLen").max = Math.min(VMAX, v.duration).toFixed(1); $("#ssLen").value = Math.min(3, v.duration).toFixed(1);
-  framing = {z: 1, x: 50, y: 50}; $("#ssZoom").value = 1; $("#ssX").value = 50; $("#ssY").value = 50;
-  if (mode !== "video") setMode("video"); show("#ssSrcBox"); await seek(0); drawSrc(); srcLabels();
-  say(buf ? "Pick the moment and frame it, then tap Make my sticker." : "This video has no sound we can read. You can still make a sticker and add your voice in WhatsApp.");
+  framing = {z: 1, x: 50, y: 50}; $("#ssZoom").value = 1;
+  T.d = v.duration; T.a = 0; T.b = Math.min(3, T.d); show("#ssSrcBox"); await seek(0); drawSrc(); trimUI(); strip();
+  say(buf ? "Drag the window to pick up to 5 seconds, and drag the picture to frame it." : "This video has no sound we can read. You can still make a sticker and add your voice in WhatsApp.");
   seg().catch(() => {});
 }
 FT.drop($("#ssFile"), fs => { mode = "video"; openFile(fs[0]); });
+FT.drop($("#ssFileP"), fs => { mode = "video"; openFile(fs[0]); });
 FT.drop($("#ssFileA"), fs => { mode = "sound"; openFile(fs[0]); });
 
-// framing on the source video
+// ---------- framing: drag to move, pinch or scroll to zoom ----------
 let framing = {z: 1, x: 50, y: 50};
 const seek = t => new Promise(res => { const d = () => { v.removeEventListener("seeked", d); res(); }; v.addEventListener("seeked", d); v.currentTime = Math.max(0, Math.min(t, v.duration || 0)); });
 const crop = (vw, vh) => { const side = Math.min(vw, vh) / framing.z; return {s: side, x: (vw - side) * framing.x / 100, y: (vh - side) * framing.y / 100}; };
 function square(img, vw, vh) { const c = mk(SIZE), x = c.getContext("2d"), b = crop(vw, vh); if (mirror) { x.translate(SIZE, 0); x.scale(-1, 1); } x.drawImage(img, b.x, b.y, b.s, b.s, 0, 0, SIZE, SIZE); return c; }
-const fc = $("#ssFrame"); fc.width = fc.height = SIZE;
-function drawSrc() { if (!v.videoWidth) return; fc.getContext("2d").drawImage(square(v, v.videoWidth, v.videoHeight), 0, 0); }
-function srcLabels() { $("#ssStartL").textContent = fmt(+$("#ssStart").value); $("#ssLenL").textContent = fmt(+$("#ssLen").value); }
-$("#ssStart").addEventListener("input", async () => { srcLabels(); await seek(+$("#ssStart").value); drawSrc(); });
-$("#ssLen").addEventListener("input", srcLabels);
-[["#ssZoom", "z"], ["#ssX", "x"], ["#ssY", "y"]].forEach(([s, k]) => $(s).addEventListener("input", () => { framing[k] = +$(s).value; drawSrc(); }));
-$("#ssMake").addEventListener("click", () => FT.busy($("#ssMake"), () => { srcLen = Math.min(VMAX, +$("#ssLen").value, v.duration - +$("#ssStart").value); return make(+$("#ssStart").value, srcLen); }));
+const srcEl = () => photo || v, srcW = () => photo ? photo.width : v.videoWidth, srcH = () => photo ? photo.height : v.videoHeight;
+const fc = $("#ssFrame"), fcx = fc.getContext("2d"); fc.width = fc.height = SIZE;
+function drawSrc() { if (!srcW()) return; fcx.clearRect(0, 0, SIZE, SIZE); fcx.drawImage(square(srcEl(), srcW(), srcH()), 0, 0);
+  fcx.strokeStyle = "rgba(255,255,255,.5)"; fcx.lineWidth = 2; for (const k of [1, 2]) { fcx.beginPath(); fcx.moveTo(SIZE * k / 3, 0); fcx.lineTo(SIZE * k / 3, SIZE); fcx.moveTo(0, SIZE * k / 3); fcx.lineTo(SIZE, SIZE * k / 3); fcx.stroke(); } }
+const pts = new Map(); let pinch0 = 0, z0 = 1;
+fc.addEventListener("pointerdown", e => { fc.setPointerCapture(e.pointerId); pts.set(e.pointerId, {x: e.clientX, y: e.clientY}); if (pts.size === 2) { const [p, q] = [...pts.values()]; pinch0 = Math.hypot(p.x - q.x, p.y - q.y); z0 = framing.z; } });
+fc.addEventListener("pointermove", e => { if (!pts.has(e.pointerId) || !srcW()) return; const prev = pts.get(e.pointerId); pts.set(e.pointerId, {x: e.clientX, y: e.clientY});
+  if (pts.size === 2) { const [p, q] = [...pts.values()]; setZoom(z0 * Math.hypot(p.x - q.x, p.y - q.y) / (pinch0 || 1)); return; }
+  const r = fc.getBoundingClientRect(), b = crop(srcW(), srcH()), k = b.s / r.width, sgn = mirror ? -1 : 1;
+  const rx = srcW() - b.s, ry = srcH() - b.s;
+  if (rx > 0) framing.x = Math.max(0, Math.min(100, framing.x - sgn * (e.clientX - prev.x) * k / rx * 100));
+  if (ry > 0) framing.y = Math.max(0, Math.min(100, framing.y - (e.clientY - prev.y) * k / ry * 100));
+  drawSrc(); });
+["pointerup", "pointercancel"].forEach(ev => fc.addEventListener(ev, e => pts.delete(e.pointerId)));
+fc.addEventListener("wheel", e => { e.preventDefault(); setZoom(framing.z * (e.deltaY < 0 ? 1.08 : 1 / 1.08)); }, {passive: false});
+function setZoom(z) { framing.z = Math.max(1, Math.min(4, z)); $("#ssZoom").value = framing.z; drawSrc(); }
+$("#ssZoom").addEventListener("input", () => setZoom(+$("#ssZoom").value));
+$("#ssCenter").addEventListener("click", () => { framing.x = 50; framing.y = 50; setZoom(1); });
 
-// pull frames (Mediabunny, else seeking), then find the person in each
+// ---------- trim: a window on a filmstrip, up to 5 seconds ----------
+const T = {d: 0, a: 0, b: 3};
+const fmtT = t => { const m = Math.floor(t / 60), s = t - m * 60; return `${m}:${s.toFixed(1).padStart(4, "0")}`; };
+const win = $("#ssWin"), trk = $("#ssTrack");
+function trimUI() {
+  if (!T.d) return; const W = trk.clientWidth || 1;
+  win.style.left = (T.a / T.d * 100) + "%"; win.style.width = Math.max(2, (T.b - T.a) / T.d * 100) + "%";
+  $("#ssT0").value = T.a.toFixed(1); $("#ssT1").value = T.b.toFixed(1); $("#ssTLen").textContent = fmt(T.b - T.a);
+  $("#ssT0").max = $("#ssT1").max = T.d.toFixed(1); $("#ssTEnd").textContent = fmtT(T.d);
+  srcLen = T.b - T.a;
+}
+const clampT = (a, b, which) => {
+  const MIN = Math.min(0.5, T.d);
+  if (which === "a") { a = Math.max(0, Math.max(b - VMAX, Math.min(a, b - MIN))); }
+  else if (which === "b") { b = Math.min(T.d, Math.min(a + VMAX, Math.max(b, a + MIN))); }
+  else { const len = b - a; a = Math.max(0, Math.min(T.d - len, a)); b = a + len; }
+  return [a, b];
+};
+let drag = null;
+trk.addEventListener("pointerdown", e => { if (!T.d) return; stopSel(); const r = trk.getBoundingClientRect(), t = (e.clientX - r.left) / r.width * T.d;
+  const h = e.target.closest("[data-h]"); drag = {h: h ? h.dataset.h : (t >= T.a && t <= T.b ? "m" : "jump"), x0: e.clientX, a0: T.a, b0: T.b, w: r.width};
+  if (drag.h === "jump") { const len = T.b - T.a; [T.a, T.b] = clampT(t - len / 2, t + len / 2, "m"); drag.h = "m"; drag.a0 = T.a; drag.b0 = T.b; trimUI(); seekShow(T.a); }
+  trk.setPointerCapture(e.pointerId); });
+trk.addEventListener("pointermove", e => { if (!drag) return; const dt = (e.clientX - drag.x0) / drag.w * T.d;
+  if (drag.h === "a") [T.a, T.b] = clampT(drag.a0 + dt, T.b, "a"); else if (drag.h === "b") [T.a, T.b] = clampT(T.a, drag.b0 + dt, "b"); else [T.a, T.b] = clampT(drag.a0 + dt, drag.b0 + dt, "m");
+  trimUI(); seekShow(drag.h === "b" ? T.b : T.a); });
+["pointerup", "pointercancel"].forEach(ev => trk.addEventListener(ev, () => { if (drag) { drag = null; seekShow(T.a); } }));
+let seeking = false, want = null;
+async function seekShow(t) { want = t; if (seeking) return; seeking = true; while (want != null) { const w = want; want = null; await seek(w); drawSrc(); } seeking = false; }
+document.querySelectorAll("[data-nudge]").forEach(b => b.addEventListener("click", () => { const [w, d] = [b.dataset.nudge[0], b.dataset.nudge[1] === "+" ? 0.1 : -0.1];
+  if (w === "a") [T.a, T.b] = clampT(T.a + d, T.b, "a"); else [T.a, T.b] = clampT(T.a, T.b + d, "b"); trimUI(); seekShow(w === "a" ? T.a : T.b); }));
+$("#ssT0").addEventListener("change", () => { [T.a, T.b] = clampT(+$("#ssT0").value || 0, T.b, "a"); trimUI(); seekShow(T.a); });
+$("#ssT1").addEventListener("change", () => { [T.a, T.b] = clampT(T.a, +$("#ssT1").value || 0, "b"); trimUI(); seekShow(T.b); });
+async function strip() {
+  const c = $("#ssStrip"), W = c.width = Math.round(trk.clientWidth * devicePixelRatio) || 600, H = c.height = Math.round(64 * devicePixelRatio), x = c.getContext("2d");
+  const n = Math.max(4, Math.round(W / (H * 0.9))), w = W / n, keep = v.currentTime;
+  x.fillStyle = "#2a2340"; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < n; i++) { await seek((i + 0.5) / n * T.d); const vw = v.videoWidth, vh = v.videoHeight, s = Math.min(vw, vh * w / H);
+    x.drawImage(v, (vw - s) / 2, (vh - s * H / w) / 2, s, s * H / w, i * w, 0, w - 1, H); }
+  await seek(keep); drawSrc();
+}
+addEventListener("resize", () => { if (!$("#ssSrcBox").hidden && T.d && !photo) { trimUI(); strip(); } });
+// play only the chosen part, with sound, and a moving playhead
+let selRaf = 0;
+function stopSel() { cancelAnimationFrame(selRaf); if (!v.paused) v.pause(); $("#ssHead").hidden = true; $("#ssPlaySel").textContent = "▶ Play this part"; }
+$("#ssPlaySel").addEventListener("click", async () => {
+  if (!v.paused) return stopSel(); await seek(T.a); v.muted = false; try { await v.play(); } catch (e) { return; } $("#ssPlaySel").textContent = "■ Stop"; $("#ssHead").hidden = false;
+  const tick = () => { if (v.currentTime >= T.b || v.paused) { stopSel(); seekShow(T.a); return; } $("#ssHead").style.left = (v.currentTime / T.d * 100) + "%"; drawSrc(); selRaf = requestAnimationFrame(tick); }; tick();
+});
+$("#ssMake").addEventListener("click", () => FT.busy($("#ssMake"), () => { stopSel(); if (photo) return make(0, 0); srcLen = Math.min(VMAX, T.b - T.a); return make(T.a, srcLen); }));
+
+// ---------- frames, then the cut-out ----------
 let srcStart = 0;
 async function grab(a, len) {
   const times = []; for (let t = 0; t < len - 1e-6; t += 1 / FPS) times.push(a + t);
@@ -228,24 +302,45 @@ async function grab(a, len) {
   }
   return out;
 }
-async function make(a, len) {
-  srcStart = a; prog(0.02, "Reading frames…");
-  try { frames = await grab(a, len); } catch (e) { frames = []; }
-  if (!frames.length) { prog(null); return say("Couldn't read frames from this video. Try an MP4.", "err"); }
-  masks = []; people = 0; let ok = true;
-  try { if (!SEGREADY) prog(0.5, "Finding you… (the first time loads a 6 MB cut-out model)"); await seg(); } catch (e) { ok = false; }
-  if (ok) for (let i = 0; i < frames.length; i++) {
-    let m = null; try { m = await maskOf(frames[i]); } catch (e) { ok = false; break; }
-    masks.push(m); if (i % 3 === 0 && m && coverage(m) > 0.04) people++;
-    prog(0.5 + 0.48 * (i + 1) / frames.length, `Cutting you out… ${i + 1} of ${frames.length}`);
-  }
-  if (!ok) { masks = []; S.cut = false; }
-  prog(null); audioOut = null; syncForm(); $("#ssMirror").checked = mirror;
-  $("#ssCutNote").hidden = !(ok && S.cut && !people);
-  say(!ok ? "The cut-out doesn't work in this browser, so the sticker keeps its frame." : people ? "Here's your sticker. Try a template or a style, then save it." : "No person found. Turn off Cut me out for pets and objects.", ok && people ? "ok" : "");
-  $("#ssRedo").textContent = mirror ? "Record again" : "Change the moment";
-  show("#ssEdit"); startLoop(); track("sticker_built", {frames: frames.length, person: !!people, camera: mirror});
+// "anything" cut-out: U-2-Net (u2netp) through ONNX Runtime Web, for pets, objects and photos
+let U2 = null;
+const u2 = () => U2 || (U2 = (async () => { await script(VEND + "ort/ort.wasm.min.js"); const o = window.ort; o.env.wasm.wasmPaths = new URL(VEND + "ort/", location.href).href; o.env.wasm.numThreads = 1;
+  return o.InferenceSession.create(VEND + "ort/u2netp.onnx", {executionProviders: ["wasm"]}); })());
+async function maskAny(img) {
+  const s = await u2(), N = 320, c = mk(N), x = c.getContext("2d", {willReadFrequently: true}); x.drawImage(img, 0, 0, N, N);
+  const d = x.getImageData(0, 0, N, N).data, f = new Float32Array(3 * N * N), mean = [0.485, 0.456, 0.406], std = [0.229, 0.224, 0.225]; let mx = 1;
+  for (let i = 0; i < d.length; i += 4) mx = Math.max(mx, d[i], d[i + 1], d[i + 2]);
+  for (let p = 0, i = 0; p < N * N; p++, i += 4) for (let k = 0; k < 3; k++) f[k * N * N + p] = (d[i + k] / mx - mean[k]) / std[k];
+  const out = await s.run({[s.inputNames[0]]: new window.ort.Tensor("float32", f, [1, 3, N, N])}), o = out[s.outputNames[0]].data;
+  let lo = Infinity, hi = -Infinity; for (let i = 0; i < o.length; i++) { if (o[i] < lo) lo = o[i]; if (o[i] > hi) hi = o[i]; }
+  const id = x.createImageData(N, N); for (let p = 0; p < N * N; p++) { const a = (((o[p] - lo) / (hi - lo || 1)) - 0.35) / 0.3; id.data[p * 4 + 3] = a <= 0 ? 0 : a >= 1 ? 255 : Math.round(a * a * (3 - 2 * a) * 255); }
+  x.putImageData(id, 0, 0); return c;
 }
+async function runMasks() {
+  masks = []; people = 0; let ok = true; const any = S.model === "any";
+  try { prog(0.5, any ? "Loading the cut-out model… (first time: about 20 MB)" : SEGREADY ? "Cutting you out…" : "Finding you… (the first time loads a 6 MB cut-out model)"); any ? await u2() : await seg(); } catch (e) { ok = false; }
+  if (ok) for (let i = 0; i < frames.length; i++) {
+    let m = null; try { m = any ? await maskAny(frames[i]) : await maskOf(frames[i]); } catch (e) { ok = false; break; }
+    masks.push(m); if ((frames.length < 3 || i % 3 === 0) && m && coverage(m) > 0.04) people++;
+    prog(0.5 + 0.48 * (i + 1) / frames.length, `Removing the background… ${i + 1} of ${frames.length}`);
+  }
+  if (!ok) { masks = []; S.cut = false; syncForm(); }
+  prog(null); $("#ssCutNote").hidden = !(ok && S.cut && !people);
+  return ok;
+}
+async function make(a, len) {
+  srcStart = a; S.model = kind === "photo" ? "any" : "person"; syncForm();
+  if (photo) { frames = [square(photo, photo.width, photo.height)]; srcLen = 3; }
+  else { prog(0.02, "Reading frames…"); try { frames = await grab(a, len); } catch (e) { frames = []; } }
+  if (!frames.length) { prog(null); return say("Couldn't read frames from this video. Try an MP4.", "err"); }
+  const ok = S.cut ? await runMasks() : (prog(null), true);
+  audioOut = null; syncForm(); $("#ssMirror").checked = mirror;
+  say(!ok ? "Background removal doesn't work in this browser, so the sticker keeps its frame." : !S.cut || people ? "Here's your sticker. Try a template or a style, then save it." : kind === "photo" ? "Nothing stood out to cut out. Try another photo or turn off Remove background." : "No person found. Under Background, switch Remove background to Anything for pets and objects.", ok && (people || !S.cut) ? "ok" : "");
+  $("#ssRedo").textContent = kind === "camera" ? "Record again" : kind === "photo" ? "Reframe the photo" : "Change the moment";
+  show("#ssEdit"); startLoop(); track("sticker_built", {frames: frames.length, person: !!people, kind});
+}
+$("#ssModel").addEventListener("input", async () => { S.model = $("#ssModel").value; if (!frames.length || !S.cut) return; if (S.model === "any" && frames.length > 1) say("Anything mode checks every frame, so this takes a little longer…"); await runMasks(); say(people ? "Background removed." : "Nothing stood out to cut out.", people ? "ok" : ""); });
+$("#ssCut").addEventListener("input", async () => { if (S.cut && frames.length && !masks.length) { await runMasks(); } });
 function coverage(m) { const c = mk(32), x = c.getContext("2d"); x.drawImage(m, 0, 0, 32, 32); const d = x.getImageData(0, 0, 32, 32).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 128) n++; return n / 1024; }
 
 // ---------- preview loop ----------
@@ -259,7 +354,16 @@ const getAudio = async () => { if (!buf) return null; if (!audioOut) audioOut = 
 $("#ssPlay").addEventListener("click", async () => { if (player) return stopSound(); const a = await getAudio(); const c = ac(); if (c.state === "suspended") await c.resume();
   t0 = performance.now(); if (!a) return say("This clip has no sound. Record a selfie, or add sound later in WhatsApp.");
   const s = c.createBufferSource(); s.buffer = a; s.connect(c.destination); s.start(); player = s; $("#ssPlay").textContent = "■ Stop"; s.onended = () => { if (player === s) stopSound(); }; });
-$("#ssRedo").addEventListener("click", () => { stopAll(); frames = []; masks = []; $("#ssDone").hidden = true; if (mirror) openCam(); else { show("#ssSrcBox"); drawSrc(); } });
+$("#ssRedo").addEventListener("click", () => { stopAll(); frames = []; masks = []; $("#ssDone").hidden = true; if (kind === "camera") openCam(); else { show("#ssSrcBox"); drawSrc(); if (!photo) { trimUI(); strip(); } } });
+// photo stickers: a PNG with a see-through background when Background is None
+$("#ssSavePng").addEventListener("click", () => FT.busy($("#ssSavePng"), async () => {
+  if (!frames.length) return; const c = mk(SIZE), x = c.getContext("2d"); compose(x, frames[0], S.cut ? masks[0] : null, 1.2);
+  const blob = await new Promise(r => c.toBlob(r, "image/png")), slug = (S.cap || "sticker").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "sticker", name = `${slug}-choomba.png`;
+  FT.download(blob, name); lastFile = new File([blob], name, {type: "image/png"}); $("#ssShare").hidden = !(navigator.canShare && navigator.canShare({files: [lastFile]}));
+  $("#ssOutV").hidden = true; $("#ssDone").hidden = false; say(`Saved ${name} (${FT.size(blob.size)}).` + (S.bg === "none" ? " The background is see-through." : ""), "ok");
+  track("result_downloaded", {kind: "photo", format: "png", cut: S.cut, bg: S.bg});
+}));
+$("#ssAddSound").addEventListener("click", () => { file = null; buf = null; setMode("sound"); say("Record or choose up to 10 seconds of sound, then add it to your photo sticker in WhatsApp."); });
 $("#ssMirror").addEventListener("input", () => { mirror = $("#ssMirror").checked;
   const flip = c => { if (!c) return c; const o = mk(c.width, c.height), x = o.getContext("2d"); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(c, 0, 0); return o; };
   frames = frames.map(flip); masks = masks.map(flip); });
@@ -272,7 +376,7 @@ async function exportMB(a) {
   const mp4 = vc === "avc", ach = !a ? null : mp4 ? ((await M.canEncodeAudio("aac")) ? "aac" : (await M.canEncodeAudio("opus")) ? "opus" : null) : ((await M.canEncodeAudio("opus")) ? "opus" : null);
   if (a && !ach) throw new Error("no audio codec");
   const out = new M.Output({format: mp4 ? new M.Mp4OutputFormat({fastStart: "in-memory"}) : new M.WebMOutputFormat(), target: new M.BufferTarget()});
-  const c = mk(SIZE), x = c.getContext("2d"), vs = new M.CanvasSource(c, {codec: vc, bitrate: 3e6, keyFrameInterval: 1}); out.addVideoTrack(vs, {frameRate: FPS});
+  const c = mk(SIZE); c.dataset.opaque = "1"; const x = c.getContext("2d"), vs = new M.CanvasSource(c, {codec: vc, bitrate: 3e6, keyFrameInterval: 1}); out.addVideoTrack(vs, {frameRate: FPS});
   let as = null; if (a) { as = new M.AudioBufferSource({codec: ach, bitrate: 128e3}); out.addAudioTrack(as); }
   await out.start(); const len = outLen(), n = Math.max(1, Math.round(len * FPS));
   for (let j = 0; j < n; j++) { const t = j / FPS, i = frameAt(t); compose(x, frames[i], S.cut ? masks[i] : null, t); await vs.add(t, 1 / FPS); prog(j / n, `Saving… ${Math.round(100 * j / n)}%`); }
@@ -281,7 +385,7 @@ async function exportMB(a) {
 }
 async function exportMR(a) {
   if (!window.MediaRecorder || !HTMLCanvasElement.prototype.captureStream) throw new Error("This browser can't save video. Use Chrome, Edge or Safari.");
-  const c = mk(SIZE), x = c.getContext("2d"), stream = c.captureStream(FPS);
+  const c = mk(SIZE); c.dataset.opaque = "1"; const x = c.getContext("2d"), stream = c.captureStream(FPS);
   let src = null; if (a) { const cx = ac(); if (cx.state === "suspended") await cx.resume(); const d = cx.createMediaStreamDestination(); src = cx.createBufferSource(); src.buffer = a; src.connect(d); d.stream.getAudioTracks().forEach(t => stream.addTrack(t)); }
   const types = ["video/mp4;codecs=avc1.42E01E,mp4a.40.2", "video/mp4;codecs=avc1,mp4a.40.2", "video/mp4;codecs=avc1.42E01E,opus", "video/webm;codecs=vp8,opus", "video/webm", "video/mp4"];
   const mime = types.find(t => MediaRecorder.isTypeSupported(t)) || "", r = new MediaRecorder(stream, mime ? {mimeType: mime, videoBitsPerSecond: 3e6} : {}), chunks = [];

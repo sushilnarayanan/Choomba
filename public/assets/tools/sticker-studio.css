@@ -131,3 +131,27 @@ details.more .fld{margin-top:10px}
   .sheet{max-width:min(480px,86vw)}
   .sbar .sname{display:none}
 }
+/* photo vs video bits */
+body:not([data-kind="photo"]) .ponly,body[data-kind="photo"] .vonly{display:none!important}
+.sw[data-v="none"]{display:none}body[data-kind="photo"] .sw[data-v="none"]{display:grid}
+.s4{background:#B48CFF;transform:rotate(1deg)}
+@media (min-width:900px){.starts{grid-template-columns:1fr 1fr}.start{min-height:118px}}
+.grab{cursor:grab;touch-action:none}.grab:active{cursor:grabbing}
+.tick.big{font-size:1.1rem;font-weight:800}
+.model{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.model>span{font-weight:700}
+/* trim */
+.trim{display:grid;gap:10px}
+.track{position:relative;height:64px;border-radius:14px;overflow:hidden;background:#2a2340;touch-action:none;cursor:pointer;user-select:none}
+.track canvas{width:100%;height:100%;display:block;opacity:.55}
+.win{position:absolute;top:0;bottom:0;border:4px solid var(--sun);border-radius:12px;box-shadow:0 0 0 999px rgba(27,21,48,.35);cursor:grab;background:transparent}
+.win::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,transparent);pointer-events:none}
+.track canvas{opacity:1}
+.h{position:absolute;top:-4px;bottom:-4px;width:22px;background:var(--sun);cursor:ew-resize;display:grid;place-items:center}
+.h::before{content:"";width:4px;height:22px;border-radius:2px;background:var(--ink)}
+.h.l{left:-14px;border-radius:10px 0 0 10px}.h.r{right:-14px;border-radius:0 10px 10px 0}
+.ph{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 0 1px var(--ink);pointer-events:none}
+.tscale{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft)}.tscale b{color:var(--ink)}
+.tfine{display:flex;gap:16px;flex-wrap:wrap}
+.tf{display:flex;align-items:center;gap:6px;font-weight:700}.tf>span{min-width:42px}
+.tf input{width:74px;padding:8px 10px;border-radius:12px;border:2.5px solid var(--ink);font-weight:700;text-align:center;background:#fff}
+.nud{width:38px;height:38px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font-weight:800;font-size:1.1rem;cursor:pointer}
