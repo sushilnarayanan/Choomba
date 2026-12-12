@@ -354,7 +354,7 @@ def footer(r):
 <div class="fl"><span>© {YEAR} Choomba. Links carry UTM tags so tool makers can see where visits come from.{aff}</span>
 <nav aria-label="Footer"><a href="{link(r, "privacy/")}">Privacy</a><a href="{link(r, "list-your-tool/")}">List your tool</a><a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a></nav></div></footer>'''
 
-def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_override=None, scripts=(), mh_extra=None, og="default"):
+def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_override=None, scripts=(), mh_extra=None, og="default", bare_css=None):
     # Google shows the site name above the result, so drop the brand suffix when it would push the title past ~60 characters
     if title.endswith(" | Choomba") and len(title) > 60:
         title = title[:-len(" | Choomba")]
@@ -363,6 +363,24 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
     mh = {"trackUrl": CFG["trackUrl"], "regionPaths": REGION_PAGES, "regionNames": {k: v[1] for k, v in REGION_PAGE.items()}, **(mh_extra or {})}
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
     robots = '<meta name="robots" content="noindex">' if noindex else ""
+    if bare_css is None:
+        styles = f'''<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}assets/styles.css">'''
+        inner = f'''{ICONS}
+<div class="top"><a class="brand" href="{link(r, "")}"><span class="mark">{PAL_SVG}</span><b class="x">choomba</b></a>{gh_star("sm")}<button class="rb" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
+<div class="app">
+{sidebar(r, path)}
+<main id="main">
+{body}
+{footer(r)}
+</main>
+</div>
+<dialog id="dlg" aria-label="Search tools"><div class="card dl"><label class="sbox"><span class="sr">Search</span>{ic("search")}<input id="dq" type="search" placeholder="Search {len(TOOLS)} tools and pages" autocomplete="off"><kbd style="margin-right:10px">Esc</kbd></label><ul class="res" id="dres" role="listbox"></ul></div></dialog>
+<div class="toast" id="toast" role="status"></div>'''
+    else:
+        styles = "".join(f'<link rel="stylesheet" href="{r}{c}">' for c in bare_css)
+        inner = body
     html = f'''<!DOCTYPE html>
 <html lang="en" data-root="{r}"{PH_ATTR}>
 <head>
@@ -375,24 +393,12 @@ def write(path, title, desc, body, ld=(), noindex=False, kind=None, root_overrid
 <meta property="og:type" content="website"><meta property="og:site_name" content="Choomba"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{BASE}/{path}">
 <meta property="og:image" content="{BASE}/assets/og/{og}.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{BASE}/assets/og/{og}.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{r}assets/styles.css">
+{styles}
 {lds}
 <script>window.MH={json.dumps(mh)}</script>
 </head>
 <body>
-{ICONS}
-<div class="top"><a class="brand" href="{link(r, "")}"><span class="mark">{PAL_SVG}</span><b class="x">choomba</b></a>{gh_star("sm")}<button class="rb" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">{ic("menu")}</button></div>
-<div class="app">
-{sidebar(r, path)}
-<main id="main">
-{body}
-{footer(r)}
-</main>
-</div>
-<dialog id="dlg" aria-label="Search tools"><div class="card dl"><label class="sbox"><span class="sr">Search</span>{ic("search")}<input id="dq" type="search" placeholder="Search {len(TOOLS)} tools and pages" autocomplete="off"><kbd style="margin-right:10px">Esc</kbd></label><ul class="res" id="dres" role="listbox"></ul></div></dialog>
-<div class="toast" id="toast" role="status"></div>
+{inner}
 <script src="{r}assets/app.js" defer></script>{"".join(f'<script src="{r}{x}" defer></script>' for x in scripts)}
 </body>
 </html>
@@ -782,6 +788,15 @@ def tool_page(t):
     path = f'tools/{t["slug"]}/'
     r = "../../"
     crumb_html, crumb_ld = crumbs(r, [("Tools", "tools/"), (t["name"], path)])
+    if t.get("app") == "sticker":
+        import sticker_app
+        app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": "Sticker Studio: WhatsApp sound sticker maker", "url": f"{BASE}/{path}",
+                  "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
+                  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": t["desc"]}
+        scripts = [x for lib in t["libs"] for x in LIBS[lib]] + ["assets/tools/_kit.js", "assets/tools/sound-sticker.js"]
+        write(path, t["title"], t["desc"], sticker_app.body(r, link(r, ""), link(r, "tools/")), [crumb_ld, app_ld], kind=CAT_OF[t["slug"]],
+              scripts=scripts, og=t["slug"], bare_css=["assets/tools/sticker-studio.css"])
+        return
     app_ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": t["name"], "url": f"{BASE}/{path}",
               "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript",
               "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": t["desc"], **({"dateModified": "2026-12-04"} if t.get("ctry") else {})}
@@ -862,6 +877,7 @@ def og_images(out):
         im.save(out / f"{name}.png", optimize=True)
     # favicons from the mascot
     (OUT / "favicon.svg").write_text(mascot.svg("head", "", "Choomba"))
+    (OUT / "assets" / "sticker").mkdir(parents=True, exist_ok=True); mascot.png(OUT / "assets" / "sticker" / "robot.png", 320, "idle")
     mascot.png(OUT / "favicon-32.png", 32, "head")
     mascot.png(OUT / "favicon-48.png", 48, "head")
     # favicon.ico at the root: browsers and Google ask for /favicon.ico before reading <link rel="icon">

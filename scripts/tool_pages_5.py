@@ -206,8 +206,8 @@ SS_SRC = src(("iGeeksBlog: WhatsApp now lets you create stickers with audio", "h
               ("Android Headlines: sound stickers in Android beta", "https://www.androidheadlines.com/2026/11/whatsapp-testing-sound-stickers-android-beta.html"))
 SS_RANGE = lambda id_, label, mn, mx, step, val: f'<label class="f">{label} <span class="note" id="{id_}L"></span><input type="range" id="{id_}" min="{mn}" max="{mx}" step="{step}" value="{val}"></label>'
 STICKER_PAGES = [
-dict(slug="whatsapp-sound-sticker-maker", icon="spark", color="#25D366", name="WhatsApp sound sticker maker", h1="WhatsApp sound sticker maker",
-  title="WhatsApp sound sticker maker: your face, your voice, free", tile="Selfie stickers that talk: cut-out, captions, voice effects.",
+dict(slug="whatsapp-sound-sticker-maker", app="sticker", icon="spark", color="#25D366", name="WhatsApp sound sticker maker", h1="WhatsApp sound sticker maker",
+  title="WhatsApp Sound Sticker Maker: stickers that talk | Choomba", tile="Selfie stickers that talk: cut-out, captions, voice effects.",
   desc="Make WhatsApp sound stickers of yourself: record a 5-second selfie, get cut out with a white sticker border, add a caption and a voice effect, save an MP4. Or turn any clip into a sticker sound. Free, nothing uploaded.",
   intro="Record 5 seconds of you saying your line. You're cut out with a white sticker border, dropped on a fun background with a caption and a voice effect, and saved as a video WhatsApp turns into a sticker that talks. It all happens on your phone or computer; nothing is uploaded.",
   libs=["kit", "lame"], script="sound-sticker", widget=f'''<div class="tool-ui" id="try">

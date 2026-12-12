@@ -47,11 +47,13 @@ const TPL = [
   ["Happy birthday", {cap: "HAPPY BIRTHDAY!", capStyle: "label", bg: "confetti", fx: "chipmunk", pos: "top"}],
   ["OK boss", {cap: "OK BOSS 🫡", capStyle: "neon", bg: "green", fx: "robot", pos: "bottom"}],
 ];
-const tplBox = $("#ssTpl");
-TPL.forEach(([name, t]) => { const b = document.createElement("button"); b.type = "button"; b.className = "pill"; b.textContent = name;
-  b.addEventListener("click", () => { Object.assign(S, t); syncForm(); tplBox.querySelectorAll(".pill").forEach(x => x.setAttribute("aria-pressed", String(x === b))); afterStyle(); track("template_used", {name}); });
+const tplBox = document.createElement("div"); tplBox.id = "ssTpl"; tplBox.className = "tpls";
+TPL.forEach(([name, t]) => { const b = document.createElement("button"); b.type = "button"; b.className = "chip tpl"; b.textContent = name;
+  b.addEventListener("click", () => { Object.assign(S, t); syncForm(); tplBox.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b))); afterStyle(); track("template_used", {name}); });
   tplBox.appendChild(b); });
-const syncForm = () => { $("#ssCut").checked = S.cut; $("#ssBg").value = S.bg; $("#ssCap").value = S.cap; $("#ssCapStyle").value = S.capStyle; $("#ssCapPos").value = S.pos; $("#ssFxV").value = S.fx; $("#ssBounce").checked = S.bounce; };
+const syncChips = () => document.querySelectorAll(".chips[data-for]").forEach(g => { const sel = document.getElementById(g.dataset.for); if (sel) g.querySelectorAll("[data-v]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === sel.value))); });
+document.querySelectorAll(".chips[data-for]").forEach(g => g.addEventListener("click", ev => { const b = ev.target.closest("[data-v]"); if (!b) return; const sel = document.getElementById(g.dataset.for); sel.value = b.dataset.v; sel.dispatchEvent(new Event("input")); syncChips(); }));
+const syncForm = () => { $("#ssCut").checked = S.cut; $("#ssBg").value = S.bg; $("#ssCap").value = S.cap; $("#ssCapStyle").value = S.capStyle; $("#ssCapPos").value = S.pos; $("#ssFxV").value = S.fx; $("#ssBounce").checked = S.bounce; syncChips(); };
 const readForm = () => { S.cut = $("#ssCut").checked; S.bg = $("#ssBg").value; S.cap = $("#ssCap").value; S.capStyle = $("#ssCapStyle").value; S.pos = $("#ssCapPos").value; S.fx = $("#ssFxV").value; S.bounce = $("#ssBounce").checked; };
 ["#ssCut", "#ssBg", "#ssCap", "#ssCapStyle", "#ssCapPos", "#ssFxV", "#ssBounce"].forEach(s => $(s).addEventListener("input", () => { readForm(); afterStyle(); }));
 function afterStyle() { audioOut = null; stopSound(); $("#ssCutNote").hidden = !(S.cut && frames.length && masks.length && !people); }
@@ -159,24 +161,28 @@ async function renderAudio(src, a, len, fxName, boost, maxOut) {
 const isVid = f => /^video\//.test(f.type) || (!/^audio\//.test(f.type) && /\.(mp4|mov|webm|mkv|m4v|3gp)$/i.test(f.name));
 const isAud = f => /^audio\//.test(f.type) || /\.(mp3|m4a|aac|wav|ogg|opus|oga|flac|amr|weba)$/i.test(f.name);
 const decode = async blob => { const ab = await blob.arrayBuffer(); return new Promise((ok, bad) => { const p = ac().decodeAudioData(ab, ok, bad); if (p && p.then) p.then(ok, bad); }); };
-const show = id => ["#ssCamBox", "#ssSrcBox", "#ssEdit", "#ssSoundBox"].forEach(s => $(s).hidden = s !== id);
+const show = id => { id = id || "#ssHome"; ["#ssHome", "#ssCamBox", "#ssSrcBox", "#ssEdit", "#ssSoundBox"].forEach(s => $(s).hidden = s !== id);
+  const slot = id === "#ssCamBox" ? "cam" : id === "#ssEdit" ? "edit" : null; if (slot) $(`[data-slot=${slot}]`).appendChild(tplBox);
+  document.body.dataset.screen = id.slice(3).toLowerCase(); if (id !== "#ssHome") scrollTo({top: 0, behavior: "smooth"}); demos(id === "#ssHome"); };
 function setMode(m) {
-  mode = m; document.querySelectorAll("#ssTabs [data-m]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.m === m)));
-  $("#ssCam").hidden = m !== "video"; $("#ssRec").hidden = m !== "sound"; $("#ssTplWrap").hidden = m !== "video";
-  stopAll(); if (m !== "video") stopCam();
-  if (m === "sound") { if (buf) { show("#ssSoundBox"); setupSound(); } else show(null); }
+  mode = m; stopAll(); if (m !== "video") stopCam();
+  if (m === "sound") { show("#ssSoundBox"); $("#ssSoundCtl").hidden = !buf; $("#ssWave").hidden = !buf; if (buf) setupSound(); }
   else if (frames.length) { show("#ssEdit"); startLoop(); } else if (file && isVid(file) && v.videoWidth) { show("#ssSrcBox"); drawSrc(); } else show(null);
 }
-document.querySelectorAll("#ssTabs [data-m]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.m)));
+document.querySelector('[data-go="selfie"]').addEventListener("click", () => { mode = "video"; openCam(); });
+document.querySelector('[data-go="voice"]').addEventListener("click", () => { file = null; buf = null; setMode("sound"); say(""); });
+document.querySelectorAll(".ssBack").forEach(b => b.addEventListener("click", () => { stopCam(); stopAll(); frames = []; masks = []; $("#ssDone").hidden = true; prog(null); say(""); $("#ssInfo").textContent = ""; show(null); }));
+document.querySelectorAll(".dock [data-tab]").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".dock [data-tab]").forEach(x => x.setAttribute("aria-selected", String(x === b)));
+  document.querySelectorAll(".panel[data-panel]").forEach(p => p.hidden = p.dataset.panel !== b.dataset.tab); }));
 
 async function openFile(f, fromCam) {
   if (!isVid(f) && !isAud(f)) return say("Choose a video (MP4, MOV, WebM) or an audio file (MP3, M4A, WAV, OGG, Opus).", "err");
-  stopCam(); stopAll(); file = f; buf = null; frames = []; masks = []; mirror = !!fromCam; $("#ssOutV").hidden = true; $("#ssShare").hidden = true;
+  stopCam(); stopAll(); file = f; buf = null; frames = []; masks = []; mirror = !!fromCam; $("#ssOutV").hidden = true; $("#ssShare").hidden = true; $("#ssDone").hidden = true;
   say(fromCam ? "Got it. Cutting you out…" : "Opening…");
   try { buf = await decode(f); } catch (e) { buf = null; }
   $("#ssInfo").textContent = fromCam ? "" : `${f.name} · ${FT.size(f.size)}`;
   track("file_added", {kind: fromCam ? "camera" : isVid(f) ? "video" : "audio"});
-  if (!isVid(f)) { if (!buf) return say("This file's sound couldn't be read. Try MP3, M4A or WAV.", "err"); say(""); return setMode("sound"); }
+  if (!isVid(f) || (mode === "sound" && !fromCam)) { if (!buf) return say("This file's sound couldn't be read. Try MP3, M4A or WAV.", "err"); say(""); return setMode("sound"); }
   if (fromCam) { srcLen = Math.min(VMAX, camSecs || VMAX); framing = {z: 1, x: 50, y: 40}; v.removeAttribute("src"); return make(0, srcLen); }
   v.src = URL.createObjectURL(f);
   try { await new Promise((ok, bad) => { v.onloadedmetadata = ok; v.onerror = bad; }); } catch (e) { return say("This browser can't open that video. iPhone HEVC (.mov) files often open only in Safari; otherwise save it as MP4 first.", "err"); }
@@ -189,7 +195,8 @@ async function openFile(f, fromCam) {
   say(buf ? "Pick the moment and frame it, then tap Make my sticker." : "This video has no sound we can read. You can still make a sticker and add your voice in WhatsApp.");
   seg().catch(() => {});
 }
-FT.drop($("#ssFile"), fs => openFile(fs[0]));
+FT.drop($("#ssFile"), fs => { mode = "video"; openFile(fs[0]); });
+FT.drop($("#ssFileA"), fs => { mode = "sound"; openFile(fs[0]); });
 
 // framing on the source video
 let framing = {z: 1, x: 50, y: 50};
@@ -236,6 +243,7 @@ async function make(a, len) {
   prog(null); audioOut = null; syncForm(); $("#ssMirror").checked = mirror;
   $("#ssCutNote").hidden = !(ok && S.cut && !people);
   say(!ok ? "The cut-out doesn't work in this browser, so the sticker keeps its frame." : people ? "Here's your sticker. Try a template or a style, then save it." : "No person found. Turn off Cut me out for pets and objects.", ok && people ? "ok" : "");
+  $("#ssRedo").textContent = mirror ? "Record again" : "Change the moment";
   show("#ssEdit"); startLoop(); track("sticker_built", {frames: frames.length, person: !!people, camera: mirror});
 }
 function coverage(m) { const c = mk(32), x = c.getContext("2d"); x.drawImage(m, 0, 0, 32, 32); const d = x.getImageData(0, 0, 32, 32).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 128) n++; return n / 1024; }
@@ -251,7 +259,7 @@ const getAudio = async () => { if (!buf) return null; if (!audioOut) audioOut = 
 $("#ssPlay").addEventListener("click", async () => { if (player) return stopSound(); const a = await getAudio(); const c = ac(); if (c.state === "suspended") await c.resume();
   t0 = performance.now(); if (!a) return say("This clip has no sound. Record a selfie, or add sound later in WhatsApp.");
   const s = c.createBufferSource(); s.buffer = a; s.connect(c.destination); s.start(); player = s; $("#ssPlay").textContent = "■ Stop"; s.onended = () => { if (player === s) stopSound(); }; });
-$("#ssRedo").addEventListener("click", () => { stopAll(); frames = []; masks = []; if (mirror) openCam(); else { show("#ssSrcBox"); drawSrc(); } });
+$("#ssRedo").addEventListener("click", () => { stopAll(); frames = []; masks = []; $("#ssDone").hidden = true; if (mirror) openCam(); else { show("#ssSrcBox"); drawSrc(); } });
 $("#ssMirror").addEventListener("input", () => { mirror = $("#ssMirror").checked;
   const flip = c => { if (!c) return c; const o = mk(c.width, c.height), x = o.getContext("2d"); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(c, 0, 0); return o; };
   frames = frames.map(flip); masks = masks.map(flip); });
@@ -288,7 +296,7 @@ $("#ssSave").addEventListener("click", () => FT.busy($("#ssSave"), async () => {
   try { res = await exportMB(a); } catch (e) { try { res = await exportMR(a); } catch (e2) { prog(null); return say(e2.message || "Saving failed in this browser.", "err"); } }
   prog(null); const slug = (S.cap || "sticker").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 30) || "sticker";
   const name = `${slug}-choomba.${res.ext}`; lastFile = new File([res.blob], name, {type: res.blob.type}); FT.download(res.blob, name);
-  const out = $("#ssOutV"); out.src = URL.createObjectURL(res.blob); out.hidden = false;
+  const out = $("#ssOutV"); out.src = URL.createObjectURL(res.blob); out.hidden = false; $("#ssDone").hidden = false; setTimeout(() => $("#ssDone").scrollIntoView({behavior: "smooth", block: "nearest"}), 100);
   $("#ssShare").hidden = !(navigator.canShare && navigator.canShare({files: [lastFile]}));
   say(`Saved ${name} (${fmt(outLen())}, ${FT.size(res.blob.size)}).` + (res.ext === "webm" ? " This browser could only save WebM, which some phone galleries hide. Chrome or Safari save MP4." : " Now add it in WhatsApp with the steps below."), "ok");
   window.__ssLast = res.codec; track("result_downloaded", {kind: "video", format: res.ext, codec: res.codec, cut: S.cut, bg: S.bg, fx: S.fx});
@@ -303,26 +311,26 @@ async function openCam() {
   stopAll(); try { cam = await navigator.mediaDevices.getUserMedia({video: {facingMode: "user", width: {ideal: 1280}, height: {ideal: 720}}, audio: {echoCancellation: true, noiseSuppression: true}}); }
   catch (e) { cam = null; return say("Camera or microphone blocked. Allow both for this site in your browser settings, then try again.", "err"); }
   cv.srcObject = cam; try { await cv.play(); } catch (e) {} mirror = true; framing = {z: 1, x: 50, y: 40};
-  show("#ssCamBox"); say("Pick a template above, then tap Record and say your line."); seg().catch(() => {}); live(); track("camera_opened");
+  show("#ssCamBox"); say(""); seg().catch(() => {}); live(); track("camera_opened");
 }
 function live() { cancelAnimationFrame(liveRaf); const tick = () => {
     if (!cam) return;
     if (cv.videoWidth) { const f = square(cv, cv.videoWidth, cv.videoHeight);
-      if (SEGREADY && !liveBusy && S.cut) { liveBusy = true; maskOf(f).then(m => { liveMask = m; liveBusy = false; }).catch(() => { liveBusy = false; }); }
+      if (SEGREADY && !liveBusy && S.cut) { liveBusy = true; maskOf(f).then(m => { liveMask = coverage(m) > 0.03 ? m : null; liveBusy = false; }).catch(() => { liveBusy = false; }); }
       compose(lctx, f, S.cut ? liveMask : null, 1);
       if (countdown) { lctx.fillStyle = "rgba(0,0,0,.35)"; lctx.fillRect(0, 0, SIZE, SIZE); lctx.font = FONT(220); lctx.textAlign = "center"; lctx.textBaseline = "middle"; lctx.fillStyle = "#fff"; lctx.fillText(countdown, SIZE / 2, SIZE / 2); }
       if (camRec) { const s = (performance.now() - recT0) / 1000; lctx.fillStyle = "#FF3B30"; lctx.beginPath(); lctx.arc(34, 34, 12, 0, 7); lctx.fill(); lctx.fillStyle = "rgba(255,255,255,.9)"; lctx.fillRect(0, SIZE - 10, SIZE * Math.min(1, s / VMAX), 10); } }
     liveRaf = requestAnimationFrame(tick); }; tick(); }
 function stopCam() { cancelAnimationFrame(liveRaf); if (camRec) { try { camRec.onstop = null; camRec.stop(); } catch (e) {} camRec = null; } if (cam) cam.getTracks().forEach(t => t.stop()); cam = null; liveMask = null; }
-$("#ssCam").addEventListener("click", openCam);
 $("#ssCamOff").addEventListener("click", () => { stopCam(); show(null); say(""); });
+$("#ssShoot").innerHTML = "<span>Record</span>";
 $("#ssShoot").addEventListener("click", async () => {
   if (camRec) return camRec.stop(); if (!cam || countdown) return;
-  const b = $("#ssShoot"); for (const n of [3, 2, 1]) { countdown = n; await new Promise(r => setTimeout(r, 700)); } countdown = 0; if (!cam) return; b.textContent = "■ Stop";
+  const b = $("#ssShoot"); for (const n of [3, 2, 1]) { countdown = n; await new Promise(r => setTimeout(r, 700)); } countdown = 0; if (!cam) return; b.innerHTML = "<span>Stop</span>"; b.classList.add("on");
   const types = ["video/mp4", "video/webm;codecs=vp8,opus", "video/webm"], mime = types.find(t => MediaRecorder.isTypeSupported(t)) || "";
   const chunks = []; camRec = new MediaRecorder(cam, mime ? {mimeType: mime} : {}); camRec.ondataavailable = e => e.data.size && chunks.push(e.data);
   recT0 = performance.now(); const timer = setInterval(() => { if (camRec && (performance.now() - recT0) / 1000 >= VMAX) camRec.stop(); }, 100);
-  camRec.onstop = async () => { clearInterval(timer); camSecs = Math.min(VMAX, (performance.now() - recT0) / 1000); camRec = null; b.textContent = "● Record";
+  camRec.onstop = async () => { clearInterval(timer); camSecs = Math.min(VMAX, (performance.now() - recT0) / 1000); camRec = null; b.innerHTML = "<span>Record</span>"; b.classList.remove("on");
     const type = (mime || "video/webm").split(";")[0], f = new File([new Blob(chunks, {type})], "selfie." + (type === "video/mp4" ? "mp4" : "webm"), {type});
     if (camSecs < 0.6) return say("That was too short. Record for at least a second.", "err");
     await openFile(f, true); };
@@ -372,12 +380,21 @@ $("#ssRec").addEventListener("click", async () => {
   if (recA) return recA.stop();
   if (!navigator.mediaDevices || !window.MediaRecorder) return say("This browser can't record sound. Try Chrome, Edge, Firefox or Safari.", "err");
   let stream; try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true}}); } catch (e) { return say("Microphone blocked. Allow microphone access for this site, then try again.", "err"); }
-  const chunks = []; recA = new MediaRecorder(stream); recA.ondataavailable = e => e.data.size && chunks.push(e.data); const t0r = Date.now(), b = $("#ssRec"); b.textContent = "■ Stop recording";
+  const chunks = []; recA = new MediaRecorder(stream); recA.ondataavailable = e => e.data.size && chunks.push(e.data); const t0r = Date.now(), b = $("#ssRec"); b.innerHTML = "<span>Stop</span>"; b.classList.add("on");
   const tm = setInterval(() => { const s = (Date.now() - t0r) / 1000; say(`Recording… ${s.toFixed(1)} of ${AMAX} s`); if (s >= AMAX && recA) recA.stop(); }, 100);
-  recA.onstop = async () => { clearInterval(tm); stream.getTracks().forEach(t => t.stop()); b.textContent = "● Record your voice"; const type = (recA.mimeType || "audio/webm").split(";")[0].replace("video/", "audio/"); recA = null;
+  recA.onstop = async () => { clearInterval(tm); stream.getTracks().forEach(t => t.stop()); b.innerHTML = "<span>Record</span>"; b.classList.remove("on"); const type = (recA.mimeType || "audio/webm").split(";")[0].replace("video/", "audio/"); recA = null;
     await openFile(new File([new Blob(chunks, {type})], "my-voice." + (/mp4/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : "webm"), {type})); };
   recA.start();
 });
 
-syncForm(); setMode("video");
+const DEMO = [{cap: "SALARY CREDITED 🙏", capStyle: "label", bg: "confetti", pos: "bottom"}, {cap: "YOU'RE ON MUTE", capStyle: "bubble", bg: "sunburst", pos: "top"}, {cap: "OK BOSS", capStyle: "neon", bg: "purple", pos: "bottom"}];
+let demoRaf = 0, demoImg = null;
+function demos(on) {
+  cancelAnimationFrame(demoRaf); if (!on) return; const cs = [...document.querySelectorAll("canvas.demo")]; if (!cs.length) return;
+  const go = () => { const t0d = performance.now(); const tick = () => { const t = ((performance.now() - t0d) / 1000) % 3.2, keep = Object.assign({}, S);
+      cs.forEach((c, k) => { if (c.width !== SIZE) c.width = c.height = SIZE; Object.assign(S, DEMO[k % DEMO.length], {cut: true, bounce: true}); compose(c.getContext("2d"), demoImg, demoImg, (t + k * 0.35) % 3.2); });
+      Object.assign(S, keep); demoRaf = requestAnimationFrame(tick); }; tick(); };
+  if (demoImg) return go(); const im = new Image(); im.onload = () => { demoImg = mk(SIZE); const x = demoImg.getContext("2d"); x.imageSmoothingEnabled = false; x.drawImage(im, 96, 120, 320, 320); go(); }; im.src = (U.root || "") + "assets/sticker/robot.png";
+}
+syncForm(); show(null);
 })();
