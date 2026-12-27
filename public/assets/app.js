@@ -408,61 +408,81 @@ document.addEventListener("click", e => {
     const pay = ($("a[data-sponsor]") || {}).href || "";
     const mail = (($('footer a[href^="mailto:"]') || {}).href || "mailto:sushilnarayanan@gmail.com").split("?")[0];
     const css = document.createElement("style");
-    css.textContent = `.sup{position:fixed;right:16px;bottom:16px;z-index:60;width:min(370px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:20px;background:var(--paper,#fff);color:var(--ink,#1B1530);border:2.5px solid var(--ink,#1B1530);border-radius:22px;box-shadow:0 6px 0 var(--ink,#1B1530);font-size:14.5px;line-height:1.45;text-align:left}
-.sup [hidden]{display:none!important}.sup h2{margin:0 34px 8px 0;font-size:19px;line-height:1.25}.sup p{margin:0 0 12px}
-.sup button,.sup a.sup-pay{font:inherit;font-weight:700;cursor:pointer;border:2.5px solid var(--ink,#1B1530);border-radius:999px;background:transparent;color:inherit;padding:8px 14px;text-decoration:none}
-.sup .sup-x{position:absolute;top:12px;right:12px;width:32px;height:32px;padding:0;border:0;font-size:22px;line-height:1}
-.sup .sup-row{display:flex;flex-wrap:wrap;gap:8px}.sup a.sup-pay{display:block;text-align:center;background:#FF5C8A;color:#fff;margin-bottom:14px}
-.sup .sup-chips button{font-size:13px;font-weight:600;padding:5px 11px;border-width:2px}.sup button[aria-pressed="true"]{background:var(--ink,#1B1530);color:var(--paper,#fff)}
-.sup textarea{box-sizing:border-box;width:100%;min-height:78px;margin:10px 0;padding:10px 12px;font:inherit;color:inherit;background:transparent;border:2px solid var(--ink,#1B1530);border-radius:14px;resize:vertical}
-.sup small{display:block;margin-top:8px;opacity:.75}`;
+    css.textContent = `.sup{--k:#121014;width:min(420px,calc(100vw - 28px));max-height:calc(100dvh - 28px);margin:auto;padding:0;overflow:auto;box-sizing:border-box;border:3px solid var(--k);border-radius:28px;background:#FFF4D6;color:var(--k);box-shadow:0 8px 0 var(--k);font-size:15px;line-height:1.45;text-align:center}
+.sup[open]{animation:supIn .45s cubic-bezier(.3,.7,.4,1.4)}.sup::backdrop{background:rgba(27,21,48,.62);backdrop-filter:blur(3px)}
+.sup:focus{outline:none}.sup [hidden]{display:none!important}
+.sup-top{position:relative;height:128px;background:#B48CFF radial-gradient(rgba(255,255,255,.45) 1.5px,transparent 2px) 0 0/18px 18px;border-bottom:3px solid var(--k)}
+.sup-bot{position:absolute;left:50%;bottom:-3px;width:112px;height:112px;margin-left:-56px;image-rendering:pixelated;animation:supHop 1.5s ease-in-out infinite}
+.sup-bit{position:absolute;width:11px;height:11px;border:2px solid var(--k);animation:supBit 2.4s ease-in-out infinite alternate}
+.sup-body{padding:18px 22px 20px}.sup h2{margin:0 0 6px;font-size:25px;line-height:1.15;font-weight:800;color:var(--k)}.sup p{margin:0 0 14px}
+.sup button,.sup a.sup-pay{font:inherit;font-weight:800;cursor:pointer;border:2.5px solid var(--k);border-radius:999px;background:#fff;color:var(--k);padding:11px 18px;text-decoration:none;box-shadow:0 4px 0 var(--k)}
+.sup button:hover,.sup a.sup-pay:hover{transform:translateY(-2px)}.sup button:active,.sup a.sup-pay:active{transform:translateY(3px);box-shadow:0 1px 0 var(--k)}
+.sup button:focus-visible,.sup a:focus-visible,.sup textarea:focus-visible{outline:3px solid #2D6BF0;outline-offset:3px}
+.sup .sup-x{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;font-size:21px;line-height:1;box-shadow:0 3px 0 var(--k)}
+.sup .sup-row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.sup .sup-yes{background:#DDF35A}
+.sup a.sup-pay{display:block;background:#FF5C8A;font-size:18px;padding:13px;margin-bottom:18px}
+.sup .sup-chips button{font-size:13px;font-weight:700;padding:6px 11px;border-width:2px;box-shadow:0 3px 0 var(--k)}.sup .sup-chips button[aria-pressed="true"]{background:#39F5E8;transform:translateY(2px);box-shadow:0 1px 0 var(--k)}
+.sup textarea{box-sizing:border-box;width:100%;min-height:72px;margin:14px 0 12px;padding:10px 13px;font:inherit;color:var(--k);background:#fff;border:2.5px solid var(--k);border-radius:16px;resize:vertical}
+.sup .sup-send{background:#FFD43B}.sup small{display:block;margin-top:12px;font-size:12px;opacity:.7}
+@keyframes supIn{from{opacity:0;transform:translateY(24px) scale(.85)}}@keyframes supHop{50%{transform:translateY(-9px)}}@keyframes supBit{to{transform:translateY(14px) rotate(140deg)}}
+@media(prefers-reduced-motion:reduce){.sup[open],.sup-bot,.sup-bit{animation:none}}`;
     document.head.appendChild(css);
-    const box = document.createElement("section");
-    box.className = "sup"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Did Choomba help you?");
-    box.innerHTML = `<button class="sup-x" type="button" aria-label="Close">&times;</button>
-<div data-step="ask"><h2>Did Choomba help you?</h2><p>Takes a few seconds. It decides what we build next.</p>
-<div class="sup-row"><button type="button" data-helped="yes">Yes, it did</button><button type="button" data-helped="no">Not really</button></div></div>
+    const bot = mood => `${ROOT}assets/choomba-${mood}.svg`;
+    const bits = [["9%", 24, "#FFD43B"], ["21%", 80, "#FF5C8A"], ["30%", 30, "#39F5E8"], ["68%", 22, "#DDF35A"], ["77%", 84, "#FFD43B"], ["89%", 62, "#FF5C8A"]]
+      .map(([x, y, c], i) => `<i class="sup-bit" style="left:${x};top:${y}px;background:${c};animation-delay:-${i * .4}s" aria-hidden="true"></i>`).join("");
+    const chips = [["More work tools", "&#129520;"], ["Make this tool better", "&#128295;"], ["Fun break games", "&#127918;"], ["Company at work", "&#129309;"]]
+      .map(([v, icon]) => `<button type="button" aria-pressed="false" data-v="${v}">${icon} ${v}</button>`).join("");
+    const box = document.createElement("dialog");
+    box.className = "sup"; box.tabIndex = -1; box.setAttribute("aria-label", "Did Choomba help you?");
+    box.innerHTML = `<div class="sup-top">${bits}<img class="sup-bot" src="${bot("happy")}" alt="Choomba, the pixel robot"><button class="sup-x" type="button" aria-label="Close">&times;</button></div>
+<div class="sup-body">
+<div data-step="ask"><h2>Boom! Did that help?</h2><p>Choomba here. Give me the verdict.</p>
+<div class="sup-row"><button type="button" class="sup-yes" data-helped="yes">Heck yes! &#127881;</button><button type="button" data-helped="no">Not quite</button></div></div>
 <div data-step="form" hidden><h2></h2><p class="sup-why"></p>
-${pay ? `<a class="sup-pay" data-sponsor="popup" href="${esc(pay)}" target="_blank" rel="noopener">&#10084; Sponsor Choomba</a>` : ""}
+${pay ? `<a class="sup-pay" data-sponsor="popup" href="${esc(pay)}" target="_blank" rel="noopener">&#9889; Sponsor Choomba</a>` : ""}
 <p><b class="sup-q"></b></p>
-<div class="sup-row sup-chips">${["More work tools", "Fix or improve a tool", "Fun for work breaks", "Feel less alone at work"].map(t => `<button type="button" aria-pressed="false">${t}</button>`).join("")}</div>
+<div class="sup-row sup-chips">${chips}</div>
 <textarea maxlength="1000" aria-label="Your feedback or idea"></textarea>
-<button type="button" class="sup-send">Send feedback</button><small class="sup-note">Only what you pick and write here is sent. Please leave out personal details.</small></div>
-<div data-step="done" hidden><h2>Thank you!</h2><p class="sup-done"></p></div>`;
+<button type="button" class="sup-send"></button><small>We only get what you pick or type here. Skip the personal stuff.</small></div>
+<div data-step="done" hidden><h2>You legend! &#128588;</h2><p class="sup-done"></p></div></div>`;
     document.body.appendChild(box);
+    box.showModal(); box.focus();
     track("support_shown", {tool: PAGE});
 
     let helped = "";
-    const close = () => { box.remove(); css.remove(); document.removeEventListener("keydown", onKey); };
+    const close = () => { box.close(); box.remove(); css.remove(); };
     const dismiss = () => { if (store.get("support-until", 0) < Date.now() + 14 * DAY) snooze(14); close(); };
-    const onKey = e => { if (e.key === "Escape" && !$("dialog[open]")) dismiss(); };
-    document.addEventListener("keydown", onKey);
+    box.addEventListener("cancel", e => { e.preventDefault(); dismiss(); }); // Esc
     const step = n => box.querySelectorAll("[data-step]").forEach(d => d.hidden = d.dataset.step !== n);
     box.addEventListener("click", e => {
+      if (e.target === box) return dismiss(); // click on the dimmed page
       const b = e.target.closest("button, a"); if (!b) return;
       if (b.matches(".sup-x")) return dismiss();
       if (b.matches(".sup-pay")) return snooze(90); // sponsor_click is counted by the page-wide listener
       if (b.dataset.helped) {
         helped = b.dataset.helped; track("support_answer", {tool: PAGE, helped});
         const yes = helped === "yes", f = box.querySelector('[data-step="form"]');
-        f.querySelector("h2").textContent = yes ? "Glad it helped. Keep us building?" : "Sorry about that.";
-        f.querySelector(".sup-why").textContent = yes ? "Choomba is free and built by one person. We need money to keep building it. Sponsor us so we can do better." : "Tell us what went wrong and we'll work on it.";
-        f.querySelector(".sup-q").textContent = yes ? "What should Choomba turn into?" : "What should we fix or build?";
-        f.querySelector("textarea").placeholder = yes ? "An idea, a tool you wish existed, anything" : "What did you expect to happen?";
+        f.querySelector("h2").innerHTML = yes ? "High five! &#9995;" : "Rematch time! &#128170;";
+        f.querySelector(".sup-why").textContent = yes ? "Choomba is free and indie. Sponsors power the next tool. Want in?" : "Tell us what tripped you up and we'll level it up.";
+        f.querySelector(".sup-q").textContent = yes ? "What should we build next?" : "What needs fixing?";
+        f.querySelector("textarea").placeholder = yes ? "Throw your wildest idea at us" : "What did you expect to happen?";
+        f.querySelector(".sup-send").innerHTML = yes ? "Send my idea &#128640;" : "Send it over &#128640;";
         const p = f.querySelector(".sup-pay"); if (p) p.hidden = !yes;
-        return step("form");
+        if (!yes) box.querySelector(".sup-bot").src = bot("sad");
+        step("form"); return box.focus();
       }
       if (b.closest(".sup-chips")) return b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
       if (b.matches(".sup-send")) {
-        const ideas = [...box.querySelectorAll('.sup-chips [aria-pressed="true"]')].map(c => c.textContent).join(", ");
+        const ideas = [...box.querySelectorAll('.sup-chips [aria-pressed="true"]')].map(c => c.dataset.v).join(", ");
         const message = box.querySelector("textarea").value.trim();
         if (!ideas && !message) return box.querySelector("textarea").focus();
         snooze(90);
         const live = window.posthog && window.posthog.__loaded && !phOff();
         if (live) track("feedback_sent", {tool: PAGE, helped, ideas, message});
         else location.href = `${mail}?subject=${encodeURIComponent("Choomba feedback: " + PAGE)}&body=${encodeURIComponent(`Helped: ${helped}\nIdeas: ${ideas}\n\n${message}`)}`;
-        box.querySelector(".sup-done").textContent = live ? "Your feedback is in. We read every one." : "Your email app should open with the message. Press send there.";
-        step("done");
+        box.querySelector(".sup-done").textContent = live ? "Your idea just landed. Thanks for building Choomba with us." : "Your email app should pop up. Hit send and it's ours.";
+        box.querySelector(".sup-bot").src = bot("happy");
+        step("done"); box.focus();
       }
     });
   }

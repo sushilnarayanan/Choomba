@@ -901,6 +901,8 @@ def og_images(out):
     # favicons from the mascot
     (OUT / "favicon.svg").write_text(mascot.svg("head", "", "Choomba"))
     (OUT / "assets" / "sticker").mkdir(parents=True, exist_ok=True); mascot.png(OUT / "assets" / "sticker" / "robot.png", 320, "idle")
+    for mood in ("happy", "sad"):  # used by the support popup in app.js
+        (OUT / "assets" / f"choomba-{mood}.svg").write_text(mascot.svg(mood, "", "Choomba"))
     mascot.png(OUT / "favicon-32.png", 32, "head")
     mascot.png(OUT / "favicon-48.png", 48, "head")
     # favicon.ico at the root: browsers and Google ask for /favicon.ico before reading <link rel="icon">
