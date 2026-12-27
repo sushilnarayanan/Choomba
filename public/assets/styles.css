@@ -639,5 +639,12 @@ pre.code{margin:0;max-height:360px;overflow:auto;background:var(--blk);color:#E8
 .side a.sponsor svg{width:16px;height:16px;margin:0;flex:none}
 @media(max-width:420px){.top .ghstar.sm span{display:none}.top .ghstar.sm b{border-left:0;padding-left:0;margin-left:0}}
 .side .sponsor.side{margin:2px 14px 12px;width:auto}
+/* home hero is one column since the sponsor slots were removed */
+.hero{grid-template-columns:minmax(0,1fr)}.hero .lede{max-width:72ch}.hero .mod{align-content:center}
+@media(min-width:1024px){.hero .mods{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sect>.xcard{max-width:520px}
+@media(min-width:1181px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hero h1{max-width:22ch}
+@media(max-width:640px){.hero .h1w{padding-bottom:118px}.hero .stamp{display:none}}
 
 .h4{margin:0;font-size:18px;font-weight:700;line-height:1.2}.h4 a{text-decoration:none}.h4 a::after{content:"";position:absolute;inset:0;border-radius:18px}.h3{margin:0;font-size:19px;line-height:1.2}.tw{font-size:13px!important;color:var(--muted)}.sub2{margin:0 0 18px;color:var(--muted)}

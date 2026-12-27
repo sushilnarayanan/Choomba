@@ -664,13 +664,12 @@ def list_page():
         return f'<a class="pill {cls}" href="mailto:{e(CFG["email"])}?subject={subject.replace(" ", "%20")}">{label}</a>'
     plans = f'''<div class="plans">
 <div class="plan card"><h2 class="h3">Free listing</h2><div class="p">Free</div><ul><li>Listed on the page for your category</li><li>Reviewed by hand, usually within a week</li><li>Link with UTM tags</li></ul>{btn("Submit for free", "", "Free listing")}</div>
-<div class="plan panel"><h2 class="h3">Featured</h2><div class="p ask">Launch pricing, on request</div><ul><li>Pinned to the top of your category page</li><li>Highlighted card and Featured badge</li><li>Shown first in site search</li></ul>{btn("Message us", "o", "Featured listing")}</div>
-<div class="plan dark"><h2 class="h3">Homepage slot</h2><div class="p ask">Launch pricing, on request</div><ul><li>One of three slots on the homepage</li><li>Seen by every visitor first</li><li>Three slots only</li></ul>{btn("Message us", "on", "Homepage slot")}</div></div>'''
+<div class="plan panel"><h2 class="h3">Featured</h2><div class="p ask">Launch pricing, on request</div><ul><li>Pinned to the top of your category page</li><li>Highlighted card and Featured badge</li><li>Shown first in site search</li></ul>{btn("Message us", "o", "Featured listing")}</div>'''
     body = f'''{crumb_html}
 {page_head("plus", "List your tool on Choomba", f"Built something for job seekers? Choomba lists {len(TOOLS)} tools across {len(PAGES) + 2} pages. Every outbound click carries UTM tags, so visits from Choomba show up in your analytics.", 0, upd="We're just launching, so early partners get launch pricing. Message us and we'll reply within a day.")}
 <section class="sect">{plans}</section>
 <p class="note" style="margin-top:20px">{f'DM <a href="https://x.com/{e(xh)}" target="_blank" rel="noopener">@{e(xh)}</a> on X, or email' if xh else "Email"} <a href="mailto:{e(CFG["email"])}">{e(CFG["email"])}</a> and we'll reply with launch pricing.</p>'''
-    write(path, "List your tool on Choomba | Choomba", "Get your tool in front of job seekers: free listing, featured placement or a homepage slot.", body, [crumb_ld], kind="Page")
+    write(path, "List your tool on Choomba | Choomba", "Get your tool in front of job seekers: free listing or featured placement.", body, [crumb_ld], kind="Page")
 
 def saved_page():
     path = "saved/"; r = "../"
@@ -729,14 +728,6 @@ def home():
     r = ""
     regions_n = len({t["region"] for t in TOOLS} - {"global", "remote"})
     free = sum(1 for t in TOOLS if t["pricing"] != "paid")
-    featured = [t for t in TOOLS if t["featured"] or t["sponsored"]][:3]
-    slots = []
-    for i in range(3):
-        if i < len(featured):
-            t = featured[i]
-            slots.append(f'<a class="slot card press" href="{e(t["link"])}" target="_blank" rel="noopener sponsored" data-slug="{e(t["slug"])}">{fav(t)}<span><b>{e(t["name"])}</b><small>{e(t["description"])}</small></span><span class="go">{ic("out")}</span></a>')
-        else:
-            slots.append(f'<a class="slot panel press" href="list-your-tool/" style="border-radius:22px"><span class="ph">{ic("plus")}</span><span><b>Your tool here</b><small>Homepage slot</small></span><span class="rb" aria-hidden="true">{ic("out")}</span></a>')
     cat_n = {k: len(xs) for k, _, _, xs in TOOL_CATS}
     first_icon = lambda k: next(TP[x]["icon"] for kk, _, _, xs in TOOL_CATS if kk == k for x in xs if x in TP)
     MODS = [("AI builders", "tools/#ai-builders", "bot", f"{cat_n['ai-builders']} tools"),
@@ -772,12 +763,12 @@ def home():
 <p class="lede" style="color:inherit">Tools for AI builders and AI video, payslip and tax calculators for {len(COUNTRIES)} countries, PDF and photo tools, resume and interview help, leave planning and office fun. Plus {N_JOB} job boards for when you're ready to move.</p>
 <label class="sbox"><span class="sr">Search tools</span><span class="prompt" aria-hidden="true">&gt;</span><input id="heroQ" type="search" placeholder="Try “merge PDF” or “take-home pay”" autocomplete="off"><button class="pill k" type="submit">Search</button></label>
 <nav class="mods" aria-label="What's inside">{"".join(f'<a class="mod" href="{p}">{ic(i)}<b>{e(n)}</b><small>{c}</small></a>' for n, p, i, c in MODS)}</nav></div></div></form></div></div></div>
-<div class="side-col"><div class="spons" id="advertise"><h2>{"Featured tools" if featured else "Sponsor slots open"}</h2><div class="spons">{"".join(slots)}</div></div>{xcard()}</div>
 </div>
 <section aria-labelledby="toolsH"><div class="hd"><h2 class="x" id="toolsH">Free tools for every working day</h2><p>The things other sites put behind a monthly plan. Use them right here, as often as you like.</p></div><div class="cats">{"".join(tile("", x) for x in HOME_PICKS)}</div><div class="actions" style="margin-top:22px">{"".join(f'<a class="pill" href="tools/#{k}">{e(n)}</a>' for k, n, _, _ in TOOL_CATS)}<a class="pill k" href="tools/">See all {N_FREE} tools</a></div></section>
 <section aria-labelledby="pathH"><div class="hd"><h2 class="x" id="pathH">Your job hunt in four steps</h2><p>Jump to the stage you're at.</p></div><div class="path">{steps}</div></section>
 <section aria-labelledby="catH"><div class="hd"><h2 class="x" id="catH">Browse {len(TOOLS)} tools</h2><p>Picked by hand and filed into folders. Open one to see its tools.</p></div><div class="cats">{folder_html}</div>
 <div class="linkrow" style="margin-top:28px"><h2>Job boards by country</h2>{regions}</div></section>
+<section class="sect">{xcard()}</section>
 '''
     ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": "Choomba", "url": f"{BASE}/",
            "description": "Free career tools for people who work a 9-5: resume, interview, offer and notice-period tools, plus hand-picked job boards."}]
