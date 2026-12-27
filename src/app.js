@@ -203,10 +203,10 @@ persist(); syncStars();
 
 // ---- helpers shared with the per-tool scripts ----
 const copyText = async text => {
-  try { await navigator.clipboard.writeText(text); return true; }
+  try { await navigator.clipboard.writeText(text); document.dispatchEvent(new Event("mh:win")); return true; }
   catch (e) {
     const ta = document.createElement("textarea"); ta.value = text; ta.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(ta); ta.select();
-    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); return ok;
+    let ok = false; try { ok = document.execCommand("copy"); } catch (_) {} ta.remove(); if (ok) document.dispatchEvent(new Event("mh:win")); return ok;
   }
 };
 // Read a PDF (ArrayBuffer) with pdf.js: returns pages with positioned text items and the text in reading order.
@@ -385,5 +385,87 @@ document.addEventListener("click", e => {
   const show = () => { const off = store.get("no-analytics", false); b.textContent = off ? "Turn measurement back on" : "Turn off measurement"; st.textContent = off ? "Measurement is off in this browser." : navigator.doNotTrack === "1" || navigator.globalPrivacyControl ? "Your browser asks sites not to track, so measurement is already off." : "Measurement is on."; };
   b.addEventListener("click", () => { store.set("no-analytics", !store.get("no-analytics", false)); show(); if (store.get("no-analytics", false) && window.posthog && window.posthog.__loaded) window.posthog.opt_out_capturing(); });
   show(); })();
+// ---- support popup: after a tool gives a result, ask if it helped, then for sponsorship and ideas ----
+(() => {
+  if (!PAGE || !$(".tool-ui, .studio")) return; // .studio: the sticker maker has its own layout
+  const DAY = 864e5, snooze = days => store.set("support-until", Date.now() + days * DAY);
+  let shown = false, timer;
+  const busy = () => document.hidden || $("dialog[open]") || /^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName);
+  const queue = ms => {
+    if (shown || store.get("support-until", 0) > Date.now()) return;
+    clearTimeout(timer); timer = setTimeout(() => busy() ? queue(4000) : open(), ms);
+  };
+  // a file downloaded or something copied
+  document.addEventListener("mh:win", () => queue(2500));
+  document.addEventListener("click", e => { if (e.target.closest && e.target.closest("a[download]")) queue(2500); }, true);
+  // calculators and on-screen tools have neither: wait until the visitor has stopped changing things
+  if ($(".tool-ui") && !$('.tool-ui input[type="file"]') && PAGE !== "interview-practice")
+    ["input", "change"].forEach(t => $(".tool-ui").addEventListener(t, () => queue(25000), {passive: true}));
+
+  function open() {
+    if (shown || store.get("support-until", 0) > Date.now()) return;
+    shown = true; snooze(7);
+    const pay = ($("a[data-sponsor]") || {}).href || "";
+    const mail = (($('footer a[href^="mailto:"]') || {}).href || "mailto:sushilnarayanan@gmail.com").split("?")[0];
+    const css = document.createElement("style");
+    css.textContent = `.sup{position:fixed;right:16px;bottom:16px;z-index:60;width:min(370px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;padding:20px;background:var(--paper,#fff);color:var(--ink,#1B1530);border:2.5px solid var(--ink,#1B1530);border-radius:22px;box-shadow:0 6px 0 var(--ink,#1B1530);font-size:14.5px;line-height:1.45;text-align:left}
+.sup [hidden]{display:none!important}.sup h2{margin:0 34px 8px 0;font-size:19px;line-height:1.25}.sup p{margin:0 0 12px}
+.sup button,.sup a.sup-pay{font:inherit;font-weight:700;cursor:pointer;border:2.5px solid var(--ink,#1B1530);border-radius:999px;background:transparent;color:inherit;padding:8px 14px;text-decoration:none}
+.sup .sup-x{position:absolute;top:12px;right:12px;width:32px;height:32px;padding:0;border:0;font-size:22px;line-height:1}
+.sup .sup-row{display:flex;flex-wrap:wrap;gap:8px}.sup a.sup-pay{display:block;text-align:center;background:#FF5C8A;color:#fff;margin-bottom:14px}
+.sup .sup-chips button{font-size:13px;font-weight:600;padding:5px 11px;border-width:2px}.sup button[aria-pressed="true"]{background:var(--ink,#1B1530);color:var(--paper,#fff)}
+.sup textarea{box-sizing:border-box;width:100%;min-height:78px;margin:10px 0;padding:10px 12px;font:inherit;color:inherit;background:transparent;border:2px solid var(--ink,#1B1530);border-radius:14px;resize:vertical}
+.sup small{display:block;margin-top:8px;opacity:.75}`;
+    document.head.appendChild(css);
+    const box = document.createElement("section");
+    box.className = "sup"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", "Did Choomba help you?");
+    box.innerHTML = `<button class="sup-x" type="button" aria-label="Close">&times;</button>
+<div data-step="ask"><h2>Did Choomba help you?</h2><p>Takes a few seconds. It decides what we build next.</p>
+<div class="sup-row"><button type="button" data-helped="yes">Yes, it did</button><button type="button" data-helped="no">Not really</button></div></div>
+<div data-step="form" hidden><h2></h2><p class="sup-why"></p>
+${pay ? `<a class="sup-pay" data-sponsor="popup" href="${esc(pay)}" target="_blank" rel="noopener">&#10084; Sponsor Choomba</a>` : ""}
+<p><b class="sup-q"></b></p>
+<div class="sup-row sup-chips">${["More work tools", "Fix or improve a tool", "Fun for work breaks", "Feel less alone at work"].map(t => `<button type="button" aria-pressed="false">${t}</button>`).join("")}</div>
+<textarea maxlength="1000" aria-label="Your feedback or idea"></textarea>
+<button type="button" class="sup-send">Send feedback</button><small class="sup-note">Only what you pick and write here is sent. Please leave out personal details.</small></div>
+<div data-step="done" hidden><h2>Thank you!</h2><p class="sup-done"></p></div>`;
+    document.body.appendChild(box);
+    track("support_shown", {tool: PAGE});
+
+    let helped = "";
+    const close = () => { box.remove(); css.remove(); document.removeEventListener("keydown", onKey); };
+    const dismiss = () => { if (store.get("support-until", 0) < Date.now() + 14 * DAY) snooze(14); close(); };
+    const onKey = e => { if (e.key === "Escape" && !$("dialog[open]")) dismiss(); };
+    document.addEventListener("keydown", onKey);
+    const step = n => box.querySelectorAll("[data-step]").forEach(d => d.hidden = d.dataset.step !== n);
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button, a"); if (!b) return;
+      if (b.matches(".sup-x")) return dismiss();
+      if (b.matches(".sup-pay")) return snooze(90); // sponsor_click is counted by the page-wide listener
+      if (b.dataset.helped) {
+        helped = b.dataset.helped; track("support_answer", {tool: PAGE, helped});
+        const yes = helped === "yes", f = box.querySelector('[data-step="form"]');
+        f.querySelector("h2").textContent = yes ? "Glad it helped. Keep us building?" : "Sorry about that.";
+        f.querySelector(".sup-why").textContent = yes ? "Choomba is free and built by one person. We need money to keep building it. Sponsor us so we can do better." : "Tell us what went wrong and we'll work on it.";
+        f.querySelector(".sup-q").textContent = yes ? "What should Choomba turn into?" : "What should we fix or build?";
+        f.querySelector("textarea").placeholder = yes ? "An idea, a tool you wish existed, anything" : "What did you expect to happen?";
+        const p = f.querySelector(".sup-pay"); if (p) p.hidden = !yes;
+        return step("form");
+      }
+      if (b.closest(".sup-chips")) return b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") !== "true");
+      if (b.matches(".sup-send")) {
+        const ideas = [...box.querySelectorAll('.sup-chips [aria-pressed="true"]')].map(c => c.textContent).join(", ");
+        const message = box.querySelector("textarea").value.trim();
+        if (!ideas && !message) return box.querySelector("textarea").focus();
+        snooze(90);
+        const live = window.posthog && window.posthog.__loaded && !phOff();
+        if (live) track("feedback_sent", {tool: PAGE, helped, ideas, message});
+        else location.href = `${mail}?subject=${encodeURIComponent("Choomba feedback: " + PAGE)}&body=${encodeURIComponent(`Helped: ${helped}\nIdeas: ${ideas}\n\n${message}`)}`;
+        box.querySelector(".sup-done").textContent = live ? "Your feedback is in. We read every one." : "Your email app should open with the message. Press send there.";
+        step("done");
+      }
+    });
+  }
+})();
 window.MHU = {toast, copy: copyText, esc, readPdf, bindDrop, store, root: ROOT, mh: MH, tzRegion, tz, ccy: CCY_FOR[tzRegion] || "USD", bump, share, track};
 })();
