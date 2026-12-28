@@ -38,8 +38,8 @@ TOOL_CATS = [
     ("ai-video", "AI video", "Chain AI video clips from the last frame, pull frames, make GIFs and crop to 9:16 without paying for another tool.",
      ["video-last-frame", "video-to-frames", "video-to-gif", "video-crop-9-16"]),
     ("office-fun", "Office fun", "WhatsApp sound stickers, Secret Santa, your year at work and the true cost of that meeting.", ["whatsapp-sound-sticker-maker", "secret-santa-generator", "work-wrapped", "meeting-cost-calculator"]),
-    ("pdf-tools", "PDF tools", "Merge, split, compress, rotate and stamp PDFs without uploading them anywhere.",
-     ["merge-pdf", "compress-pdf", "split-pdf", "jpg-to-pdf", "pdf-to-jpg", "rotate-pdf", "delete-pdf-pages", "extract-pdf-pages", "watermark-pdf", "add-page-numbers"]),
+    ("pdf-tools", "PDF tools", "Convert to Word, merge, split, compress, rotate and stamp PDFs without uploading them anywhere.",
+     ["pdf-to-word", "merge-pdf", "compress-pdf", "split-pdf", "jpg-to-pdf", "pdf-to-jpg", "rotate-pdf", "delete-pdf-pages", "extract-pdf-pages", "watermark-pdf", "add-page-numbers"]),
     ("photos-and-images", "Photos and images", "Passport and LinkedIn photos, signatures, and images shrunk to any size limit.",
      ["passport-photo-maker", "image-compressor", "linkedin-photo-maker", "signature-maker", "image-resizer", "image-converter"]),
     ("take-home-pay", "Take-home pay and tax", "What you keep after tax, country by country: India, UK, Australia, New Zealand, Ireland and Singapore.",
@@ -115,8 +115,8 @@ loaded:function(ph){if(m)ph.register({site_page:m[2]})}});
 })();
 </script>""".replace("%KEY%", PH_KEY).replace("%REGION%", PH_REGION)) if PH_KEY else ""
 COUNTRIES = ["India", "United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland", "Singapore", "UAE"]
-HOME_PICKS = ["secret-santa-generator", "long-weekend-planner", "compress-pdf", "merge-pdf", "passport-photo-maker", "image-compressor",
-              "epf-calculator", "calc:salary-hike", "ats-resume-checker", "linkedin-photo-maker", "work-wrapped", "csv-to-excel"]
+HOME_PICKS = ["secret-santa-generator", "long-weekend-planner", "pdf-to-word", "merge-pdf", "passport-photo-maker", "image-compressor",
+              "epf-calculator", "calc:salary-hike", "ats-resume-checker", "linkedin-photo-maker", "work-wrapped", "compress-pdf"]
 CAT_OF = {x: name for _, name, _, xs in TOOL_CATS for x in xs}
 assert sorted(x for _, _, _, xs in TOOL_CATS for x in xs if not x.startswith("calc:")) == sorted(TP), "every tool needs a category"
 CAT = {c["slug"]: c for c in CATS}

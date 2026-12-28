@@ -26,7 +26,7 @@ const isHeic = f => /heic|heif/i.test(f.type) || /\.(heic|heif)$/i.test(f.name);
 
 // ---------- PDF ----------
 const pdfjs = () => { const lib = window.pdfjsLib; lib.GlobalWorkerOptions.workerSrc = U.root + U.mh.pdfWorker; return lib; };
-const openPdf = async buf => { try { return await pdfjs().getDocument({data: new Uint8Array(buf.slice(0))}).promise; }
+const openPdf = async buf => { try { return await pdfjs().getDocument({data: new Uint8Array(buf.slice(0)), isEvalSupported: false}).promise; }
   catch (e) { if (e && e.name === "PasswordException") throw new Error("This PDF has a password. Open it, save a copy without the password, then try again."); throw new Error("This file couldn't be read as a PDF."); } };
 const loadPdf = async buf => {
   let doc; try { doc = await PDFLib.PDFDocument.load(buf, {ignoreEncryption: true}); } catch (e) { throw new Error("This file couldn't be read as a PDF."); }

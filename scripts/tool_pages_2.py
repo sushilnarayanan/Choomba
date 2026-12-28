@@ -94,6 +94,16 @@ dict(slug="jpg-to-pdf", icon="image", color="#FFD43B", name="JPG to PDF", h1="JP
   guide=f'''<h2 class="x">How to turn photos into a PDF</h2><ol><li>Choose your images. Phone photos are fine: they're turned the right way up automatically.</li><li>Put them in order with the arrows.</li><li>Pick a page size. A4 is standard in most countries and Letter in the US and Canada.</li><li>Press <b>Create PDF</b>.</li></ol>
 <p>Got an iPhone photo in HEIC format? Share it as JPG from your phone first, or set Camera, Formats to "Most Compatible". If the PDF is too big for an upload form, run it through <a href="../compress-pdf/">compress PDF</a>.</p>''',
   related=["compress-pdf", "pdf-to-jpg"]),
+dict(slug="pdf-to-word", icon="file", color="#7CD3FF", name="PDF to Word", h1="PDF to Word converter",
+  title="PDF to Word converter: free, private, no sign-up", tile="Drop a PDF, get an editable Word file.",
+  desc="Convert PDF to an editable Word (.docx) file in your browser. Keeps headings, bold text, bullet lists, tables and pictures. Free, no sign-up, your file is never uploaded.",
+  intro="Drop your PDF below. It turns into an editable Word file and downloads by itself. No settings, no sign-up.",
+  libs=["pdfjs", "jszip"], widget=f'''<div class="tool-ui" id="try">{drop("pwFile", PDF_ACC, "Choose a PDF or drop it here", "Converts and downloads automatically", True)}
+<ul class="files" id="pwList"></ul>{status("pwOut")}{PRIV}</div>''',
+  guide=f'''<h2 class="x">How to convert PDF to Word</h2><ol><li>Choose your PDF, or drag it onto the box. You can add several at once.</li><li>The Word file downloads by itself.</li><li>Open it in Word, Google Docs or LibreOffice and edit.</li></ol>
+<h2 class="x">What carries over</h2><p>Text, font sizes, bold and italic, headings, bullet and numbered lists, simple tables, pictures and page size. A PDF doesn't store paragraphs or tables, only where each letter sits, so the converter has to work them out. Expect to tidy up complex designs, such as brochures or heavily styled resumes. Text colours and links aren't kept.</p>
+<h2 class="x">Scanned PDFs</h2><p>If your PDF is a scan or a photo of a page, there's no text inside it to extract. Those pages go into the Word file as pictures. This tool doesn't do OCR (reading text from images). Some Indian-language PDFs also extract with wrong characters, so check them before you use them.</p>{PRIVACY_PDF}''',
+  related=["merge-pdf", "compress-pdf"]),
 dict(slug="pdf-to-jpg", icon="image", color="#B48CFF", name="PDF to JPG", h1="PDF to JPG converter",
   title="PDF to JPG: save PDF pages as images, free and private", tile="Save PDF pages as JPG or PNG images, one per page.",
   desc="Convert PDF pages to JPG or PNG images in your browser. Choose the pages and quality. Ideal for posting a certificate on LinkedIn. Free, no upload.",

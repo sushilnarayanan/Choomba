@@ -1,6 +1,6 @@
 # Choomba
 
-**58 free tools for people who work a 9-5.** Payslip and tax calculators for 9 countries, PDF and photo tools, resume and interview helpers, leave planning and office fun, plus 115 hand-picked job boards.
+**59 free tools for people who work a 9-5.** Payslip and tax calculators for 9 countries, PDF and photo tools, resume and interview helpers, leave planning and office fun, plus 115 hand-picked job boards.
 
 Live at **[choomba.site](https://choomba.site)**. No sign-up, no paywall, and every tool runs in your browser, so files and numbers never leave your device.
 
@@ -11,7 +11,7 @@ Live at **[choomba.site](https://choomba.site)**. No sign-up, no paywall, and ev
 | Area | Tools |
 |---|---|
 | Pay and tax | In-hand salary from CTC (India, new vs old regime), take-home pay for the UK (incl. Scotland), Australia, New Zealand, Ireland and Singapore, 401(k), UK pension, super, KiwiSaver, MyFutureFund, CPF, CPP/EI, EPF, gratuity (India, UAE), redundancy (UK, Australia, Ireland), salary hike, offer comparison, real hourly wage |
-| PDF | Merge, split, rotate, delete, extract, compress, watermark, page numbers, JPG to PDF, PDF to JPG |
+| PDF | PDF to Word, merge, split, rotate, delete, extract, compress, watermark, page numbers, JPG to PDF, PDF to JPG |
 | Photos | Compress to any KB, resize, crop, passport photos, signature maker |
 | Excel and CSV | CSV to Excel, Excel to CSV, CSV to PDF, merge sheets |
 | Resume and LinkedIn | ATS resume checker, what an ATS sees, AI slop checker, LinkedIn text formatter |

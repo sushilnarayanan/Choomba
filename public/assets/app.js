@@ -213,7 +213,7 @@ const copyText = async text => {
 const readPdf = async buf => {
   const lib = window.pdfjsLib; if (!lib) throw new Error("PDF reader not loaded");
   lib.GlobalWorkerOptions.workerSrc = ROOT + MH.pdfWorker;
-  const doc = await lib.getDocument({data: buf}).promise, pages = [];
+  const doc = await lib.getDocument({data: buf, isEvalSupported: false}).promise, pages = [];
   for (let i = 1; i <= doc.numPages; i++) {
     const page = await doc.getPage(i), vp = page.getViewport({scale: 1}), tc = await page.getTextContent();
     const items = tc.items.filter(it => "str" in it).map(it => ({str: it.str, x: it.transform[4], y: it.transform[5], w: it.width, h: it.height, eol: !!it.hasEOL}));
