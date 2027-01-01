@@ -1,7 +1,7 @@
 /* Samjho · JEE Main 2025 Chemistry, real NTA questions.
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Same lesson step format as physics.js. Figure names start with "ch". */
-const CFIGS={ch5_70:[280,259],ch5_69:[585,218],ch5_65:[268,260],ch5_63:[695,753],ch5_56:[595,234],ch5_55:[415,320],ch5_65d:[257,268],ch5_65c:[307,214],ch5_65b:[319,224],ch5_65a:[300,230],ch4_71:[430,280],ch4_67:[575,173],ch4_66:[216,150],ch4_55:[425,313],ch4_67d:[386,256],ch4_67c:[369,253],ch4_67b:[398,196],ch4_67a:[364,196],ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
+const CFIGS={ch6_75:[460,183],ch6_66:[470,540],ch6_65:[245,195],ch6_52:[745,285],ch6_68d:[206,183],ch6_68c:[152,139],ch6_68b:[168,69],ch6_68a:[225,136],ch6_57d:[467,222],ch6_57c:[470,208],ch6_57b:[462,220],ch6_57a:[470,228],ch5_70:[280,259],ch5_69:[585,218],ch5_65:[268,260],ch5_63:[695,753],ch5_56:[595,234],ch5_55:[415,320],ch5_65d:[257,268],ch5_65c:[307,214],ch5_65b:[319,224],ch5_65a:[300,230],ch4_71:[430,280],ch4_67:[575,173],ch4_66:[216,150],ch4_55:[425,313],ch4_67d:[386,256],ch4_67c:[369,253],ch4_67b:[398,196],ch4_67a:[364,196],ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
 const CQ=[
 
 {id:"603421276",key:"603421936",paper:"2025-04-02_S2",qn:51,unit:"Solutions",tp:"Molarity and temperature",
@@ -1970,5 +1970,405 @@ const CQ=[
   "#fac/mer","fac: 90° apart","mer: in a plane","b:2 isomers",
   "S:Neither is chiral, so no optical isomers.",">","#So","!2",
   "g:MA₃B₃ → 2","S:MA₄B₂ → 2 (cis, trans)."]],
- chk:{q:"How many geometrical isomers does [Co(NH₃)₄Cl₂]⁺ have?",o:null,a:2,why:"MA₄B₂: cis and trans."}}
+ chk:{q:"How many geometrical isomers does [Co(NH₃)₄Cl₂]⁺ have?",o:null,a:2,why:"MA₄B₂: cis and trans."}},
+
+{id:"3475772136",key:"3475777512",paper:"2025-04-07_S1",qn:51,unit:"Some Basic Concepts in Chemistry",tp:"Partial pressure",note:"Option C was unreadable in NTA's PDF; it is shown here as 4.20, 19.5.",
+ q:"At the sea level, the dry air mass percentage composition is given as nitrogen gas: 70.0, oxygen gas: 27.0 and argon gas: 3.0. If total pressure is 1.15 atm, then calculate the ratio of following respectively: (i) partial pressure of nitrogen gas to partial pressure of oxygen gas (ii) partial pressure of oxygen gas to partial pressure of argon gas (Given: Molar mass of N, O and Ar are 14, 16 and 40 g mol⁻¹ respectively.)",
+ terms:[["mass percentage","Convert to moles first: partial pressure ratio = mole ratio."]],
+ o:["2.59, 11.85","2.96, 11.2","4.20, 19.5","5.46, 17.8"],a:1,why:"In 100 g: N₂ 70/28 = 2.5 mol, O₂ 27/32 = 0.844 mol, Ar 3/40 = 0.075 mol. Pressure ratios = mole ratios: 2.5/0.844 = 2.96; 0.844/0.075 = 11.25.",
+ miss:{0:["Use N₂ = 28 and O₂ = 32:","2.5/0.844 = 2.96."],2:["Partial pressures follow moles,","not mass: 2.96 and 11.25."],3:["Convert mass to moles with","N₂ = 28, O₂ = 32, Ar = 40."]},
+ les:[[
+  "S:Partial pressures are proportional to moles, not mass.",
+  "#Moles in 100 g","N₂: 70/28 = 2.5","O₂: 27/32 = 0.844","Ar: 3/40 = 0.075",
+  "S:Take the ratios. The total pressure doesn't matter.",">","#Ratios","N₂/O₂ = 2.5/0.844 = 2.96","O₂/Ar = 0.844/0.075 = 11.25","!2.96, 11.2","?",
+  "S:Answer: B."],[
+  "S:Nitrogen and oxygen are diatomic: use 28 and 32, not 14 and 16.",
+  "#Trap","N₂ = 28, O₂ = 32","Ar is monatomic: 40","b:molecular masses",
+  "S:1.15 atm is a distractor; it cancels in ratios.",">","#So","!B",
+  "g:pᵢ/pⱼ = nᵢ/nⱼ","S:Dalton's law."]],
+ chk:{q:"A gas mixture has 2 mol N₂ and 1 mol O₂ at total 3 atm. The partial pressure of O₂ is",o:["1 atm","2 atm","1.5 atm","3 atm"],a:0,why:"x(O₂) = 1/3, so p = 1 atm."}},
+
+{id:"3475772137",key:"3475777518",paper:"2025-04-07_S1",qn:52,unit:"Atomic Structure",tp:"Photoelectric effect",fig:"ch6_52",
+ q:"Which of the following statements are correct, if the threshold frequency of caesium is 5.16 × 10¹⁴ Hz? (Visible spectrum shown: 400 to 750 nm.) A. When Cs is placed inside a vacuum chamber with an ammeter connected to it and yellow light is focused on Cs, the ammeter shows the presence of current. B. When the brightness of the yellow light is dimmed, the value of the current in the ammeter is reduced. C. When a red light is used instead of the yellow light, the current produced is higher with respect to the yellow light. D. When a blue light is used, the ammeter shows the formation of current. E. When a white light is used, the ammeter shows formation of current.",
+ terms:[["threshold frequency","Below it, no electrons come out at any brightness. λ₀ = c/ν₀ ≈ 581 nm."],["brightness","Intensity sets the number of electrons, not their energy."]],
+ o:["B, C and D Only","A, C, D and E Only","A, D and E Only","A, B, D and E Only"],a:3,why:"λ₀ = 3 × 10⁸/5.16 × 10¹⁴ ≈ 581 nm. Yellow (~570–580 nm), blue and white (contains blue) are above threshold: current (A, D, E ✓). Dimming reduces photon count and current (B ✓). Red is below threshold: no current (C ✗).",
+ miss:{0:["Red light (λ > 581 nm) is below","threshold: C is false."],1:["C is false: red gives no","current at all."],2:["B is also true: dimmer light,","fewer photons, less current."]},
+ les:[[
+  "S:Convert the threshold frequency to a wavelength.",
+  "#Threshold","F:ch6_52","λ₀ = c/ν₀ ≈ 581 nm",
+  "S:Now each light.",">","#Check","yellow ✓, blue ✓, white ✓","red ✗ (too long λ)","dim → fewer e⁻ ✓","!A, B, D and E","?",
+  "S:Answer: D."],[
+  "S:Brightness means number of photons; colour means energy per photon.",
+  "#Two knobs","colour → whether e⁻ escape","brightness → how many","b:red never works",
+  "S:Bright red light still gives no current.",">","#So","!D",
+  "g:Frequency decides, intensity counts","S:Einstein's photoelectric idea."]],
+ chk:{q:"In the photoelectric effect, increasing the light intensity (above threshold) increases",o:["the number of photoelectrons","their maximum kinetic energy","the threshold frequency","the work function"],a:0,why:"More photons eject more electrons; their energy is unchanged."}},
+
+{id:"3475772138",key:"3475777520",paper:"2025-04-07_S1",qn:53,unit:"Chemical Thermodynamics",tp:"Enthalpy changes",note:"Option C was unreadable in NTA's PDF and was restored as 10(100x + y + z).",
+ q:"Total enthalpy change for freezing of 1 mol of water at 10°C to ice at −10°C is ______ (Given: Δ_fusH = x kJ/mol, Cₚ[H₂O(l)] = y J mol⁻¹ K⁻¹, Cₚ[H₂O(s)] = z J mol⁻¹ K⁻¹)",
+ terms:[["Δ_fusH = x kJ/mol","Freezing releases x kJ = 1000x J."]],
+ o:["−x − 10y − 10z","−10(100x + y + z)","10(100x + y + z)","x − 10y − 10z"],a:1,why:"Cool water 10 → 0 °C: −10y J. Freeze: −1000x J. Cool ice 0 → −10 °C: −10z J. Total = −(1000x + 10y + 10z) = −10(100x + y + z) J.",
+ miss:{0:["x is in kJ: convert to 1000x J","before adding."],2:["All three steps release heat:","the total is negative."],3:["Freezing releases heat: −x kJ,","and units must match (J)."]},
+ les:[[
+  "S:Three steps, all giving out heat.",
+  "#Steps","water 10 → 0 °C: −10y J","freeze: −x kJ = −1000x J","ice 0 → −10 °C: −10z J",
+  "S:Add them, in joules.",">","#Total","−(1000x + 10y + 10z)","= −10(100x + y + z) J","!B","?",
+  "S:Answer: B."],[
+  "S:Unit trap: fusion is in kilojoules, heat capacities in joules.",
+  "#Units","x kJ = 1000x J","b:convert first",
+  "S:Cooling and freezing are both exothermic, so every term is negative.",">","#So","!B",
+  "g:q = nCΔT","S:With ΔT negative for cooling."]],
+ chk:{q:"Heat released when 1 mol of water cools from 20 °C to 10 °C (Cₚ = 75 J mol⁻¹ K⁻¹) is",o:["750 J","75 J","7500 J","1500 J"],a:0,why:"75 × 10 = 750 J."}},
+
+{id:"3475772139",key:"3475777526",paper:"2025-04-07_S1",qn:54,unit:"Equilibrium",tp:"pH",
+ q:"An aqueous solution of HCl with pH 1.0 is diluted by adding equal volume of water (ignoring dissociation of water). The pH of HCl solution would (Given log 2 = 0.30)",
+ terms:[["equal volume of water","Concentration halves."]],
+ o:["remain same","reduce to 0.5","increase to 2","increase to 1.3"],a:3,why:"[H⁺] = 0.1 → 0.05 M. pH = −log(0.05) = 1 + log 2 = 1.3.",
+ miss:{0:["Dilution lowers [H⁺],","so pH goes up."],1:["Dilution makes it less acidic:","pH rises, to 1.3."],2:["pH 2 needs tenfold dilution.","Halving gives 1.3."]},
+ les:[[
+  "S:Doubling the volume halves the concentration.",
+  "#[H⁺]","0.1 M → 0.05 M",
+  "S:Take the log.",">","#pH","−log(5 × 10⁻²)","= 2 − log 5 = 2 − 0.70","!1.3","?",
+  "S:Answer: increases to 1.3."],[
+  "S:Rule: halving H plus adds log 2, 0.3, to the pH.",
+  "#Shortcut","÷2 → pH + 0.3","÷10 → pH + 1","b:log scale",
+  "S:pH changes slowly because it's logarithmic.",">","#So","!1.3",
+  "g:pH = −log[H⁺]","S:Strong acid, fully ionised."]],
+ chk:{q:"A strong acid of pH 2 is diluted 10 times. The new pH is",o:["3","1","2.3","20"],a:0,why:"[H⁺] falls tenfold, pH rises by 1."}},
+
+{id:"3475772140",key:"3475777529",paper:"2025-04-07_S1",qn:55,unit:"Redox Reactions and Electrochemistry",tp:"Kohlrausch's law",
+ q:"Given below are two statements: Statement I: Mohr's salt is composed of only three types of ions-ferrous, ammonium and sulfate. Statement II: If the molar conductance at infinite dilution for ferrous, ammonium and sulfate ions are x₁, x₂ and x₃ S cm² mol⁻¹, respectively then the molar conductance for Mohr's salt solution at infinite dilution would be given by x₁ + x₂ + 2x₃. In the light of the given statements, choose the correct answer from the options given below:",
+ terms:[["Mohr's salt","FeSO₄·(NH₄)₂SO₄·6H₂O: Fe²⁺ + 2NH₄⁺ + 2SO₄²⁻."]],
+ o:["Both Statements I and Statement II are true","Both Statements I and Statement II are false","Statement I is true but Statement II are false","Statement I is false but Statement II is true"],a:2,why:"Mohr's salt gives Fe²⁺, NH₄⁺ and SO₄²⁻ only (I true). Per formula unit: 1 Fe²⁺, 2 NH₄⁺, 2 SO₄²⁻, so Λ° = x₁ + 2x₂ + 2x₃, not x₁ + x₂ + 2x₃ (II false).",
+ miss:{0:["There are 2 NH₄⁺ per formula:","Λ° = x₁ + 2x₂ + 2x₃."],1:["I is true: only Fe²⁺, NH₄⁺","and SO₄²⁻ ions."],3:["Reversed: I true,","II false."]},
+ les:[[
+  "S:Write Mohr's salt formula and count ions.",
+  "#Ions","FeSO₄·(NH₄)₂SO₄·6H₂O","Fe²⁺ × 1","NH₄⁺ × 2","SO₄²⁻ × 2",
+  "S:Kohlrausch: add each ion times its count.",">","#Λ°","x₁ + 2x₂ + 2x₃","r:not x₁ + x₂ + 2x₃","!I true, II false","?",
+  "S:Answer: C."],[
+  "S:Water of crystallisation doesn't give ions.",
+  "#Check","6H₂O: no ions","b:three kinds of ion",
+  "S:Statement I is fine; II forgot one ammonium.",">","#So","!C",
+  "g:Λ° = Σ νᵢλᵢ","S:Weight by number of each ion."]],
+ chk:{q:"Using Kohlrausch's law, Λ° for Al₂(SO₄)₃ equals",o:["2λ(Al³⁺) + 3λ(SO₄²⁻)","λ(Al³⁺) + λ(SO₄²⁻)","3λ(Al³⁺) + 2λ(SO₄²⁻)","2λ(Al³⁺) + λ(SO₄²⁻)"],a:0,why:"2 Al³⁺ and 3 SO₄²⁻ per formula unit."}},
+
+{id:"3475772141",key:"3475777533",paper:"2025-04-07_S1",qn:56,unit:"Chemical Kinetics",tp:"First-order reactions",
+ q:"Reaction A(g) → 2B(g) + C(g) is a first order reaction. It was started with pure A. Pressure of system: at t = 10 min, 160 mm Hg; at t = ∞, 240 mm Hg. Which of the following option is incorrect?",
+ terms:[["t = ∞","All A has reacted: P = 3p₀."]],
+ o:["Initial pressure of A is 80 mm Hg","Partial pressure of A after 10 minute is 40 mm Hg","Rate constant of the reaction is 1.693 min⁻¹","The reaction never goes to completion"],a:2,why:"3p₀ = 240 → p₀ = 80. At 10 min: 80 + 2x = 160 → x = 40, p(A) = 40 (one half-life). t½ = 10 min → k = 0.693/10 = 0.0693 min⁻¹, not 1.693. First order never strictly completes.",
+ miss:{0:["3p₀ = 240 gives p₀ = 80:","correct."],1:["80 + 2x = 160 → x = 40,","p(A) = 40: correct."],3:["First-order decay approaches","zero but never reaches it."]},
+ les:[[
+  "S:Let A drop by x. Total pressure rises by 2x.",
+  "#Pressures","A: p₀ − x","B: 2x, C: x","total: p₀ + 2x",
+  "S:Use the two data points.",">","#Solve","∞: 3p₀ = 240 → p₀ = 80","10 min: 80 + 2x = 160 → x = 40","t½ = 10 min","k = 0.0693 min⁻¹","!C is incorrect","?",
+  "S:Answer: C."],[
+  "S:Half the A is gone in 10 minutes: that's one half-life.",
+  "#Half-life","k = 0.693/t½","= 0.0693 min⁻¹","r:not 1.693",
+  "S:1.693 looks like 0.693 with a 1 stuck on: a trap.",">","#So","!C",
+  "g:Total P = p₀ + (Δn)x","S:Track pressure changes with Δn."]],
+ chk:{q:"For A(g) → 2B(g), starting with 100 mm of A, the total pressure when half of A has reacted is",o:["150 mm","200 mm","100 mm","50 mm"],a:0,why:"A: 50, B: 100 → 150 mm."}},
+
+{id:"3475772142",key:"3475777538",paper:"2025-04-07_S1",qn:57,unit:"Chemical Kinetics",tp:"Rate laws and graphs",
+ q:"A person's wound was exposed to some bacteria and then bacterial growth started to happen at the same place. The wound was later treated with some antibacterial medicine and the rate of bacterial decay (r) was found to be proportional with the square of the existing number of bacteria at any instance. Which of the following set of graphs correctly represents the 'before' and 'after' situation of the application of the medicine? [Given: N = No. of bacteria, t = time, bacterial growth follows 1st order kinetics.]",
+ terms:[["1st order kinetics","Growth: N = N₀eᵏᵗ, an exponential rise."],["proportional with the square","After: r = kN², a parabola against N."]],
+ o:["Before: exponential; after: r falls with N","Before: exponential; after: r linear in N","Before: steep curve; after: r rises sharply (steep)","Before: exponential; after: r ∝ N² (parabola)"],oi:["ch6_57a","ch6_57b","ch6_57c","ch6_57d"],a:3,why:"Before: first-order growth, N/N₀ = eᵏᵗ, starts at 1 and curves upward. After: r = kN², a parabola through the origin rising with N. That's option D.",
+ miss:{0:["r = kN² rises with N;","it doesn't fall."],1:["r ∝ N² is a parabola,","not a straight line."],2:["Before-curve must start at","N/N₀ = 1 at t = 0."]},
+ les:[[
+  "S:Before the medicine: first-order growth.",
+  "#Before","dN/dt = kN","N/N₀ = eᵏᵗ","starts at 1, curves up",
+  "S:After: decay rate proportional to N squared.",">","#After","r = kN²","parabola through origin","b:rises faster with N","!Option D","?",
+  "S:Answer: D."],[
+  "S:Check the starting points: at t = 0, N over N0 is exactly 1.",
+  "#Details","N/N₀(0) = 1","r(0) = 0","b:both must hold",
+  "S:Then check the shape: exponential, then parabola.",">","#So","!D",
+  "g:Rate order → graph shape","S:r ∝ N: line; r ∝ N²: parabola."]],
+ chk:{q:"For a second-order rate law r = k[A]², a plot of r against [A] is",o:["a parabola","a straight line through the origin","a horizontal line","a falling exponential"],a:0,why:"r ∝ [A]²."}},
+
+{id:"3475772143",key:"3475777541",paper:"2025-04-07_S1",qn:58,unit:"Chemical Bonding and Molecular Structure",tp:"Lone pairs",
+ q:"Match the LIST-I with LIST-II. LIST-I (Molecule/ion): A. ICl₂⁻ B. H₂O C. SO₂ D. XeF₄. LIST-II (Bond pair : lone pair on the central atom): I. 4 : 2 II. 4 : 1 III. 2 : 3 IV. 2 : 2. Choose the correct answer from the options given below:",
+ terms:[["Bond pair : lone pair","Here bond pairs count each bond (σ and π) around the central atom."]],
+ o:["A-III, B-IV, C-I, D-II","A-IV, B-III, C-II, D-I","A-III, B-IV, C-II, D-I","A-II, B-I, C-IV, D-III"],a:2,why:"ICl₂⁻: 2 bp, 3 lp (III). H₂O: 2 bp, 2 lp (IV). SO₂: two S=O double bonds (4 bonding pairs), 1 lp (II). XeF₄: 4 bp, 2 lp (I).",
+ miss:{0:["XeF₄ has 4 bp, 2 lp (I);","SO₂ is 4 : 1 (II)."],1:["ICl₂⁻ has 3 lone pairs (III);","H₂O has 2 (IV)."],3:["ICl₂⁻ is 2 : 3, not 4 : 1.","Start with the halides."]},
+ les:[[
+  "S:Count electrons around each central atom.",
+  "#Count","ICl₂⁻: I 7 + 1 → 2 bp, 3 lp","H₂O: 2 bp, 2 lp",
+  "S:SO2 has two double bonds, counted as 4 bonding pairs here.",">","#More","SO₂: 4 bp (2 S=O), 1 lp","XeF₄: 4 bp, 2 lp","!A-III, B-IV, C-II, D-I","?",
+  "S:Answer: C."],[
+  "S:ICl2 minus is linear, like XeF2: three lone pairs in the equatorial plane.",
+  "#Linear","ICl₂⁻, I₃⁻, XeF₂","3 lp equatorial","b:linear shape",
+  "S:Same electron count gives the same shape.",">","#So","!C",
+  "g:Isoelectronic → same shape","S:A useful shortcut."]],
+ chk:{q:"The shape of I₃⁻ is",o:["linear","bent","trigonal planar","T-shaped"],a:0,why:"2 bp + 3 lp, lone pairs equatorial: linear."}},
+
+{id:"3475772144",key:"3475777545",paper:"2025-04-07_S1",qn:59,unit:"d- and f-Block Elements",tp:"Enthalpy of atomisation",
+ q:"The number of valence electrons present in the metal among Cr, Co, Fe and Ni which has the lowest enthalpy of atomisation is",
+ terms:[["lowest enthalpy of atomisation","Cr (397 kJ/mol) among these four."]],
+ o:["8","9","6","10"],a:2,why:"ΔH_atom (kJ/mol): Cr 397 < Fe 416 < Co 425 < Ni 430. Cr is 3d⁵ 4s¹: 6 valence electrons.",
+ miss:{0:["8 is Fe (3d⁶4s²), but Cr has","the lowest ΔH_atom: 6."],1:["9 is Co; Cr is lowest","among these: 6 electrons."],3:["10 is Ni; Cr (3d⁵4s¹)","has 6."]},
+ les:[[
+  "S:Compare the enthalpies of atomisation.",
+  "#ΔH_atom (kJ/mol)","Cr 397","Fe 416","Co 425","Ni 430",
+  "S:Chromium is lowest. Count its valence electrons.",">","#Cr","3d⁵ 4s¹","5 + 1 = 6","!6","?",
+  "S:Answer: 6."],[
+  "S:Valence electrons for transition metals count (n−1)d plus ns.",
+  "#Counting","Cr: 6","Fe: 8, Co: 9, Ni: 10","b:= group number",
+  "S:For the 3d series, valence electrons equal the group number.",">","#So","!6",
+  "g:Group number = d + s electrons","S:For groups 3 to 10."]],
+ chk:{q:"How many valence electrons does Mn (3d⁵ 4s²) have?",o:null,a:7,why:"5 + 2 = 7."}},
+
+{id:"3475772145",key:"3475777547",paper:"2025-04-07_S1",qn:60,unit:"p-Block Elements",tp:"Inert pair effect",
+ q:"The group 14 elements A and B have the first ionisation enthalpy values of 708 and 715 kJ mol⁻¹ respectively. The above values are lowest among their group members. The nature of their ions A²⁺ and B⁴⁺ respectively is",
+ terms:[["708 and 715 kJ mol⁻¹","Sn (708) and Pb (715)."]],
+ o:["reducing and oxidising","oxidising and reducing","both reducing","both oxidising"],a:0,why:"A = Sn, B = Pb. Sn prefers +4, so Sn²⁺ is reducing. Pb prefers +2 (inert pair effect), so Pb⁴⁺ is oxidising.",
+ miss:{1:["Sn²⁺ goes to Sn⁴⁺ (reducing);","Pb⁴⁺ goes to Pb²⁺ (oxidising)."],2:["Pb⁴⁺ wants to become Pb²⁺:","it's oxidising."],3:["Sn²⁺ is a reducing agent:","it becomes Sn⁴⁺."]},
+ les:[[
+  "S:Identify the elements.",
+  "#Elements","Sn: 708","Pb: 715","A = Sn, B = Pb",
+  "S:Inert pair effect: +2 becomes more stable down the group.",">","#Ions","Sn: +4 stable → Sn²⁺ reducing","Pb: +2 stable → Pb⁴⁺ oxidising","!reducing and oxidising","?",
+  "S:Answer: A."],[
+  "S:SnCl2 is a lab reducing agent; PbO2 is a strong oxidant.",
+  "#Examples","SnCl₂: reduces","PbO₂: oxidises",
+  "S:The 6s pair in lead is reluctant to bond.",">","#So","!A",
+  "g:Inert pair: heavier → lower state","S:Tl⁺, Pb²⁺, Bi³⁺ are stable."]],
+ chk:{q:"Which is the strongest oxidising agent?",o:["PbO₂","SnO₂","GeO₂","SiO₂"],a:0,why:"Pb(IV) readily goes to Pb(II)."}},
+
+{id:"3475772146",key:"3475777551",paper:"2025-04-07_S1",qn:61,unit:"d- and f-Block Elements",tp:"Oxides",
+ q:"The first transition series metal 'M' has the highest enthalpy of atomisation in its series. One of its aquated ion (Mⁿ⁺) exists in green colour. The nature of the oxide formed by the above Mⁿ⁺ ion is:",
+ terms:[["highest enthalpy of atomisation in its series","Vanadium (515 kJ/mol)."],["green colour","V³⁺(aq) is green."]],
+ o:["basic","acidic","amphoteric","neutral"],a:0,why:"V has the highest ΔH_atom in the 3d series. Green V³⁺ forms V₂O₃, a basic oxide (low oxidation state).",
+ miss:{1:["Low oxidation states give basic","oxides; V₂O₅ (+5) is the acidic one."],2:["V₂O₅ is amphoteric/acidic;","V₂O₃ (+3) is basic."],3:["V₂O₃ reacts with acids:","basic."]},
+ les:[[
+  "S:Which 3d metal bonds most strongly? Vanadium.",
+  "#Metal","ΔH_atom: V 515 (highest)","green aquated ion: V³⁺","oxide: V₂O₃",
+  "S:Oxide character depends on oxidation state.",">","#Trend","low state → basic","high state → acidic","V₂O₃ (+3): basic","!basic","?",
+  "S:Answer: basic."],[
+  "S:Vanadium oxides span the whole range.",
+  "#V oxides","VO, V₂O₃: basic","VO₂: amphoteric","V₂O₅: amphoteric/acidic",
+  "S:Same pattern as Mn: MnO basic, Mn2O7 acidic.",">","#So","!basic",
+  "g:Higher oxidation state → more acidic","S:More covalent character."]],
+ chk:{q:"Mn₂O₇ is",o:["acidic","basic","amphoteric","neutral"],a:0,why:"Mn in +7, a high state: acidic oxide."}},
+
+{id:"3475772147",key:"3475777557",paper:"2025-04-07_S1",qn:62,unit:"Co-ordination Compounds",tp:"Isomerism",
+ q:"An octahedral complex having molecular composition Co.5NH₃.Cl.SO₄ has two isomers A and B. The solution of A gives a white precipitate with AgNO₃ solution and the solution of B gives white precipitate with BaCl₂ solution. The type of isomerism exhibited by the complex is,",
+ terms:[["white precipitate with AgNO₃","Free Cl⁻ outside the sphere."],["white precipitate with BaCl₂","Free SO₄²⁻ outside the sphere."]],
+ o:["Linkage isomerism","Co-ordinate isomerism","Ionisation isomerism","Geometrical isomerism"],a:2,why:"A = [Co(NH₃)₅SO₄]Cl (free Cl⁻), B = [Co(NH₃)₅Cl]SO₄ (free SO₄²⁻). They swap which ion is inside the sphere: ionisation isomers.",
+ miss:{0:["Linkage needs one ligand binding","through different atoms."],1:["Coordination isomerism needs","two complex ions."],3:["Geometrical needs different","arrangements, same ligands."]},
+ les:[[
+  "S:Each isomer releases a different ion in water.",
+  "#Isomers","A: [Co(NH₃)₅SO₄]Cl → Cl⁻","B: [Co(NH₃)₅Cl]SO₄ → SO₄²⁻",
+  "S:Inside and outside ions are swapped.",">","#Type","different ions in solution","ionisation isomerism","!Ionisation","?",
+  "S:Answer: ionisation isomerism."],[
+  "S:Tests: silver nitrate finds chloride; barium chloride finds sulphate.",
+  "#Tests","AgCl: white","BaSO₄: white","b:tells which ion is free",
+  "S:Only ions outside the brackets react.",">","#So","!Ionisation",
+  "g:Ionisation isomers give different ions","S:Same formula, different precipitates."]],
+ chk:{q:"[Co(NH₃)₅NO₂]Cl₂ and [Co(NH₃)₅ONO]Cl₂ are",o:["linkage isomers","ionisation isomers","coordination isomers","hydrate isomers"],a:0,why:"NO₂⁻ binds through N or O."}},
+
+{id:"3475772148",key:"3475777562",paper:"2025-04-07_S1",qn:63,unit:"Principles Related to Practical Chemistry",tp:"Test for ammonium",
+ q:"When a salt is treated with sodium hydroxide solution it gives gas X. On passing gas X through reagent Y a brown coloured precipitate is formed. X and Y respectively, are",
+ terms:[["brown coloured precipitate","Nessler's reagent with NH₃."]],
+ o:["X = HCl and Y = NH₄Cl","X = NH₄Cl and Y = KOH","X = NH₃ and Y = HgO","X = NH₃ and Y = K₂HgI₄ + KOH"],a:3,why:"Ammonium salts + NaOH release NH₃ gas. NH₃ with Nessler's reagent (K₂HgI₄ in KOH) gives a brown precipitate (iodide of Millon's base).",
+ miss:{0:["NaOH releases NH₃ from ammonium","salts, not HCl."],1:["NH₄Cl isn't a gas;","X is NH₃."],2:["The brown test uses Nessler's","reagent, K₂HgI₄ + KOH."]},
+ les:[[
+  "S:Which gas does NaOH release from a salt? Ammonia, from ammonium salts.",
+  "#X","NH₄⁺ + OH⁻ → NH₃↑ + H₂O","X = NH₃",
+  "S:The brown precipitate test for ammonia.",">","#Y","Nessler's reagent","K₂HgI₄ + KOH","brown precipitate","!NH₃, K₂HgI₄ + KOH","?",
+  "S:Answer: D."],[
+  "S:Nessler's reagent is so sensitive it detects traces of ammonia in water.",
+  "#Use","water testing","b:brown/yellow colour",
+  "S:NH3 also turns red litmus blue and gives white fumes with HCl.",">","#So","!D",
+  "g:NH₄⁺ test: NaOH, warm, smell/litmus","S:Then Nessler's to confirm."]],
+ chk:{q:"Ammonia gas gives dense white fumes with",o:["HCl","NaOH","water","O₂"],a:0,why:"NH₃ + HCl → NH₄Cl (white smoke)."}},
+
+{id:"3475772149",key:"3475777563",paper:"2025-04-07_S1",qn:64,unit:"Organic Compounds Containing Oxygen",tp:"Ethers",note:"Option C was partly damaged in NTA's PDF and was restored.",
+ q:"Given below are two statements: Statement I: Dimethyl ether is completely soluble in water. However, diethyl ether is soluble in water to a very small extent. Statement II: Sodium metal can be used to dry diethyl ether and not ethyl alcohol. In the light of given statements, choose the correct answer from the options given below",
+ terms:[["Sodium metal","Reacts with O–H hydrogens, so it can't dry alcohols."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are False","Statement I is true but Statement II is false","Statement I is false but Statement II are true"],a:0,why:"Small ethers H-bond with water: dimethyl ether is miscible, diethyl ether only slightly soluble (bigger alkyl groups). Sodium removes water from ether (no O–H), but reacts with ethanol (2EtOH + 2Na → 2EtONa + H₂), so it can't dry alcohol.",
+ miss:{1:["Both are textbook facts.","Na dries ethers, not alcohols."],2:["II is true: sodium reacts","with ethanol's OH."],3:["I is true: small ethers mix","with water via H-bonds."]},
+ les:[[
+  "S:Ethers accept hydrogen bonds from water.",
+  "#Statement I","CH₃OCH₃: small, miscible","C₂H₅OC₂H₅: bigger, slightly soluble","b:I true",
+  "S:Sodium reacts with acidic hydrogens.",">","#Statement II","ether: no O–H → Na safe","ethanol: O–H → reacts","b:II true","!Both true","?",
+  "S:Answer: A."],[
+  "S:Larger alkyl groups make a molecule more oily.",
+  "#Solubility","hydrophobic part grows","solubility drops","b:same for alcohols",
+  "S:Sodium wire is a classic drying agent for ether.",">","#So","!A",
+  "g:Na + ROH → RONa + ½H₂","S:That's why Na can't dry alcohols."]],
+ chk:{q:"Which can be dried using sodium metal?",o:["Benzene","Ethanol","Methanol","Water"],a:0,why:"Benzene has no acidic O–H."}},
+
+{id:"3475772150",key:"3475777568",paper:"2025-04-07_S1",qn:65,unit:"Some Basic Principles of Organic Chemistry",tp:"IUPAC naming",fig:"ch6_65",
+ q:"Which of the following is the correct IUPAC name of given organic compound (X): CH₃–CH=C(CH₃)–CH₂Br?",
+ terms:[["CH₃–CH=C(CH₃)–CH₂Br","Four-carbon chain with a double bond, a methyl and a bromine."]],
+ o:["4-Bromo-3-methylbut-2-ene","1-Bromo-2-methylbut-2-ene","2-Bromo-2-methylbut-2-ene","3-Bromo-3-methylprop-2-ene"],a:1,why:"Longest chain containing C=C: 4 carbons (but-). Number from the CH₂Br end: Br at 1, CH₃ at 2, C=C at 2: 1-bromo-2-methylbut-2-ene. The other direction gives 4-bromo-3-methylbut-2-ene (higher locants).",
+ miss:{0:["Numbering from the other end gives","lower locants {1, 2, 2}."],2:["Br is on the CH₂ (C1),","not on C2."],3:["The chain has 4 carbons:","but-, not prop-."]},
+ les:[[
+  "S:Find the main chain: it must include the double bond.",
+  "#Chain","F:ch6_65","CH₃–CH=C(CH₃)–CH₂Br","4 carbons: but",
+  "S:Both ends give the double bond locant 2. Then lowest substituent locants.",">","#Numbering","from CH₂Br: Br 1, Me 2","other end: Me 3, Br 4","{1, 2} wins","!1-Bromo-2-methylbut-2-ene","?",
+  "S:Answer: B."],[
+  "S:Halogens and alkyl groups are prefixes; they compete equally for low numbers.",
+  "#Rule","double bond first","then lowest set of prefixes","b:{1,2} < {3,4}",
+  "S:Then list alphabetically: bromo before methyl.",">","#So","!B",
+  "g:First point of difference","S:Compare locant sets term by term."]],
+ chk:{q:"The IUPAC name of CH₂=CH–CH(CH₃)₂ is",o:["3-methylbut-1-ene","2-methylbut-3-ene","isopentene","3-methylbutene-2"],a:0,why:"Double bond gets C1; methyl at C3."}},
+
+{id:"3475772151",key:"3475777573",paper:"2025-04-07_S1",qn:66,unit:"Organic Compounds Containing Halogens",tp:"Elimination reactions",fig:"ch6_66",note:"Option D was damaged in NTA's PDF and was restored as B, C & D Only.",
+ q:"The reactions which cannot be applied to prepare an alkene by elimination, are A. bromocyclohexane + NaOEt B. 2-bromobutane + KOH (aq) C. tert-butyl bromide + NaOMe D. phenol + Na₂Cr₂O₇/H₂SO₄ E. tert-butyl alcohol + Cu, 573 K. Choose the correct answer from the options given below:",
+ terms:[["KOH (aq)","Aqueous hydroxide favours substitution (alcohol)."],["Cu, 573 K","Dehydrates tertiary alcohols to alkenes."]],
+ o:["A, C & D Only","B & E Only","B & D Only","B, C & D Only"],a:2,why:"A: strong base NaOEt → cyclohexene ✓. B: aqueous KOH → butan-2-ol (substitution) ✗. C: 3° bromide + methoxide → isobutylene ✓. D: dichromate oxidises phenol (to benzoquinone), no alkene ✗. E: 3° alcohol over hot Cu dehydrates → isobutylene ✓.",
+ miss:{0:["A and C do give alkenes","(strong base, elimination)."],1:["E does give an alkene: 3° alcohols","dehydrate on hot Cu."],3:["C gives an alkene: 3° halide","+ strong base → E2."]},
+ les:[[
+  "S:Go through each reaction.",
+  "#Give alkene","F:ch6_66","A: NaOEt → cyclohexene","C: 3° RBr + MeO⁻ → alkene","E: 3° alcohol, Cu → alkene",
+  "S:The two that don't.",">","#No alkene","B: aq. KOH → alcohol","D: phenol + Cr₂O₇²⁻ → oxidised","!B & D","?",
+  "S:Answer: B and D only."],[
+  "S:Hot copper dehydrogenates 1° and 2° alcohols to carbonyls, but dehydrates 3° alcohols.",
+  "#Cu at 573 K","1° → aldehyde","2° → ketone","3° → alkene",
+  "S:Tertiary alcohols have no H on the carbinol carbon to lose.",">","#So","!B & D",
+  "g:aq. base: substitution; alc./alkoxide: elimination","S:Solvent decides."]],
+ chk:{q:"Propan-2-ol passed over hot copper at 573 K gives",o:["acetone","propene","propanal","propane"],a:0,why:"2° alcohols are dehydrogenated to ketones."}},
+
+{id:"3475772152",key:"3475777577",paper:"2025-04-07_S1",qn:67,unit:"Hydrocarbons",tp:"Ozonolysis",note:"Option A was damaged in NTA's PDF and was restored.",
+ q:"Given below are two statements: Statement I: Ozonolysis followed by treatment with Zn, H₂O of cis-2-butene gives ethanal. Statement II: The product obtained by ozonolysis followed by treatment with Zn, H₂O of 3,6-dimethyloct-4-ene has no chiral carbon atom. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["3,6-dimethyloct-4-ene","CH₃CH₂CH(CH₃)–CH=CH–CH(CH₃)CH₂CH₃"]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are False","Statement I is true but Statement II is false","Statement I is false but Statement II are true"],a:2,why:"I: CH₃CH=CHCH₃ → 2 CH₃CHO ✓. II: cutting C4=C5 gives 2 molecules of CH₃CH₂CH(CH₃)CHO (2-methylbutanal), whose C2 carries H, CH₃, C₂H₅ and CHO: chiral. So II is false.",
+ miss:{0:["2-Methylbutanal has a chiral","carbon: II is false."],1:["I is true: cis-2-butene gives","two ethanal."],3:["Reversed: I true,","II false."]},
+ les:[[
+  "S:Statement one: cut 2-butene in the middle.",
+  "#Statement I","CH₃CH=CHCH₃","→ 2 CH₃CHO","b:true",
+  "S:Statement two: cut between C4 and C5.",">","#Statement II","→ 2 CH₃CH₂CH(CH₃)CHO","C2: H, CH₃, C₂H₅, CHO","r:chiral → II false","!I true, II false","?",
+  "S:Answer: C."],[
+  "S:Cis or trans doesn't matter in ozonolysis: the double bond is destroyed.",
+  "#Geometry","cis and trans","same products","b:no stereo memory",
+  "S:But a chiral centre next to the double bond survives.",">","#So","!C",
+  "g:Four different groups = chiral","S:Check each carbon."]],
+ chk:{q:"Ozonolysis (Zn/H₂O) of 2-methylpropene gives",o:["acetone and formaldehyde","two acetaldehyde","acetone only","propanal"],a:0,why:"(CH₃)₂C=CH₂ → (CH₃)₂CO + HCHO."}},
+
+{id:"3475772153",key:"3475777581",paper:"2025-04-07_S1",qn:68,unit:"Organic Compounds Containing Oxygen",tp:"Acidity",note:"The OH label in option C was damaged in NTA's PDF; the compound is m-nitrophenol.",
+ q:"Which of the following compounds is least likely to give effervescence of CO₂ in presence of aq. NaHCO₃?",
+ terms:[["effervescence of CO₂","Only acids stronger than H₂CO₃ (pKa 6.4) react with NaHCO₃."]],
+ o:["p-Nitrobenzoic acid","Anilinium chloride (Ph–NH₃⁺ Cl⁻)","m-Nitrophenol","Picric acid (2,4,6-trinitrophenol)"],oi:["ch6_68a","ch6_68b","ch6_68c","ch6_68d"],a:2,why:"NaHCO₃ releases CO₂ only with acids stronger than carbonic acid (pKa 6.4). p-Nitrobenzoic acid (3.4), anilinium ion (4.6) and picric acid (0.4) all qualify. m-Nitrophenol (pKa 8.4) is too weak.",
+ miss:{0:["Carboxylic acids react with","NaHCO₃: CO₂ fizzes."],1:["Anilinium (pKa 4.6) is stronger","than carbonic acid: it reacts."],3:["Picric acid is very strong","(pKa 0.4): reacts."]},
+ les:[[
+  "S:The test: is the acid stronger than carbonic acid, pKa 6.4?",
+  "#pKa","picric acid: 0.4","p-nitrobenzoic: 3.4","anilinium: 4.6","m-nitrophenol: 8.4",
+  "S:Only the last one is weaker.",">","#Result","8.4 > 6.4","no CO₂","!m-Nitrophenol","?",
+  "S:Answer: C."],[
+  "S:Nitro at the meta position can't pull charge by resonance, only inductively.",
+  "#Position matters","o/p-NO₂: resonance, stronger","m-NO₂: inductive only","b:m-nitrophenol weaker",
+  "S:Three nitro groups make picric acid as strong as a mineral acid.",">","#So","!C",
+  "g:NaHCO₃ test: pKa < 6.4","S:Carboxylic acids pass; most phenols fail."]],
+ chk:{q:"Which reacts with NaHCO₃ to give CO₂?",o:["Benzoic acid","Phenol","Ethanol","Aniline"],a:0,why:"Benzoic acid (pKa 4.2) is stronger than carbonic acid."}},
+
+{id:"3475772154",key:"3475777585",paper:"2025-04-07_S1",qn:69,unit:"Organic Compounds Containing Nitrogen",tp:"Carbylamine test",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"Which of the following amine(s) show(s) positive carbylamine test? A. Aniline B. (CH₃)₂NH C. CH₃NH₂ D. (CH₃)₃N E. N-methylaniline. Choose the correct answer from the options given below:",
+ terms:[["carbylamine test","CHCl₃ + KOH: only primary amines give foul-smelling isocyanides."]],
+ o:["C Only","B, C and D Only","A and C Only","A and E Only"],a:2,why:"Only primary amines (R–NH₂ or Ar–NH₂) give isocyanides: aniline (A) and methylamine (C). Secondary (B, E) and tertiary (D) don't.",
+ miss:{0:["Aniline (A) is also primary:","it gives the test."],1:["2° and 3° amines don't give","the carbylamine test."],3:["N-methylaniline is secondary:","no isocyanide."]},
+ les:[[
+  "S:The carbylamine test needs two hydrogens on nitrogen.",
+  "#Reaction","RNH₂ + CHCl₃ + 3KOH","→ R–N≡C (foul smell)","b:1° amines only",
+  "S:Classify each amine.",">","#Classify","A aniline: 1° ✓","C CH₃NH₂: 1° ✓","B, E: 2°; D: 3° ✗","!A and C","?",
+  "S:Answer: A and C only."],[
+  "S:Aromatic or aliphatic doesn't matter; only the number of H on N.",
+  "#Key","–NH₂: two H → ✓","–NH–: one H → ✗","–N<: none → ✗",
+  "S:It's used to detect primary amines by smell.",">","#So","!A and C",
+  "g:Carbylamine = 1° amine test","S:Also called the isocyanide test."]],
+ chk:{q:"Which gives the carbylamine test?",o:["Ethylamine","Diethylamine","Triethylamine","N,N-dimethylaniline"],a:0,why:"Only primary amines."}},
+
+{id:"3475772155",key:"3475777590",paper:"2025-04-07_S1",qn:70,unit:"Biomolecules",tp:"Sucrose",
+ q:"Given below are two statements: Statement I: D-(+)-glucose + D-(+) fructose → (−H₂O) Sucrose; sucrose → (hydrolysis) D-(+) glucose + D-(+) fructose. Statement II: Invert sugar is formed during sucrose hydrolysis. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["Invert sugar","The glucose + fructose mix: rotation flips from + to −."],["D-(+) fructose","Wrong sign: fructose is D-(−)."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are False","Statement I is true but Statement II is false","Statement I is false but Statement II is true"],a:3,why:"Fructose is D-(−)-fructose (laevorotatory), so statement I's '(+) fructose' is wrong. Hydrolysis gives a mixture that turns laevorotatory: invert sugar (II true).",
+ miss:{0:["Fructose is D-(−), not D-(+):","I is false."],1:["II is true: hydrolysis of sucrose","gives invert sugar."],2:["Reversed: I false","(fructose is −), II true."]},
+ les:[[
+  "S:Check the rotation signs.",
+  "#Signs","D-(+)-glucose: +52.5°","D-(−)-fructose: −92.4°","r:'(+) fructose' is wrong",
+  "S:Sucrose is +66.5. After hydrolysis the mixture is negative.",">","#Inversion","+66.5° → net −","called invert sugar","b:II true","!I false, II true","?",
+  "S:Answer: D."],[
+  "S:Fructose's strong negative rotation outweighs glucose's positive one.",
+  "#Net","+52.5 − 92.4 = −39.9","averaged → about −20°","b:inverted",
+  "S:Honey is largely invert sugar.",">","#So","!D",
+  "g:D/L ≠ +/−","S:D is configuration; + or − is measured rotation."]],
+ chk:{q:"Sucrose is formed from",o:["α-D-glucose and β-D-fructose","two α-D-glucose","β-D-glucose and galactose","two fructose"],a:0,why:"C1 of α-glucose joins C2 of β-fructose."}},
+
+{id:"3475772156",key:"400",paper:"2025-04-07_S1",qn:71,unit:"Redox Reactions and Electrochemistry",tp:"Electrolysis and Nernst",
+ q:"1 Faraday electricity was passed through Cu²⁺ (1.5 M, 1 L)/Cu and 0.1 Faraday was passed through Ag⁺ (0.2 M, 1 L)/Ag electrolytic cells. After this the two cells were connected (Cu electrode and Ag electrode, with a salt bridge) to make an electrochemical cell. The emf of the cell thus formed at 298 K is ______ mV (nearest integer). Given: E°(Cu²⁺/Cu) = 0.34 V, E°(Ag⁺/Ag) = 0.8 V, 2.303RT/F = 0.06 V",
+ terms:[["1 Faraday","Deposits 0.5 mol Cu (2 e⁻ per Cu²⁺)."],["0.1 Faraday","Deposits 0.1 mol Ag."]],
+ o:null,a:400,why:"Cu²⁺: 1.5 − 0.5 = 1.0 M. Ag⁺: 0.2 − 0.1 = 0.1 M. Cell: Cu + 2Ag⁺ → Cu²⁺ + 2Ag, E° = 0.46 V. E = 0.46 − 0.03 log(1.0/0.1²) = 0.46 − 0.06 = 0.40 V = 400 mV.",
+ miss:{n:["After: [Cu²⁺] = 1.0, [Ag⁺] = 0.1.","E = 0.46 − 0.03 log 100 = 400 mV."]},
+ les:[[
+  "S:First, electrolysis removes metal ions.",
+  "#After electrolysis","1 F → 0.5 mol Cu","[Cu²⁺] = 1.0 M","0.1 F → 0.1 mol Ag","[Ag⁺] = 0.1 M",
+  "S:Now the Nernst equation with 2 electrons.",">","#emf","E° = 0.80 − 0.34 = 0.46","Q = [Cu²⁺]/[Ag⁺]² = 100","E = 0.46 − 0.03 × 2","!0.40 V = 400 mV","?",
+  "S:Answer: 400."],[
+  "S:Faraday's law: moles deposited equals faradays divided by the ion's charge.",
+  "#Faraday","n = Q/(zF)","Cu²⁺: z = 2","Ag⁺: z = 1",
+  "S:Ag plus is squared in Q because the balanced equation needs 2 silver ions.",">","#So","!400",
+  "g:Square by coefficient","S:Q follows the balanced equation."]],
+ chk:{q:"How many moles of Cu are deposited by 2 faradays?",o:null,a:1,why:"Cu²⁺ + 2e⁻ → Cu: 2 F gives 1 mol."}},
+
+{id:"3475772157",key:"33",paper:"2025-04-07_S1",qn:72,unit:"Solutions",tp:"van 't Hoff factor",
+ q:"The percentage dissociation of a salt (MX₃) solution at given temperature (van't Hoff factor i = 2) is ______ %(Nearest integer)",
+ terms:[["MX₃","Dissociates into 4 ions: M³⁺ + 3X⁻."]],
+ o:null,a:33,why:"i = 1 + (n − 1)α with n = 4: 2 = 1 + 3α → α = 1/3 ≈ 33%.",
+ miss:{n:["MX₃ → 4 ions: i = 1 + 3α = 2.","α = 1/3 → 33%."]},
+ les:[[
+  "S:Count the ions from one formula unit.",
+  "#Ions","MX₃ → M³⁺ + 3X⁻","n = 4",
+  "S:van 't Hoff factor for partial dissociation.",">","#Solve","i = 1 + (n − 1)α","2 = 1 + 3α","α = 1/3","!33%","?",
+  "S:Answer: 33."],[
+  "S:Check with moles: start with 1, alpha splits into 4 each.",
+  "#Moles","undissociated: 1 − α","ions: 4α","total: 1 + 3α",
+  "S:Same formula.",">","#So","!33",
+  "g:i = 1 + (n−1)α","S:For dissociation into n particles."]],
+ chk:{q:"A salt AB (n = 2) has i = 1.8. Its degree of dissociation is",o:["0.8","0.9","0.4","1.8"],a:0,why:"1.8 = 1 + α → α = 0.8."}},
+
+{id:"3475772158",key:"2",paper:"2025-04-07_S1",qn:73,unit:"Co-ordination Compounds",tp:"Valence bond theory",
+ q:"The number of paramagnetic complexes among [FeF₆]³⁻, [Fe(CN)₆]³⁻, [Mn(CN)₆]³⁻, [Co(C₂O₄)₃]³⁻, [MnCl₆]³⁻, and [CoF₆]³⁻, which involved d²sp³ hybridization is ______",
+ terms:[["d²sp³","Inner-orbital: needs strong-field ligands that pair electrons."]],
+ o:null,a:2,why:"d²sp³ (low spin): [Fe(CN)₆]³⁻ (d⁵, 1 unpaired), [Mn(CN)₆]³⁻ (d⁴, 2 unpaired), [Co(C₂O₄)₃]³⁻ (d⁶, 0 unpaired). F⁻ and Cl⁻ complexes are sp³d². Paramagnetic and d²sp³: 2.",
+ miss:{n:["d²sp³: the CN⁻ and oxalate ones.","Co(ox)₃³⁻ is diamagnetic → 2."]},
+ les:[[
+  "S:First find the inner-orbital complexes.",
+  "#d²sp³","[Fe(CN)₆]³⁻: d⁵ LS","[Mn(CN)₆]³⁻: d⁴ LS","[Co(C₂O₄)₃]³⁻: d⁶ LS","F⁻, Cl⁻: sp³d² ✗",
+  "S:Now unpaired electrons.",">","#Paramagnetic?","Fe: t₂g⁵ → 1 ✓","Mn: t₂g⁴ → 2 ✓","Co: t₂g⁶ → 0 ✗","!2","?",
+  "S:Answer: 2."],[
+  "S:Co three plus is strong enough to go low spin even with oxalate.",
+  "#Co³⁺","high charge","most ligands → low spin","b:except F⁻",
+  "S:Low-spin d6 is diamagnetic, so it's excluded.",">","#So","!2",
+  "g:Two conditions: d²sp³ AND paramagnetic","S:Check both."]],
+ chk:{q:"The hybridisation of Fe in [Fe(CN)₆]³⁻ is",o:["d²sp³","sp³d²","sp³","dsp²"],a:0,why:"CN⁻ is strong field: inner-orbital octahedral."}},
+
+{id:"3475772159",key:"12",paper:"2025-04-07_S1",qn:74,unit:"Purification and Characterisation of Organic Compounds",tp:"Estimation of carbon",
+ q:"An organic compound weighing 500 mg, produced 220 mg of CO₂, on complete combustion. The percentage composition of carbon in the compound is ______%. (nearest integer) (Given molar mass in g mol⁻¹ of C: 12, O: 16)",
+ terms:[["220 mg of CO₂","Carbon is 12/44 of it."]],
+ o:null,a:12,why:"C = 220 × 12/44 = 60 mg. % = 60/500 × 100 = 12%.",
+ miss:{n:["C = 220 × 12/44 = 60 mg.","60/500 × 100 = 12%."]},
+ les:[[
+  "S:All the carbon went into CO2.",
+  "#Carbon","220 × 12/44","= 60 mg",
+  "S:Percent of the sample.",">","#Percent","60/500 × 100","!12%","?",
+  "S:Answer: 12."],[
+  "S:Keep units the same: mg and mg.",
+  "#Units","both in mg","b:ratio is fine",
+  "S:220 is exactly 5 times 44, which makes it neat.",">","#So","!12",
+  "g:%C = 12 × m(CO₂) × 100 / (44 × m)","S:Liebig's method."]],
+ chk:{q:"0.44 g of CO₂ contains how many grams of carbon?",o:["0.12 g","0.44 g","0.32 g","0.24 g"],a:0,why:"0.44 × 12/44 = 0.12 g."}},
+
+{id:"3475772160",key:"65",paper:"2025-04-07_S1",qn:75,unit:"Biomolecules",tp:"Hormones",fig:"ch6_75",
+ q:"Thyroxine, the hormone has given below structure. The percentage of iodine in thyroxine is ______%. (nearest integer) (Given molar mass in g mol⁻¹ C: 12, H: 1, O: 16, N: 14, I: 127)",
+ terms:[["Thyroxine","C₁₅H₁₁I₄NO₄: four iodine atoms."]],
+ o:null,a:65,why:"C₁₅H₁₁I₄NO₄: 180 + 11 + 508 + 14 + 64 = 777. I% = 508/777 × 100 = 65.4 ≈ 65.",
+ miss:{n:["M = 777 with 4 I (508).","508/777 × 100 ≈ 65%."]},
+ les:[[
+  "S:Count atoms from the structure.",
+  "#Formula","F:ch6_75","C₁₅H₁₁I₄NO₄","4 I = 508",
+  "S:Molar mass and percentage.",">","#Percent","180 + 11 + 508 + 14 + 64","= 777","508/777","!≈ 65%","?",
+  "S:Answer: 65."],[
+  "S:Oxygens: phenol OH, ether O, and two in COOH: 4.",
+  "#Count O","OH, –O–, COOH (2)","b:4 O",
+  "S:Iodine is nearly two-thirds of the mass. That's why iodine deficiency affects the thyroid.",">","#So","!65",
+  "g:Heavy atoms dominate mass %","S:I = 127 each."]],
+ chk:{q:"The percentage of carbon in methane (CH₄) is",o:["75%","25%","80%","12%"],a:0,why:"12/16 × 100 = 75%."}}
 ];
