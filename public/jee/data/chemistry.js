@@ -1,7 +1,7 @@
 /* Samjho · JEE Main 2025 Chemistry, real NTA questions.
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Same lesson step format as physics.js. Figure names start with "ch". */
-const CFIGS={ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
+const CFIGS={ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
 const CQ=[
 
 {id:"603421276",key:"603421936",paper:"2025-04-02_S2",qn:51,unit:"Solutions",tp:"Molarity and temperature",
@@ -402,5 +402,405 @@ const CQ=[
   "#Shortcut","Saytzeff or Hofmann:","both C₅H₁₀ → C₅H₁₀Br₂","b:mass unchanged",
   "S:So only the yield matters.",">","#So","!184 g",
   "g:Yield × moles × M","S:Multiply along the chain."]],
- chk:{q:"Dehydrobromination of 2-bromobutane with alcoholic KOH gives mainly",o:["but-2-ene","but-1-ene","butane","butan-2-ol"],a:0,why:"Saytzeff's rule: the more substituted alkene is major."}}
+ chk:{q:"Dehydrobromination of 2-bromobutane with alcoholic KOH gives mainly",o:["but-2-ene","but-1-ene","butane","butan-2-ol"],a:0,why:"Saytzeff's rule: the more substituted alkene is major."}},
+
+{id:"603421951",key:"6034213234",paper:"2025-04-02_S1",qn:51,unit:"Some Basic Concepts in Chemistry",tp:"Limiting reagent",
+ q:"CaCO₃(s) + 2HCl(aq) → CaCl₂(aq) + CO₂(g) + H₂O(l). Consider the above reaction, what mass of CaCl₂ will be formed if 250 mL of 0.76 M HCl reacts with 1000 g of CaCO₃? (Given: Molar mass of Ca, C, O, H and Cl are 40, 12, 16, 1 and 35.5 g mol⁻¹, respectively)",
+ terms:[["250 mL of 0.76 M HCl","0.19 mol HCl: this runs out first."],["1000 g of CaCO₃","10 mol: far in excess."]],
+ o:["5.272 g","2.636 g","3.908 g","10.545 g"],a:3,why:"HCl = 0.25 × 0.76 = 0.19 mol (limiting; CaCO₃ is 10 mol). CaCl₂ = 0.19/2 = 0.095 mol × 111 g/mol = 10.545 g.",
+ miss:{0:["HCl: 0.19 mol → CaCl₂ 0.095 mol.","× 111 = 10.545 g."],1:["2 HCl give 1 CaCl₂: 0.095 mol,","× 111 g/mol = 10.545 g."],2:["Molar mass CaCl₂ = 40 + 71 = 111.","0.095 × 111 = 10.545 g."]},
+ les:[[
+  "S:Find moles of each reactant to see which runs out.",
+  "#Moles","HCl: 0.250 × 0.76 = 0.19","CaCO₃: 1000/100 = 10","b:HCl is limiting",
+  "S:Two HCl make one CaCl2.",">","#Product","CaCl₂ = 0.19/2 = 0.095 mol","M = 40 + 2 × 35.5 = 111","0.095 × 111","!10.545 g","?",
+  "S:Answer: 10.545 grams."],[
+  "S:The big 1000 grams is a distractor. The product depends only on the limiting reagent.",
+  "#Limiting reagent","runs out first","sets the yield","b:HCl here",
+  "S:Check the ratio: 10 mol CaCO3 could take 20 mol HCl; we only have 0.19.",">","#So","!10.545 g",
+  "g:Moles ÷ coefficient","S:Smallest moles-over-coefficient is the limiting reagent."]],
+ chk:{q:"2 mol H₂ react with 2 mol O₂ to form water (2H₂ + O₂ → 2H₂O). The limiting reagent is",o:["H₂","O₂","neither","water"],a:0,why:"2 mol H₂ needs only 1 mol O₂, so H₂ runs out first."}},
+
+{id:"603421952",key:"6034213236",paper:"2025-04-02_S1",qn:52,unit:"Atomic Structure",tp:"Bohr model",
+ q:"According to Bohr's model of hydrogen atom, which of the following statement is incorrect?",
+ terms:[["Bohr's model","rₙ = 0.529 n² Å for hydrogen."]],
+ o:["Radius of 4th orbit is four times larger than that of 2nd orbit","Radius of 6th orbit is three times larger than that of 4th orbit","Radius of 8th orbit is four times larger than that of 4th orbit","Radius of 3rd orbit is nine times larger than that of 1st orbit"],a:1,why:"r ∝ n². r₆/r₄ = 36/16 = 2.25, not 3. The others: 16/4 = 4, 64/16 = 4, 9/1 = 9 are all correct.",
+ miss:{0:["r₄/r₂ = 16/4 = 4: true.","Look for the wrong ratio: r₆/r₄."],2:["r₈/r₄ = 64/16 = 4: true.","r₆/r₄ = 2.25 is the false one."],3:["r₃/r₁ = 9/1 = 9: true.","The false one is r₆/r₄ = 3."]},
+ les:[[
+  "S:Bohr radius grows with n squared.",
+  "#r ∝ n²","r₄/r₂ = 16/4 = 4 ✓","r₈/r₄ = 64/16 = 4 ✓","r₃/r₁ = 9/1 = 9 ✓",
+  "S:Now the fourth one.",">","#Check","r₆/r₄ = 36/16","= 2.25","r:not 3","!Option B is incorrect","?",
+  "S:Answer: B."],[
+  "S:A trap: 6 over 4 is 1.5, and 1.5 doubled is 3. But you must square, not double.",
+  "#Square the ratio","(6/4)² = 1.5² = 2.25","b:not 2 × 1.5",
+  "S:Velocity goes as 1 over n and energy as 1 over n squared.",">","#Bohr scalings","r ∝ n²","v ∝ 1/n","E ∝ −1/n²","!B",
+  "g:Square the n ratio","S:Radius ratio = (n₁/n₂)²."]],
+ chk:{q:"In hydrogen, the ratio of the radius of the 3rd Bohr orbit to the 2nd is",o:["9 : 4","3 : 2","4 : 9","2 : 3"],a:0,why:"r ∝ n²: 9 : 4."}},
+
+{id:"603421953",key:"6034213242",paper:"2025-04-02_S1",qn:53,unit:"Chemical Thermodynamics",tp:"Free expansion",
+ q:"Two vessels A and B are connected via stopcock. The vessel A is filled with a gas at a certain pressure. The entire assembly is immersed in water and is allowed to come to thermal equilibrium with water. After opening the stopcock the gas from vessel A expands into vessel B and no change in temperature is observed in the thermometer. Which of the following statement is true?",
+ terms:[["no change in temperature","No heat flows: q = 0."],["expands into vessel B","If B was empty, the gas pushes against nothing: w = 0."]],
+ o:["dw ≠ 0","dq ≠ 0","dU ≠ 0","The pressure in the vessel B before opening the stopcock is zero"],a:3,why:"No temperature change: q = 0, and for an ideal gas ΔU = 0. Then w = 0 too, which happens only if the gas expanded into a vacuum: B was at zero pressure.",
+ miss:{0:["Gas expanding into vacuum","does no work: w = 0."],1:["Temperature didn't change,","so no heat flowed: q = 0."],2:["Ideal gas at constant T:","ΔU = 0."]},
+ les:[[
+  "S:The thermometer tells us about heat and internal energy.",
+  "#What we know","ΔT = 0 → q = 0","ideal gas, same T → ΔU = 0","ΔU = q + w → w = 0",
+  "S:When does expanding gas do no work? When there's nothing to push against.",">","#Free expansion","P_ext = 0","w = −P_ext ΔV = 0","b:B was a vacuum","!Pressure in B was zero","?",
+  "S:Answer: option D."],[
+  "S:This is Joule's experiment. It showed ideal gas energy depends only on temperature.",
+  "#Joule's experiment","gas into vacuum","no temperature change","b:q = w = ΔU = 0",
+  "S:Entropy still increases, though: the gas spreads out on its own.",">","#So","!D",
+  "g:Free expansion: q = w = ΔU = 0","S:But ΔS is positive."]],
+ chk:{q:"For the free expansion of an ideal gas into a vacuum, which is positive?",o:["ΔS","ΔU","q","w"],a:0,why:"q, w and ΔU are zero, but the gas spreads out spontaneously, so entropy increases."}},
+
+{id:"603421954",key:"6034213244",paper:"2025-04-02_S1",qn:54,unit:"Solutions",tp:"Henry's law",
+ q:"Which of the following graph correctly represents the plots of K_H at 1 bar for gases in water versus temperature?",
+ terms:[["K_H","Henry's constant: p = K_H x. Larger K_H means less soluble."]],
+ o:["O₂ > N₂ > He, rise then fall","He > N₂ > CH₄, rise then fall","Straight lines, O₂ > N₂ > He","U-shaped curves"],oi:["ch14a","ch14b","ch14c","ch14d"],a:1,why:"Less soluble gases have larger K_H: He > N₂ > O₂ > CH₄ (He is least soluble). K_H rises with temperature (gases less soluble when warm), then falls at high temperature. Only B has He on top.",
+ miss:{0:["He is least soluble, so its K_H","is highest, not O₂'s."],2:["K_H isn't linear in t, and","He should be on top."],3:["K_H first rises with t (solubility","falls), not a U shape."]},
+ les:[[
+  "S:Henry's law: partial pressure equals K H times mole fraction.",
+  "#Meaning of K_H","p = K_H · x","large K_H → small x","b:less soluble",
+  "S:Order of solubility in water: methane most, helium least.",">","#Order of K_H","He > N₂ > O₂ > CH₄","He must be the top curve","!Graph B","?",
+  "S:Answer: B."],[
+  "S:Why does K H rise with temperature? Gases dissolve less in warm water, like a fizzy drink going flat.",
+  "#Temperature","warm → less soluble","→ K_H increases","b:at first",
+  "S:So the curves rise first, with helium highest.",">","#So","!B",
+  "g:Big K_H = poorly soluble","S:K_H is in pressure units: the bigger, the harder to dissolve."]],
+ chk:{q:"At the same temperature, gas X has a larger Henry's constant K_H than gas Y. Then",o:["X is less soluble than Y","X is more soluble than Y","they are equally soluble","X doesn't dissolve"],a:0,why:"x = p/K_H: larger K_H gives smaller mole fraction."}},
+
+{id:"603421955",key:"6034213249",paper:"2025-04-02_S1",qn:55,unit:"Solutions",tp:"Raoult's law",
+ q:"A solution is made by mixing one mole of volatile liquid A with 3 moles of volatile liquid B. The vapour pressure of pure A is 200 mm Hg and that of the solution is 500 mm Hg. The vapour pressure of pure B and the least volatile component of the solution, respectively, are:",
+ terms:[["that of the solution is 500 mm Hg","P = x_A p°_A + x_B p°_B."],["least volatile","Lower pure vapour pressure."]],
+ o:["1400 mm Hg, A","1400 mm Hg, B","600 mm Hg, A","600 mm Hg, B"],a:2,why:"x_A = 1/4, x_B = 3/4. 500 = 0.25 × 200 + 0.75 p°_B → p°_B = 600 mm. A (200 mm) is less volatile.",
+ miss:{0:["x_B = 3/4: 500 = 50 + 0.75p°_B,","so p°_B = 600 mm."],1:["p°_B = 600 mm, and A (200 mm)","is the less volatile one."],3:["B has the higher vapour pressure,","so A is least volatile."]},
+ les:[[
+  "S:Mole fractions first.",
+  "#Mole fractions","x_A = 1/4","x_B = 3/4",
+  "S:Raoult's law for the total pressure.",">","#Solve","500 = ¼ × 200 + ¾ p°_B","500 = 50 + 0.75 p°_B","p°_B = 600 mm","A: 200 < 600","!600 mm Hg, A","?",
+  "S:Answer: 600 millimetres of mercury, and A."],[
+  "S:Volatile means it evaporates easily, so it has higher vapour pressure.",
+  "#Volatility","higher p° → more volatile","B: 600, A: 200","b:A least volatile",
+  "S:Check: the solution's 500 lies between 200 and 600, closer to B because B is 75 percent.",">","#So","!600, A",
+  "g:P = Σ xᵢ pᵢ°","S:Raoult's law is a weighted average."]],
+ chk:{q:"Equal moles of A (p° = 100 mm) and B (p° = 300 mm) form an ideal solution. The total vapour pressure is",o:["200 mm","400 mm","150 mm","300 mm"],a:0,why:"½ × 100 + ½ × 300 = 200 mm."}},
+
+{id:"603421956",key:"6034213251",paper:"2025-04-02_S1",qn:56,unit:"Equilibrium",tp:"Solubility product",
+ q:"If equal volumes of AB₂ and XY (both are salts) aqueous solutions are mixed, which of the following combination will give a precipitate of AY₂ at 300 K? (Given K_sp (at 300 K) for AY₂ = 5.2 × 10⁻⁷)",
+ terms:[["equal volumes","Each concentration halves on mixing."],["K_sp","Precipitate forms if [A²⁺][Y⁻]² > K_sp."]],
+ o:["2.0 × 10⁻² M AB₂, 2.0 × 10⁻² M XY","1.5 × 10⁻⁴ M AB₂, 1.5 × 10⁻³ M XY","2.0 × 10⁻⁴ M AB₂, 0.8 × 10⁻³ M XY","3.6 × 10⁻³ M AB₂, 5.0 × 10⁻⁴ M XY"],a:0,why:"After mixing, A: [A²⁺] = 10⁻², [Y⁻] = 10⁻². Q = 10⁻² × (10⁻²)² = 10⁻⁶ > 5.2 × 10⁻⁷: precipitate. The others give Q ≈ 10⁻¹⁰ to 10⁻¹¹.",
+ miss:{1:["Halve both: Q = 0.75e-4 × (0.75e-3)²","≈ 4e-11, far below K_sp."],2:["Q = 1e-4 × (4e-4)² = 1.6e-11","< K_sp: no precipitate."],3:["Q = 1.8e-3 × (2.5e-4)² ≈ 1.1e-10","< K_sp: no precipitate."]},
+ les:[[
+  "S:Mixing equal volumes halves each concentration.",
+  "#Option A","[A²⁺] = 1.0 × 10⁻²","[Y⁻] = 1.0 × 10⁻²",
+  "S:Compare the ionic product with Ksp.",">","#Ionic product","Q = [A²⁺][Y⁻]²","= 10⁻² × 10⁻⁴ = 10⁻⁶","10⁻⁶ > 5.2 × 10⁻⁷","!Precipitate: A","?",
+  "S:Answer: option A."],[
+  "S:Remember the square on Y, because AY2 has two Y ions.",
+  "#Rule","Q > K_sp → precipitate","Q < K_sp → stays dissolved","b:square the Y term",
+  "S:The other options are all around 10 to the minus 10 or smaller.",">","#So","!A",
+  "g:Halve, then multiply","S:Forgetting to halve is the usual slip."]],
+ chk:{q:"For AgCl, K_sp = 1.8 × 10⁻¹⁰. Will it precipitate if [Ag⁺] = [Cl⁻] = 10⁻⁴ M?",o:["Yes, Q = 10⁻⁸ > K_sp","No, Q < K_sp","Only on heating","Cannot tell"],a:0,why:"Q = 10⁻⁸, larger than 1.8 × 10⁻¹⁰."}},
+
+{id:"603421957",key:"6034213256",paper:"2025-04-02_S1",qn:57,unit:"Chemical Bonding and Molecular Structure",tp:"VSEPR and dipole moment",
+ q:"Among SO₂, NF₃, NH₃, XeF₂, ClF₃ and SF₄, the hybridization of the molecule with non-zero dipole moment and highest number of lone-pairs of electrons on the central atom is:",
+ terms:[["non-zero dipole moment","XeF₂ is linear: zero dipole."],["highest number of lone-pairs","Among polar ones, ClF₃ has 2."]],
+ o:["dsp²","sp³d","sp³d²","sp³"],a:1,why:"Lone pairs: SO₂ 1, NF₃ 1, NH₃ 1, XeF₂ 3 (but linear, zero dipole), ClF₃ 2, SF₄ 1. So ClF₃: 3 bp + 2 lp = 5 pairs → sp³d.",
+ miss:{0:["dsp² is for square planar","complexes, not ClF₃."],2:["ClF₃ has 5 pairs (3 bp + 2 lp):","sp³d, not sp³d²."],3:["sp³ has 4 pairs; ClF₃ has 5.","XeF₂ is non-polar."]},
+ les:[[
+  "S:Count lone pairs on each central atom.",
+  "#Lone pairs","SO₂, NF₃, NH₃, SF₄: 1","ClF₃: 2","XeF₂: 3",
+  "S:But XeF2 is linear, so its dipole moment is zero. Drop it.",">","#Pick","XeF₂: μ = 0 ✗","ClF₃: T-shaped, polar","3 bp + 2 lp = 5 pairs","!sp³d","?",
+  "S:Answer: sp3d."],[
+  "S:Symmetry cancels bond dipoles. Linear XeF2 is perfectly symmetric.",
+  "#Symmetric = non-polar","XeF₂ linear","XeF₄ square planar","b:μ = 0",
+  "S:ClF3's T shape isn't symmetric, so it's polar.",">","#So","!sp³d",
+  "g:Read both conditions","S:The molecule with most lone pairs failed the dipole test."]],
+ chk:{q:"Which has zero dipole moment?",o:["XeF₂","NH₃","SF₄","ClF₃"],a:0,why:"Linear XeF₂: the two bond dipoles cancel."}},
+
+{id:"603421958",key:"6034213260",paper:"2025-04-02_S1",qn:58,unit:"Classification of Elements and Periodicity in Properties",tp:"Group 17 trends",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"The property/properties that show irregularity in first four elements of group-17 is/are: (A) Covalent radius (B) Electron affinity (C) Ionic radius (D) First ionization energy. Choose the correct answer from the options given below:",
+ terms:[["Electron affinity","F < Cl: fluorine's tiny 2p shell repels an incoming electron."]],
+ o:["A, B and C only","B only","A and C only","B and D only"],a:1,why:"Radii rise steadily F < Cl < Br < I; ionisation energy falls steadily. Electron affinity is irregular: Cl > F > Br > I.",
+ miss:{0:["Radii increase regularly","down the group."],2:["Covalent and ionic radii","increase smoothly: F < Cl < Br < I."],3:["IE falls smoothly down group 17.","Only EA is irregular."]},
+ les:[[
+  "S:Check each trend going down F, Cl, Br, I.",
+  "#Regular trends","Covalent radius: rises","Ionic radius: rises","First IE: falls",
+  "S:Electron affinity breaks the pattern.",">","#Irregular","EA: Cl > F > Br > I","F is too small","b:electron repulsion","!B only","?",
+  "S:Answer: B only."],[
+  "S:Fluorine's 2p shell is so compact that an extra electron feels strong repulsion.",
+  "#Why F < Cl","small size","crowded 2p","b:less energy released",
+  "S:Same reason O has lower electron affinity than S.",">","#So","!B only",
+  "g:Cl has the highest EA","S:Highest of all elements, not fluorine."]],
+ chk:{q:"Which element has the most negative electron gain enthalpy?",o:["Cl","F","Br","O"],a:0,why:"Cl: fluorine's small size causes repulsion."}},
+
+{id:"603421959",key:"6034213266",paper:"2025-04-02_S1",qn:59,unit:"p-Block Elements",tp:"Group 13",
+ q:"Given below are two statements: Statement (I): The metallic radius of Al is less than that of Ga. Statement (II): The ionic radius of Al³⁺ is less than that of Ga³⁺. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["metallic radius of Al","Al 143 pm, Ga 135 pm: Ga is smaller."],["Ga","Its 10 d electrons shield poorly."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:3,why:"Ga's filled 3d shields poorly, so its metallic radius (135 pm) is less than Al's (143 pm): I is false. Ionic radii follow the normal trend, Al³⁺ 53.5 pm < Ga³⁺ 62 pm: II true.",
+ miss:{0:["Ga's metallic radius (135 pm) is","smaller than Al's (143 pm)."],1:["II is true: Al³⁺ (53.5 pm)","is smaller than Ga³⁺ (62 pm)."],2:["It's the reverse: I false","(Ga smaller), II true."]},
+ les:[[
+  "S:Ga comes after the 3d series. Those 10 d electrons shield the nucleus badly.",
+  "#Metallic radius","Al: 143 pm","Ga: 135 pm","r:I is false",
+  "S:For the ions, the normal trend holds.",">","#Ionic radius","Al³⁺: 53.5 pm","Ga³⁺: 62 pm","II is true","!I false, II true","?",
+  "S:Answer: statement I is incorrect, II is correct."],[
+  "S:Poor d shielding means a higher effective nuclear charge pulls electrons in.",
+  "#d-block contraction","3d¹⁰ shields poorly","Ga's Z_eff high","b:atom shrinks",
+  "S:It's a famous JEE exception in group 13.",">","#So","!D",
+  "g:Al > Ga in metallic radius","S:Remember it as the gallium anomaly."]],
+ chk:{q:"Which group 13 element has an atomic radius smaller than expected from the trend?",o:["Ga","Al","In","B"],a:0,why:"Ga: poor shielding by the 3d electrons."}},
+
+{id:"603421960",key:"6034213267",paper:"2025-04-02_S1",qn:60,unit:"Co-ordination Compounds",tp:"Crystal field theory",
+ q:"Given below are two statements: Statement (I): In octahedral complexes, when Δₒ < P high spin complexes are formed. When Δₒ > P low spin complexes are formed. Statement (II): In tetrahedral complexes because of Δₜ < P, low spin complexes are rarely formed. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["Δₒ < P","Splitting smaller than pairing energy: electrons stay unpaired."],["Δₜ","Tetrahedral splitting ≈ 4/9 Δₒ."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:0,why:"I: if splitting is less than pairing energy, electrons go up to e_g (high spin); otherwise they pair (low spin). II: Δₜ = 4/9 Δₒ is almost always less than P, so tetrahedral complexes are high spin.",
+ miss:{1:["Both follow directly from","comparing Δ with P."],2:["II is true: Δₜ ≈ (4/9)Δₒ is small,","so tetrahedral is high spin."],3:["I is true: Δₒ < P gives","high spin, Δₒ > P low spin."]},
+ les:[[
+  "S:An electron chooses the cheaper option: go up by delta, or pair up with cost P.",
+  "#Octahedral","Δₒ < P: go up → high spin","Δₒ > P: pair → low spin","b:I correct",
+  "S:Tetrahedral splitting is small.",">","#Tetrahedral","Δₜ ≈ (4/9) Δₒ","almost always < P","low spin rare","!Both correct","?",
+  "S:Answer: both statements are correct."],[
+  "S:Why is tetrahedral splitting small? Only four ligands, and none point straight at the d orbitals.",
+  "#Reason","4 ligands, not 6","no direct overlap","b:Δₜ small",
+  "S:So nearly all tetrahedral complexes are high spin.",">","#So","!A",
+  "g:Compare Δ with P","S:That single comparison decides spin state."]],
+ chk:{q:"Tetrahedral complexes are almost always high spin because",o:["Δₜ is smaller than the pairing energy","Δₜ is larger than Δₒ","they have no d electrons","ligands are always strong"],a:0,why:"Δₜ ≈ 4/9 Δₒ, too small to force pairing."}},
+
+{id:"603421961",key:"6034213273",paper:"2025-04-02_S1",qn:61,unit:"p-Block Elements",tp:"Noble gas compounds",
+ q:"A molecule with the formula AX₄Y has all it's elements from p-block. Element A is rarest, monoatomic, non-radioactive from its group and has the lowest ionization enthalpy value among A, X and Y. Elements X and Y have first and second highest electronegativity values respectively among all the known elements. The shape of the molecule is:",
+ terms:[["rarest, monoatomic, non-radioactive","Xenon."],["first and second highest electronegativity","F and O."]],
+ o:["Octahedral","Trigonal bipyramidal","Square pyramidal","Pentagonal planar"],a:2,why:"A = Xe, X = F, Y = O: XeOF₄. Xe has 5 bonds (4 F + 1 O) and 1 lone pair = 6 pairs, sp³d². One lone pair → square pyramidal.",
+ miss:{0:["6 pairs but one is a lone pair,","so the shape is square pyramidal."],1:["XeOF₄ has 6 electron pairs,","not 5."],3:["XeOF₄ is square pyramidal;","pentagonal planar is XeF₅⁻."]},
+ les:[[
+  "S:Decode the elements.",
+  "#Identify","rarest stable noble gas: Xe","most electronegative: F","second: O","b:XeOF₄",
+  "S:Count electron pairs on xenon.",">","#Shape","Xe: 8 valence electrons","5 bonds (O double) + 1 lp","6 pairs → sp³d²","1 lp → square pyramid","!Square pyramidal","?",
+  "S:Answer: square pyramidal."],[
+  "S:Compare with XeF4: 4 bonds, 2 lone pairs, square planar.",
+  "#Family","XeF₂: linear","XeF₄: square planar","XeF₆: distorted octahedral","XeOF₄: square pyramidal",
+  "S:Replacing one lone pair with the Xe=O bond gives the pyramid.",">","#So","!Square pyramidal",
+  "g:pairs − lone pairs = shape","S:Six pairs minus one lone pair: square pyramid."]],
+ chk:{q:"The shape of XeF₄ is",o:["square planar","tetrahedral","square pyramidal","see-saw"],a:0,why:"4 bonds + 2 lone pairs (opposite): square planar."}},
+
+{id:"603421962",key:"6034213275",paper:"2025-04-02_S1",qn:62,unit:"Principles Related to Practical Chemistry",tp:"Cation tests",
+ q:"Choose the correct tests with respective observations. (A) CuSO₄ (acidified with acetic acid) + K₄[Fe(CN)₆] → Chocolate brown precipitate. (B) FeCl₃ + K₄[Fe(CN)₆] → Prussian blue precipitate. (C) ZnCl₂ + K₄[Fe(CN)₆], neutralised with NH₄OH → White or bluish white precipitate. (D) MgCl₂ + K₄[Fe(CN)₆] → Blue precipitate. (E) BaCl₂ + K₄[Fe(CN)₆], neutralised with NaOH → White precipitate. Choose the correct answer from the options given below:",
+ terms:[["K₄[Fe(CN)₆]","Potassium ferrocyanide: confirms Cu²⁺, Fe³⁺ and Zn²⁺."]],
+ o:["A, B and C only","B, D and E only","C, D and E only","A, D and E only"],a:0,why:"Cu₂[Fe(CN)₆] chocolate brown ✓, Fe₄[Fe(CN)₆]₃ Prussian blue ✓, Zn₂[Fe(CN)₆] bluish white ✓. Mg²⁺ and Ba²⁺ are not tested with ferrocyanide.",
+ miss:{1:["Mg²⁺ and Ba²⁺ give no such","ferrocyanide tests."],2:["D and E are wrong: Mg and Ba","aren't confirmed by ferrocyanide."],3:["B and C are the real tests","(Fe³⁺ blue, Zn²⁺ white)."]},
+ les:[[
+  "S:Ferrocyanide confirms three cations in salt analysis.",
+  "#Ferrocyanide tests","Cu²⁺ → chocolate brown","Fe³⁺ → Prussian blue","Zn²⁺ → bluish white",
+  "S:Mg and Ba are confirmed differently.",">","#Others","Mg²⁺: magneson, phosphate","Ba²⁺: yellow chromate","r:D, E wrong","!A, B and C","?",
+  "S:Answer: A, B and C only."],[
+  "S:Remember the colours in one line: copper brown, iron blue, zinc white.",
+  "#Memory","Cu → brown","Fe → blue","Zn → white",
+  "S:Prussian blue is iron(III) ferrocyanide.",">","#So","!A, B, C",
+  "g:Cu, Fe, Zn with ferrocyanide","S:Three ions, three colours."]],
+ chk:{q:"Fe³⁺ with potassium ferrocyanide gives",o:["Prussian blue","chocolate brown","white","yellow"],a:0,why:"Fe₄[Fe(CN)₆]₃ is Prussian blue."}},
+
+{id:"603421963",key:"6034213280",paper:"2025-04-02_S1",qn:63,unit:"Purification and Characterisation of Organic Compounds",tp:"Empirical formula",
+ q:"On complete combustion 1.0 g of an organic compound (X) gave 1.46 g of CO₂ and 0.567 g of H₂O. The empirical formula mass of compound (X) is ______g. (Given molar mass in g mol⁻¹ C: 12, H: 1, O: 16)",
+ terms:[["complete combustion","All C → CO₂, all H → H₂O; the rest is O."]],
+ o:["15","30","45","60"],a:1,why:"C = 1.46 × 12/44 = 0.398 g (0.0332 mol). H = 0.567 × 2/18 = 0.063 g (0.063 mol). O = 1 − 0.461 = 0.539 g (0.0337 mol). C : H : O ≈ 1 : 2 : 1 → CH₂O = 30.",
+ miss:{0:["15 is CH₃. Oxygen is present:","1 − 0.461 = 0.539 g → CH₂O = 30."],2:["Ratio is 1 : 2 : 1 → CH₂O,","mass 30."],3:["60 is C₂H₄O₂, a multiple.","Empirical formula CH₂O = 30."]},
+ les:[[
+  "S:Find the mass of C and H from the products.",
+  "#C and H","C = 1.46 × 12/44 = 0.398 g","H = 0.567 × 2/18 = 0.063 g","O = 1 − 0.461 = 0.539 g",
+  "S:Convert to moles and find the ratio.",">","#Ratio","C: 0.0332","H: 0.063","O: 0.0337","≈ 1 : 2 : 1 → CH₂O","!30 g","?",
+  "S:Answer: 30."],[
+  "S:Oxygen is never measured directly. It's whatever mass is left.",
+  "#Oxygen by difference","total − C − H","b:0.539 g",
+  "S:CH2O is the empirical formula of glucose and acetic acid too.",">","#So","!30",
+  "g:12/44 and 2/18","S:Fractions of carbon in CO₂ and hydrogen in water."]],
+ chk:{q:"The mass of carbon in 44 g of CO₂ is",o:["12 g","32 g","44 g","6 g"],a:0,why:"1 mol CO₂ contains 1 mol C = 12 g."}},
+
+{id:"603421964",key:"6034213283",paper:"2025-04-02_S1",qn:64,unit:"Some Basic Principles of Organic Chemistry",tp:"Free radical stability",
+ q:"Consider the following compound (X): H–C≡C–CH₂–CH(CH₃)–CH₃, with carbons labelled I (the ≡C–H carbon), II (CH₂), III (CH) and IV (the end CH₃). The most stable and least stable carbon radicals, respectively, produced by homolytic cleavage of corresponding C–H bond are:",
+ terms:[["homolytic cleavage","The C–H bond splits evenly, leaving a radical on carbon."],["II (CH₂)","Next to the triple bond: propargylic."]],
+ o:["II, I","III, II","II, IV","I, IV"],a:0,why:"Radical at II is propargylic, stabilised by resonance with C≡C: most stable. Radical at I sits in an sp orbital (high s-character, no resonance): least stable.",
+ miss:{1:["II (propargylic) is the most","stable, not the least."],2:["Least stable is I: an sp","radical, worse than primary IV."],3:["I is the least stable (sp);","II is the most (resonance)."]},
+ les:[[
+  "S:Resonance beats hyperconjugation for radical stability.",
+  "#Most stable","II: next to C≡C","propargylic, resonance","b:most stable",
+  "S:An sp carbon holds the electron tightly and close to the nucleus: bad for a radical.",">","#Least stable","I: ≡C• (sp)","high s-character","no resonance","!II, I","?",
+  "S:Answer: II, I."],[
+  "S:Rank them all.",
+  "#Order","II propargylic","> III tertiary","> IV primary","> I sp (vinylic-like)",
+  "S:III is tertiary, good, but resonance wins.",">","#So","!II, I",
+  "g:Resonance > 3° > 2° > 1° > sp","S:sp and sp² radicals are the least stable."]],
+ chk:{q:"Which radical is most stable?",o:["Allyl (CH₂=CH–CH₂•)","Methyl","Ethyl","Vinyl"],a:0,why:"The allyl radical is stabilised by resonance."}},
+
+{id:"603421965",key:"6034213288",paper:"2025-04-02_S1",qn:65,unit:"Some Basic Principles of Organic Chemistry",tp:"Aromaticity",fig:"ch15",
+ q:"Designate whether each of the following compounds is aromatic or not aromatic. (a) cyclopentadienyl anion (b) cyclopentadienyl cation (c) cyclobutadienyl dication (d) cyclobutadienyl dianion (e) cycloheptatrienyl cation (f) cyclooctatetraene (g) cyclobutadiene (h) cyclopropenyl cation",
+ terms:[["aromatic","Cyclic, planar, fully conjugated, with 4n + 2 π electrons."]],
+ o:["b, e, f, g aromatic and a, c, d, h not aromatic","a, c, d, e, h aromatic and b, f, g not aromatic","a, b, c, d aromatic and e, f, g, h not aromatic","e, g aromatic and a, b, c, d, f, h not aromatic"],a:1,why:"π counts: a 6 ✓, b 4 ✗, c 2 ✓, d 6 ✓, e 6 ✓, f 8 (tub, non-planar) ✗, g 4 ✗, h 2 ✓. Aromatic: a, c, d, e, h.",
+ miss:{0:["b and g have 4 π electrons:","antiaromatic, not aromatic."],2:["b has 4π (not aromatic);","e and h have 6 and 2 (aromatic)."],3:["g is 4π: antiaromatic.","a, c, d, h are 4n + 2."]},
+ les:[[
+  "S:Count pi electrons. A minus charge adds 2, a plus charge adds 0.",
+  "#π counts","F:ch15","a 6, b 4, c 2, d 6",
+  "S:The second row.",">","#π counts","e 6, f 8, g 4, h 2","4n + 2: 2, 6 ✓","4 and 8 ✗","!a, c, d, e, h","?",
+  "S:Answer: option B."],[
+  "S:Hückel numbers are 2, 6, 10. Counts of 4 and 8 are antiaromatic, or the ring buckles.",
+  "#Hückel","2, 6, 10 → aromatic","4 → antiaromatic","8 → COT buckles (non-planar)",
+  "S:Charged carbons count: a carbanion gives a lone pair into the ring.",">","#So","!B",
+  "g:C⁻ adds 2π, C⁺ adds 0","S:Charges change the count, not the ring size."]],
+ chk:{q:"How many π electrons does the tropylium (cycloheptatrienyl) cation have?",o:["6","7","8","4"],a:0,why:"Three C=C give 6; the C⁺ has an empty p orbital."}},
+
+{id:"603421966",key:"6034213291",paper:"2025-04-02_S1",qn:66,unit:"Hydrocarbons",tp:"Alkynes",
+ q:"An optically active alkyl halide C₄H₉Br [A] reacts with hot KOH dissolved in ethanol and forms alkene [B] as major product which reacts with bromine to give dibromide [C]. The compound [C] is converted into a gas [D] upon reacting with alcoholic NaNH₂. During hydration 18 gram of water is added to 1 mole of gas [D] on warming with mercuric sulphate and dilute acid at 333 K to form compound [E]. The IUPAC name of compound [E] is:",
+ terms:[["optically active alkyl halide C₄H₉Br","2-bromobutane: the only chiral C₄H₉Br."],["mercuric sulphate and dilute acid","Hydrates an alkyne to a ketone."]],
+ o:["Butan-2-one","Butan-1-al","But-2-yne","Butan-2-ol"],a:0,why:"A 2-bromobutane → B but-2-ene (Saytzeff) → C 2,3-dibromobutane → D but-2-yne → hydration (Hg²⁺/H⁺) → E butan-2-one.",
+ miss:{1:["Hydration of but-2-yne gives","a ketone, butan-2-one."],2:["But-2-yne is D, the gas.","E is its hydration product."],3:["Alkyne hydration gives a ketone,","not an alcohol."]},
+ les:[[
+  "S:Walk down the chain.",
+  "#Steps","A: CH₃CHBrCH₂CH₃ (chiral)","B: CH₃CH=CHCH₃","C: CH₃CHBrCHBrCH₃",
+  "S:Double dehydrobromination, then hydration.",">","#Finish","D: CH₃C≡CCH₃","+ H₂O (Hg²⁺/H⁺) → enol","→ CH₃COCH₂CH₃","!Butan-2-one","?",
+  "S:Answer: butan-2-one."],[
+  "S:Alkyne hydration first gives an enol, which tautomerises to the ketone.",
+  "#Tautomerism","C=C–OH → CH–C=O","b:keto form wins",
+  "S:Only ethyne gives an aldehyde; all other alkynes give ketones.",">","#So","!Butan-2-one",
+  "g:Vicinal dihalide + NaNH₂ → alkyne","S:Two eliminations make a triple bond."]],
+ chk:{q:"Hydration of propyne with HgSO₄/dil. H₂SO₄ gives",o:["acetone","propanal","propan-1-ol","propene"],a:0,why:"Markovnikov hydration then tautomerism gives propan-2-one."}},
+
+{id:"603421967",key:"6034213298",paper:"2025-04-02_S1",qn:67,unit:"Organic Compounds Containing Oxygen",tp:"Acid derivatives",
+ q:"Consider the following molecules: (p) CH₃–CH₂–CO–Cl (q) CH₃–CH₂–CO–O–CO–CH₃ (r) CH₃–CH₂–CO–O–CH₂–CH₃ (s) CH₃–CH₂–CO–NH₂. The correct order of rate of hydrolysis is:",
+ terms:[["rate of hydrolysis","Faster when the leaving group is better and the C=O less stabilised."]],
+ o:["q > p > r > s","r > q > p > s","p > r > q > s","p > q > r > s"],a:3,why:"Acyl chloride > anhydride > ester > amide. Cl⁻ is the best leaving group; NH₂'s lone pair strongly donates to C=O, making amides slowest.",
+ miss:{0:["Acid chlorides hydrolyse fastest:","p > q > r > s."],1:["Esters are slower than","anhydrides and chlorides."],2:["Anhydride (q) is faster","than ester (r)."]},
+ les:[[
+  "S:The reactivity of acid derivatives depends on the leaving group.",
+  "#Leaving groups","Cl⁻ best","RCOO⁻ good","RO⁻ poor","NH₂⁻ worst",
+  "S:Also, lone pair donation into C=O makes it less reactive. Nitrogen donates most.",">","#Order","chloride > anhydride","> ester > amide","!p > q > r > s","?",
+  "S:Answer: p greater than q greater than r greater than s."],[
+  "S:Think of weak bases as good leaving groups.",
+  "#Base strength","HCl strongest acid → Cl⁻ weakest base","NH₃ weak acid → NH₂⁻ strong base",
+  "S:Acid chlorides fume in moist air; amides need boiling with acid or base.",">","#So","!p > q > r > s",
+  "g:Cl > anhydride > ester > amide","S:Memorise this ladder."]],
+ chk:{q:"Which acid derivative is least reactive towards nucleophilic acyl substitution?",o:["Acetamide","Acetyl chloride","Acetic anhydride","Ethyl acetate"],a:0,why:"Amides: the N lone pair stabilises C=O and NH₂⁻ leaves poorly."}},
+
+{id:"603421968",key:"6034213301",paper:"2025-04-02_S1",qn:68,unit:"Organic Compounds Containing Oxygen",tp:"Aldehydes",
+ q:"Given below are two statements: Statement (I): Vanillin (4-hydroxy-3-methoxybenzaldehyde) will react with NaOH and also with Tollen's reagent. Statement (II): Vanillin will undergo self aldol condensation very easily. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["Vanillin","An aromatic aldehyde with a phenolic OH."],["self aldol condensation","Needs an α-hydrogen on the carbonyl compound."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:2,why:"I: phenolic OH reacts with NaOH, and CHO reduces Tollens' reagent ✓. II: the CHO is on a benzene ring, so there's no α-hydrogen: no self aldol ✗.",
+ miss:{0:["No α-H on an aromatic aldehyde,","so no self aldol: II false."],1:["I is true: phenol + NaOH,","aldehyde + Tollens'."],3:["Reversed: I true, II false","(no α-hydrogen)."]},
+ les:[[
+  "S:Look at vanillin's groups: a phenol OH, a methoxy, and an aldehyde on the ring.",
+  "#Statement I","phenol OH + NaOH → salt","CHO + Tollens' → silver mirror","b:I correct",
+  "S:Aldol needs a hydrogen on the carbon next to C=O.",">","#Statement II","CHO attached to ring C","no α-H","r:no self aldol","!I true, II false","?",
+  "S:Answer: statement I correct, II incorrect."],[
+  "S:Benzaldehyde is the same: no alpha hydrogen, so it does Cannizzaro instead.",
+  "#No α-H aldehydes","HCHO, C₆H₅CHO, vanillin","Cannizzaro, not aldol","b:cross aldol possible",
+  "S:Vanillin can still do crossed aldol with a ketone that has alpha hydrogens.",">","#So","!C",
+  "g:Aldol needs α-H","S:Check the carbon next to C=O."]],
+ chk:{q:"Which aldehyde undergoes the Cannizzaro reaction?",o:["Benzaldehyde","Acetaldehyde","Propanal","Butanal"],a:0,why:"It has no α-hydrogen."}},
+
+{id:"603421969",key:"6034213303",paper:"2025-04-02_S1",qn:69,unit:"Organic Compounds Containing Nitrogen",tp:"Basicity of amines",
+ q:"The correct order of basic nature in aqueous solution for the bases NH₃, H₂N–NH₂, CH₃CH₂NH₂, (CH₃CH₂)₂NH and (CH₃CH₂)₃N is:",
+ terms:[["in aqueous solution","Solvation by water matters, not just electron donation."]],
+ o:["NH₂–NH₂ < NH₃ < CH₃CH₂NH₂ < (CH₃CH₂)₃N < (CH₃CH₂)₂NH","NH₃ < H₂N–NH₂ < (CH₃CH₂)₃N < CH₃CH₂NH₂ < (CH₃CH₂)₂NH","H₂N–NH₂ < NH₃ < (CH₃CH₂)₃N < CH₃CH₂NH₂ < (CH₃CH₂)₂NH","NH₃ < H₂N–NH₂ < CH₃CH₂NH₂ < (CH₃CH₂)₂NH < (CH₃CH₂)₃N"],a:0,why:"Hydrazine is weaker than NH₃ (electron-withdrawing N). For ethylamines in water: 2° > 3° > 1° > NH₃.",
+ miss:{1:["Hydrazine is weaker than NH₃;","Et₃N is stronger than EtNH₂."],2:["For ethyl amines in water,","3° > 1°: Et₃N > EtNH₂."],3:["In water, Et₂NH > Et₃N:","solvation and crowding."]},
+ les:[[
+  "S:Alkyl groups push electrons onto nitrogen, raising basicity. But water solvation and crowding also matter.",
+  "#Ethylamines in water","2° > 3° > 1° > NH₃","Et₂NH > Et₃N > EtNH₂",
+  "S:Hydrazine: the second N pulls electron density away.",">","#Hydrazine","pKb 5.9 vs NH₃ 4.75","b:weaker than NH₃","!N₂H₄ < NH₃ < EtNH₂ < Et₃N < Et₂NH","?",
+  "S:Answer: option A."],[
+  "S:For methyl amines the order is different: 2 > 1 > 3. Ethyl groups change it to 2 > 3 > 1.",
+  "#Memorise","Methyl: 2° > 1° > 3°","Ethyl: 2° > 3° > 1°",
+  "S:Secondary is always top in water.",">","#So","!A",
+  "g:Gas phase: 3° > 2° > 1°","S:Only in the gas phase does inductive effect alone decide."]],
+ chk:{q:"In aqueous solution, the strongest base among methylamines is",o:["(CH₃)₂NH","CH₃NH₂","(CH₃)₃N","NH₃"],a:0,why:"For methyl amines in water: 2° > 1° > 3°."}},
+
+{id:"603421970",key:"6034213309",paper:"2025-04-02_S1",qn:70,unit:"Biomolecules",tp:"Amino acids",
+ q:"Identify the correct statement among the following:",
+ terms:[["correct statement","Look for one exception in each option."]],
+ o:["All naturally occurring amino acids except glycine contain one chiral centre.","All naturally occurring amino acids are optically active.","Amino acid, cysteine can easily undergo dimerisation due to the presence of free SH group.","Glutamic acid is the only amino acid that contains a –COOH group at the side chain."],a:2,why:"Two cysteines link through an S–S bridge to form cystine. A is false (isoleucine and threonine have two chiral centres), B false (glycine is not chiral), D false (aspartic acid also has a side-chain COOH).",
+ miss:{0:["Isoleucine and threonine have","two chiral centres."],1:["Glycine (R = H) is not chiral,","so not optically active."],3:["Aspartic acid also has a","–COOH in its side chain."]},
+ les:[[
+  "S:Test each statement for a counterexample.",
+  "#Counterexamples","A: isoleucine has 2 chiral C","B: glycine not chiral","D: aspartic acid too",
+  "S:Cysteine's thiol groups can join.",">","#Cysteine","2 R–SH → R–S–S–R","cystine (dimer)","!C is correct","?",
+  "S:Answer: C."],[
+  "S:Disulphide bridges hold protein shapes together, like in hair keratin.",
+  "#Disulphide","oxidation of 2 SH","S–S bond","b:tertiary structure",
+  "S:One counterexample is enough to reject an 'all' statement.",">","#So","!C",
+  "g:'All' and 'only' are risky words","S:Hunt for one exception."]],
+ chk:{q:"Which amino acid is not optically active?",o:["Glycine","Alanine","Valine","Serine"],a:0,why:"Glycine's α-carbon has two H atoms, so it isn't chiral."}},
+
+{id:"603421971",key:"6",paper:"2025-04-02_S1",qn:71,unit:"Redox Reactions and Electrochemistry",tp:"Nernst equation",
+ q:"Consider the following electrochemical cell at standard condition. Au(s)|QH₂, Q|NH₄X(0.01 M)||Ag⁺(1 M)|Ag(s), E_cell = +0.4 V. The couple QH₂/Q represents quinhydrone electrode, the half cell reaction is given below: Q + 2e⁻ + 2H⁺ → QH₂, E°(Q/QH₂) = +0.7 V. [Given: E°(Ag⁺/Ag) = +0.8 V and 2.303RT/F = 0.06 V] The pKb value of the ammonium halide salt (NH₄X) used here is ______. (nearest integer)",
+ terms:[["quinhydrone electrode","Its potential depends on [H⁺], so it measures pH."],["NH₄X(0.01 M)","Salt of a weak base: acidic, pH = 7 − ½pKb − ½log C."]],
+ o:null,a:6,why:"QH₂ + 2Ag⁺ → Q + 2H⁺ + 2Ag. E° = 0.8 − 0.7 = 0.1 V. E = 0.1 − 0.03 log[H⁺]² = 0.1 + 0.06 pH = 0.4 → pH = 5. For NH₄X: pH = 7 − ½pKb − ½log 0.01 = 8 − ½pKb = 5 → pKb = 6.",
+ miss:{n:["pH = 5 from E = 0.1 + 0.06 pH.","5 = 8 − ½pKb → pKb = 6."]},
+ les:[[
+  "S:Write the cell reaction and its standard emf.",
+  "#Cell","QH₂ + 2Ag⁺ → Q + 2H⁺ + 2Ag","E° = 0.8 − 0.7 = 0.1 V",
+  "S:Nernst equation with two electrons gives the pH. Then the salt hydrolysis formula.",">","#pH, then pKb","0.1 + 0.06 pH = 0.4 → pH 5","pH = 7 − ½pKb − ½log C","5 = 7 − ½pKb + 1","!pKb = 6","?",
+  "S:Answer: 6."],[
+  "S:NH4 plus is a weak acid, so the salt solution is acidic.",
+  "#Salt of weak base","NH₄⁺ + H₂O ⇌ NH₃ + H₃O⁺","pH < 7","b:pH = 5 here",
+  "S:Log of 0.01 is minus 2, so minus half of it is plus 1.",">","#So","!6",
+  "g:Quinhydrone: E ∝ pH","S:That's why it was used as a pH electrode."]],
+ chk:{q:"For a 0.1 M solution of a salt of strong acid and weak base with pKb = 5, the pH is",o:null,a:5,why:"pH = 7 − 2.5 − ½(−1) = 5."}},
+
+{id:"603421972",key:"2435",paper:"2025-04-02_S1",qn:72,unit:"Chemical Kinetics",tp:"Zero-order reactions",fig:"ch22",
+ q:"For the reaction A → products. The graph of t½ (min) against [A]₀ (mol L⁻¹) is a straight line through the origin with slope = 76.92 (appropriate units). The concentration of A at 10 minutes is ______ × 10⁻³ mol L⁻¹ (nearest integer). The reaction was started with 2.5 mol L⁻¹ of A.",
+ terms:[["straight line through the origin","t½ ∝ [A]₀: zero order."],["slope = 76.92","t½ = [A]₀/(2k), so slope = 1/(2k)."]],
+ o:null,a:2435,why:"t½ ∝ [A]₀ means zero order: t½ = [A]₀/2k. Slope 1/(2k) = 76.92 → k = 0.0065 mol L⁻¹ min⁻¹. [A] = 2.5 − 0.0065 × 10 = 2.435 M = 2435 × 10⁻³.",
+ miss:{n:["Zero order: k = 1/153.8 = 0.0065.","[A] = 2.5 − 0.065 = 2.435 → 2435."]},
+ les:[[
+  "S:Half-life proportional to starting concentration means zero order.",
+  "#Order","F:ch22","t½ ∝ [A]₀ → zero order","t½ = [A]₀/(2k)","slope = 1/(2k)",
+  "S:Find k, then use the straight-line decay.",">","#Concentration","k = 1/(2 × 76.92)","= 0.0065 M/min","[A] = 2.5 − 0.0065 × 10","!2.435 M → 2435","?",
+  "S:Answer: 2435."],[
+  "S:Half-life patterns identify the order.",
+  "#t½ and order","zero: t½ ∝ [A]₀","first: t½ constant","second: t½ ∝ 1/[A]₀",
+  "S:Zero order means concentration falls at a constant rate.",">","#So","!2435",
+  "g:Zero order: [A] = [A]₀ − kt","S:A straight line downwards."]],
+ chk:{q:"For a second-order reaction, doubling the initial concentration makes the half-life",o:["half","double","unchanged","four times"],a:0,why:"t½ = 1/(k[A]₀) for second order."}},
+
+{id:"603421973",key:"74",paper:"2025-04-02_S1",qn:73,unit:"Equilibrium",tp:"Kp calculation",
+ q:"Consider the following equilibrium, CO(g) + 2H₂(g) ⇌ CH₃OH(g). 0.1 mol of CO along with a catalyst is present in a 2 dm³ flask maintained at 500 K. Hydrogen is introduced into the flask until the pressure is 5 bar and 0.04 mol of CH₃OH is formed. The K°ₚ is ______ × 10⁻³ (nearest integer). Given: R = 0.08 dm³ bar K⁻¹ mol⁻¹. Assume only methanol is formed as the product and the system follows ideal gas behaviour.",
+ terms:[["until the pressure is 5 bar","Total pressure at equilibrium gives total moles."]],
+ o:null,a:74,why:"n_total = PV/RT = 5 × 2/(0.08 × 500) = 0.25 mol. CO = 0.06, CH₃OH = 0.04, so H₂ = 0.15. Pressures: CO 1.2, H₂ 3, CH₃OH 0.8 bar. Kₚ = 0.8/(1.2 × 9) = 0.0741 → 74.",
+ miss:{n:["n = 0.25, so H₂ = 0.15 mol.","Kₚ = 0.8/(1.2 × 3²) = 74 × 10⁻³."]},
+ les:[[
+  "S:Total moles from the ideal gas law.",
+  "#Moles","n = PV/RT = 10/40 = 0.25","CH₃OH 0.04, CO 0.10 − 0.04 = 0.06","H₂ = 0.25 − 0.10 = 0.15",
+  "S:Partial pressure: each mole is 5 over 0.25 = 20 bar per mole.",">","#Kp","p(CO) = 1.2, p(H₂) = 3.0","p(CH₃OH) = 0.8","Kₚ = 0.8/(1.2 × 3²)","!= 0.074 → 74","?",
+  "S:Answer: 74."],[
+  "S:Don't try to track how much hydrogen was added. The total pressure gives it directly.",
+  "#Shortcut","Total moles known","subtract the others","b:H₂ by difference",
+  "S:Remember to square hydrogen's pressure: it has coefficient 2.",">","#So","!74",
+  "g:pᵢ = nᵢRT/V","S:Same factor for every gas in the flask."]],
+ chk:{q:"For N₂ + 3H₂ ⇌ 2NH₃, the Kₚ expression is",o:["p(NH₃)²/(p(N₂)·p(H₂)³)","p(NH₃)/(p(N₂)·p(H₂))","p(N₂)·p(H₂)³/p(NH₃)²","2p(NH₃)/(p(N₂) + 3p(H₂))"],a:0,why:"Each pressure is raised to its stoichiometric coefficient."}},
+
+{id:"603421974",key:"1",paper:"2025-04-02_S1",qn:74,unit:"d- and f-Block Elements",tp:"Electrode potentials",
+ q:"A transition metal (M) among Mn, Cr, Co and Fe has the highest standard electrode potential (M³⁺/M²⁺). It forms a metal complex of the type [M(CN)₆]⁴⁻. The number of electrons present in the e_g orbital of the complex is ______.",
+ terms:[["highest standard electrode potential (M³⁺/M²⁺)","Co: +1.97 V. Co³⁺ is a strong oxidant."]],
+ o:null,a:1,why:"E°(M³⁺/M²⁺): Co +1.97 > Mn +1.57 > Fe +0.77 > Cr −0.41. So M = Co. In [Co(CN)₆]⁴⁻, Co²⁺ is d⁷; CN⁻ is strong field: t₂g⁶e_g¹ → 1 electron in e_g.",
+ miss:{n:["M = Co (E° +1.97 V). Co²⁺ d⁷,","low spin t₂g⁶e_g¹ → 1."]},
+ les:[[
+  "S:Which M3+ is the strongest oxidant? Cobalt.",
+  "#E°(M³⁺/M²⁺)","Co: +1.97 V","Mn: +1.57 V","Fe: +0.77 V","Cr: −0.41 V",
+  "S:Now the cyanide complex.",">","#[Co(CN)₆]⁴⁻","x − 6 = −4 → Co²⁺","d⁷, CN⁻ strong field","t₂g⁶ e_g¹","!1","?",
+  "S:Answer: 1."],[
+  "S:That single eg electron makes the complex easy to oxidise. It becomes Co(III) readily.",
+  "#Consequence","e_g¹ is high energy","easily lost","b:→ [Co(CN)₆]³⁻",
+  "S:So [Co(CN)6]4− is a strong reducing agent.",">","#So","!1",
+  "g:Strong field fills t₂g first","S:Six electrons fit in t₂g, then e_g."]],
+ chk:{q:"How many unpaired electrons does low-spin Co²⁺ (d⁷) in an octahedral field have?",o:null,a:1,why:"t₂g⁶e_g¹: one unpaired electron."}},
+
+{id:"603421975",key:"372",paper:"2025-04-02_S1",qn:75,unit:"Some Basic Concepts in Chemistry",tp:"Molar mass",fig:"ch25",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"0.1 mol of the following given antiviral compound (P) will weigh ______ × 10⁻¹ g (nearest integer). (Given: molar mass in g mol⁻¹ H: 1, C: 12, N: 14, O: 16, F: 19, I: 127)",
+ terms:[["antiviral compound (P)","A 5-iodouracil nucleoside with a 2′-fluoro sugar: C₉H₁₀FIN₂O₅."]],
+ o:null,a:372,why:"Count atoms: uracil ring C₄ + sugar C₅ = C₉; H₁₀; N₂; O₅ (2 C=O, ring O, 2 OH); F; I. M = 108 + 10 + 28 + 80 + 19 + 127 = 372. 0.1 mol = 37.2 g = 372 × 10⁻¹.",
+ miss:{n:["C₉H₁₀FIN₂O₅: M = 372 g/mol.","0.1 mol = 37.2 g → 372."]},
+ les:[[
+  "S:Count each element from the structure.",
+  "#Atoms","F:ch25","C₉ H₁₀ N₂ O₅ F I",
+  "S:Add the masses.",">","#Mass","108 + 10 + 28 + 80","+ 19 + 127 = 372","!0.1 mol = 37.2 g → 372","?",
+  "S:Answer: 372."],[
+  "S:Count hydrogens carefully: NH 1, ring CH 1, two OH 2, and sugar CH and CH2 6.",
+  "#Hydrogens","NH, C6–H: 2","2 OH: 2","sugar C–H: 6","b:total 10",
+  "S:Iodine alone is a third of the mass.",">","#So","!372",
+  "g:Count H last","S:Hydrogens hide in skeletal structures."]],
+ chk:{q:"The mass of 0.5 mol of glucose (C₆H₁₂O₆) is",o:["90 g","180 g","45 g","360 g"],a:0,why:"M = 180, so 0.5 mol = 90 g."}}
 ];
