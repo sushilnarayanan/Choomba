@@ -918,6 +918,9 @@ def main():
     shutil.copytree(SRC / "vendor", OUT / "assets" / "vendor")
     if (SRC / "samples").exists():
         shutil.copytree(SRC / "samples", OUT / "assets" / "samples")
+    # Samjho (JEE revision beta): a self-contained app served at jee.choomba.site via functions/_middleware.js
+    if (SRC / "jee").exists():
+        shutil.copytree(SRC / "jee", OUT / "jee")
     missing = [t["slug"] for t in TOOL_PAGES if not (SRC / "tools" / f'{t.get("script", t["slug"])}.js').exists()]
     assert not missing, f"missing tool scripts: {missing}"
 
@@ -943,6 +946,8 @@ def main():
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     # Cloudflare Pages: security headers, caching, and keep the *.pages.dev preview copy out of Google
+    # Pages Functions run only where needed: skip shared static assets (functions/_middleware.js serves jee.choomba.site)
+    (OUT / "_routes.json").write_text('{"version":1,"include":["/*"],"exclude":["/assets/*"]}\n')
     (OUT / "_headers").write_text("""/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
