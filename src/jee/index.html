@@ -792,7 +792,7 @@ function askV(){
     </div>
    </form>
    <div class="chips">${t.ex.map(x=>`<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-   <p class="left" id="askmsg">${AI.left!==null?tr('left')(AI.left):tr('free')}</p>
+   <p class="left" id="askmsg">${AI.on===false?tr('e_off'):AI.left!==null?tr('left')(AI.left):tr('free')}</p>
   </section>
   <div class="how3">
 ${[1,2,3].map(i=>`<div class="card"><b>${tr('s'+i)}</b><p>${tr('t'+i)}</p></div>`).join('')}
@@ -875,7 +875,8 @@ function bind(){
 $('logo').onclick=()=>{S.tab='ask';S.view=null;render()};
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.term'))hideTip()});
 
-const start=d=>{if(d&&d.tab)S.tab=d.tab;render()};
+const start=d=>{if(d&&d.tab)S.tab=d.tab;render();
+  fetch('/api/jee/tutor').then(r=>r.ok?r.json():{on:false}).catch(()=>({on:false})).then(j=>{AI.on=!!j.on;if(!AI.on){const f=$('askmsg');if(S.tab==='ask'&&!S.view&&!(d&&d.tab)){S.tab='home';render()}}})};
 window.claude?.hot?.snapshot?.(()=>({tab:S.tab}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }

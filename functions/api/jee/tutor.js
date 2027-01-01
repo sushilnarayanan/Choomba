@@ -71,6 +71,11 @@ function userPrompt(mode, q, ctx) {
 const VERIFY = `Solve the problem yourself, independently and carefully. Then answer the check question.
 Reply with one JSON object only: {"final": "<final answer in a few characters, or empty if there is no single answer>", "check": <index 0-3 of the correct option>}`;
 
+// GET tells the page whether the tutor is switched on, so it can fall back to practice if not.
+export async function onRequestGet({ env }) {
+  return json({ ok: true, on: !!(env.OA_KEY && env.OA_BASE_URL && env.OA_MODEL) });
+}
+
 export async function onRequestPost({ request, env }) {
   if (!env.OA_KEY || !env.OA_BASE_URL || !env.OA_MODEL) return json({ ok: false, error: 'not_configured' }, 503);
   let body;
