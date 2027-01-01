@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={d10:[400,303],d9:[742,206],d8:[417,317],d7:[492,175],d6:[377,194],d4:[507,92],d3d:[462,103],d3c:[462,108],d3b:[462,100],d3a:[462,108],d1:[455,188],w3:[375,155],t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={c7d:[325,250],c7c:[325,177],c7b:[325,157],c7a:[325,178],c10:[485,160],c8:[310,270],c3:[333,230],d10:[400,303],d9:[742,206],d8:[417,317],d7:[492,175],d6:[377,194],d4:[507,92],d3d:[462,103],d3c:[462,108],d3b:[462,100],d3a:[462,108],d1:[455,188],w3:[375,155],t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -3024,5 +3024,149 @@ const PQ=[
   "#One reversed","R = 20 Ω","I = 0.25 A",
   "S:Here both conduct, so the current doubles.",">","#So","!0.5 A",
   "g:Reversed diode = open switch","S:Treat a reverse-biased ideal diode as a break in the wire."]],
- chk:{q:"In the same circuit, one diode is reversed. The battery current becomes",o:["0.25 A","0.5 A","0","1 A"],a:0,why:"Only one 20 Ω branch conducts: 5/20 = 0.25 A."}}
+ chk:{q:"In the same circuit, one diode is reversed. The battery current becomes",o:["0.25 A","0.5 A","0","1 A"],a:0,why:"Only one 20 Ω branch conducts: 5/20 = 0.25 A."}},
+
+{id:"603421935",key:"6034213183",paper:"2025-04-02_S1",qn:35,unit:"Current Electricity",tp:"Electrical energy",note:"Option 2 (the answer) was partly damaged in NTA's PDF and was restored as 87.7 kJ.",
+ q:"The battery of a mobile phone is rated as 4.2 V, 5800 mAh. How much energy is stored in it when fully charged?",
+ terms:[["5800 mAh","Charge: 5.8 A for 1 hour = 5.8 × 3600 C."],["4.2 V","Energy = charge × voltage."]],
+ o:["24.4 kJ","87.7 kJ","48.7 kJ","43.8 kJ"],a:1,why:"Q = 5.8 A × 3600 s = 20 880 C. E = QV = 20 880 × 4.2 ≈ 87 700 J = 87.7 kJ.",
+ miss:{0:["Q = 5.8 × 3600 = 20 880 C.","× 4.2 V = 87.7 kJ."],2:["Use 3600 s per hour:","E = 4.2 × 5.8 × 3600 = 87.7 kJ."],3:["Energy = V × I × t","= 4.2 × 5.8 × 3600 = 87.7 kJ."]},
+ les:[[
+  "S:Milliamp-hours is a charge. Voltage times charge is energy.",
+  "#Charge","5800 mAh = 5.8 Ah","= 5.8 × 3600 C","= 20 880 C",
+  "S:Multiply by the voltage.",">","#Energy","E = QV = 20 880 × 4.2","≈ 87 700 J","!87.7 kJ","?",
+  "S:Answer: 87.7 kilojoules."],[
+  "S:Another view: watt-hours.",
+  "#Watt-hours","4.2 V × 5.8 Ah = 24.36 Wh","1 Wh = 3600 J","b:× 3600 = 87.7 kJ",
+  "S:24.4 kJ forgets that an hour is 3600 seconds, not 1000.",">","#So","!87.7 kJ",
+  "g:mAh × V = mWh","S:Phone batteries are often labelled in watt-hours too."]],
+ chk:{q:"A power bank is rated 3.7 V, 4000 mAh. The energy stored when full is about",o:["53.3 kJ","14.8 kJ","106.6 kJ","26.6 kJ"],a:0,why:"3.7 × 4 × 3600 = 53 280 J ≈ 53.3 kJ."}},
+
+{id:"347577574",key:"5",paper:"2025-04-03_S1",qn:49,unit:"Current Electricity",tp:"Ammeters and shunts",fig:"c3",
+ q:"In the figure shown below, a resistance of 150.4 Ω is connected in series to an ammeter A of resistance 240 Ω. A shunt resistance of 10 Ω is connected in parallel with the ammeter. The reading of the ammeter is ______ mA.",
+ terms:[["shunt resistance of 10 Ω","In parallel with the ammeter: most current bypasses it."],["reading of the ammeter","The current through the 240 Ω meter only."]],
+ o:null,a:5,why:"Meter ∥ shunt = 240 × 10/250 = 9.6 Ω. Total = 160 Ω, I = 20/160 = 125 mA. Meter share = 125 × 10/250 = 5 mA.",
+ miss:{n:["Total current 125 mA splits","10 : 240 → meter gets 5 mA."]},
+ les:[[
+  "S:First the total current, then how it splits between meter and shunt.",
+  "#Total","F:c3","240 ∥ 10 = 9.6 Ω","R = 150.4 + 9.6 = 160 Ω","I = 20/160 = 125 mA",
+  "S:Current divides inversely with resistance.",">","#Meter's share","I_A = I × 10/(240 + 10)","= 125 × 10/250","!5 mA","?",
+  "S:Answer: 5."],[
+  "S:Check with voltages: both share the same voltage.",
+  "#Voltage across pair","V = 125 mA × 9.6 Ω = 1.2 V","I_A = 1.2/240 = 5 mA","I_shunt = 1.2/10 = 120 mA",
+  "S:120 plus 5 is 125. It checks.",">","#So","!5 mA",
+  "g:150.4 chosen so total = 160","S:The odd 150.4 makes the total resistance a round 160."]],
+ chk:{q:"A 2 V battery drives current through 91 Ω in series with an ammeter of 90 Ω that has a 10 Ω shunt across it. The ammeter reads (in mA)",o:null,a:2,why:"90 ∥ 10 = 9 Ω, total 100 Ω, I = 20 mA. Meter share = 20 × 10/100 = 2 mA."}},
+
+{id:"347577114",key:"347577396",paper:"2025-04-03_S2",qn:39,unit:"Current Electricity",tp:"Electrical power",
+ q:"A motor operating on 100 V draws a current of 1 A. If the efficiency of the motor is 91.6%, then the loss of power in units of cal/s is",
+ terms:[["efficiency of the motor is 91.6%","8.4% of the input is lost as heat."],["cal/s","1 cal = 4.2 J."]],
+ o:["6.2","8.4","4","2"],a:3,why:"Input = 100 W. Loss = 8.4% = 8.4 W = 8.4/4.2 cal/s = 2 cal/s.",
+ miss:{0:["Loss = 8.4 W. ÷ 4.2 J/cal","= 2 cal/s."],1:["8.4 is in watts. Convert:","8.4/4.2 = 2 cal/s."],2:["Loss = 8.4 W = 2 cal/s","(1 cal = 4.2 J)."]},
+ les:[[
+  "S:Power in is V times I. The inefficient part becomes heat.",
+  "#Power","P_in = 100 × 1 = 100 W","Loss = 100 − 91.6 = 8.4%","= 8.4 W",
+  "S:Convert joules per second to calories per second.",">","#Units","1 cal = 4.2 J","8.4 / 4.2","!2 cal/s","?",
+  "S:Answer: 2."],[
+  "S:The numbers are chosen to cancel: 8.4 is twice 4.2.",
+  "#Check","2 cal/s × 4.2 = 8.4 W","8.4 + 91.6 = 100 W ✓",
+  "S:Efficiency tells you the useful part. The rest heats the motor.",">","#So","!2 cal/s",
+  "g:Watt = J/s","S:Always convert watts to joules per second before calories."]],
+ chk:{q:"A 200 V motor draws 2 A at 79% efficiency. Its power loss in cal/s (1 cal = 4.2 J) is",o:["20","84","8.4","40"],a:0,why:"Loss = 21% of 400 W = 84 W = 84/4.2 = 20 cal/s."}},
+
+{id:"347577123",key:"4",paper:"2025-04-03_S2",qn:48,unit:"Current Electricity",tp:"Cells",
+ q:"Two cells of emfs 1 V and 2 V and internal resistances 2 Ω and 1 Ω, respectively, are connected in series with an external resistance of 6 Ω. The total current in the circuit is I₁. Now the same two cells in parallel configuration are connected to same external resistance. In this case, the total current drawn is I₂. The value of (I₁/I₂) is x/3. The value of x is ______.",
+ terms:[["connected in series","emfs add, internal resistances add."],["parallel configuration","E_eq = (E₁/r₁ + E₂/r₂)/(1/r₁ + 1/r₂), r_eq = r₁ ∥ r₂."]],
+ o:null,a:4,why:"Series: I₁ = 3/(2 + 1 + 6) = 1/3 A. Parallel: E = (1/2 + 2/1)/(1/2 + 1) = 5/3 V, r = 2/3 Ω, I₂ = (5/3)/(20/3) = 1/4 A. I₁/I₂ = 4/3, x = 4.",
+ miss:{n:["Series: 1/3 A. Parallel: E = 5/3 V,","r = 2/3 Ω → 1/4 A. Ratio 4/3."]},
+ les:[[
+  "S:Series first: everything adds.",
+  "#Series","E = 1 + 2 = 3 V","r = 2 + 1 = 3 Ω","I₁ = 3/(3 + 6) = 1/3 A",
+  "S:Parallel: find the equivalent cell.",">","#Parallel","E_eq = (1/2 + 2/1)/(1/2 + 1) = 5/3 V","r_eq = 2 ∥ 1 = 2/3 Ω","I₂ = (5/3)/(6 + 2/3) = 1/4 A","I₁/I₂ = 4/3","!x = 4","?",
+  "S:Answer: 4."],[
+  "S:Think of each cell as a current source: E over r, in parallel with r.",
+  "#Current sources","Cell 1: 0.5 A, 2 Ω","Cell 2: 2 A, 1 Ω","Total: 2.5 A with 2/3 Ω",
+  "S:Back to a voltage: 2.5 times 2/3 = 5/3 volts.",">","#Same result","E_eq = 5/3 V","I₂ = 1/4 A","!x = 4",
+  "g:Parallel cells: weight by 1/r","S:The lower-resistance cell counts for more."]],
+ chk:{q:"Two identical cells (2 V, 1 Ω each) drive a 4 Ω resistor, first in series (I₁), then in parallel (I₂). If I₁/I₂ = x/2, find x.",o:null,a:3,why:"Series: 4/6 = 2/3 A. Parallel: 2/(4 + 0.5) = 4/9 A. Ratio 3/2, x = 3."}},
+
+{id:"603421786",key:"6034212677",paper:"2025-04-04_S2",qn:36,unit:"Current Electricity",tp:"Electrical power",
+ q:"There are 'n' number of identical electric bulbs, each is designed to draw a power p independently from the mains supply. They are now joined in series across the mains supply. The total power drawn by the combination is:",
+ terms:[["designed to draw a power p","Each bulb's resistance R = V²/p."],["joined in series across the mains","Total resistance nR, same voltage V."]],
+ o:["p","p/n","np","p/n²"],a:1,why:"Each R = V²/p. In series, total nR. Power = V²/(nR) = p/n.",
+ miss:{0:["Series adds resistance: nR.","P = V²/nR = p/n."],2:["np is for parallel.","In series P = p/n."],3:["Total power is p/n.","(Each bulb gets p/n².)"]},
+ les:[[
+  "S:A bulb's rating fixes its resistance: R equals V squared over p.",
+  "#One bulb","R = V²/p",
+  "S:n bulbs in series add up their resistance.",">","#In series","R_total = nR","P = V²/(nR)","= (V²/R)/n","!P = p/n","?",
+  "S:Answer: p over n."],[
+  "S:Each bulb gets only V over n volts.",
+  "#Per bulb","V_each = V/n","P_each = (V/n)²/R = p/n²","n bulbs: n × p/n² = p/n",
+  "S:So the string is dimmer than one bulb alone.",">","#Parallel instead","each gets V → np","!Series: p/n",
+  "g:Series: p/n · Parallel: np","S:That's why fairy lights in series glow so faintly."]],
+ chk:{q:"n identical bulbs, each rated p at the mains voltage, are joined in parallel across the mains. The total power drawn is",o:["np","p/n","p","p/n²"],a:0,why:"Each gets the full voltage and draws p, so the total is np."}},
+
+{id:"603421787",key:"6034212682",paper:"2025-04-04_S2",qn:37,unit:"Current Electricity",tp:"Resistor networks",
+ q:"From the combination of resistors with resistances values R₁ = R₂ = R₃ = 5 Ω and R₄ = 10 Ω, which of the following combination is the best circuit to get an equivalent resistance of 6 Ω?",
+ terms:[["equivalent resistance of 6 Ω","Try each circuit: series adds, parallel combines as product over sum."]],
+ o:["Circuit A","Circuit B","Circuit C","Circuit D"],oi:["c7a","c7b","c7c","c7d"],a:2,why:"Circuit C: (R₁ + R₂) ∥ (R₃ + R₄) = 10 ∥ 15 = 150/25 = 6 Ω.",
+ miss:{0:["(R₁∥R₂) + R₃ = 7.5, ∥ R₄ = 4.3 Ω.","Circuit C gives 10 ∥ 15 = 6 Ω."],1:["(5 + 5 + 10) ∥ 5 = 20 ∥ 5 = 4 Ω.","Circuit C gives 6 Ω."],3:["All four in parallel ≈ 1.4 Ω.","Circuit C gives 6 Ω."]},
+ les:[[
+  "S:Work out each circuit's resistance.",
+  "#Circuit C","Top: R₁ + R₂ = 10 Ω","Bottom: R₃ + R₄ = 15 Ω","10 ∥ 15 = 150/25","!6 Ω",
+  "S:Check the others quickly.",">","#Others","A: (2.5 + 5) ∥ 10 ≈ 4.3 Ω","B: 20 ∥ 5 = 4 Ω","D: all parallel ≈ 1.4 Ω","?",
+  "S:Answer: circuit C."],[
+  "S:Parallel of two: product over sum.",
+  "#Product over sum","10 × 15 = 150","10 + 15 = 25","150/25 = 6",
+  "S:A handy way to hit a target: split into two series chains and join them in parallel.",">","#So","!Circuit C",
+  "g:R₁R₂/(R₁ + R₂)","S:For two resistors in parallel, use product over sum."]],
+ chk:{q:"You have resistors of 4 Ω, 4 Ω, 4 Ω and 8 Ω. Which combination gives 4.8 Ω?",o:["(4 + 4) in parallel with (4 + 8)","all four in series","all four in parallel","(4 ∥ 4) + 4 + 8"],a:0,why:"8 ∥ 12 = 96/20 = 4.8 Ω."}},
+
+{id:"3475772121",key:"3475777467",paper:"2025-04-07_S1",qn:36,unit:"Current Electricity",tp:"Resistor networks",fig:"c8",
+ q:"A wire of resistance R is bent into a triangular pyramid as shown in figure with each segment having same length. The resistance between points A and B is R/n. The value of n is:",
+ terms:[["triangular pyramid","A tetrahedron: 4 corners, 6 equal edges."],["each segment having same length","Each edge has resistance R/6."]],
+ o:["10","12","14","16"],a:1,why:"Each of the 6 edges is r = R/6. Between two corners of a tetrahedron, the resistance is r/2 (the two other corners are at the same potential by symmetry). R_AB = R/12, n = 12.",
+ miss:{0:["Each edge is R/6. Between two","corners: r/2 = R/12, so n = 12."],2:["By symmetry the far edge carries","no current: R_AB = r/2 = R/12."],3:["r = R/6, R_AB = r/2 = R/12.","n = 12."]},
+ les:[[
+  "S:Six equal edges, so each is R over 6. Call it r.",
+  "#Symmetry","F:c8","The top corner and the middle corner","are at the same potential","b:No current between them",
+  "S:Remove that edge. What's left is simple.",">","#Remaining","Direct AB: r","Via top: 2r","Via middle: 2r","r ∥ 2r ∥ 2r = r/2","!R/12 → n = 12","?",
+  "S:Answer: 12."],[
+  "S:Check: one over r, plus one over 2r, plus one over 2r.",
+  "#Parallel","1/r + 1/2r + 1/2r = 2/r","R_AB = r/2",
+  "S:With r equal to R over 6, that's R over 12.",">","#So","!n = 12",
+  "g:Tetrahedron: R_edge/2","S:Remember: across any edge of a tetrahedron, half the edge resistance."]],
+ chk:{q:"Each edge of a wire tetrahedron has resistance 6 Ω. The resistance between two of its corners, in ohms, is",o:null,a:3,why:"r/2 = 6/2 = 3 Ω."}},
+
+{id:"7364751534",key:"7364755220",paper:"2025-01-28_S1",qn:34,unit:"Current Electricity",tp:"Resistor networks",note:"Option 2 was damaged in NTA's PDF and was restored as 9/8. The answer (option 3) is unaffected.",
+ q:"A wire of resistance R is bent into an equilateral triangle and an identical wire is bent into a square. The ratio of resistance between the two end points of an edge of the triangle to that of the square is",
+ terms:[["equilateral triangle","3 sides, each R/3."],["square","4 sides, each R/4."]],
+ o:["8/9","9/8","32/27","27/32"],a:2,why:"Triangle: R/3 ∥ 2R/3 = 2R/9. Square: R/4 ∥ 3R/4 = 3R/16. Ratio (2/9)/(3/16) = 32/27.",
+ miss:{0:["Triangle 2R/9, square 3R/16.","(2/9) ÷ (3/16) = 32/27."],1:["Across one edge: one side ∥ rest.","Ratio = 32/27."],3:["Upside down: triangle over square","= (2/9)/(3/16) = 32/27."]},
+ les:[[
+  "S:Between the ends of one edge, that edge is in parallel with all the rest.",
+  "#Triangle","edge R/3 ∥ rest 2R/3","= (R/3)(2R/3)/R","= 2R/9",
+  "S:Same idea for the square.",">","#Square","edge R/4 ∥ rest 3R/4","= 3R/16","#Ratio","(2/9) ÷ (3/16) = 32/27","!32/27","?",
+  "S:Answer: 32 over 27."],[
+  "S:General rule: a loop split into a and 1 minus a gives a times (1 minus a) times R.",
+  "#Rule","R_eq = a(1 − a)R","Triangle a = 1/3: 2R/9","Square a = 1/4: 3R/16",
+  "S:Divide.",">","#So","(2/9)/(3/16)","!32/27",
+  "g:Loop split: a(1 − a)R","S:That one formula handles any loop of wire."]],
+ chk:{q:"A wire of resistance R is bent into a square. The ratio of resistance between adjacent corners to that between opposite corners is",o:["3/4","4/3","1/2","1"],a:0,why:"Adjacent: 3R/16. Opposite: R/2 ∥ R/2 = R/4. Ratio (3/16)/(1/4) = 3/4."}},
+
+{id:"7364751536",key:"7364755226",paper:"2025-01-28_S1",qn:36,unit:"Current Electricity",tp:"Resistor networks",fig:"c10",
+ q:"Find the equivalent resistance between two ends of the following circuit",
+ terms:[["equivalent resistance","Three r/3 resistors with two connecting wires."]],
+ o:["r/9","r/3","r","r/6"],a:0,why:"Name the nodes L, M₁, M₂, R. The top wire joins L to M₂; the bottom wire joins M₁ to R. Then each r/3 resistor sits between L and R, so all three are in parallel: r/9.",
+ miss:{1:["The wires make all three resistors","parallel: (r/3)/3 = r/9."],2:["Not in series: the shorting wires","put them all in parallel."],3:["Three equal resistors in parallel:","(r/3) ÷ 3 = r/9."]},
+ les:[[
+  "S:Label the junctions, then follow the wires.",
+  "#Nodes","F:c10","L — r/3 — M₁ — r/3 — M₂ — r/3 — R","Top wire: L = M₂","Bottom wire: M₁ = R",
+  "S:Now every resistor connects L to R.",">","#All in parallel","1st: L to M₁ = L to R","2nd: M₁ to M₂ = R to L","3rd: M₂ to R = L to R","!r/9","?",
+  "S:Answer: r over 9."],[
+  "S:Redraw with only two nodes: left and right.",
+  "#Two nodes","Three r/3 resistors","between the same two points","b:parallel",
+  "S:Three equal resistors in parallel: divide by 3.",">","#So","(r/3)/3","!r/9",
+  "g:Same two nodes → parallel","S:Name nodes first: wires merge them, which makes hidden parallels obvious."]],
+ chk:{q:"Three resistors of r each are connected between the same two points. The equivalent resistance is",o:["r/3","3r","r","r/9"],a:0,why:"Three equal resistors in parallel: r/3."}}
 ];
