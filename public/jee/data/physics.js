@@ -1791,5 +1791,245 @@ const PQ=[
   "#Energy route","KE = ½Iω² = ¼MR²ω²","dKE/dt = ½MR² ω α","= ½MR² × 12 × 10",
   "S:Same answer.",">","#Result","= 60 MR²","!60 MR²",
   "g:P = τω (like P = Fv)","S:Rotational power mirrors straight-line power, F v."]],
- chk:{q:"A disc (M, R) turns about its perpendicular axis with θ = 3t² + 2t. The power delivered by the torque at t = 1 s is",o:["24 MR²","12 MR²","48 MR²","6 MR²"],a:0,why:"ω(1) = 8, α = 6, τ = (MR²/2) × 6 = 3MR². P = 3 × 8 = 24 MR²."}}
+ chk:{q:"A disc (M, R) turns about its perpendicular axis with θ = 3t² + 2t. The power delivered by the torque at t = 1 s is",o:["24 MR²","12 MR²","48 MR²","6 MR²"],a:0,why:"ω(1) = 8, α = 6, τ = (MR²/2) × 6 = 3MR². P = 3 × 8 = 24 MR²."}},
+
+{id:"603421252",key:"603421858",paper:"2025-04-02_S2",qn:27,unit:"Units and Measurements",tp:"Dimensions",
+ q:"Given a charge q, current I and permeability of vacuum μ₀. Which of the following quantity has the dimension of momentum?",
+ terms:[["permeability of vacuum μ₀","Unit N/A², from F = μ₀I₁I₂L/2πd."],["momentum","Unit N s = kg m/s."]],
+ o:["qμ₀/I","q²μ₀I","qI/μ₀","qμ₀I"],a:3,why:"μ₀ has units N/A². q = A s. So qμ₀I = A s × N/A² × A = N s, the unit of momentum.",
+ miss:{0:["qμ₀/I = A s × N/A² ÷ A","= N s/A². Not momentum."],1:["q²μ₀I has an extra A s:","N s × A s. Not momentum."],2:["Dividing by μ₀ puts A² on top.","qμ₀I gives N s."]},
+ les:[[
+  "S:Work in units. Pick the combination that leaves newton seconds.",
+  "#Units","q: A s","I: A","μ₀: N/A² (from force between wires)",
+  "S:Multiply q, mu nought and I.",">","#qμ₀I","A s × N/A² × A","= N s","b:= momentum","!qμ₀I","?",
+  "S:Answer: q mu nought I."],[
+  "S:Think physically: force on a wire is mu nought I squared, roughly.",
+  "#Force from μ₀","F ~ μ₀ I²","Impulse = F × t","~ μ₀ I² t = μ₀ I (It) = μ₀ I q",
+  "S:Impulse has the units of momentum.",">","#So","Impulse = Δp","!qμ₀I",
+  "g:μ₀I² is a force","S:Remember mu nought I squared is a force. It makes these questions quick."]],
+ chk:{q:"With current I and permeability μ₀, which quantity has the dimensions of force?",o:["μ₀I²","μ₀I","μ₀/I²","I²/μ₀"],a:0,why:"μ₀ has units N/A², so μ₀I² has units of newtons."}},
+
+{id:"603421260",key:"603421890",paper:"2025-04-02_S2",qn:35,unit:"Units and Measurements",tp:"Dimensions",
+ q:"If μ₀ and ε₀ are the permeability and permittivity of free space, respectively, then the dimension of (1/(μ₀ε₀)) is:",
+ terms:[["μ₀ and ε₀","Together they fix the speed of light: c = 1/√(μ₀ε₀)."]],
+ o:["L/T²","T²/L","T²/L²","L²/T²"],a:3,why:"c = 1/√(μ₀ε₀), so 1/(μ₀ε₀) = c², with dimensions L²/T².",
+ miss:{0:["1/(μ₀ε₀) = c², speed squared:","L²/T²."],1:["That's upside down and not squared.","It's c² = L²/T²."],2:["That's 1/c². Flip it:","1/(μ₀ε₀) = c² = L²/T²."]},
+ les:[[
+  "S:One famous result does all the work: light's speed comes from mu nought and epsilon nought.",
+  "#Speed of light","c = 1/√(μ₀ε₀)","b:1/(μ₀ε₀) = c²",
+  "S:Speed squared has length squared over time squared.",">","#Dimension","[c] = L/T","[c²] = L²/T²","!L²/T²","?",
+  "S:Answer: L squared over T squared."],[
+  "S:Check the number: 1 over mu nought epsilon nought is about 9 times 10 to the 16.",
+  "#Numbers","μ₀ = 4π × 10⁻⁷","ε₀ = 8.85 × 10⁻¹²","1/(μ₀ε₀) ≈ 9 × 10¹⁶ m²/s²",
+  "S:And 9 times 10 to the 16 is 3 times 10 to the 8, squared.",">","#So","= (3 × 10⁸)²","!L²/T²",
+  "S:That's how Maxwell realised light is an electromagnetic wave."]],
+ chk:{q:"The quantity √(1/(μ₀ε₀)) has the same dimensions as",o:["speed","acceleration","force","energy"],a:0,why:"It equals c, the speed of light."}},
+
+{id:"603421926",key:"6034213147",paper:"2025-04-02_S1",qn:26,unit:"Units and Measurements",tp:"Dimensions",
+ q:"The equation for real gas is given by (P + a/V²)(V − b) = RT, where P, V, T and R are the pressure, volume, temperature and gas constant, respectively. The dimension of ab⁻² is equivalent to that of:",
+ terms:[["(P + a/V²)","You can only add like quantities: a/V² is a pressure."],["(V − b)","b is a volume."]],
+ o:["Compressibility","Energy density","Planck's constant","Strain"],a:1,why:"a/V² is a pressure, so a = PV². b is a volume. a/b² = PV²/V² = P. Pressure has the same dimensions as energy per volume.",
+ miss:{0:["Compressibility is 1/pressure.","a/b² is pressure itself."],2:["Planck's constant is J s.","a/b² is pressure = J/m³."],3:["Strain has no dimensions.","a/b² is a pressure."]},
+ les:[[
+  "S:Only like things can be added or subtracted. That tells you what a and b are.",
+  "#From the brackets","a/V² ~ P → a ~ PV²","b ~ V",
+  "S:Now form a over b squared.",">","#a/b²","= PV² / V²","= P","b:pressure = N/m² = J/m³","!Energy density","?",
+  "S:Answer: energy density."],[
+  "S:Pressure and energy density are the same dimension. Here's why.",
+  "#Pressure = energy/volume","N/m² × m/m","= N m / m³","= J/m³",
+  "S:So any pressure is an energy per volume.",">","#So","ab⁻² ~ pressure","!Energy density",
+  "g:Add only like quantities","S:The bracket rule cracks most van der Waals questions."]],
+ chk:{q:"In the van der Waals equation (P + a/V²)(V − b) = RT, the quantity a/b has the dimensions of",o:["energy","pressure","volume","force"],a:0,why:"a ~ PV², b ~ V, so a/b ~ PV, which is energy."}},
+
+{id:"603421927",key:"6034213153",paper:"2025-04-02_S1",qn:27,unit:"Units and Measurements",tp:"Dimensions",
+ q:"Match List - I with List - II. List - I: (A) Coefficient of viscosity (B) Intensity of wave (C) Pressure gradient (D) Compressibility. List - II: (I) [ML⁰T⁻³] (II) [ML⁻²T⁻²] (III) [M⁻¹LT²] (IV) [ML⁻¹T⁻¹]. Choose the correct answer from the options given below:",
+ terms:[["Intensity of wave","Power per area: W/m²."],["Pressure gradient","Pressure per metre."],["Compressibility","1 ÷ bulk modulus: 1/pressure."]],
+ o:["(A)-(IV), (B)-(II), (C)-(I), (D)-(III)","(A)-(II), (B)-(III), (C)-(IV), (D)-(I)","(A)-(I), (B)-(IV), (C)-(III), (D)-(II)","(A)-(IV), (B)-(I), (C)-(II), (D)-(III)"],a:3,why:"Viscosity ML⁻¹T⁻¹ (IV). Intensity W/m² = MT⁻³ (I). Pressure gradient ML⁻²T⁻² (II). Compressibility 1/pressure = M⁻¹LT² (III).",
+ miss:{0:["Intensity is W/m² = MT⁻³ (I).","Pressure gradient is ML⁻²T⁻² (II)."],1:["Viscosity: ML⁻¹T⁻¹ (IV),","from F = ηA dv/dx."],2:["Compressibility = 1/pressure:","M⁻¹LT² (III)."]},
+ les:[[
+  "S:Start from pressure, ML⁻¹T⁻², and build the others.",
+  "#From pressure","Pressure: ML⁻¹T⁻²","÷ length → gradient: ML⁻²T⁻² (II)","1/pressure → M⁻¹LT² (III)",
+  "S:Viscosity is pressure times time.",">","#The other two","Viscosity = Pa s: ML⁻¹T⁻¹ (IV)","Intensity = W/m²: MT⁻³ (I)","!A-IV, B-I, C-II, D-III","?",
+  "S:Answer: A four, B one, C two, D three."],[
+  "S:Intensity: power over area. Power is ML²T⁻³.",
+  "#Intensity","ML²T⁻³ ÷ L²","= MT⁻³ (I)","b:no L at all",
+  "S:The zero power of L is a good clue to spot it.",">","#Viscosity","F = η A (dv/dx)","η = Pa × s","!A-IV, B-I, C-II, D-III",
+  "S:Once pressure is known, each answer is one step away."]],
+ chk:{q:"The dimensions of surface tension are",o:["[MT⁻²]","[MLT⁻²]","[ML⁻¹T⁻²]","[MT⁻³]"],a:0,why:"Surface tension is force per length: MLT⁻² ÷ L = MT⁻²."}},
+
+{id:"347577551",key:"3475771874",paper:"2025-04-03_S1",qn:26,unit:"Units and Measurements",tp:"Significant figures",note:"Option 4 (the answer) was damaged in NTA's PDF and was restored as 661.8 g, which matches NTA's key.",
+ q:"A person measures mass of 3 different particles as 435.42 g, 226.3 g and 0.125 g. According to the rules for arithmetic operations with significant figures, the addition of the masses of 3 particles will be.",
+ terms:[["rules for arithmetic operations with significant figures","For addition, keep the fewest decimal places of any term."],["226.3 g","Only 1 decimal place: this limits the answer."]],
+ o:["661.845 g","662 g","661.84 g","661.8 g"],a:3,why:"The sum is 661.845 g. In addition, keep the fewest decimal places: 226.3 has one, so the answer is 661.8 g.",
+ miss:{0:["Addition keeps the fewest decimal","places: one, from 226.3 → 661.8 g."],1:["Don't round to whole grams.","Keep one decimal: 661.8 g."],2:["Two decimals is too many.","226.3 allows only one: 661.8 g."]},
+ les:[[
+  "S:For adding, count decimal places, not significant figures.",
+  "#Decimal places","435.42 → 2","226.3 → 1","0.125 → 3","b:Least: 1 decimal",
+  "S:Add, then round to one decimal place.",">","#Sum","435.42 + 226.3 + 0.125","= 661.845","Round to 1 decimal","!661.8 g","?",
+  "S:Answer: 661.8 grams."],[
+  "S:Why? The sum can't be more precise than its roughest part.",
+  "#Precision","226.3 known to ±0.1 g","So sum known to ±0.1 g","b:Extra digits mean nothing",
+  "S:Multiplying is different: there you count significant figures.",">","#Two rules","+ and −: decimal places","× and ÷: significant figures","!661.8 g",
+  "S:Remember which rule goes with which operation."]],
+ chk:{q:"Lengths 12.5 m, 3.24 m and 0.126 m are added. By significant-figure rules, the sum is",o:["15.9 m","15.866 m","15.87 m","16 m"],a:0,why:"Sum 15.866 m. Fewest decimals is one (12.5), so 15.9 m."}},
+
+{id:"347577552",key:"3475771875",paper:"2025-04-03_S1",qn:27,unit:"Units and Measurements",tp:"Dimensions",
+ q:"Match the LIST-I with LIST-II. A. Gravitational constant, B. Gravitational potential energy, C. Gravitational potential, D. Acceleration due to gravity. I. [LT⁻²], II. [L²T⁻²], III. [ML²T⁻²], IV. [M⁻¹L³T⁻²]. Choose the correct answer from the options given below:",
+ terms:[["Gravitational potential energy","An energy: ML²T⁻²."],["Gravitational potential","Energy per kilogram: L²T⁻²."]],
+ o:["A-IV, B-III, C-II, D-I","A-I, B-III, C-IV, D-II","A-III, B-II, C-I, D-IV","A-II, B-IV, C-III, D-I"],a:0,why:"G = Fr²/m² → M⁻¹L³T⁻² (IV). Potential energy ML²T⁻² (III). Potential = energy/mass → L²T⁻² (II). g → LT⁻² (I).",
+ miss:{1:["G = Fr²/m² = M⁻¹L³T⁻² (IV),","not LT⁻²."],2:["Potential energy is an energy:","ML²T⁻² (III), not L²T⁻²."],3:["G is M⁻¹L³T⁻² (IV).","Potential is L²T⁻² (II)."]},
+ les:[[
+  "S:Start from energy, ML²T⁻², and work outwards.",
+  "#Energy family","B: potential energy = ML²T⁻² (III)","C: per kg → L²T⁻² (II)","D: g = acceleration → LT⁻² (I)",
+  "S:G comes from Newton's law of gravitation.",">","#G","F = Gm₁m₂/r²","G = Fr²/m²","= MLT⁻² × L² / M²","= M⁻¹L³T⁻² (IV)","!A-IV, B-III, C-II, D-I","?",
+  "S:Answer: A four, B three, C two, D one."],[
+  "S:Only G has a negative power of mass. That spots it at once.",
+  "#Quick clues","M⁻¹ → G","M¹ → energy","No M, L² → potential","No M, L¹ → g",
+  "S:Match by the powers of M and L.",">","#So","!A-IV, B-III, C-II, D-I",
+  "g:Potential = energy ÷ mass","S:Potential is always energy per unit of whatever feels the field."]],
+ chk:{q:"The dimensions of gravitational field intensity are",o:["[LT⁻²]","[L²T⁻²]","[ML²T⁻²]","[M⁻¹L³T⁻²]"],a:0,why:"Field intensity is force per mass, which is an acceleration."}},
+
+{id:"347577101",key:"347577341",paper:"2025-04-03_S2",qn:26,unit:"Units and Measurements",tp:"Dimensions",note:"The first line (Match the LIST-I with LIST-II) was damaged in NTA's PDF.",
+ q:"Match the LIST-I with LIST-II. A. Boltzmann constant, B. Coefficient of viscosity, C. Planck's constant, D. Thermal conductivity. I. ML²T⁻¹, II. MLT⁻³K⁻¹, III. ML²T⁻²K⁻¹, IV. ML⁻¹T⁻¹. Choose the correct answer from the options given below:",
+ terms:[["Boltzmann constant","Energy per kelvin: E = kT."],["Planck's constant","Energy × time: E = hν."]],
+ o:["A - III, B - IV, C - I, D - II","A - III, B - II, C - I, D - IV","A - III, B - IV, C - II, D - I","A - II, B - III, C - IV, D - I"],a:0,why:"k = E/T: ML²T⁻²K⁻¹ (III). η: ML⁻¹T⁻¹ (IV). h = E/ν: ML²T⁻¹ (I). Thermal conductivity W/(m K): MLT⁻³K⁻¹ (II).",
+ miss:{1:["Viscosity is Pa s = ML⁻¹T⁻¹ (IV).","Conductivity has K: MLT⁻³K⁻¹ (II)."],2:["Planck's constant = J s = ML²T⁻¹ (I).","Conductivity is (II)."],3:["Boltzmann k = J/K = ML²T⁻²K⁻¹","(III), not (II)."]},
+ les:[[
+  "S:Two of these contain kelvin. That splits them quickly.",
+  "#With K","k = E/T → ML²T⁻²K⁻¹ (III)","conductivity = W/(m K) → MLT⁻³K⁻¹ (II)",
+  "S:The other two have no kelvin.",">","#Without K","h = E/ν → ML²T⁻¹ (I)","η = Pa s → ML⁻¹T⁻¹ (IV)","!A-III, B-IV, C-I, D-II","?",
+  "S:Answer: A three, B four, C one, D two."],[
+  "S:Build each from a formula you know.",
+  "#Formulas","E = kT","E = hν","F = ηA(dv/dx)","Q/t = KAΔT/L",
+  "S:Solve each for the constant and read off the units.",">","#So","k: J/K","h: J s","!A-III, B-IV, C-I, D-II",
+  "g:h has units of angular momentum","S:Planck's constant shares dimensions with angular momentum."]],
+ chk:{q:"Planck's constant has the same dimensions as",o:["angular momentum","energy","power","linear momentum"],a:0,why:"h = J s = kg m²/s, the same as angular momentum."}},
+
+{id:"347577121",key:"15",paper:"2025-04-03_S2",qn:46,unit:"Units and Measurements",tp:"Errors",
+ q:"A physical quantity C is related to four other quantities p, q, r and s as follows C = pq²/(r³√s). The percentage errors in the measurement of p, q, r and s are 1%, 2%, 3% and 2%, respectively. The percentage error in the measurement of C will be ______ %.",
+ terms:[["percentage errors","Each error is multiplied by its power; all are added."],["C = pq²/(r³√s)","Powers: p¹, q², r³, s^½."]],
+ o:null,a:15,why:"1 × 1% + 2 × 2% + 3 × 3% + ½ × 2% = 1 + 4 + 9 + 1 = 15%.",
+ miss:{n:["Multiply by each power and add:","1 + 4 + 9 + 1 = 15%."]},
+ les:[[
+  "S:For products and powers, percentage errors add, each multiplied by its power.",
+  "#Rule","ΔC/C = ΔP/p + 2Δq/q + 3Δr/r + ½Δs/s",
+  "S:Division adds errors too. Errors never cancel.",">","#Numbers","1 × 1 = 1","2 × 2 = 4","3 × 3 = 9","½ × 2 = 1","!15%","?",
+  "S:Answer: 15."],[
+  "S:Why do errors in the denominator still add? Because they could push the result the wrong way too.",
+  "#Worst case","Numerator too big","Denominator too small","b:Both make C too big",
+  "S:That's why the maximum error always adds.",">","#So","1 + 4 + 9 + 1","!15%",
+  "g:Highest power → biggest effect","S:Measure the quantity with the highest power most carefully."]],
+ chk:{q:"C = p²q/(r√s). Errors: p 1%, q 2%, r 1%, s 4%. Find the maximum percentage error in C.",o:null,a:7,why:"2 × 1 + 2 + 1 + ½ × 4 = 2 + 2 + 1 + 2 = 7%."}},
+
+{id:"603421777",key:"6034212640",paper:"2025-04-04_S2",qn:27,unit:"Units and Measurements",tp:"Dimensions",note:"Option 4 was partly damaged in NTA's PDF and was restored as −1, 0.",
+ q:"In an electromagnetic system, a quantity defined as the ratio of electric dipole moment and magnetic dipole moment has dimension of [M^P L^Q T^R A^S]. The value of P and Q are:",
+ terms:[["electric dipole moment","p = q × d: A s m."],["magnetic dipole moment","m = I × area: A m²."]],
+ o:["0, −1","−1, 1","1, −1","−1, 0"],a:0,why:"p/m = (A s m)/(A m²) = s/m = M⁰L⁻¹T¹A⁰. P = 0, Q = −1.",
+ miss:{1:["No mass appears: P = 0.","p/m = s/m, so Q = −1."],2:["p/m = (A s m)/(A m²) = s/m.","P = 0, Q = −1."],3:["Length doesn't cancel: m ÷ m²","leaves L⁻¹. P = 0, Q = −1."]},
+ les:[[
+  "S:Write each dipole moment in base units.",
+  "#Units","electric: p = qd = A s × m","magnetic: m = IA = A × m²",
+  "S:Divide.",">","#Ratio","p/m = A s m / A m²","= s / m","= M⁰ L⁻¹ T¹ A⁰","!P = 0, Q = −1","?",
+  "S:Answer: 0 and minus 1."],[
+  "S:Seconds per metre is one over a speed.",
+  "#Meaning","s/m = 1/speed","p = m/c for light-like waves","b:inverse speed",
+  "S:No mass, no current left over.",">","#So","P = 0","Q = −1","!0, −1",
+  "S:Electric and magnetic quantities often differ by a factor of c."]],
+ chk:{q:"The ratio (electric dipole moment)/(magnetic dipole moment) has the dimensions of",o:["inverse of speed","speed","time","length"],a:0,why:"(A s m)/(A m²) = s/m, one over a speed."}},
+
+{id:"347577177",key:"347577601",paper:"2025-04-04_S1",qn:27,unit:"Units and Measurements",tp:"Dimensions",note:"Option 4 was partly damaged in NTA's PDF and was restored as (−2, 1).",
+ q:"In an electromagnetic system, the quantity representing the ratio of electric flux and magnetic flux has dimension of M^P L^Q T^R A^S, where value of 'Q' and 'R' are",
+ terms:[["electric flux","E × area: V m."],["magnetic flux","B × area: weber = V s."]],
+ o:["(−2, 2)","(1, −1)","(3, −5)","(−2, 1)"],a:1,why:"Electric flux = V m, magnetic flux = V s. Ratio = m/s = LT⁻¹. Q = 1, R = −1.",
+ miss:{0:["Ratio = (V m)/(V s) = m/s:","Q = 1, R = −1."],2:["Volts cancel: (V m)/(V s)","= L T⁻¹."],3:["It's a speed, L¹T⁻¹:","Q = 1, R = −1."]},
+ les:[[
+  "S:Flux is field times area. Write both fields' units.",
+  "#Fluxes","Electric: E × A = (V/m) × m² = V m","Magnetic: Φ_B = V s (from EMF = dΦ/dt)",
+  "S:Volts cancel.",">","#Ratio","V m / V s = m/s","= L¹T⁻¹","!Q = 1, R = −1","?",
+  "S:Answer: 1 and minus 1."],[
+  "S:A neat shortcut: E equals c B for light.",
+  "#E = cB","Φ_E / Φ_B = EA / BA","= E/B = c","b:a speed",
+  "S:Speed is L T to the minus 1.",">","#So","Q = 1","R = −1","!(1, −1)",
+  "g:E/B = c","S:Whenever E and B appear as a ratio, expect a speed."]],
+ chk:{q:"Electric flux divided by magnetic flux has the dimensions of",o:["speed","time","length","acceleration"],a:0,why:"(V m)/(V s) = m/s."}},
+
+{id:"6034212234",key:"6034217807",paper:"2025-04-07_S2",qn:26,unit:"Units and Measurements",tp:"Dimensions",
+ q:"The dimension of √(μ₀/ε₀) is equal to that of: (μ₀ = Vacuum permeability and ε₀ = Vacuum permittivity)",
+ terms:[["√(μ₀/ε₀)","About 377 Ω: the impedance of free space."]],
+ o:["Voltage","Resistance","Capacitance","Inductance"],a:1,why:"μ₀ has units H/m and ε₀ F/m. μ₀/ε₀ = H/F = Ω². So √(μ₀/ε₀) is in ohms: resistance.",
+ miss:{0:["H/F = (Ω s)/(s/Ω) = Ω².","The root is Ω: resistance."],2:["Capacitance is ε₀ × length.","√(μ₀/ε₀) is in ohms."],3:["Inductance is μ₀ × length.","√(μ₀/ε₀) is in ohms."]},
+ les:[[
+  "S:Use the units henry per metre and farad per metre.",
+  "#Units","μ₀: H/m","ε₀: F/m","μ₀/ε₀ = H/F",
+  "S:Henry is ohm seconds, farad is seconds per ohm.",">","#H/F","H = Ω s, F = s/Ω","H/F = Ω²","√ → Ω","!Resistance","?",
+  "S:Answer: resistance."],[
+  "S:Think of L and C: root of L over C is a resistance in circuits too.",
+  "#Circuit memory","ωL and 1/ωC are both Ω","√(L/C) is Ω","b:μ₀ ~ L, ε₀ ~ C",
+  "S:Its value is about 377 ohms.",">","#So","√(μ₀/ε₀) ≈ 377 Ω","!Resistance",
+  "g:√(L/C) = resistance","S:Root of inductance over capacitance always gives ohms."]],
+ chk:{q:"The quantity √(μ₀/ε₀) ≈ 377 is measured in",o:["ohm","farad","henry","volt"],a:0,why:"It has the dimensions of resistance."}},
+
+{id:"6034212235",key:"6034217813",paper:"2025-04-07_S2",qn:27,unit:"Units and Measurements",tp:"Dimensions",note:"The first line (Match List - I with List - II) was damaged in NTA's PDF.",
+ q:"Match List - I with List - II. List - I: (A) Mass density (B) Impulse (C) Power (D) Moment of inertia. List - II: (I) [ML²T⁻³] (II) [MLT⁻¹] (III) [ML²T⁰] (IV) [ML⁻³T⁰]. Choose the correct answer from the options given below:",
+ terms:[["Impulse","Force × time, same as momentum."],["Moment of inertia","Mass × distance²."]],
+ o:["(A)-(II), (B)-(III), (C)-(IV), (D)-(I)","(A)-(IV), (B)-(II), (C)-(III), (D)-(I)","(A)-(I), (B)-(III), (C)-(IV), (D)-(II)","(A)-(IV), (B)-(II), (C)-(I), (D)-(III)"],a:3,why:"Density ML⁻³ (IV). Impulse MLT⁻¹ (II). Power ML²T⁻³ (I). Moment of inertia ML² (III).",
+ miss:{0:["Density = mass/volume: ML⁻³ (IV).","Impulse = momentum: MLT⁻¹ (II)."],1:["Power is energy/time: ML²T⁻³ (I).","Moment of inertia: ML² (III)."],2:["Density is ML⁻³ (IV), not","ML²T⁻³, which is power."]},
+ les:[[
+  "S:Build each from its definition.",
+  "#Definitions","Density = kg/m³ → ML⁻³ (IV)","Impulse = F t → MLT⁻¹ (II)","Power = E/t → ML²T⁻³ (I)","I = mr² → ML² (III)",
+  "S:Match them up.",">","#Answer","A-IV","B-II","C-I","D-III","!A-IV, B-II, C-I, D-III","?",
+  "S:Answer: A four, B two, C one, D three."],[
+  "S:Spot the easy clues first: only density has a negative power of length.",
+  "#Clues","L⁻³ → density","T⁰, L² → moment of inertia","T⁻³ → power","T⁻¹ → impulse",
+  "S:The powers of time finish the job.",">","#So","!A-IV, B-II, C-I, D-III",
+  "S:Look for the one unusual power in each row."]],
+ chk:{q:"The dimensions of angular momentum are",o:["[ML²T⁻¹]","[ML²T⁻²]","[MLT⁻¹]","[ML²T⁰]"],a:0,why:"L = Iω = ML² × T⁻¹."}},
+
+{id:"3475772513",key:"3475778833",paper:"2025-04-08_S2",qn:26,unit:"Units and Measurements",tp:"Errors",note:"Option 4 was damaged in NTA's PDF; 0.6 is a restored distractor. The answer (option 3) is unaffected.",
+ q:"A quantity Q is formulated as X⁻² Y^(+3/2) Z^(−2/5). X, Y and Z are independent parameters which have fractional errors of 0.1, 0.2 and 0.5, respectively in measurement. The maximum fractional error of Q is",
+ terms:[["fractional errors","Δx/x. Multiply each by the size of its power, then add."],["X⁻² Y^(+3/2) Z^(−2/5)","Powers 2, 3/2 and 2/5 (signs don't matter for maximum error)."]],
+ o:["0.8","0.1","0.7","0.6"],a:2,why:"2 × 0.1 + (3/2) × 0.2 + (2/5) × 0.5 = 0.2 + 0.3 + 0.2 = 0.7.",
+ miss:{0:["2(0.1) + 1.5(0.2) + 0.4(0.5)","= 0.2 + 0.3 + 0.2 = 0.7."],1:["Multiply each error by its power","and add all three: 0.7."],3:["(2/5) × 0.5 = 0.2, not 0.1.","Total: 0.7."]},
+ les:[[
+  "S:Maximum fractional error: each error times the size of its power, all added.",
+  "#Rule","ΔQ/Q = 2(ΔX/X) + (3/2)(ΔY/Y) + (2/5)(ΔZ/Z)",
+  "S:Negative powers still add.",">","#Numbers","2 × 0.1 = 0.2","1.5 × 0.2 = 0.3","0.4 × 0.5 = 0.2","!0.7","?",
+  "S:Answer: 0.7."],[
+  "S:Fractional powers work the same way as whole ones.",
+  "#Fractional powers","Y^(3/2): × 1.5","Z^(−2/5): × 0.4","b:use the size, ignore sign",
+  "S:Then add.",">","#So","0.2 + 0.3 + 0.2","!0.7",
+  "S:Fractions are the trap here: 2 over 5 of 0.5 is 0.2."]],
+ chk:{q:"Q = X³ Y⁻¹. X and Y have fractional errors 0.01 and 0.02. The maximum fractional error in Q is",o:["0.05","0.01","0.03","0.06"],a:0,why:"3 × 0.01 + 1 × 0.02 = 0.05."}},
+
+{id:"7364751546",key:"0",paper:"2025-01-28_S1",qn:46,unit:"Units and Measurements",tp:"Dimensions",
+ q:"In a measurement, it is asked to find modulus of elasticity per unit torque applied on the system. The measured quantity has dimension of [M^a L^b T^c]. If b = 3, the value of c is ______",
+ terms:[["modulus of elasticity","Same dimensions as pressure: ML⁻¹T⁻²."],["torque","Same dimensions as energy: ML²T⁻²."]],
+ o:null,a:0,why:"(ML⁻¹T⁻²)/(ML²T⁻²) = M⁰L⁻³T⁰. So c = 0. (The correct power of L is −3; NTA's 'b = 3' doesn't change c.)",
+ miss:{n:["ML⁻¹T⁻² ÷ ML²T⁻² = L⁻³.","Time cancels: c = 0."]},
+ les:[[
+  "S:Modulus is like pressure. Torque is like energy.",
+  "#Dimensions","Modulus: ML⁻¹T⁻²","Torque: ML²T⁻²",
+  "S:Divide. Mass and time both cancel.",">","#Ratio","M¹⁻¹ L⁻¹⁻² T⁻²⁺²","= M⁰ L⁻³ T⁰","!c = 0","?",
+  "S:Answer: 0."],[
+  "S:The question says b equals 3. It's really minus 3, but that doesn't affect c.",
+  "#Reading the question","Actual: L⁻³","NTA wrote b = 3","b:c is 0 either way",
+  "S:Time appears as T to the minus 2 in both, so it cancels.",">","#So","c = −2 − (−2)","!0",
+  "g:Pressure / energy = 1/volume","S:Pressure divided by energy is one over volume."]],
+ chk:{q:"Stress has dimensions [M^a L^b T^c]. Find c.",o:null,a:-2,why:"Stress is force per area: MLT⁻² ÷ L² = ML⁻¹T⁻², so c = −2."}},
+
+{id:"656445402",key:"6564451365",paper:"2025-01-23_S2",qn:27,unit:"Units and Measurements",tp:"Errors",
+ q:"The energy of a system is given as E(t) = α³e^(−βt), where t is the time and β = 0.3 s⁻¹. The errors in the measurement of α and t are 1.2% and 1.6%, respectively. At t = 5 s, maximum percentage error in the energy is:",
+ terms:[["α³","Error in α counts 3 times."],["e^(−βt)","Its fractional error is β × Δt = βt × (Δt/t)."]],
+ o:["6%","4%","11.6%","8.4%"],a:0,why:"3 × 1.2% = 3.6%. Exponential part: βt × 1.6% = 0.3 × 5 × 1.6% = 2.4%. Total 6%.",
+ miss:{1:["Add both parts: 3 × 1.2 = 3.6%","and 1.5 × 1.6 = 2.4%. Total 6%."],2:["The exponent part is βt × 1.6%","= 1.5 × 1.6 = 2.4%, not 8%."],3:["3 × 1.2% = 3.6%, plus 2.4%","from the exponential: 6%."]},
+ les:[[
+  "S:Handle the two factors separately: the power of alpha, then the exponential.",
+  "#α³","3 × 1.2% = 3.6%",
+  "S:For e to the minus beta t, a small error in t changes E by beta times delta t.",">","#Exponential","ΔE/E = β Δt","= βt × (Δt/t)","= 1.5 × 1.6% = 2.4%","Total: 3.6 + 2.4","!6%","?",
+  "S:Answer: 6 percent."],[
+  "S:Take logs: ln E equals 3 ln alpha minus beta t.",
+  "#Log method","ln E = 3 ln α − βt","ΔE/E = 3Δα/α + βΔt","b:errors add",
+  "S:Put in the numbers.",">","#Numbers","3(1.2%) + 0.3 × (1.6% × 5)","= 3.6% + 2.4%","!6%",
+  "g:Exponentials: error = β × Δt","S:An error in an exponent turns into a plain fractional error."]],
+ chk:{q:"E = α²e^(−βt), with β = 0.2 s⁻¹. Errors in α and t are 1% and 2%. At t = 5 s, the maximum percentage error in E is",o:["4%","2%","6%","3%"],a:0,why:"2 × 1% + βt × 2% = 2% + 1 × 2% = 4%."}}
 ];
