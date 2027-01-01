@@ -2,7 +2,7 @@
 // Usage: node scripts/jee_check.js src/jee/data/physics.js /path/to/nta/q
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const [file,qdir]=process.argv.slice(2);
-const ctx={};vm.createContext(ctx);vm.runInContext(fs.readFileSync(file,'utf8')+';this.PQ=PQ;this.FIGS=FIGS;',ctx);
+const ctx={};vm.createContext(ctx);const src=fs.readFileSync(file,'utf8'),qv=src.match(/const (\w+)=\[/)[1],fv=src.match(/const (\w*FIGS)=\{/)[1];vm.runInContext(src+`;this.PQ=${qv};this.FIGS=${fv};`,ctx);
 const {FLOW}=require(path.resolve(__dirname,'../src/jee/flow.js'));
 let bad=0;const err=(q,m)=>{bad++;console.log(`✗ ${q.paper} Q${q.qn} ${q.tp}: ${m}`)};
 const seen=new Set();

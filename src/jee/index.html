@@ -197,7 +197,7 @@ body.focus .nav,body.focus .tabs{display:none}body.focus{padding-bottom:0}
 .ask input{flex:1;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #e3e3e0;background:#fff;color:#1f2430}
 .ask button{border-radius:12px;border:0;background:#1f2430;color:#fff;padding:0 16px;min-height:44px;font-weight:600}
 </style>
-<footer class="wrap ft"><p class="note">Free beta. Questions are real JEE Main 2025 papers, each checked against NTA's final answer key. More chapters are being added. Topic counts come from 248 Physics questions in 11 JEE Main 2025 papers, checked against NTA's final keys. <a href="privacy.html">Privacy</a></p></footer>
+<footer class="wrap ft"><p class="note">Free beta. Questions are real JEE Main 2025 papers, each checked against NTA's final answer key. More chapters are being added. Topic counts come from real JEE Main 2025 papers, checked against NTA's final keys. <a href="privacy.html">Privacy</a></p></footer>
 <nav class="tabs" id="tabs"></nav>
 
 <div class="wbo" id="wbo" role="dialog" aria-modal="true" aria-labelledby="wtitle">
@@ -216,6 +216,7 @@ body.focus .nav,body.focus .tabs{display:none}body.focus{padding-bottom:0}
 
 <script src="flow.js"></script>
 <script src="data/physics.js"></script>
+<script src="data/chemistry.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -226,18 +227,24 @@ const daysLeft=()=>Math.max(0,Math.round((new Date(2027,0,20)-today())/864e5));
 const KEY='samjho-v3';
 let saved={plan:null,mast:[]};try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
-let S={tab:'home',view:null,res:null,elim:0,chap:'Kinematics'};
+let S={tab:'home',view:null,res:null,elim:0,chap:'Kinematics',sub:'Physics'};
 let timers=[],M=null,PR=null;
 const clearT=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
 
 /* ---------- questions ---------- */
-const Q=PQ;
+const Q=[...PQ.map(q=>({...q,sub:"Physics"})),...CQ.map(q=>({...q,sub:"Chemistry"}))];
+const AF={...FIGS,...CFIGS};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+Q.forEach(q=>{if(!q.src&&q.paper){const m=q.paper.match(/(\d{4})-(\d\d)-(\d\d)_S(\d)/);if(m)q.src=`${+m[3]} ${MON[m[2]-1]} ${m[1]} · Shift ${m[4]}`}});
 const KIN=Q.map((q,i)=>i).filter(i=>Q[i].unit==='Kinematics');
 const MOCK=[0,2,5,6,8,9];
 const TOP=[...new Set(KIN.map(i=>Q[i].tp))].map(n=>({n,qs:KIN.filter(i=>Q[i].tp===n)})).map(t=>({...t,c:t.qs.length}));
 const CH=[['Optics',33],['Electrostatics',24],['Properties of Solids and Liquids',23],['Rotational Motion',18],['Units and Measurements',15],['Atoms and Nuclei',14],['Magnetic Effects of Current and Magnetism',14],['Thermodynamics',13],['Kinematics',12],['Oscillations and Waves',11],['Electronic Devices',10],['Current Electricity',10],['Work, Energy and Power',9],['Dual Nature of Matter and Radiation',7],['Electromagnetic Induction and AC',7],['Kinetic Theory of Gases',7],['Electromagnetic Waves',7],['Laws of Motion',6],['Gravitation',6],['Experimental Skills',2]];
 const SHORT={'Properties of Solids and Liquids':'Solids and liquids','Magnetic Effects of Current and Magnetism':'Magnetism','Work, Energy and Power':'Work, energy, power','Dual Nature of Matter and Radiation':'Dual nature','Electromagnetic Induction and AC':'EMI and AC','Kinetic Theory of Gases':'Kinetic theory','Electromagnetic Waves':'EM waves'};
+Object.assign(SHORT,{'Classification of Elements and Periodicity in Properties':'Periodicity','Chemical Bonding and Molecular Structure':'Chemical bonding','Purification and Characterisation of Organic Compounds':'Purification and analysis','Some Basic Principles of Organic Chemistry':'Organic basics','Organic Compounds Containing Halogens':'Haloalkanes and haloarenes','Organic Compounds Containing Oxygen':'Alcohols, aldehydes, acids','Organic Compounds Containing Nitrogen':'Amines and diazonium','Principles Related to Practical Chemistry':'Practical chemistry','Redox Reactions and Electrochemistry':'Electrochemistry','Some Basic Concepts in Chemistry':'Basic concepts'});
 const nm=u=>SHORT[u]||u;
+const SUBN=s=>Q.filter(q=>q.sub===s).length;
+const chOf=s=>{if(s==='Physics')return CH;const c={};Q.forEach(q=>{if(q.sub===s)c[q.unit]=(c[q.unit]||0)+1});return Object.entries(c).sort((a,b)=>b[1]-a[1])};
 const inUnit=u=>Q.map((q,i)=>i).filter(i=>Q[i].unit===u);
 const topicsOf=u=>{const ix=inUnit(u);return [...new Set(ix.map(i=>Q[i].tp))].map(n=>({n,qs:ix.filter(i=>Q[i].tp===n)}))};
 const PYQ_N=248,PYQ_PAPERS=11;
@@ -380,7 +387,7 @@ const LES={
   W('R',14,62,'Three routes, one answer','g',30),W('R',14,112,'H = u² / 2g','g',34)]]}
 };
 
-Q.forEach((q,i)=>{if(q.les){LES['q'+i]={title:q.tp,v:q.les.map(s=>FLOW(s,FIGS))};q.L='q'+i}});
+Q.forEach((q,i)=>{if(q.les){LES['q'+i]={title:q.tp,v:q.les.map(s=>FLOW(s,AF))};q.L='q'+i}});
 /* ---------- whiteboard engine ---------- */
 const NS='http://www.w3.org/2000/svg',INK={k:'#1f2430',b:'#2456e8',r:'#e0443a',g:'#138a5a'};
 const WB={run:0,paused:false,spd:1,voice:false,key:null,vi:0,miss:null,onGot:null,lastFocus:null};
@@ -488,13 +495,13 @@ function homeV(){
   ${CH.slice(0,8).map(([n,c])=>`<div class="li"><div style="flex:1"><b>${nm(n)}</b><div class="freq"><i style="width:${c/CH[0][1]*100}%"></i><small>${c} questions · ${Math.round(c/PYQ_N*100)}%</small></div></div>${inUnit(n).length?`<button class="btn ghost" data-prac="${inUnit(n).join(',')}" data-lab="${nm(n)}">Practise</button>`:`<small class="note">Lessons soon</small>`}</div>`).join('')}</div>${WAIT}`;
 }
 function learnV(){
-  const mx=CH[0][1],cnt=(CH.find(c=>c[0]===S.chap)||[,0])[1];
+  const C=chOf(S.sub);if(!C.find(c=>c[0]===S.chap))S.chap=C[0][0];const mx=C[0][1],cnt=(C.find(c=>c[0]===S.chap)||[,0])[1],N=S.sub==='Physics'?PYQ_N:SUBN(S.sub);
   return `<div class="ph"><div><h1>Learn</h1><p>Chapters ranked by how often JEE Main asks them</p></div></div>
-  <div class="subj"><button class="on">Physics</button><button disabled>Chemistry · soon</button><button disabled>Maths · soon</button></div>
+  <div class="subj">${['Physics','Chemistry','Maths'].map(x=>SUBN(x)?`<button class="${S.sub===x?'on':''}" data-sub="${x}">${x}</button>`:`<button disabled>${x} · soon</button>`).join('')}</div>
   <div class="split">
-   <div class="card"><h3>Chapters</h3><div>${CH.map(([n,c])=>`<button class="ch ${S.chap===n?'on':''}" data-ch="${n}"><span>${nm(n)}</span><i style="width:${c/mx*100}%"></i><b>${c}</b></button>`).join('')}</div><p class="note">Questions per chapter in ${PYQ_N} Physics questions from ${PYQ_PAPERS} JEE Main 2025 papers, checked against NTA's final keys.</p></div>
-   <div class="card"><h3>${nm(S.chap)}</h3><p class="note">${cnt} of ${PYQ_N} questions in 2025 papers</p>
-    ${inUnit(S.chap).length?topicsOf(S.chap).map(t=>{const m=t.qs.filter(i=>saved.mast.includes(Q[i].id)).length;return `<div class="li"><div><b><span class="dotm ${m===t.qs.length?'on':''}"></span>${t.n}</b><small>${t.qs.length} question${t.qs.length>1?'s':''} · ${m} mastered</small></div><button class="btn ghost" data-prac="${t.qs.join(',')}" data-lab="${t.n}">Practise</button></div>`}).join('')+`<button class="btn" data-prac="${inUnit(S.chap).join(',')}" data-lab="${nm(S.chap)}">Practise all of ${nm(S.chap)}</button>`:'<p>Lessons for this chapter are being written. Chapters with lessons: '+CH.filter(([n])=>inUnit(n).length).map(([n])=>nm(n)).join(', ')+'.</p>'}
+   <div class="card"><h3>Chapters</h3><div>${C.map(([n,c])=>`<button class="ch ${S.chap===n?'on':''}" data-ch="${n}"><span>${nm(n)}</span><i style="width:${c/mx*100}%"></i><b>${c}</b></button>`).join('')}</div><p class="note">Questions per chapter in ${N} ${S.sub} questions from ${PYQ_PAPERS} JEE Main 2025 papers, checked against NTA's final keys.</p></div>
+   <div class="card"><h3>${nm(S.chap)}</h3><p class="note">${cnt} of ${N} questions in 2025 papers</p>
+    ${inUnit(S.chap).length?topicsOf(S.chap).map(t=>{const m=t.qs.filter(i=>saved.mast.includes(Q[i].id)).length;return `<div class="li"><div><b><span class="dotm ${m===t.qs.length?'on':''}"></span>${t.n}</b><small>${t.qs.length} question${t.qs.length>1?'s':''} · ${m} mastered</small></div><button class="btn ghost" data-prac="${t.qs.join(',')}" data-lab="${t.n}">Practise</button></div>`}).join('')+`<button class="btn" data-prac="${inUnit(S.chap).join(',')}" data-lab="${nm(S.chap)}">Practise all of ${nm(S.chap)}</button>`:'<p>Lessons for this chapter are being written. Chapters with lessons: '+C.filter(([n])=>inUnit(n).length).map(([n])=>nm(n)).join(', ')+'.</p>'}
    </div>
   </div>`;
 }
@@ -636,6 +643,7 @@ function bind(){
   view.querySelectorAll('[data-prac]').forEach(b=>b.onclick=()=>startPractice(b.dataset.prac.split(',').map(Number),b.dataset.lab));
   view.querySelectorAll('[data-go="mock"]').forEach(b=>b.onclick=startMock);
   view.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{S.chap=b.dataset.ch;render()});
+  view.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{S.sub=b.dataset.sub;render()});
   view.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{S.elim=+b.dataset.el;render()});
   view.querySelectorAll('[data-learn]').forEach(b=>b.onclick=()=>{const k=+b.dataset.learn,r=S.res.rows[k],qi=MOCK[k],q=Q[qi];const m=r.st==='bad'?missFor(q,q.o?r.a:r.a,false):null;openBoard(q.L,0,m,()=>startPractice([qi],'Check yourself',true))});
   view.querySelectorAll('.term').forEach(t=>{t.onmouseenter=()=>showTip(t);t.onmouseleave=hideTip;t.onfocus=()=>showTip(t);t.onblur=hideTip;t.onclick=e=>{e.stopPropagation();t.classList.contains('on')?hideTip():showTip(t)}});

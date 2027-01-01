@@ -15,8 +15,8 @@ def fix(m):
 b=re.sub(r'\{P:"([^"]+)",N:(\d+),',fix,b)
 d=open(dst).read().rstrip()
 assert d.endswith('];')
-d=d[:-2].rstrip()+',\n\n'+b.strip()+'\n];\n'
+d=d[:-2].rstrip();d=d+(',' if not d.endswith('[') else '')+'\n\n'+b.strip()+'\n];\n'
 for name,wh in figs.items():
-    w,h=wh.split('x');d=d.replace('const FIGS={',f'const FIGS={{{name}:[{w},{h}],',1)
+    w,h=wh.split('x');fv=re.search(r'const (\w*FIGS)=\{',d).group(1);d=d.replace(f'const {fv}={{',f'const {fv}={{{name}:[{w},{h}],',1)
 open(dst,'w').write(d)
 print('merged',len(re.findall(r'\{id:"',b)))
