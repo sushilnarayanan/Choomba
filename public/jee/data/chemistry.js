@@ -1,7 +1,7 @@
 /* Samjho · JEE Main 2025 Chemistry, real NTA questions.
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Same lesson step format as physics.js. Figure names start with "ch". */
-const CFIGS={ch6_75:[460,183],ch6_66:[470,540],ch6_65:[245,195],ch6_52:[745,285],ch6_68d:[206,183],ch6_68c:[152,139],ch6_68b:[168,69],ch6_68a:[225,136],ch6_57d:[467,222],ch6_57c:[470,208],ch6_57b:[462,220],ch6_57a:[470,228],ch5_70:[280,259],ch5_69:[585,218],ch5_65:[268,260],ch5_63:[695,753],ch5_56:[595,234],ch5_55:[415,320],ch5_65d:[257,268],ch5_65c:[307,214],ch5_65b:[319,224],ch5_65a:[300,230],ch4_71:[430,280],ch4_67:[575,173],ch4_66:[216,150],ch4_55:[425,313],ch4_67d:[386,256],ch4_67c:[369,253],ch4_67b:[398,196],ch4_67a:[364,196],ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
+const CFIGS={ch7_66:[660,185],ch6_75:[460,183],ch6_66:[470,540],ch6_65:[245,195],ch6_52:[745,285],ch6_68d:[206,183],ch6_68c:[152,139],ch6_68b:[168,69],ch6_68a:[225,136],ch6_57d:[467,222],ch6_57c:[470,208],ch6_57b:[462,220],ch6_57a:[470,228],ch5_70:[280,259],ch5_69:[585,218],ch5_65:[268,260],ch5_63:[695,753],ch5_56:[595,234],ch5_55:[415,320],ch5_65d:[257,268],ch5_65c:[307,214],ch5_65b:[319,224],ch5_65a:[300,230],ch4_71:[430,280],ch4_67:[575,173],ch4_66:[216,150],ch4_55:[425,313],ch4_67d:[386,256],ch4_67c:[369,253],ch4_67b:[398,196],ch4_67a:[364,196],ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
 const CQ=[
 
 {id:"603421276",key:"603421936",paper:"2025-04-02_S2",qn:51,unit:"Solutions",tp:"Molarity and temperature",
@@ -2370,5 +2370,389 @@ const CQ=[
   "#Count O","OH, –O–, COOH (2)","b:4 O",
   "S:Iodine is nearly two-thirds of the mass. That's why iodine deficiency affects the thyroid.",">","#So","!65",
   "g:Heavy atoms dominate mass %","S:I = 127 each."]],
- chk:{q:"The percentage of carbon in methane (CH₄) is",o:["75%","25%","80%","12%"],a:0,why:"12/16 × 100 = 75%."}}
+ chk:{q:"The percentage of carbon in methane (CH₄) is",o:["75%","25%","80%","12%"],a:0,why:"12/16 × 100 = 75%."}},
+
+{id:"6034212259",key:"6034217893",paper:"2025-04-07_S2",qn:51,unit:"Atomic Structure",tp:"Half-filled stability",
+ q:"The extra stability of half-filled subshell is due to: (A) Symmetrical distribution of electrons (B) Smaller coulombic repulsion energy (C) The presence of electrons with the same spin in non-degenerate orbitals (D) Larger exchange energy (E) Relatively smaller shielding of electrons by one another. Indentify the correct statements:",
+ terms:[["exchange energy","Energy released when electrons of the same spin in degenerate orbitals swap places."]],
+ o:["(A), (B) and (D) only","(B), (C) and (D) only","(A), (B), (D) and (E) only","(B), (D) and (E) only"],a:2,why:"Half-filled subshells are stable because of symmetry (A), less repulsion (each electron alone in an orbital, B), maximum exchange energy (D) and weaker mutual shielding (E). C is wrong: exchange happens among degenerate orbitals, not non-degenerate ones.",
+ miss:{0:["E also counts: electrons in","separate orbitals shield less."],1:["C is wrong: it's degenerate","orbitals, not non-degenerate."],3:["A, symmetry, is a main reason","too."]},
+ les:[[
+  "S:Why is d5 or p3 special?",
+  "#Reasons","symmetry (A) ✓","less pairing repulsion (B) ✓","max exchange energy (D) ✓","less shielding (E) ✓",
+  "S:Statement C has one wrong word.",">","#C","exchange needs degenerate orbitals","'non-degenerate' ✗","!(A), (B), (D), (E)","?",
+  "S:Answer: C."],[
+  "S:Exchange energy grows with the number of same-spin pairs: d5 has 10 such pairs, the maximum.",
+  "#Exchange pairs","d⁴: 6 pairs","d⁵: 10 pairs","b:big jump",
+  "S:That's why Cr takes 3d5 4s1.",">","#So","!C",
+  "g:Degenerate = same energy","S:One wrong word flips a statement."]],
+ chk:{q:"Which configuration has the maximum exchange energy?",o:["d⁵","d⁴","d⁶","d³"],a:0,why:"Five parallel spins give 10 exchange pairs."}},
+
+{id:"6034212260",key:"6034217898",paper:"2025-04-07_S2",qn:52,unit:"Chemical Thermodynamics",tp:"Standard states",
+ q:"The correct statement amongst the following is:",
+ terms:[["correct statement","Standard state means pure substance at 1 bar; temperature is not fixed."]],
+ o:["The term 'standard state' implies that the temperature is 0°C.","The standard state of a pure gas is the pure gas at a pressure of 1 bar and temperature 273 K.","ΔfH°₂₉₈ is zero for O(g)","ΔfH°₅₀₀ is zero for O₂(g)"],a:3,why:"The standard enthalpy of formation of an element in its standard (reference) state is zero at any temperature. O₂(g) is oxygen's reference form, so ΔfH° = 0 at 500 K too. Standard state fixes pressure (1 bar), not temperature; O atoms are not the reference form.",
+ miss:{0:["Standard state fixes 1 bar,","not a temperature."],1:["No temperature is part of","the standard state definition."],2:["Atomic O isn't the reference","form: ΔfH°(O) ≈ +249 kJ/mol."]},
+ les:[[
+  "S:Standard state means 1 bar. Temperature is whatever you specify.",
+  "#Standard state","1 bar, pure","any temperature","r:A, B false",
+  "S:Formation enthalpy is zero for elements in their reference form.",">","#ΔfH° = 0","O₂(g): yes, at any T","O(g): no (+249)","!D","?",
+  "S:Answer: D."],[
+  "S:Tables usually list 298 K, but that's a convention, not part of the definition.",
+  "#Convention","298 K common","b:not required",
+  "S:C(graphite), H2(g), Br2(l) also have zero formation enthalpy.",">","#So","!D",
+  "g:Reference elements: ΔfH° = 0","S:At every temperature."]],
+ chk:{q:"For which is ΔfH° = 0?",o:["Br₂(l)","Br₂(g)","O₃(g)","C(diamond)"],a:0,why:"Liquid bromine is bromine's reference state."}},
+
+{id:"6034212261",key:"6034217902",paper:"2025-04-07_S2",qn:53,unit:"Chemical Thermodynamics",tp:"Heat of solution",
+ q:"The hydration energies of K⁺ and Cl⁻ are −x and −y kJ/mol respectively. If lattice energy of KCl is −z kJ/mol, then the heat of solution of KCl is:",
+ terms:[["lattice energy of KCl is −z","Forming the lattice releases z, so breaking it costs +z."]],
+ o:["x + y + z","+x − y − z","−z − (x + y)","z − (x + y)"],a:3,why:"Dissolving = break lattice (+z) + hydrate ions (−x − y). ΔH_sol = z − (x + y).",
+ miss:{0:["Hydration releases energy:","subtract x and y."],1:["Breaking the lattice absorbs +z;","hydration gives −x − y."],2:["Breaking the lattice costs +z,","not −z."]},
+ les:[[
+  "S:Split dissolving into two steps.",
+  "#Steps","KCl(s) → K⁺(g) + Cl⁻(g): +z","K⁺(g) → K⁺(aq): −x","Cl⁻(g) → Cl⁻(aq): −y",
+  "S:Add them (Hess's law).",">","#Sum","ΔH_sol = z − x − y","!z − (x + y)","?",
+  "S:Answer: D."],[
+  "S:If hydration releases more than the lattice costs, dissolving is exothermic.",
+  "#Sign","x + y > z: exothermic","x + y < z: endothermic","b:KCl is slightly endothermic",
+  "S:That's why dissolving KCl makes water cooler.",">","#So","!D",
+  "g:Lattice breaking costs energy","S:Reverse the sign of lattice formation."]],
+ chk:{q:"If hydration enthalpy exceeds lattice enthalpy in magnitude, dissolving is",o:["exothermic","endothermic","thermoneutral","impossible"],a:0,why:"More energy is released than absorbed."}},
+
+{id:"6034212262",key:"6034217905",paper:"2025-04-07_S2",qn:54,unit:"Solutions",tp:"Non-ideal solutions",note:"Option D was damaged in NTA's PDF and was restored.",
+ q:"Match List - I with List - II. List-I: (A) Solution of chloroform and acetone (B) Solution of ethanol and water (C) Solution of benzene and toluene (D) Solution of acetic acid in benzene. List-II: (I) Minimum boiling azeotrope (II) Dimerizes (III) Maximum boiling azeotrope (IV) ΔV_mix = 0. Choose the correct answer from the options given below:",
+ terms:[["Maximum boiling azeotrope","Negative deviation: stronger A–B attraction."],["ΔV_mix = 0","Ideal solution."]],
+ o:["(A)-(III), (B)-(IV), (C)-(I), (D)-(II)","(A)-(II), (B)-(I), (C)-(IV), (D)-(III)","(A)-(III), (B)-(I), (C)-(IV), (D)-(II)","(A)-(II), (B)-(IV), (C)-(I), (D)-(III)"],a:2,why:"Chloroform–acetone H-bond: negative deviation → maximum boiling azeotrope. Ethanol–water: positive deviation → minimum boiling azeotrope. Benzene–toluene: ideal, ΔV = 0. Acetic acid in benzene dimerises.",
+ miss:{0:["Ethanol–water is a minimum","boiling azeotrope, not ideal."],1:["Chloroform–acetone forms a","maximum boiling azeotrope."],3:["Benzene–toluene is ideal:","ΔV_mix = 0 (C-IV)."]},
+ les:[[
+  "S:Think about attractions between the two liquids.",
+  "#Deviations","CHCl₃ + acetone: H-bond → −ve","→ max boiling azeotrope (III)","ethanol + water: +ve → min (I)",
+  "S:The other two.",">","#Others","benzene + toluene: ideal (IV)","CH₃COOH in benzene: dimers (II)","!A-III, B-I, C-IV, D-II","?",
+  "S:Answer: C."],[
+  "S:Negative deviation means the mixture holds together better, so it boils higher.",
+  "#Rule","−ve deviation → max bp azeotrope","+ve deviation → min bp azeotrope",
+  "S:95 percent ethanol is the minimum boiling azeotrope.",">","#So","!C",
+  "g:Acid dimers halve the particles","S:Seen in colligative properties too."]],
+ chk:{q:"A mixture showing negative deviation from Raoult's law forms",o:["a maximum boiling azeotrope","a minimum boiling azeotrope","an ideal solution","no azeotrope ever"],a:0,why:"Stronger attractions lower vapour pressure and raise boiling point."}},
+
+{id:"6034212263",key:"6034217907",paper:"2025-04-07_S2",qn:55,unit:"Solutions",tp:"Raoult's law",
+ q:"Liquid A and B form an ideal solution. The vapour pressures of pure liquids A and B are 350 and 750 mm Hg respectively at the same temperature. If x_A and x_B are the mole fraction of A and B in solution while y_A and y_B are the mole fraction of A and B in vapour phase then,",
+ terms:[["vapour phase","Richer in the more volatile component (B)."]],
+ o:["x_A/x_B > y_A/y_B","x_A/x_B = y_A/y_B","(x_A − y_A) < (x_B − y_B)","x_A/x_B < y_A/y_B"],a:0,why:"y_A/y_B = (x_A·350)/(x_B·750) = (x_A/x_B)(7/15). So the vapour has less A relative to B: x_A/x_B > y_A/y_B.",
+ miss:{1:["The vapour is richer in B","(more volatile): not equal."],2:["x_A − y_A > 0 and x_B − y_B < 0,","so this is false."],3:["Reversed: vapour has less A,","so y_A/y_B is smaller."]},
+ les:[[
+  "S:Partial pressures give vapour composition.",
+  "#Vapour","p_A = 350 x_A","p_B = 750 x_B","y_A/y_B = p_A/p_B",
+  "S:Compare with the liquid ratio.",">","#Compare","y_A/y_B = (x_A/x_B) × 350/750","350/750 < 1","!x_A/x_B > y_A/y_B","?",
+  "S:Answer: A."],[
+  "S:The more volatile liquid escapes more easily, so the vapour is enriched in it.",
+  "#Enrichment","B is more volatile","vapour richer in B","b:poorer in A",
+  "S:That's the basis of distillation.",">","#So","!A",
+  "g:y/x ratio ∝ p°","S:More volatile → enriched in vapour."]],
+ chk:{q:"For an ideal solution, the vapour is richer in the component with",o:["higher vapour pressure","lower vapour pressure","higher molar mass","higher boiling point"],a:0,why:"The more volatile component escapes more readily."}},
+
+{id:"6034212264",key:"6034217913",paper:"2025-04-07_S2",qn:56,unit:"Redox Reactions and Electrochemistry",tp:"Electrolysis",note:"Option C was partly damaged in NTA's PDF and was restored.",
+ q:"Given below are two statements: 1 M aqueous solutions of each of Cu(NO₃)₂, AgNO₃, Hg₂(NO₃)₂; Mg(NO₃)₂ are electrolysed using inert electrodes. Given: E°(Ag⁺/Ag) = 0.80 V, E°(Hg₂²⁺/Hg) = 0.79 V, E°(Cu²⁺/Cu) = 0.24 V and E°(Mg²⁺/Mg) = −2.37 V. Statement (I): With increasing voltage, the sequence of deposition of metals on the cathode will be Ag, Hg and Cu. Statement (II): Magnesium will not be deposited at cathode instead oxygen gas will be evolved at the cathode. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["cathode","Reduction happens here: most positive E° is reduced first."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:2,why:"Higher E° is reduced first: Ag (0.80), Hg (0.79), Cu (0.24): I correct. Mg²⁺ isn't reduced; water is reduced to H₂ at the cathode. Oxygen forms at the anode, so II is wrong.",
+ miss:{0:["O₂ forms at the anode, not the","cathode: II is wrong."],1:["I is correct: reduce in order","of decreasing E°."],3:["Reversed: I correct,","II incorrect."]},
+ les:[[
+  "S:At the cathode, the easiest reduction happens first: highest E°.",
+  "#Order","Ag⁺ 0.80 → first","Hg₂²⁺ 0.79 → second","Cu²⁺ 0.24 → third","b:I correct",
+  "S:Magnesium is far too negative; water is reduced instead.",">","#Statement II","2H₂O + 2e⁻ → H₂ + 2OH⁻","H₂ at cathode","O₂ at anode","!I correct, II incorrect","?",
+  "S:Answer: C."],[
+  "S:Oxygen comes from oxidation of water, which only happens at the anode.",
+  "#Electrodes","cathode: reduction → H₂ or metal","anode: oxidation → O₂","r:O₂ never at cathode",
+  "S:A quick check rules statement II out.",">","#So","!C",
+  "g:Highest E° reduces first","S:At the cathode."]],
+ chk:{q:"Electrolysis of aqueous NaCl with inert electrodes gives at the cathode",o:["H₂","Na","Cl₂","O₂"],a:0,why:"Water is reduced more easily than Na⁺."}},
+
+{id:"6034212265",key:"6034217916",paper:"2025-04-07_S2",qn:57,unit:"Chemical Kinetics",tp:"First-order reactions",
+ q:"A(g) → B(g) + C(g) is a first order reaction. Time: t, ∞; P_system: pₜ, p∞. The reaction was started with reactant A only. Which of the following expression is correct for rate constant k?",
+ terms:[["p∞","All A has gone: p∞ = 2p₀."]],
+ o:["k = (1/t) ln(p∞/pₜ)","k = (1/t) ln[p∞/(2(p∞ − pₜ))]","k = (1/t) ln[p∞/(p∞ − pₜ)]","k = (1/t) ln[2(p∞ − pₜ)/pₜ]"],a:1,why:"p₀ = p∞/2. At time t: pₜ = p₀ + x, so p(A) = p₀ − x = 2p₀ − pₜ = p∞ − pₜ. k = (1/t) ln(p₀/p(A)) = (1/t) ln[p∞/(2(p∞ − pₜ))].",
+ miss:{0:["Use p₀/p(A), with p₀ = p∞/2","and p(A) = p∞ − pₜ."],2:["p₀ is p∞/2, not p∞:","the 2 is missing."],3:["Check: the ratio must be","p₀/p(A) = p∞/(2(p∞ − pₜ))."]},
+ les:[[
+  "S:One mole of gas becomes two.",
+  "#Pressures","start: p₀","at t: A = p₀ − x, total = p₀ + x","at ∞: 2p₀ = p∞",
+  "S:Express A's pressure in measured quantities.",">","#k","p(A) = 2p₀ − pₜ = p∞ − pₜ","k = (1/t) ln(p₀/p(A))","!ln[p∞/(2(p∞ − pₜ))]/t","?",
+  "S:Answer: B."],[
+  "S:Check at t = 0: pt = p0 = p∞/2, so the log argument is 1 and k t = 0.",
+  "#Check","t = 0: p∞/(2 × p∞/2) = 1","ln 1 = 0 ✓",
+  "S:A quick sanity test rules out option D.",">","#So","!B",
+  "g:k = (1/t) ln(p₀/pA)","S:Always reduce to A's own pressure."]],
+ chk:{q:"For a first-order reaction, k = (1/t) ln([A]₀/[A]). If [A] = [A]₀/e after 5 s, k is",o:["0.2 s⁻¹","5 s⁻¹","1 s⁻¹","0.5 s⁻¹"],a:0,why:"ln e = 1, so k = 1/5 = 0.2 s⁻¹."}},
+
+{id:"6034212266",key:"6034217921",paper:"2025-04-07_S2",qn:58,unit:"Chemical Bonding and Molecular Structure",tp:"Hybridisation",note:"Option B was partly damaged in NTA's PDF and was restored.",
+ q:"In SO₂, NO₂⁻ and N₃⁻ the hybridizations at the central atom are respectively:",
+ terms:[["N₃⁻","Azide: linear, N=N=N."]],
+ o:["sp², sp and sp","sp, sp² and sp","sp², sp² and sp","sp², sp² and sp²"],a:2,why:"SO₂: 2 σ bonds + 1 lone pair → sp². NO₂⁻: 2 σ + 1 lp → sp². N₃⁻: central N has 2 σ bonds, no lone pair → sp (linear).",
+ miss:{0:["NO₂⁻ has a lone pair on N:","3 domains → sp²."],1:["SO₂ has 3 domains (with its","lone pair): sp²."],3:["Azide's central N has 2 domains:","sp, linear."]},
+ les:[[
+  "S:Count domains: sigma bonds plus lone pairs on the central atom.",
+  "#SO₂ and NO₂⁻","SO₂: 2σ + 1 lp = 3 → sp²","NO₂⁻: 2σ + 1 lp = 3 → sp²",
+  "S:Azide is linear.",">","#N₃⁻","[N=N=N]⁻","central N: 2σ, 0 lp","→ sp","!sp², sp², sp","?",
+  "S:Answer: C."],[
+  "S:Azide is isoelectronic with CO2: both linear.",
+  "#Isoelectronic","N₃⁻ ~ CO₂ ~ NO₂⁺","all linear, sp",
+  "S:NO2 minus is bent like SO2 and O3.",">","#So","!C",
+  "g:π bonds don't count as domains","S:Only σ bonds and lone pairs."]],
+ chk:{q:"The hybridisation of N in NO₂⁺ is",o:["sp","sp²","sp³","dsp²"],a:0,why:"NO₂⁺ is linear, like CO₂."}},
+
+{id:"6034212267",key:"6034217924",paper:"2025-04-07_S2",qn:59,unit:"Classification of Elements and Periodicity in Properties",tp:"Atomic radius",
+ q:"Choose the incorrect trend in the atomic radii (r) of the elements.",
+ terms:[["atomic radii","Decrease across a period, increase down a group."]],
+ o:["r_At < r_Cs","r_Mg < r_Al","r_Rb < r_Cs","r_Br < r_K"],a:1,why:"Across period 3, radius decreases: Mg (160 pm) > Al (143 pm). So r_Mg < r_Al is wrong. The others follow the trends.",
+ miss:{0:["Cs (group 1) is far bigger than","At (group 17) in period 6: true."],2:["Down group 1, Rb < Cs: true."],3:["K (group 1) is bigger than","Br (group 17) in period 4: true."]},
+ les:[[
+  "S:Across a period the nuclear charge grows, pulling electrons in.",
+  "#Across","Mg 160 pm","Al 143 pm","r:Mg > Al",
+  "S:Check the others.",">","#Others","Cs > At (same period) ✓","Cs > Rb (down group) ✓","K > Br (same period) ✓","!B is incorrect","?",
+  "S:Answer: B."],[
+  "S:Group 1 metals are the largest atoms in each period.",
+  "#Extremes","left: largest","right: smallest (excl. noble gases)",
+  "S:Down a group, new shells make atoms bigger.",">","#So","!B",
+  "g:Across ↓, down ↑","S:Atomic radius trend."]],
+ chk:{q:"Which is the largest atom?",o:["Na","Mg","Al","Si"],a:0,why:"Radius decreases across period 3."}},
+
+{id:"6034212268",key:"6034217929",paper:"2025-04-07_S2",qn:60,unit:"p-Block Elements",tp:"Inert pair effect",
+ q:"The correct statements from the following are: (A) Tl³⁺ is a powerful oxidising agent (B) Al³⁺ does not get reduced easily (C) Both Al³⁺ and Tl³⁺ are very stable in solution (D) Tl⁺ is more stable than Tl³⁺ (E) Al³⁺ and Tl⁺ are highly stable. Choose the correct answer from the options given below:",
+ terms:[["Tl⁺","Inert pair effect: +1 is thallium's stable state."]],
+ o:["(A), (C) and (D) only","(B), (D) and (E) only","(A), (B), (D) and (E) only","(A), (B), (C), (D) and (E)"],a:2,why:"Tl prefers +1, so Tl³⁺ readily gains electrons: a strong oxidant (A ✓), and Tl⁺ > Tl³⁺ in stability (D ✓). Al³⁺ is very stable, hard to reduce (B ✓). Al³⁺ and Tl⁺ both stable (E ✓). C is wrong: Tl³⁺ isn't stable.",
+ miss:{0:["C is wrong: Tl³⁺ is unstable","(strong oxidant)."],1:["A is right too: Tl³⁺ is a","powerful oxidising agent."],3:["C is false: Tl³⁺ is not","very stable."]},
+ les:[[
+  "S:Inert pair effect: the 6s pair in Tl resists bonding.",
+  "#Thallium","Tl⁺ stable","Tl³⁺ → Tl⁺ easily","b:strong oxidant (A, D ✓)",
+  "S:Aluminium is different: +3 is very stable.",">","#Aluminium","Al³⁺ hard to reduce (B ✓)","Al³⁺, Tl⁺ stable (E ✓)","C ✗","!A, B, D, E","?",
+  "S:Answer: C."],[
+  "S:Going down group 13, the +1 state becomes more stable.",
+  "#Trend","B, Al: +3","Ga, In: +3 mostly","Tl: +1",
+  "S:Same idea as Pb(II) in group 14.",">","#So","!C",
+  "g:Heavier → lower state stable","S:Inert pair effect."]],
+ chk:{q:"Which is the most stable oxidation state of thallium?",o:["+1","+3","+2","0"],a:0,why:"Inert pair effect makes Tl(I) most stable."}},
+
+{id:"6034212269",key:"6034217933",paper:"2025-04-07_S2",qn:61,unit:"d- and f-Block Elements",tp:"Oxides and valency",
+ q:"'X' is the number of acidic oxides among VO₂, V₂O₃, CrO₃, V₂O₅ and Mn₂O₇. The primary valency of cobalt in [Co(H₂NCH₂CH₂NH₂)₃]₂(SO₄)₃ is Y. The value of X + Y is ______.",
+ terms:[["acidic oxides","High oxidation states: CrO₃ (+6), Mn₂O₇ (+7)."],["primary valency","Oxidation state of the metal."]],
+ o:["3","2","5","4"],a:2,why:"Acidic: CrO₃, Mn₂O₇ → X = 2 (VO₂ and V₂O₅ are amphoteric, V₂O₃ basic). In [Co(en)₃]₂(SO₄)₃, each complex is 3+: Co(III), Y = 3. X + Y = 5.",
+ miss:{0:["X = 2 acidic oxides plus","Y = 3 (Co³⁺) = 5."],1:["Don't forget Y: Co is +3,","so 2 + 3 = 5."],3:["V₂O₅ counts as amphoteric;","X = 2, Y = 3 → 5."]},
+ les:[[
+  "S:Oxide nature follows oxidation state.",
+  "#Oxides","V₂O₃ (+3): basic","VO₂ (+4), V₂O₅ (+5): amphoteric","CrO₃ (+6), Mn₂O₇ (+7): acidic","X = 2",
+  "S:Now the cobalt complex.",">","#Y","[Co(en)₃]₂(SO₄)₃","2x = 6 → each 3+","en neutral → Co³⁺","Y = 3","!X + Y = 5","?",
+  "S:Answer: 5."],[
+  "S:Primary valency is ionisable (oxidation state); secondary is the coordination number.",
+  "#Werner","primary: 3","secondary: 6 (3 en × 2)",
+  "S:The sulphate count tells the complex's charge.",">","#So","!5",
+  "g:Charge balance first","S:Then read the oxidation state."]],
+ chk:{q:"The secondary valency of Co in [Co(en)₃]³⁺ is",o:["6","3","2","4"],a:0,why:"Three bidentate en ligands: coordination number 6."}},
+
+{id:"6034212270",key:"6034217938",paper:"2025-04-07_S2",qn:62,unit:"Co-ordination Compounds",tp:"Magnetic properties",
+ q:"The number of unpaired electrons responsible for the paramagnetic nature of the following complex species are respectively: [Fe(CN)₆]³⁻, [FeF₆]³⁻, [CoF₆]³⁻, [Mn(CN)₆]³⁻",
+ terms:[["paramagnetic","Count unpaired electrons using ligand strength."]],
+ o:["1, 5, 5, 2","1, 1, 4, 2","1, 4, 4, 2","1, 5, 4, 2"],a:3,why:"[Fe(CN)₆]³⁻: d⁵ low spin, 1. [FeF₆]³⁻: d⁵ high spin, 5. [CoF₆]³⁻: d⁶ high spin, 4. [Mn(CN)₆]³⁻: d⁴ low spin, 2.",
+ miss:{0:["CoF₆³⁻ is d⁶ high spin:","4 unpaired, not 5."],1:["FeF₆³⁻ is high spin (F⁻ weak):","5 unpaired."],2:["FeF₆³⁻: d⁵ high spin → 5,","not 4."]},
+ les:[[
+  "S:Metal d counts first.",
+  "#d counts","Fe³⁺: d⁵","Co³⁺: d⁶","Mn³⁺: d⁴",
+  "S:CN minus pairs, F minus doesn't.",">","#Unpaired","Fe(CN)₆³⁻: t₂g⁵ → 1","FeF₆³⁻: high spin → 5","CoF₆³⁻: high spin → 4","Mn(CN)₆³⁻: t₂g⁴ → 2","!1, 5, 4, 2","?",
+  "S:Answer: D."],[
+  "S:Same metal, different ligand, very different magnetism.",
+  "#Fe³⁺","CN⁻: 1 unpaired","F⁻: 5 unpaired","b:ligand decides",
+  "S:Learn strong versus weak: CN minus and CO strong; halides weak.",">","#So","!D",
+  "g:Spectrochemical series","S:Decides high or low spin."]],
+ chk:{q:"[Fe(H₂O)₆]²⁺ (Fe²⁺ d⁶ with weak-field water) has how many unpaired electrons?",o:null,a:4,why:"High-spin d⁶: t₂g⁴e_g², 4 unpaired."}},
+
+{id:"6034212272",key:"6034217945",paper:"2025-04-07_S2",qn:64,unit:"Purification and Characterisation of Organic Compounds",tp:"Acid–base extraction",
+ q:"Mixture of 1 g each of chlorobenzene, aniline and benzoic acid is dissolved in 50 mL ethyl acetate and placed in a separating funnel. 5 M NaOH (30 mL) was added in the same funnel. The funnel was shaken vigorously and then kept aside. The ethyl acetate layer in the funnel contains:",
+ terms:[["5 M NaOH","Turns benzoic acid into water-soluble sodium benzoate."]],
+ o:["benzoic acid","benzoic acid and chlorobenzene","chlorobenzene and aniline","benzoic acid and aniline"],a:2,why:"NaOH converts benzoic acid to sodium benzoate, which moves into the water layer. Chlorobenzene (neutral) and aniline (a base, unaffected by NaOH) stay in ethyl acetate.",
+ miss:{0:["Benzoic acid becomes sodium","benzoate and goes into water."],1:["Benzoic acid leaves with the","aqueous NaOH."],3:["NaOH pulls benzoic acid out;","aniline stays."]},
+ les:[[
+  "S:A base reacts only with acids.",
+  "#NaOH","C₆H₅COOH + NaOH","→ C₆H₅COO⁻Na⁺ (water soluble)","b:moves to aqueous layer",
+  "S:The other two don't react with NaOH.",">","#Organic layer","chlorobenzene: neutral","aniline: basic","!chlorobenzene and aniline","?",
+  "S:Answer: C."],[
+  "S:To remove aniline next, you'd shake with dilute HCl.",
+  "#Next step","aniline + HCl","→ anilinium chloride (aqueous)","b:chlorobenzene left alone",
+  "S:This is how chemists separate acids, bases and neutrals.",">","#So","!C",
+  "g:Ions go to water","S:Neutral molecules stay organic."]],
+ chk:{q:"Which layer will aniline move to after shaking with dilute HCl?",o:["Aqueous layer","Organic layer","Both equally","It precipitates"],a:0,why:"Aniline becomes anilinium chloride, an ionic salt."}},
+
+{id:"6034212273",key:"6034217949",paper:"2025-04-07_S2",qn:65,unit:"Some Basic Principles of Organic Chemistry",tp:"Dipole moment",
+ q:"Given below are two statements: Statement (I): cis-ClCH=CHCl is more polar than cis-BrCH=CHBr. Statement (II): Boiling point of trans-BrCH=CHBr is lower than cis-BrCH=CHBr but it is more polar than cis-BrCH=CHBr. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["more polar","Larger dipole moment."],["trans-BrCH=CHBr","C–Br dipoles point opposite ways: μ = 0."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:2,why:"I: Cl is more electronegative than Br, so the cis-dichloro has the larger dipole ✓. II: trans-dibromo does boil lower (non-polar), but it is less polar, not more ✗.",
+ miss:{0:["trans isomer has zero dipole:","it isn't more polar. II false."],1:["I is true: C–Cl is more polar","than C–Br."],3:["Reversed: I correct,","II incorrect."]},
+ les:[[
+  "S:Statement one: compare halogen electronegativity.",
+  "#Statement I","Cl (3.0) > Br (2.8)","bigger C–X dipole","b:cis-Cl more polar ✓",
+  "S:Statement two: trans isomers cancel their dipoles.",">","#Statement II","trans: μ = 0","lower bp ✓","but less polar ✗","!I correct, II incorrect","?",
+  "S:Answer: C."],[
+  "S:Melting point is the opposite story: trans packs better, so it melts higher.",
+  "#cis vs trans","bp: cis > trans (polarity)","mp: trans > cis (packing)",
+  "S:Don't mix the two.",">","#So","!C",
+  "g:Symmetric → μ = 0","S:Opposite dipoles cancel."]],
+ chk:{q:"Which has zero dipole moment?",o:["trans-1,2-dichloroethene","cis-1,2-dichloroethene","chloroethene","1,1-dichloroethene"],a:0,why:"The two C–Cl dipoles point in opposite directions."}},
+
+{id:"6034212274",key:"6034217951",paper:"2025-04-07_S2",qn:66,unit:"Hydrocarbons",tp:"Ozonolysis and chirality",fig:"ch7_66",
+ q:"The number of optically active products obtained from the complete ozonolysis of the given compound (CH₃–CH=CH–CH(CH₃)–CH=CH–CH(CH₃)–CH=CH–CH₃, with two stereocentres) is:",
+ terms:[["complete ozonolysis","All three C=C bonds are cut."]],
+ o:["0","1","2","4"],a:0,why:"Cutting all C=C gives 2 CH₃CHO and 2 OHC–CH(CH₃)–CHO. The stereocentres lose their chirality: each now carries two identical CHO groups. No optically active product.",
+ miss:{1:["Each former stereocentre now has","two CHO groups: not chiral."],2:["OHC–CH(CH₃)–CHO has two identical","groups on C2: achiral."],3:["All products are achiral:","CH₃CHO and methylmalonaldehyde."]},
+ les:[[
+  "S:Cut every double bond; each end becomes CHO.",
+  "#Products","F:ch7_66","2 × CH₃CHO","2 × OHC–CH(CH₃)–CHO",
+  "S:Check the old stereocentres.",">","#Chirality","C: H, CH₃, CHO, CHO","two identical groups","not chiral","!0","?",
+  "S:Answer: 0."],[
+  "S:Before ozonolysis, each stereocentre had two different alkenyl groups. After, both become CHO.",
+  "#Lost chirality","different chains → same CHO","b:symmetry appears",
+  "S:Always check products for four different groups.",">","#So","!0",
+  "g:Chirality needs 4 different groups","S:Reactions can destroy it."]],
+ chk:{q:"Which is chiral?",o:["Butan-2-ol","Propan-2-ol","Ethanol","2-Methylpropan-2-ol"],a:0,why:"C2 carries H, OH, CH₃ and C₂H₅."}},
+
+{id:"6034212275",key:"6034217958",paper:"2025-04-07_S2",qn:67,unit:"Organic Compounds Containing Halogens",tp:"Aryl halide reactivity",note:"The first line (Match List-I with List-II) was damaged in NTA's PDF.",
+ q:"Match List - I with List - II. List-I (Conversion): (A) chlorobenzene → phenol (B) 4-nitrochlorobenzene → 4-nitrophenol (C) 2,4-dinitrochlorobenzene → 2,4-dinitrophenol (D) 2,4,6-trinitrochlorobenzene → 2,4,6-trinitrophenol. List-II (Reagents, Conditions used): (I) Warm, H₂O (II) (a) NaOH, 368 K; (b) H₃O⁺ (III) (a) NaOH, 443 K; (b) H₃O⁺ (IV) (a) NaOH, 623 K, 300 atm; (b) H₃O⁺. Choose the correct answer from the options given below:",
+ terms:[["4-nitrochlorobenzene","Ortho/para nitro groups make the ring easier to attack by OH⁻."]],
+ o:["(A)-(III), (B)-(IV), (C)-(II), (D)-(I)","(A)-(IV), (B)-(III), (C)-(I), (D)-(II)","(A)-(II), (B)-(III), (C)-(I), (D)-(IV)","(A)-(IV), (B)-(III), (C)-(II), (D)-(I)"],a:3,why:"Each nitro group (o/p) stabilises the intermediate anion, making substitution easier. No NO₂: 623 K, 300 atm. One: 443 K. Two: 368 K. Three: just warm water.",
+ miss:{0:["Plain chlorobenzene needs the","harshest: 623 K, 300 atm."],1:["Two NO₂ need 368 K;","three NO₂ only warm water."],2:["More NO₂ → milder conditions:","A-IV, B-III, C-II, D-I."]},
+ les:[[
+  "S:Aryl halides resist substitution. Nitro groups help.",
+  "#Effect of NO₂","0 NO₂: 623 K, 300 atm","1 NO₂: 443 K","2 NO₂: 368 K","3 NO₂: warm water",
+  "S:Match by counting nitro groups.",">","#Match","A → IV","B → III","C → II","D → I","!A-IV, B-III, C-II, D-I","?",
+  "S:Answer: D."],[
+  "S:Nitro groups pull negative charge onto oxygen in the Meisenheimer intermediate.",
+  "#Why","OH⁻ adds to ring carbon","negative charge → NO₂ (o/p)","b:stabilised",
+  "S:Meta nitro groups don't help by resonance.",">","#So","!D",
+  "g:More o/p-NO₂ → easier SNAr","S:Milder conditions."]],
+ chk:{q:"Which reacts fastest with aqueous NaOH?",o:["2,4-dinitrochlorobenzene","chlorobenzene","4-nitrochlorobenzene","3-nitrochlorobenzene"],a:0,why:"Two o/p nitro groups stabilise the intermediate most."}},
+
+{id:"6034212276",key:"6034217960",paper:"2025-04-07_S2",qn:68,unit:"Organic Compounds Containing Oxygen",tp:"Carbonyl tests",
+ q:"\"P\" is an optically active compound with molecular formula C₆H₁₂O. When 'P' is treated with 2,4-dinitrophenylhydrazine, it gives a positive test. However, in presence of Tollens reagent, \"P\" gives a negative test. Predict the structure of \"P\".",
+ terms:[["2,4-dinitrophenylhydrazine","Positive for aldehydes and ketones."],["Tollens reagent","Positive for aldehydes only."]],
+ o:["CH₃–CO–CH₂–CH(CH₃)–CH₃","CH₃–CO–CH(CH₃)–CH₂–CH₃","H–CO–CH₂–CH(CH₃)–CH₂–CH₃","CH₃–CO–CH₂–CH₂–CH₂–CH₃"],a:1,why:"DNP positive + Tollens negative → ketone. Optically active → needs a chiral carbon. 3-Methylpentan-2-one: C3 carries H, CH₃, C₂H₅ and COCH₃ — chiral.",
+ miss:{0:["4-Methylpentan-2-one: C4 has two","CH₃ groups, not chiral."],2:["An aldehyde would give a","positive Tollens test."],3:["Hexan-2-one has no","chiral carbon."]},
+ les:[[
+  "S:Use the two tests.",
+  "#Tests","DNP +: C=O present","Tollens −: not aldehyde","b:ketone",
+  "S:Now look for a chiral carbon among the ketones.",">","#Chirality","A: C4 has 2 CH₃ ✗","D: no chiral C ✗","B: C3: H, CH₃, C₂H₅, COCH₃ ✓","!Option B","?",
+  "S:Answer: B."],[
+  "S:Three clues, three eliminations.",
+  "#Eliminate","C: aldehyde ✗ (Tollens)","A, D: achiral ✗","b:only B left",
+  "S:Read every clue: each removes an option.",">","#So","!B",
+  "g:Tollens: aldehyde only","S:DNP: any carbonyl."]],
+ chk:{q:"Which gives a silver mirror with Tollens' reagent?",o:["Propanal","Propanone","Butanone","Diethyl ether"],a:0,why:"Only aldehydes reduce Tollens' reagent."}},
+
+{id:"6034212277",key:"6034217963",paper:"2025-04-07_S2",qn:69,unit:"Organic Compounds Containing Nitrogen",tp:"Basicity of amines",
+ q:"The descending order of basicity of following amines is: (A) aniline (B) p-methoxyaniline (C) p-nitroaniline (D) CH₃NH₂ (E) (CH₃)₂NH. Choose the correct answer from the options given below:",
+ terms:[["p-methoxyaniline","OMe donates electrons: more basic than aniline."]],
+ o:["E > D > B > A > C","E > D > A > B > C","E > A > D > C > B","B > E > D > A > C"],a:0,why:"Aliphatic amines beat aromatic ones: (CH₃)₂NH > CH₃NH₂. Among anilines: OMe (donor) raises basicity, NO₂ (acceptor) lowers it: B > A > C.",
+ miss:{1:["p-OMe donates electrons, so B","is more basic than aniline."],2:["Methylamine is far more basic","than aniline."],3:["Aliphatic amines (E, D) beat","any aniline."]},
+ les:[[
+  "S:Aliphatic amines: lone pair free. Aromatic: lone pair shared with the ring.",
+  "#Aliphatic","(CH₃)₂NH > CH₃NH₂","b:E > D",
+  "S:Substituents on aniline.",">","#Aromatic","p-OMe: donates → B","plain aniline → A","p-NO₂: withdraws → C","!E > D > B > A > C","?",
+  "S:Answer: A."],[
+  "S:pKb values: dimethylamine 3.3, methylamine 3.4, anisidine 8.7, aniline 9.4, nitroaniline 13.",
+  "#pKb","smaller pKb = stronger base","b:order confirmed",
+  "S:Nitroaniline is a very weak base.",">","#So","!A",
+  "g:Donors up, acceptors down","S:For basicity of anilines."]],
+ chk:{q:"Which is the weakest base?",o:["p-Nitroaniline","Aniline","p-Toluidine","Methylamine"],a:0,why:"NO₂ pulls the nitrogen lone pair into the ring."}},
+
+{id:"6034212278",key:"6034217968",paper:"2025-04-07_S2",qn:70,unit:"Biomolecules",tp:"Proteins",note:"Option B was partly damaged in NTA's PDF and was restored.",
+ q:"Given below are two statements: Statement (I): On hydrolysis, oligo peptides give rise to fewer number of α-amino acids while proteins give rise to a large number of β-amino acids. Statement (II): Natural proteins are denatured by acids which convert the water soluble form of fibrous proteins to their water insoluble form. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["β-amino acids","Proteins are made of α-amino acids, not β."],["fibrous proteins","Already water insoluble; globular proteins are the soluble ones."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:1,why:"I is wrong: proteins give α-amino acids. II is wrong: denaturation turns soluble globular proteins into insoluble fibrous-like forms; fibrous proteins are already insoluble.",
+ miss:{0:["Proteins give α-amino acids,","not β: I is false."],2:["I is false: proteins are made","of α-amino acids."],3:["II is false: fibrous proteins","are already insoluble."]},
+ les:[[
+  "S:Statement one: which kind of amino acids make proteins?",
+  "#Statement I","all proteins: α-amino acids","r:'β-amino acids' ✗",
+  "S:Statement two: which proteins are water soluble?",">","#Statement II","globular: soluble","fibrous: insoluble","denaturing: globular → insoluble","r:II ✗","!Both incorrect","?",
+  "S:Answer: B."],[
+  "S:Boiling an egg is the classic example: soluble albumin becomes an insoluble solid.",
+  "#Denaturation","heat, acid, alcohol","destroy 2°/3° structure","b:1° structure kept",
+  "S:Peptide bonds survive denaturation.",">","#So","!B",
+  "g:Globular = soluble","S:Fibrous = insoluble, structural."]],
+ chk:{q:"Denaturation of a protein destroys",o:["secondary and tertiary structure","primary structure","peptide bonds","amino acids"],a:0,why:"The amino acid sequence (primary structure) stays intact."}},
+
+{id:"6034212279",key:"138",paper:"2025-04-07_S2",qn:71,unit:"Some Basic Concepts in Chemistry",tp:"Limiting reagent",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"Butane reacts with oxygen to produce carbon dioxide and water following the equation given below: C₄H₁₀(g) + 13/2 O₂(g) → 4CO₂(g) + 5H₂O(l). If 174.0 kg of butane is mixed with 320.0 kg of O₂, the volume of water formed in liters is ______. (Nearest integer) [Given: (a) Molar mass of C, H, O are 12, 1, 16 g mol⁻¹ respectively, (b) Density of water = 1 g mL⁻¹]",
+ terms:[["320.0 kg of O₂","10,000 mol: this is the limiting reagent."]],
+ o:null,a:138,why:"Butane: 174000/58 = 3000 mol; needs 19500 mol O₂. Only 10000 mol O₂, so O₂ limits. H₂O = 10000 × 5/6.5 = 7692 mol × 18 g = 138.5 kg = 138 L.",
+ miss:{n:["O₂ limits: 7692 mol H₂O form.","× 18 g = 138.5 kg → 138 L."]},
+ les:[[
+  "S:Which reactant runs out first?",
+  "#Moles","C₄H₁₀: 174000/58 = 3000","O₂: 320000/32 = 10000","need 3000 × 6.5 = 19500 O₂","b:O₂ limiting",
+  "S:Water from oxygen.",">","#Water","6.5 O₂ → 5 H₂O","10000 × 5/6.5 = 7692 mol","× 18 = 138.5 kg","!≈ 138 L","?",
+  "S:Answer: 138."],[
+  "S:Density 1 g per mL means 1 kg of water is 1 litre.",
+  "#Units","138.5 kg → 138.5 L","b:nearest integer: 138",
+  "S:Mass in kg means moles come out in thousands, fine for ratios.",">","#So","!138",
+  "g:Limiting reagent first","S:Always check the ratio."]],
+ chk:{q:"4 g H₂ reacts with 16 g O₂ (2H₂ + O₂ → 2H₂O). The limiting reagent is",o:["O₂","H₂","neither","water"],a:0,why:"2 mol H₂ needs 1 mol O₂ but only 0.5 mol O₂ is present."}},
+
+{id:"6034212280",key:"48",paper:"2025-04-07_S2",qn:72,unit:"Equilibrium",tp:"Buffers",
+ q:"One litre buffer solution was prepared by adding 0.10 mol each of NH₃ and NH₄Cl in deionised water. The change in pH on addition of 0.05 mol of HCl to the above solution is ______ × 10⁻². (Nearest integer) Given: pKb of NH₃ = 4.745 and log₁₀ 3 = 0.477",
+ terms:[["buffer","pOH = pKb + log([NH₄⁺]/[NH₃])."]],
+ o:null,a:48,why:"Before: [NH₄⁺] = [NH₃] → pOH = 4.745. HCl turns 0.05 NH₃ into NH₄⁺: NH₃ 0.05, NH₄⁺ 0.15. pOH = 4.745 + log 3 = 5.222. ΔpH = 0.477 ≈ 48 × 10⁻².",
+ miss:{n:["After HCl: NH₃ 0.05, NH₄⁺ 0.15.","ΔpOH = log 3 = 0.477 → 48."]},
+ les:[[
+  "S:A basic buffer. Start equal, so pOH equals pKb.",
+  "#Before","NH₃ 0.10, NH₄⁺ 0.10","pOH = 4.745",
+  "S:Added acid converts NH3 to NH4+.",">","#After","NH₃ 0.05, NH₄⁺ 0.15","pOH = 4.745 + log 3","ΔpH = −0.477","!48 × 10⁻²","?",
+  "S:Answer: 48."],[
+  "S:Only the ratio matters, so the change is just log 3.",
+  "#Shortcut","ratio 1 → 3","Δ = log 3 = 0.477","b:pH falls by 0.477",
+  "S:Without the buffer, 0.05 M HCl would drop the pH to 1.3.",">","#So","!48",
+  "g:Henderson–Hasselbalch","S:Buffers resist big changes."]],
+ chk:{q:"A buffer of 0.1 M CH₃COOH and 0.1 M CH₃COONa (pKa 4.76) has pH",o:["4.76","7.00","9.24","2.38"],a:0,why:"Equal acid and salt: pH = pKa."}},
+
+{id:"6034212281",key:"2",paper:"2025-04-07_S2",qn:73,unit:"Co-ordination Compounds",tp:"Magnetic properties",
+ q:"The number of paramagnetic metal complex species among [Co(NH₃)₆]³⁺, [Co(C₂O₄)₃]³⁻, [MnCl₆]³⁻, [Mn(CN)₆]³⁻, [CoF₆]³⁻, [Fe(CN)₆]³⁻ and [FeF₆]³⁻ with same number of unpaired electrons is ______.",
+ terms:[["same number of unpaired electrons","Find paramagnetic ones that share a count."]],
+ o:null,a:2,why:"Unpaired: Co(NH₃)₆³⁺ 0, Co(C₂O₄)₃³⁻ 0, MnCl₆³⁻ 4, Mn(CN)₆³⁻ 2, CoF₆³⁻ 4, Fe(CN)₆³⁻ 1, FeF₆³⁻ 5. Paramagnetic pair sharing a count: MnCl₆³⁻ and CoF₆³⁻ (4 each) → 2.",
+ miss:{n:["MnCl₆³⁻ and CoF₆³⁻ both have 4.","The others differ → 2."]},
+ les:[[
+  "S:Work out each complex's unpaired electrons.",
+  "#Unpaired","Co(NH₃)₆³⁺, Co(ox)₃³⁻: 0","MnCl₆³⁻: 4","Mn(CN)₆³⁻: 2",
+  "S:The rest.",">","#Unpaired","CoF₆³⁻: 4","Fe(CN)₆³⁻: 1","FeF₆³⁻: 5","only 4 repeats","!2","?",
+  "S:Answer: 2."],[
+  "S:High-spin d4 and high-spin d6 both have 4 unpaired electrons.",
+  "#Match","Mn³⁺ d⁴ HS: 4","Co³⁺ d⁶ HS: 4","b:same count",
+  "S:Diamagnetic ones don't count, even though two share zero.",">","#So","!2",
+  "g:Paramagnetic only","S:Read the condition carefully."]],
+ chk:{q:"How many unpaired electrons are in [MnCl₆]³⁻?",o:null,a:4,why:"Mn³⁺ d⁴ with weak Cl⁻: high spin, 4."}},
+
+{id:"6034212282",key:"18",paper:"2025-04-07_S2",qn:74,unit:"Purification and Characterisation of Organic Compounds",tp:"Estimation of nitrogen",
+ q:"In Dumas' method 292 mg of an organic compound released 50 mL of nitrogen gas (N₂) at 300 K temperature and 715 mm Hg pressure. The percentage composition of 'N' in the organic compound is ______% (Nearest integer) (Aqueous tension at 300 K = 15 mm Hg)",
+ terms:[["Aqueous tension","Dry N₂ pressure = 715 − 15 = 700 mm."]],
+ o:null,a:18,why:"V(STP) = 50 × 700/760 × 273/300 = 41.9 mL. Mass N₂ = 28 × 41.9/22400 = 0.0524 g. % = 0.0524/0.292 × 100 = 17.9 ≈ 18.",
+ miss:{n:["V(STP) = 41.9 mL → 0.0524 g N₂.","0.0524/0.292 × 100 ≈ 18%."]},
+ les:[[
+  "S:Dry pressure, then STP volume.",
+  "#N₂ at STP","P = 700 mm","V = 50 × 700/760 × 273/300","≈ 41.9 mL",
+  "S:Mass and percentage.",">","#Percent","28 × 41.9/22400 = 0.0524 g","÷ 0.292 g × 100","!≈ 18%","?",
+  "S:Answer: 18."],[
+  "S:Same gas conditions as other 2025 Dumas questions: 60 mL gave 0.0629 g, so 50 mL gives five-sixths of that.",
+  "#Cross-check","0.0629 × 50/60 = 0.0524 ✓",
+  "S:Mg to g: 292 mg is 0.292 g.",">","#So","!18",
+  "g:%N = 28 V_STP × 100/(22400 w)","S:Dumas formula."]],
+ chk:{q:"Before converting to STP in Dumas' method, the measured pressure must be corrected for",o:["aqueous tension","atmospheric CO₂","oxygen","temperature only"],a:0,why:"N₂ collected over water contains water vapour."}},
+
+{id:"6034212283",key:"7",paper:"2025-04-07_S2",qn:75,unit:"Hydrocarbons",tp:"Alkyne reactions",
+ q:"Identify the structure of the final product (D) in the following sequence of the reactions: Ph–CO–CH₃ → (PCl₅, Δ) A → (3 eq. NaNH₂/NH₃) B → (Acidify) C → (1. B₂H₆ 2. H₂O₂/OH⁻) D. Total number of sp² hybridised carbon atoms in product D is ______.",
+ terms:[["3 eq. NaNH₂/NH₃","Two eliminations make a terminal alkyne, the third deprotonates it."],["1. B₂H₆ 2. H₂O₂/OH⁻","Anti-Markovnikov hydration of a terminal alkyne → aldehyde."]],
+ o:null,a:7,why:"A = PhCCl₂CH₃ → B = PhC≡C⁻Na⁺ → C = PhC≡CH → D = PhCH₂CHO (hydroboration–oxidation). sp² carbons: 6 in the ring + 1 CHO = 7.",
+ miss:{n:["D = PhCH₂CHO.","sp²: 6 ring C + CHO carbon = 7."]},
+ les:[[
+  "S:PCl5 turns C=O into CCl2.",
+  "#Steps","A: PhCCl₂CH₃","B: PhC≡C⁻ Na⁺ (3 NaNH₂)","C: PhC≡CH (acidify)",
+  "S:Hydroboration puts OH at the terminal carbon; the enol becomes an aldehyde.",">","#D","PhCH=CH–OH → PhCH₂CHO","sp²: 6 ring + 1 CHO","CH₂ is sp³","!7","?",
+  "S:Answer: 7."],[
+  "S:Compare: HgSO4/H2SO4 would give the ketone, acetophenone, instead.",
+  "#Two hydrations","Hg²⁺: Markovnikov → ketone","B₂H₆: anti-M → aldehyde",
+  "S:Here the aldehyde forms.",">","#So","!7",
+  "g:Ring carbons are all sp²","S:Benzene has 6."]],
+ chk:{q:"Hydroboration–oxidation of propyne gives",o:["propanal","propanone","propan-2-ol","propene"],a:0,why:"Anti-Markovnikov hydration of a terminal alkyne gives the aldehyde."}}
 ];
