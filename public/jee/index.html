@@ -572,7 +572,7 @@ function bindPractice(){
   view.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{PR.pick=+b.dataset.op;render()});
   const ni=$('ni');if(ni&&!ni.disabled){ni.oninput=()=>{PR.pick=ni.value.trim();const b=$('chkb');if(b)b.disabled=!PR.pick};ni.focus({preventScroll:true})}
   const cb=$('chkb');if(cb)cb.onclick=()=>{
-    const ok=c.o?(PR.pick===c.a||(c.alt||[]).includes(PR.pick)):Math.abs(parseFloat(PR.pick)-c.a)<1e-6;track(chk?'check_answered':'question_answered',{q:PR.set[PR.i],correct:ok});if(chk&&ok)track('check_passed',{q:PR.set[PR.i]});
+    const ok=c.o?(PR.pick===c.a||(c.alt||[]).includes(PR.pick)):[c.a,...(c.alt||[])].some(v=>Math.abs(parseFloat(PR.pick)-v)<1e-6);track(chk?'check_answered':'question_answered',{q:PR.set[PR.i],correct:ok});if(chk&&ok)track('check_passed',{q:PR.set[PR.i]});
     if(!chk){if(ok){PR.ph='right';render()}else{PR.ph='wrong';render();PR.taught++;const m=missFor(q,PR.pick,false);timers.push(setTimeout(()=>openBoard(q.L,0,m,toCheck),RM?0:700))}}
     else{if(ok){PR.ph='mastered';PR.mast++;if(!saved.mast.includes(q.id)){saved.mast.push(q.id);persist()}}else PR.ph='notyet';render()}
   };
@@ -610,7 +610,7 @@ function bindMock(){
 }
 function submit(){
   M.secs[M.i]+=(performance.now()-M.qs)/1000;
-  const rows=MOCK.map((qi,k)=>{const q=Q[qi],a=M.ans[k];let st='skip';if(a!==null&&a!==''){const ok=q.o?(a===q.a||(q.alt||[]).includes(a)):Math.abs(parseFloat(a)-q.a)<1e-6;st=ok?'ok':'bad'}return{st,a,secs:Math.round(M.secs[k])}});
+  const rows=MOCK.map((qi,k)=>{const q=Q[qi],a=M.ans[k];let st='skip';if(a!==null&&a!==''){const ok=q.o?(a===q.a||(q.alt||[]).includes(a)):[q.a,...(q.alt||[])].some(v=>Math.abs(parseFloat(a)-v)<1e-6);st=ok?'ok':'bad'}return{st,a,secs:Math.round(M.secs[k])}});
   S.res={rows,sc:rows.reduce((s,r)=>s+(r.st==='ok'?4:r.st==='bad'?-1:0),0),neg:rows.filter(r=>r.st==='bad').length};
   S.view='result';scrollTo(0,0);render();track('mock_submitted',{score:S.res.sc,neg:S.res.neg});
 }

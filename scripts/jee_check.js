@@ -22,7 +22,7 @@ for(const q of ctx.PQ){
     for(let i=0;i<4;i++)if(i!==q.a&&!(q.alt||[]).includes(i)&&!(q.miss||{})[i])err(q,'no miss lines for option '+i);
     for(const i of q.alt||[]){const meta=qdir&&JSON.parse(fs.readFileSync(path.join(qdir,q.paper,'meta.json'),'utf8')).find(m=>m.q===q.qn);if(meta&&!String(q.key).includes(meta.opts[i]))err(q,'alt answer not in NTA key')}
   }else{
-    if(String(q.a)!==String(q.key))err(q,`numeric answer ${q.a} ≠ NTA key ${q.key}`);
+    {const ks=String(q.key).split(/\s*OR\s*/i).map(Number);if(!ks.includes(Number(q.a)))err(q,`numeric answer ${q.a} ≠ NTA key ${q.key}`);for(const v of q.alt||[])if(!ks.includes(Number(v)))err(q,'alt value not in NTA key')}
     if(!q.miss||!q.miss.n)err(q,'numeric needs miss.n');
   }
   for(const [i,m] of Object.entries(q.miss||{}))for(const l of m)if(l.length>38)err(q,`miss ${i} line too long: "${l}"`);
