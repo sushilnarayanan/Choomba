@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={a12:[370,283],p8:[368,268],p2:[542,142],c7d:[325,250],c7c:[325,177],c7b:[325,157],c7a:[325,178],c10:[485,160],c8:[310,270],c3:[333,230],d10:[400,303],d9:[742,206],d8:[417,317],d7:[492,175],d6:[377,194],d4:[507,92],d3d:[462,103],d3c:[462,108],d3b:[462,100],d3a:[462,108],d1:[455,188],w3:[375,155],t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={l1:[310,190],a12:[370,283],p8:[368,268],p2:[542,142],c7d:[325,250],c7c:[325,177],c7b:[325,157],c7a:[325,178],c10:[485,160],c8:[310,270],c3:[333,230],d10:[400,303],d9:[742,206],d8:[417,317],d7:[492,175],d6:[377,194],d4:[507,92],d3d:[462,103],d3c:[462,108],d3b:[462,100],d3a:[462,108],d1:[455,188],w3:[375,155],t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -3632,5 +3632,341 @@ const PQ=[
   "#Balance","½mv² same","m × 10 → v² ÷ 10","b:v ÷ √10",
   "S:That's equipartition at work.",">","#So","!1 : 1",
   "g:Energy ↔ T, speed ↔ √(T/m)","S:Don't mix up energy ratios with speed ratios."]],
- chk:{q:"Helium and argon are at the same temperature. The ratio of their rms speeds, He : Ar, is",o:["√10 : 1","1 : 1","10 : 1","1 : √10"],a:0,why:"v_rms ∝ 1/√M, so √(40/4) = √10."}}
+ chk:{q:"Helium and argon are at the same temperature. The ratio of their rms speeds, He : Ar, is",o:["√10 : 1","1 : 1","10 : 1","1 : √10"],a:0,why:"v_rms ∝ 1/√M, so √(40/4) = √10."}},
+
+{id:"347577565",key:"3475771928",paper:"2025-04-03_S1",qn:40,unit:"Electromagnetic Waves",tp:"Radiation pressure",
+ q:"The radiation pressure exerted by a 450 W light source on a perfectly reflecting surface placed at 2m away from it, is",
+ terms:[["450 W light source","Spreads over a sphere: I = P/(4πr²)."],["perfectly reflecting surface","Momentum reverses: pressure = 2I/c."]],
+ o:["3 × 10⁻⁸ Pascals","6 × 10⁻⁸ Pascals","1.5 × 10⁻⁸ Pascals","0"],a:1,why:"I = 450/(4π × 2²) ≈ 8.95 W/m². Reflecting: p = 2I/c = 17.9/(3 × 10⁸) ≈ 6 × 10⁻⁸ Pa.",
+ miss:{0:["That's I/c, for an absorber.","A mirror doubles it: 6 × 10⁻⁸ Pa."],2:["I = 450/(16π) ≈ 8.95 W/m².","p = 2I/c ≈ 6 × 10⁻⁸ Pa."],3:["Light carries momentum, so","it does push: 6 × 10⁻⁸ Pa."]},
+ les:[[
+  "S:A point source spreads its power over a sphere.",
+  "#Intensity","I = P/(4πr²)","= 450/(4π × 4)","≈ 8.95 W/m²",
+  "S:A mirror reverses the light's momentum, doubling the push.",">","#Pressure","Reflector: p = 2I/c","= 2 × 8.95/(3 × 10⁸)","!≈ 6 × 10⁻⁸ Pa","?",
+  "S:Answer: 6 times 10 to the minus 8 pascals."],[
+  "S:Compare absorber and reflector.",
+  "#Absorb vs reflect","Absorb: p = I/c ≈ 3 × 10⁻⁸","Reflect: p = 2I/c ≈ 6 × 10⁻⁸","b:bounce = double",
+  "S:Like catching a ball versus bouncing it back.",">","#So","!6 × 10⁻⁸ Pa",
+  "g:Tiny but real: solar sails","S:Solar sails use exactly this push."]],
+ chk:{q:"Light of intensity 30 W/m² falls normally on a perfectly absorbing surface. The radiation pressure is",o:["1 × 10⁻⁷ Pa","2 × 10⁻⁷ Pa","3 × 10⁻⁷ Pa","5 × 10⁻⁸ Pa"],a:0,why:"p = I/c = 30/(3 × 10⁸) = 10⁻⁷ Pa."}},
+
+{id:"603421797",key:"6",paper:"2025-04-04_S2",qn:47,unit:"Electromagnetic Waves",tp:"Speed of light in a medium",
+ q:"If an optical medium possesses a relative permeability of 10/π and relative permittivity of 1/0.0885, then the velocity of light is greater in vacuum than that in this medium by ______ times. (μ₀ = 4π × 10⁻⁷ H/m, ε₀ = 8.85 × 10⁻¹² F/m, c = 3 × 10⁸ m/s)",
+ terms:[["relative permeability","μᵣ = μ/μ₀."],["relative permittivity","εᵣ = ε/ε₀. Refractive index n = √(μᵣεᵣ)."]],
+ o:null,a:6,why:"n = c/v = √(μᵣεᵣ) = √((10/π)(1/0.0885)) = √(113/π) ≈ √36 = 6.",
+ miss:{n:["c/v = √(μᵣεᵣ) = √(3.18 × 11.3)","≈ √36 = 6."]},
+ les:[[
+  "S:Light's speed in a medium is 1 over root of mu epsilon. Compared with vacuum, that's root of mu r times epsilon r.",
+  "#Refractive index","c/v = √(μᵣεᵣ)","μᵣ = 10/π ≈ 3.18","εᵣ = 1/0.0885 ≈ 11.3",
+  "S:Multiply and take the root.",">","#Result","μᵣεᵣ ≈ 36","√36 = 6","!6 times","?",
+  "S:Answer: 6."],[
+  "S:The odd numbers are chosen so pi and 8.85 cancel neatly.",
+  "#Cancelling","(10/π) × (1/0.0885)","= 1000/(8.85π) ≈ 36","b:√ → 6",
+  "S:The given mu nought and epsilon nought aren't actually needed.",">","#So","!6",
+  "g:n = √(μᵣεᵣ)","S:For most transparent materials mu r is 1, so n is root epsilon r."]],
+ chk:{q:"A non-magnetic medium (μᵣ = 1) has relative permittivity 4. Light is faster in vacuum than in this medium by how many times?",o:null,a:2,why:"c/v = √(1 × 4) = 2."}},
+
+{id:"3475772111",key:"3475777428",paper:"2025-04-07_S1",qn:26,unit:"Electromagnetic Waves",tp:"Displacement current",
+ q:"If ε₀ denotes the permittivity of free space and Φ_E is the flux of the electric field through the area bounded by the closed surface, then dimensions of (ε₀ dΦ_E/dt) are that of:",
+ terms:[["ε₀ dΦ_E/dt","Maxwell's displacement current."]],
+ o:["electric charge","electric potential","electric current","electric field"],a:2,why:"ε₀Φ_E has units of charge (Gauss: ε₀Φ = q). Its rate of change is charge per second: current. This is the displacement current.",
+ miss:{0:["ε₀Φ_E is a charge. Its rate of","change, d/dt, is a current."],1:["ε₀ dΦ/dt has units C/s = A:","current, not volts."],3:["Field is N/C. ε₀ dΦ_E/dt","is in amperes: a current."]},
+ les:[[
+  "S:Gauss's law links epsilon nought times flux to charge.",
+  "#Gauss","ε₀Φ_E = q_enclosed","b:units of charge",
+  "S:Differentiate with respect to time.",">","#Rate","ε₀ dΦ_E/dt = dq/dt","= current","!electric current","?",
+  "S:Answer: electric current."],[
+  "S:Maxwell called it the displacement current. It flows between capacitor plates.",
+  "#Displacement current","I_d = ε₀ dΦ_E/dt","Keeps Ampère's law consistent","b:units: A",
+  "S:A changing electric field acts like a current.",">","#So","!current",
+  "g:Changing E ↔ current","S:That's what lets electromagnetic waves travel through empty space."]],
+ chk:{q:"The quantity ε₀ dΦ_E/dt is called",o:["displacement current","conduction current","electric flux","magnetic flux"],a:0,why:"It's Maxwell's displacement current."}},
+
+{id:"6034212247",key:"6034217859",paper:"2025-04-07_S2",qn:39,unit:"Electromagnetic Waves",tp:"Intensity",
+ q:"The unit of √(2I/(ε₀c)) is: (I = intensity of an electromagnetic wave, c: speed of light)",
+ terms:[["intensity of an electromagnetic wave","I = ½ ε₀ c E₀²."]],
+ o:["Vm","NC⁻¹","NC","Nm"],a:1,why:"I = ½ε₀cE₀², so √(2I/ε₀c) = E₀, the electric field amplitude, in N/C.",
+ miss:{0:["V m is flux. This is a field:","E₀ in N/C (= V/m)."],2:["Field is force per charge: N/C,","not N C."],3:["N m is energy or torque.","This is E₀: N/C."]},
+ les:[[
+  "S:Intensity of an EM wave in terms of its electric field amplitude.",
+  "#Intensity","I = ½ ε₀ c E₀²","E₀² = 2I/(ε₀c)","b:E₀ = √(2I/ε₀c)",
+  "S:So the expression is an electric field.",">","#Unit","E: N/C (= V/m)","!N C⁻¹","?",
+  "S:Answer: newton per coulomb."],[
+  "S:Check with units directly.",
+  "#Units","I: W/m²","ε₀c: (C²/N m²)(m/s)","ratio → N²/C² → √ = N/C",
+  "S:Same answer.",">","#So","!N/C",
+  "g:N/C = V/m","S:Both are units of electric field."]],
+ chk:{q:"An EM wave has electric field amplitude 100 V/m in vacuum. Its intensity is about (ε₀ = 8.85 × 10⁻¹² F/m)",o:["13.3 W/m²","26.6 W/m²","6.6 W/m²","133 W/m²"],a:0,why:"I = ½ × 3 × 10⁸ × 8.85 × 10⁻¹² × 10⁴ ≈ 13.3 W/m²."}},
+
+{id:"7364751540",key:"7364755243",paper:"2025-01-28_S1",qn:40,unit:"Electromagnetic Waves",tp:"Energy density",note:"Option 4 was partly damaged in NTA's PDF and was restored as 400 sin(ωt − kx).",
+ q:"Due to presence of an em-wave whose electric component is given by E = 100 sin(ωt − kx) NC⁻¹, a cylinder of length 200 cm holds certain amount of em-energy inside it. If another cylinder of same length but half diameter than previous one holds same amount of em-energy, the magnitude of the electric field of the corresponding em-wave should be modified as",
+ terms:[["half diameter","Volume falls to a quarter."],["same amount of em-energy","Energy density must be 4 times larger: u ∝ E²."]],
+ o:["50 sin(ωt − kx) NC⁻¹","200 sin(ωt − kx) NC⁻¹","25 sin(ωt − kx) NC⁻¹","400 sin(ωt − kx) NC⁻¹"],a:1,why:"Half the diameter means ¼ of the volume. To hold the same energy, energy density must be ×4. u ∝ E₀², so E₀ × 2 = 200.",
+ miss:{0:["Smaller volume needs more energy","density, so E must grow: ×2."],2:["Energy density ∝ E².","×4 density → E × 2 = 200."],3:["u ∝ E², so ×4 u means","E × √4 = ×2, not ×4."]},
+ les:[[
+  "S:Energy equals energy density times volume.",
+  "#Volume","V = π(d/2)² L","d halved → V × ¼",
+  "S:Same total energy, so the density must go up four times.",">","#Field","u ∝ E₀²","u × 4 → E₀ × 2","E₀ = 200 N/C","!200 sin(ωt − kx)","?",
+  "S:Answer: 200 sin(omega t minus kx)."],[
+  "S:Energy density of an EM wave: half epsilon nought E squared, plus the same from B.",
+  "#u = ε₀E²","double E → 4 × u","b:square law",
+  "S:That's why the field only doubles.",">","#So","!200",
+  "g:u ∝ E²","S:Energy goes with the square of the field."]],
+ chk:{q:"Using the same wave (E₀ = 100 N/C), another cylinder of the same length but double the diameter must hold the same energy. The field amplitude should be",o:["50 N/C","200 N/C","25 N/C","100 N/C"],a:0,why:"Volume × 4, so u must be ÷ 4, giving E₀ ÷ 2 = 50 N/C."}},
+
+{id:"656445414",key:"6564451415",paper:"2025-01-23_S2",qn:39,unit:"Electromagnetic Waves",tp:"E and B in a wave",
+ q:"A plane electromagnetic wave of frequency 20 MHz travels in free space along the +x direction. At a particular point in space and time, the electric field vector of the wave is E_y = 9.3 Vm⁻¹. Then, the magnetic field vector of the wave at that point is",
+ terms:[["travels in free space along the +x direction","E × B must point along +x."],["E_y = 9.3 Vm⁻¹","B = E/c."]],
+ o:["B_z = 6.2 × 10⁻⁸ T","B_z = 9.3 × 10⁻⁸ T","B_z = 3.1 × 10⁻⁸ T","B_z = 1.55 × 10⁻⁸ T"],a:2,why:"B = E/c = 9.3/(3 × 10⁸) = 3.1 × 10⁻⁸ T. With E along y and travel along x, B is along z (ĵ × k̂ = î).",
+ miss:{0:["B = E/c = 9.3/3e8","= 3.1 × 10⁻⁸ T, not 6.2."],1:["Divide by c = 3 × 10⁸:","3.1 × 10⁻⁸ T."],3:["B = E/c exactly: 3.1 × 10⁻⁸ T.","No factor of 2."]},
+ les:[[
+  "S:In an EM wave, E and B are in step, with B equal to E over c.",
+  "#Size","B = E/c","= 9.3/(3 × 10⁸)","b:3.1 × 10⁻⁸ T",
+  "S:Direction: E cross B points along travel.",">","#Direction","E along y","ĵ × k̂ = î (+x)","b:B along z","!B_z = 3.1 × 10⁻⁸ T","?",
+  "S:Answer: B z equals 3.1 times 10 to the minus 8 tesla."],[
+  "S:The frequency, 20 megahertz, is a distractor. B over E doesn't depend on it.",
+  "#Distractor","f doesn't enter B = E/c","b:only c matters",
+  "S:Fields in EM waves are always tiny in tesla.",">","#So","!3.1 × 10⁻⁸ T",
+  "g:E = cB, E × B ∥ v","S:Size from c, direction from the cross product."]],
+ chk:{q:"An EM wave in vacuum has electric field amplitude 6 V/m. Its magnetic field amplitude is",o:["2 × 10⁻⁸ T","6 × 10⁻⁸ T","1.8 × 10⁹ T","2 × 10⁻⁹ T"],a:0,why:"B = E/c = 6/(3 × 10⁸) = 2 × 10⁻⁸ T."}},
+
+{id:"656445423",key:"100",paper:"2025-01-23_S2",qn:48,unit:"Electromagnetic Waves",tp:"Displacement current",
+ q:"A time varying potential difference is applied between the plates of a parallel plate capacitor of capacitance 2.5 μF. The dielectric constant of the medium between the capacitor plates is 1. It produces an instantaneous displacement current of 0.25 mA in the intervening space between the capacitor plates, the magnitude of the rate of change of the potential difference will be ______ Vs⁻¹.",
+ terms:[["displacement current","I_d = C dV/dt between the plates."]],
+ o:null,a:100,why:"I_d = C dV/dt. dV/dt = 0.25 × 10⁻³ / 2.5 × 10⁻⁶ = 100 V/s.",
+ miss:{n:["I_d = C dV/dt:","dV/dt = 0.25e-3/2.5e-6 = 100 V/s."]},
+ les:[[
+  "S:Between the plates, the displacement current equals the charging current in the wires.",
+  "#Displacement current","I_d = dq/dt = C dV/dt",
+  "S:Solve for the rate of change of voltage.",">","#Rate","dV/dt = I_d/C","= 0.25 × 10⁻³ / 2.5 × 10⁻⁶","!100 V/s","?",
+  "S:Answer: 100."],[
+  "S:Why is there a 'current' in empty space? The electric field is changing.",
+  "#Changing field","E = V/d grows","Flux ε₀EA grows","ε₀ dΦ/dt = C dV/dt",
+  "S:Same current as in the wires, so Ampère's law works everywhere.",">","#So","!100 V/s",
+  "g:I_d = I_conduction","S:Displacement current exactly matches the wire current."]],
+ chk:{q:"A 5 μF capacitor's voltage changes at 200 V/s. The displacement current between its plates in mA is",o:null,a:1,why:"I_d = C dV/dt = 5 × 10⁻⁶ × 200 = 10⁻³ A = 1 mA."}},
+
+{id:"603421254",key:"603421864",paper:"2025-04-02_S2",qn:29,unit:"Laws of Motion",tp:"Equilibrium",fig:"l1",
+ q:"A body of mass 1 kg is suspended with the help of two strings making angles as shown in figure. Magnitudes of tensions T₁ and T₂, respectively, are (in N): (Take acceleration due to gravity 10 m/s²)",
+ terms:[["two strings making angles","T₁ at 60° and T₂ at 30° to the horizontal."]],
+ o:["5, 5√3","5√3, 5","5, 5","5√3, 5√3"],a:1,why:"Horizontal: T₁ cos 60° = T₂ cos 30°, so T₁ = √3T₂. Vertical: T₁ sin 60° + T₂ sin 30° = 10 gives 2T₂ = 10. T₂ = 5 N, T₁ = 5√3 N.",
+ miss:{0:["Swapped: the steeper string (60°)","carries more: T₁ = 5√3, T₂ = 5."],2:["Angles differ, so tensions differ.","T₁ = √3 T₂."],3:["Vertical parts must add to 10 N:","T₁ = 5√3, T₂ = 5."]},
+ les:[[
+  "S:Balance forces sideways and up–down.",
+  "#Horizontal","F:l1","T₁ cos 60° = T₂ cos 30°","T₁/2 = (√3/2)T₂","b:T₁ = √3 T₂",
+  "S:Vertical parts hold up the weight.",">","#Vertical","T₁ sin 60° + T₂ sin 30° = 10","√3T₂(√3/2) + T₂/2 = 2T₂ = 10","T₂ = 5 N, T₁ = 5√3 N","!5√3, 5","?",
+  "S:Answer: 5 root 3, and 5."],[
+  "S:The strings meet at 90 degrees: 60 plus 30 plus the gap. Use a right triangle.",
+  "#Right angle","Strings ⊥ each other","T₁ = mg sin 60° = 5√3","T₂ = mg sin 30° = 5",
+  "S:The steeper string takes more of the weight.",">","#So","!5√3, 5",
+  "g:Steeper string → more tension","S:The string closer to vertical always carries more."]],
+ chk:{q:"A 2 kg mass hangs from two strings, each at 45° to the horizontal (g = 10 m/s²). The tension in each string is",o:["10√2 N","10 N","20 N","20√2 N"],a:0,why:"2T sin 45° = 20, T = 10√2 N."}},
+
+{id:"347577179",key:"347577609",paper:"2025-04-04_S1",qn:29,unit:"Laws of Motion",tp:"Equilibrium",
+ q:"A body of mass m is suspended by two strings making angles θ₁ and θ₂ with the horizontal ceiling with tensions T₁ and T₂ simultaneously. T₁ and T₂ are related by T₁ = √3T₂, the angles θ₁ and θ₂ are",
+ terms:[["T₁ = √3T₂","The string with more tension is the steeper one."],["horizontal ceiling","Balance: T₁ cos θ₁ = T₂ cos θ₂."]],
+ o:["θ₁ = 30°, θ₂ = 60° with T₂ = 4mg/5","θ₁ = 60°, θ₂ = 30° with T₂ = mg/2","θ₁ = 45°, θ₂ = 45° with T₂ = 3mg/4","θ₁ = 30°, θ₂ = 60° with T₂ = 3mg/4"],a:1,why:"Horizontal: √3T₂ cos θ₁ = T₂ cos θ₂. θ₁ = 60°, θ₂ = 30° works: √3/2 = √3/2. Vertical: √3T₂(√3/2) + T₂(½) = 2T₂ = mg, so T₂ = mg/2.",
+ miss:{0:["With θ₁ = 30°: √3 cos 30° = 3/2,","which can't equal cos 60°."],2:["Equal angles would give","equal tensions, not √3 : 1."],3:["θ₁ = 30° fails the horizontal","balance. It's 60°, 30°, mg/2."]},
+ les:[[
+  "S:Check the horizontal balance for each pair of angles.",
+  "#Horizontal","T₁ cos θ₁ = T₂ cos θ₂","√3 cos θ₁ = cos θ₂","θ₁ = 60°: √3 × ½ = √3/2 = cos 30° ✓",
+  "S:Now the vertical balance gives T₂.",">","#Vertical","√3T₂ sin 60° + T₂ sin 30°","= (3/2 + 1/2)T₂ = 2T₂ = mg","T₂ = mg/2","!60°, 30°, mg/2","?",
+  "S:Answer: theta 1 is 60, theta 2 is 30, T₂ = mg over 2."],[
+  "S:The bigger tension belongs to the steeper string.",
+  "#Rule","T₁ > T₂","→ string 1 steeper","b:θ₁ > θ₂",
+  "S:That rules out two options at once.",">","#So","!θ₁ = 60°, θ₂ = 30°",
+  "S:It's the same setup as the 2 April question, in reverse."]],
+ chk:{q:"A mass m hangs from two strings, each making 30° with the horizontal ceiling. The tension in each string is",o:["mg","mg/2","√3 mg","2mg"],a:0,why:"2T sin 30° = mg, so T = mg."}},
+
+{id:"347577181",key:"347577616",paper:"2025-04-04_S1",qn:31,unit:"Laws of Motion",tp:"Circular motion",
+ q:"If L and P represent the angular momentum and linear momentum respectively of a particle of mass 'm' having position vector as r = a(î cos ωt + ĵ sin ωt). The direction of force is",
+ terms:[["r = a(î cos ωt + ĵ sin ωt)","Uniform circular motion of radius a."],["direction of force","Along the acceleration: a = −ω²r."]],
+ o:["Opposite to the direction of r","Opposite to the direction of P","Opposite to the direction of L","Opposite to the direction of L × P"],a:0,why:"Differentiate twice: a = −ω²r. So the force points opposite to r, towards the centre.",
+ miss:{1:["Force ⊥ velocity in uniform","circular motion, not opposite P."],2:["L is along z; the force is","in the plane, towards the centre."],3:["Differentiate twice: a = −ω²r.","Force is opposite to r."]},
+ les:[[
+  "S:Position traces a circle. Differentiate twice for acceleration.",
+  "#Derivatives","r = a(cos ωt, sin ωt)","v = aω(−sin ωt, cos ωt)","a = −aω²(cos ωt, sin ωt)",
+  "S:That's minus omega squared times r.",">","#Force","a = −ω²r","F = ma = −mω²r","b:points to the centre","!Opposite to r","?",
+  "S:Answer: opposite to the direction of r."],[
+  "S:Uniform circular motion: speed constant, direction turning.",
+  "#Centripetal","Force ⊥ velocity","Force → centre","b:= −mω²r",
+  "S:Angular momentum stays constant, along the axis.",">","#So","!Opposite to r",
+  "g:Circular: F = −mω²r","S:Differentiate a cosine twice and you get minus itself."]],
+ chk:{q:"In uniform circular motion, the acceleration points",o:["towards the centre","along the velocity","away from the centre","nowhere: it is zero"],a:0,why:"Centripetal acceleration is directed towards the centre."}},
+
+{id:"3475772115",key:"3475777445",paper:"2025-04-07_S1",qn:30,unit:"Laws of Motion",tp:"Friction",
+ q:"A cubic block of mass m is sliding down on an inclined plane at 60° with an acceleration of g/2, the value of coefficient of kinetic friction is",
+ terms:[["inclined plane at 60°","Along the slope: mg sin 60° down, μmg cos 60° up."],["acceleration of g/2","Net force mg/2."]],
+ o:["√3/2","1 − √3/2","√2/3","√3 − 1"],a:3,why:"g sin 60° − μg cos 60° = g/2. √3/2 − μ/2 = 1/2, so μ = √3 − 1.",
+ miss:{0:["g sin 60° − μg cos 60° = g/2","gives μ = √3 − 1."],1:["Multiply through by 2:","√3 − μ = 1 → μ = √3 − 1."],2:["Solve √3/2 − μ/2 = 1/2:","μ = √3 − 1 ≈ 0.73."]},
+ les:[[
+  "S:Resolve forces along the slope.",
+  "#Along the incline","Down: mg sin 60°","Up: μmg cos 60°","Net: mg/2",
+  "S:Cancel m and g.",">","#Solve","√3/2 − μ/2 = 1/2","√3 − μ = 1","!μ = √3 − 1","?",
+  "S:Answer: root 3 minus 1."],[
+  "S:Check: without friction, acceleration would be g sin 60, about 0.87 g.",
+  "#Check","No friction: 0.87g","With μ = 0.73: 0.87g − 0.37g = 0.5g ✓",
+  "S:Friction takes away about 0.37 g.",">","#So","!√3 − 1",
+  "g:a = g(sin θ − μ cos θ)","S:A formula worth remembering for any rough incline."]],
+ chk:{q:"A block slides down a 30° incline at constant velocity. The coefficient of kinetic friction is",o:["1/√3","√3","1/2","√3/2"],a:0,why:"Constant velocity: μ = tan 30° = 1/√3."}},
+
+{id:"6034212236",key:"6034217815",paper:"2025-04-07_S2",qn:28,unit:"Laws of Motion",tp:"Newton's second law",
+ q:"An object with mass 500 g moves along x-axis with speed v = 4√x m/s. The force acting on the object is:",
+ terms:[["speed v = 4√x","Use a = v dv/dx."],["mass 500 g","0.5 kg."]],
+ o:["5 N","4 N","8 N","6 N"],a:1,why:"a = v dv/dx = 4√x × (2/√x) = 8 m/s². F = 0.5 × 8 = 4 N.",
+ miss:{0:["a = v dv/dx = 8 m/s².","F = 0.5 × 8 = 4 N."],2:["8 is the acceleration.","Force = 0.5 kg × 8 = 4 N."],3:["dv/dx = 2/√x, so a = 8.","F = 4 N."]},
+ les:[[
+  "S:When speed is given as a function of position, use a = v dv/dx.",
+  "#Acceleration","v = 4√x","dv/dx = 2/√x","a = 4√x × 2/√x = 8 m/s²",
+  "S:Constant acceleration, constant force.",">","#Force","F = ma","= 0.5 × 8","!4 N","?",
+  "S:Answer: 4 newtons."],[
+  "S:Another way: v squared = 16x. Compare with v² = 2ax.",
+  "#v² = 2ax","v² = 16x","2a = 16 → a = 8",
+  "S:Same acceleration.",">","#So","F = 0.5 × 8","!4 N",
+  "g:v ∝ √x ⇒ constant a","S:Speed growing as root x always means uniform acceleration from rest."]],
+ chk:{q:"A 1 kg object moves along x with v = 2√x m/s. The force on it is",o:["2 N","4 N","1 N","8 N"],a:0,why:"a = v dv/dx = 2√x × 1/√x = 2 m/s², so F = 2 N."}},
+
+{id:"3475772514",key:"3475778837",paper:"2025-04-08_S2",qn:27,unit:"Laws of Motion",tp:"Newton's second law",
+ q:"A body of mass 2 kg moving with velocity of v_in = 3î + 4ĵ ms⁻¹ enters into a constant force field of 6N directed along positive z-axis. If the body remains in the field for a period of 5/3 seconds, then velocity of the body when it emerges from force field is.",
+ terms:[["constant force field of 6N directed along positive z-axis","a = 3 m/s² along z only."],["5/3 seconds","Δv_z = 3 × 5/3 = 5."]],
+ o:["4î + 3ĵ + 5k̂","3î + 4ĵ − 5k̂","3î + 4ĵ + 5k̂","3î + 4ĵ + √5k̂"],a:2,why:"a = F/m = 3 m/s² along +z. Δv_z = 3 × 5/3 = 5 m/s. The x and y parts don't change: v = 3î + 4ĵ + 5k̂.",
+ miss:{0:["x and y parts don't change:","3î + 4ĵ stays. Add 5k̂."],1:["Force is along +z, so","v_z is +5, not −5."],3:["Δv_z = at = 3 × 5/3 = 5,","not √5."]},
+ les:[[
+  "S:A force along z changes only the z part of velocity.",
+  "#Acceleration","a = 6/2 = 3 m/s² (+z)","Δv_z = 3 × 5/3 = 5 m/s",
+  "S:x and y are untouched.",">","#Final velocity","v_x = 3, v_y = 4","v_z = 0 + 5","!3î + 4ĵ + 5k̂","?",
+  "S:Answer: 3i plus 4j plus 5k."],[
+  "S:Think in components: each direction behaves separately.",
+  "#Independence","x: no force → 3 stays","y: no force → 4 stays","z: force → 0 to 5",
+  "S:Speed goes from 5 to 5 root 2.",">","#Speed","|v| = √(9 + 16 + 25) = 5√2","!3î + 4ĵ + 5k̂",
+  "g:Components are independent","S:A force only affects the velocity along its own direction."]],
+ chk:{q:"A 1 kg body moving at 2î m/s feels a 4 N force along ĵ for 1 s. Its velocity afterwards is",o:["2î + 4ĵ m/s","6î m/s","2î m/s","4ĵ m/s"],a:0,why:"a = 4ĵ m/s² for 1 s adds 4ĵ; the x part stays 2."}},
+
+{id:"603421272",key:"3",paper:"2025-04-02_S2",qn:47,unit:"Gravitation",tp:"Satellites",
+ q:"A satellite of mass 1000 kg is launched to revolve around the earth in an orbit at a height of 270 km from the earth's surface. Kinetic energy of the satellite in this orbit is ______ × 10¹⁰ J. (Mass of earth = 6 × 10²⁴ kg, Radius of earth = 6.4 × 10⁶ m, Gravitational constant = 6.67 × 10⁻¹¹ Nm²kg⁻²)",
+ terms:[["height of 270 km","Orbit radius r = 6.4 × 10⁶ + 0.27 × 10⁶ = 6.67 × 10⁶ m."],["Kinetic energy of the satellite","KE = GMm/(2r)."]],
+ o:null,a:3,why:"r = 6.67 × 10⁶ m. KE = GMm/2r = 6.67 × 10⁻¹¹ × 6 × 10²⁴ × 1000 / (2 × 6.67 × 10⁶) = 3 × 10¹⁰ J.",
+ miss:{n:["r = R + h = 6.67 × 10⁶ m.","KE = GMm/2r = 3 × 10¹⁰ J."]},
+ les:[[
+  "S:In a circular orbit, gravity provides the centripetal force. That gives KE directly.",
+  "#Orbit","GMm/r² = mv²/r","KE = ½mv² = GMm/2r",
+  "S:The orbit radius is the earth's radius plus the height.",">","#Numbers","r = 6.67 × 10⁶ m","G and r share 6.67: they cancel","KE = 6 × 10²⁴ × 1000 × 10⁻¹¹ / (2 × 10⁶)","!3 × 10¹⁰ J","?",
+  "S:Answer: 3."],[
+  "S:Orbit energies are linked: KE, PE and total.",
+  "#Energies","KE = GMm/2r","PE = −GMm/r = −2KE","Total = −KE",
+  "S:So potential energy here is minus 6 times 10 to the 10 joules.",">","#So","!KE = 3 × 10¹⁰ J",
+  "g:270 km chosen so r = 6.67e6","S:The height was picked so G cancels with r."]],
+ chk:{q:"For the same satellite in the same orbit, the magnitude of its gravitational potential energy is x × 10¹⁰ J. Find x.",o:null,a:6,why:"|PE| = GMm/r = 2 × KE = 6 × 10¹⁰ J."}},
+
+{id:"347577571",key:"8",paper:"2025-04-03_S1",qn:46,unit:"Gravitation",tp:"Scaling",
+ q:"Three identical spheres of mass m, are placed at the vertices of an equilateral triangle of length a. When released, they interact only through gravitational force and collide after a time T = 4 seconds. If the sides of the triangle are increased to length 2a and also the masses of the spheres are made 2m, then they will collide after ______ seconds.",
+ terms:[["collide after a time T","Time to fall together scales like an orbital period: T ∝ √(a³/Gm)."],["increased to length 2a","Scale a by 2 and m by 2."]],
+ o:null,a:8,why:"From dimensions (or Kepler's law), T ∝ √(a³/(Gm)). Doubling a and m: T × √(8/2) = 2T = 8 s.",
+ miss:{n:["T ∝ √(a³/m): √(2³/2) = 2.","T = 2 × 4 = 8 s."]},
+ les:[[
+  "S:No need to solve the motion. Use how the time scales.",
+  "#Scaling","Only G, m, a matter","[T] from √(a³/Gm)","b:T ∝ a^(3/2) m^(−1/2)",
+  "S:Now scale: a doubles, m doubles.",">","#New time","× 2^(3/2) × 2^(−1/2)","= × 2","T = 4 × 2","!8 s","?",
+  "S:Answer: 8 seconds."],[
+  "S:Same idea as Kepler's third law: period squared proportional to size cubed over mass.",
+  "#Kepler link","T² ∝ a³/M","a × 2 → T² × 8","M × 2 → T² ÷ 2","b:T² × 4 → T × 2",
+  "S:Bigger triangle slows it; heavier masses speed it up.",">","#So","!8 s",
+  "g:T ∝ √(a³/Gm)","S:Dimensional scaling saves heavy calculations."]],
+ chk:{q:"In the same setup, the sides are doubled and the masses are made 8 times larger. The new collision time (seconds) is",o:null,a:4,why:"T × √(2³/8) = T × 1 = 4 s."}},
+
+{id:"603421779",key:"6034212651",paper:"2025-04-04_S2",qn:29,unit:"Gravitation",tp:"Escape velocity",
+ q:"An object is kept at rest at a distance of 3R above the earth's surface where R is earth's radius. The minimum speed with which it must be projected so that it does not return to earth is: (Assume M = mass of earth, G = Universal gravitational constant)",
+ terms:[["3R above the earth's surface","Distance from the centre r = 4R."],["does not return to earth","Escape: ½mv² = GMm/r."]],
+ o:["√(2GM/R)","√(GM/R)","√(3GM/R)","√(GM/2R)"],a:3,why:"r = R + 3R = 4R. ½mv² = GMm/4R, so v = √(2GM/4R) = √(GM/2R).",
+ miss:{0:["That's escape from the surface.","At r = 4R: √(GM/2R)."],1:["Use r = 4R: v² = 2GM/4R","= GM/2R."],2:["Distance from centre is 4R,","so v = √(GM/2R)."]},
+ les:[[
+  "S:To escape, kinetic energy must cancel the gravitational potential energy.",
+  "#Distance","height 3R → r = 4R from centre","PE = −GMm/4R",
+  "S:Set total energy to zero.",">","#Escape","½mv² = GMm/4R","v² = GM/2R","!v = √(GM/2R)","?",
+  "S:Answer: root of GM over 2R."],[
+  "S:Escape speed falls as one over root r.",
+  "#Scaling","surface: √(2GM/R)","r = 4R: ÷ √4 = ÷ 2","b:√(2GM/R)/2 = √(GM/2R)",
+  "S:Farther out, it's easier to escape.",">","#So","!√(GM/2R)",
+  "g:v_esc ∝ 1/√r","S:Always measure r from the centre, not the surface."]],
+ chk:{q:"An object at rest at height R above the earth's surface (radius R, mass M) is to escape. The minimum speed needed is",o:["√(GM/R)","√(2GM/R)","√(GM/2R)","√(GM/4R)"],a:0,why:"r = 2R: v = √(2GM/2R) = √(GM/R)."}},
+
+{id:"347577180",key:"347577615",paper:"2025-04-04_S1",qn:30,unit:"Gravitation",tp:"Escape velocity",
+ q:"Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Assertion A: The kinetic energy needed to project a body of mass m from earth surface to infinity is ½ mgR, where R is the radius of earth. Reason R: The maximum potential energy of a body is zero when it is projected to infinity from earth surface. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["to infinity","Must equal GMm/R = mgR."],["maximum potential energy","PE = −GMm/r rises to 0 at infinity."]],
+ o:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"],a:3,why:"Escape energy = GMm/R = mgR, not ½mgR, so A is false. PE = −GMm/r is greatest (zero) at infinity, so R is true.",
+ miss:{0:["A is false: escape KE is mgR,","not ½mgR."],1:["A is false: GMm/R = mgR.","R is true."],2:["It's the other way round:","A false, R true."]},
+ les:[[
+  "S:To reach infinity, kinetic energy must make up the whole potential energy gap.",
+  "#Escape energy","PE at surface = −GMm/R","PE at ∞ = 0","KE needed = GMm/R = mgR","r:A says ½mgR: false",
+  "S:Now the reason.",">","#Reason","PE = −GMm/r","rises towards 0 as r → ∞","b:max PE = 0: true","!A false, R true","?",
+  "S:Answer: A is false but R is true."],[
+  "S:Use g R squared equals G M.",
+  "#gR² = GM","GMm/R = gR²m/R = mgR",
+  "S:Half of that is the kinetic energy of a low circular orbit, not escape.",">","#Compare","Orbit near surface: ½mgR","Escape: mgR","!A false, R true",
+  "g:Escape KE = 2 × orbit KE","S:Escaping takes twice the kinetic energy of skimming orbit."]],
+ chk:{q:"The escape speed from the earth's surface (radius R, surface gravity g) is",o:["√(2gR)","√(gR)","2√(gR)","√(gR/2)"],a:0,why:"½mv² = mgR, so v = √(2gR)."}},
+
+{id:"6034212239",key:"6034217826",paper:"2025-04-07_S2",qn:31,unit:"Gravitation",tp:"Kepler's laws",
+ q:"Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): The radius vector from the Sun to a planet sweeps out equal areas in equal intervals of time and thus areal velocity of planet is constant. Reason (R): For a central force field the angular momentum is a constant. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["areal velocity","dA/dt = L/(2m)."],["central force field","Force along the line to the Sun: no torque about the Sun."]],
+ o:["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],a:0,why:"Gravity is central, so it exerts no torque about the Sun: L is constant. Areal velocity dA/dt = L/2m, so it's constant. R explains A.",
+ miss:{1:["dA/dt = L/2m. Constant L is","exactly why A holds."],2:["R is correct: central forces","give zero torque, so L is fixed."],3:["A is Kepler's second law,","which is true."]},
+ les:[[
+  "S:Areal velocity is directly linked to angular momentum.",
+  "#Areal velocity","dA/dt = ½ r²ω","L = mr²ω","b:dA/dt = L/2m",
+  "S:Gravity points at the Sun, so it gives no torque about it.",">","#Central force","τ = r × F = 0","L constant","dA/dt constant","!R explains A","?",
+  "S:Answer: both correct, and R explains A."],[
+  "S:That's why planets speed up near the Sun.",
+  "#Near vs far","small r → large v","large r → small v","b:same area per time",
+  "S:Kepler saw it in data; angular momentum explains it.",">","#So","!R explains A",
+  "g:Kepler 2 = conservation of L","S:Kepler's second law is angular momentum conservation in disguise."]],
+ chk:{q:"Kepler's second law (equal areas in equal times) follows from conservation of",o:["angular momentum","linear momentum","energy","mass"],a:0,why:"A central force gives no torque, so angular momentum is conserved and dA/dt = L/2m is constant."}},
+
+{id:"656445405",key:"6564451380",paper:"2025-01-23_S2",qn:30,unit:"Gravitation",tp:"Kepler's laws",
+ q:"If a satellite orbiting the Earth is 9 times closer to the Earth than the Moon, what is the time period of rotation of the satellite? Given rotational time period of Moon = 27 days and gravitational attraction between the satellite and the moon is neglected.",
+ terms:[["9 times closer","Orbit radius r_moon/9."],["time period","Kepler's third law: T² ∝ r³."]],
+ o:["27 days","3 days","81 days","1 day"],a:3,why:"T ∝ r^(3/2). T = 27 × (1/9)^(3/2) = 27 × 1/27 = 1 day.",
+ miss:{0:["Closer orbits are faster:","T = 27 × (1/9)^(3/2) = 1 day."],1:["(1/9)^(3/2) = 1/27, not 1/9.","T = 1 day."],2:["Smaller orbit → shorter period.","T = 1 day."]},
+ les:[[
+  "S:Kepler's third law: period squared goes as radius cubed.",
+  "#T² ∝ r³","T ∝ r^(3/2)","r ratio = 1/9",
+  "S:Nine to the three halves is 27.",">","#Period","(1/9)^(3/2) = 1/27","T = 27 × 1/27","!1 day","?",
+  "S:Answer: 1 day."],[
+  "S:Powers of 9 are easy: square root first.",
+  "#9^(3/2)","√9 = 3","3³ = 27","b:period ÷ 27",
+  "S:The Moon's 27 days becomes 1 day.",">","#So","!1 day",
+  "g:T ∝ r^(3/2)","S:Root first, then cube, for fractional powers."]],
+ chk:{q:"A satellite orbits at a quarter of the Moon's orbital radius (Moon's period 27 days). Its period is",o:["27/8 days","27/4 days","27/16 days","27/2 days"],a:0,why:"(1/4)^(3/2) = 1/8, so T = 27/8 days."}},
+
+{id:"603421776",key:"6034212637",paper:"2025-04-04_S2",qn:26,unit:"Experimental Skills",tp:"Vernier scale",
+ q:"For the determination of refractive index of glass slab, a travelling microscope is used whose main scale contains 300 equal divisions equals to 15 cm. The vernier scale attached to the microscope has 25 divisions equals to 24 divisions of main scale. The least count (LC) of the travelling microscope is (in cm):",
+ terms:[["main scale contains 300 equal divisions equals to 15 cm","1 MSD = 0.05 cm."],["25 divisions equals to 24 divisions of main scale","LC = 1 MSD − 1 VSD = MSD/25."]],
+ o:["0.001","0.002","0.0025","0.0005"],a:1,why:"1 MSD = 15/300 = 0.05 cm. 1 VSD = 24/25 MSD. LC = 1 MSD − 1 VSD = 0.05/25 = 0.002 cm.",
+ miss:{0:["LC = MSD/25 = 0.05/25","= 0.002 cm."],2:["1 MSD = 0.05 cm (not 0.0625).","LC = 0.05/25 = 0.002."],3:["LC = 1 MSD − 1 VSD","= 0.05/25 = 0.002 cm."]},
+ les:[[
+  "S:Least count of a vernier is one main scale division minus one vernier division.",
+  "#Main scale","1 MSD = 15 cm / 300","= 0.05 cm",
+  "S:25 vernier divisions span 24 main ones.",">","#Vernier","1 VSD = (24/25) × 0.05 cm","LC = MSD − VSD","= 0.05/25","!0.002 cm","?",
+  "S:Answer: 0.002 centimetre."],[
+  "S:Shortcut: LC = MSD divided by the number of vernier divisions.",
+  "#Shortcut","n VSD = (n − 1) MSD","LC = MSD/n","= 0.05/25",
+  "S:Same result.",">","#So","!0.002 cm",
+  "g:LC = MSD/n","S:Works for any vernier where n VSD equals n − 1 MSD."]],
+ chk:{q:"A vernier has 1 mm main scale divisions, and 10 vernier divisions equal 9 main scale divisions. Its least count is",o:["0.01 cm","0.1 cm","0.001 cm","0.09 cm"],a:0,why:"LC = 1 mm/10 = 0.1 mm = 0.01 cm."}},
+
+{id:"7364751547",key:"3",paper:"2025-01-28_S1",qn:47,unit:"Experimental Skills",tp:"Screw gauge",
+ q:"A tiny metallic rectangular sheet has length and breadth of 5 mm and 2.5 mm, respectively. Using a specially designed screw gauge which has pitch of 0.75 mm and 15 divisions in the circular scale, you are asked to find the area of the sheet. In this measurement, the maximum fractional error will be x/100 where x is ______.",
+ terms:[["pitch of 0.75 mm and 15 divisions","Least count 0.75/15 = 0.05 mm."],["maximum fractional error","For a product: add fractional errors."]],
+ o:null,a:3,why:"LC = 0.75/15 = 0.05 mm. ΔA/A = 0.05/5 + 0.05/2.5 = 0.01 + 0.02 = 0.03 = 3/100.",
+ miss:{n:["LC = 0.05 mm. 0.05/5 + 0.05/2.5","= 0.03 = 3/100."]},
+ les:[[
+  "S:The least count is the error in each reading.",
+  "#Least count","LC = pitch / divisions","= 0.75/15 = 0.05 mm",
+  "S:Area is a product, so fractional errors add.",">","#Error in area","Δl/l = 0.05/5 = 0.01","Δb/b = 0.05/2.5 = 0.02","ΔA/A = 0.03","!x = 3","?",
+  "S:Answer: 3."],[
+  "S:The smaller side carries the bigger fractional error.",
+  "#Which dominates","same absolute error","shorter length → bigger %","b:breadth gives 2%",
+  "S:To improve, measure the short side more precisely.",">","#So","!3/100",
+  "g:Products: add % errors","S:The same rule works for any product or quotient."]],
+ chk:{q:"A screw gauge has pitch 0.5 mm and 50 circular divisions. Its least count is",o:["0.01 mm","0.1 mm","0.5 mm","0.05 mm"],a:0,why:"0.5/50 = 0.01 mm."}}
 ];
