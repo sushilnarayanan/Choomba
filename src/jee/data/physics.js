@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={w3:[375,155],t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={d10:[400,303],d9:[742,206],d8:[417,317],d7:[492,175],d6:[377,194],d4:[507,92],d3d:[462,103],d3c:[462,108],d3b:[462,100],d3a:[462,108],d1:[455,188],w3:[375,155],t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -2864,5 +2864,165 @@ const PQ=[
   "#Speeds","Air: ~340 m/s","Water: ~1500 m/s","Steel: ~5000 m/s",
   "S:Solids are denser too, but their stiffness wins by far.",">","#So","stiffness wins","!A true, R false",
   "S:Put your ear on a railway track: you hear the train sooner through the steel."]],
- chk:{q:"The speed of sound in a medium is v = √(E/ρ), where E is",o:["an elastic modulus of the medium","its viscosity","its surface tension","its specific heat"],a:0,why:"E is the relevant elastic modulus (bulk modulus for fluids, Young's modulus for rods)."}}
+ chk:{q:"The speed of sound in a medium is v = √(E/ρ), where E is",o:["an elastic modulus of the medium","its viscosity","its surface tension","its specific heat"],a:0,why:"E is the relevant elastic modulus (bulk modulus for fluids, Young's modulus for rods)."}},
+
+{id:"603421264",key:"603421903",paper:"2025-04-02_S2",qn:39,unit:"Electronic Devices",tp:"Logic gates",fig:"d1",note:"Option 1 (the answer) was partly damaged in NTA's PDF and was restored as P = 0, Q = 0.",
+ q:"In the digital circuit shown in the figure, for the given inputs the P and Q values are:",
+ terms:[["digital circuit","A NAND, two NOTs into an OR, then an AND (P) and a NOR (Q)."],["for the given inputs","A = 1, B = 1."]],
+ o:["P = 0, Q = 0","P = 0, Q = 1","P = 1, Q = 0","P = 1, Q = 1"],a:0,why:"NAND(1, 1) = 0. NOTs give 0, 0, so OR = 0. P = AND(0, 0) = 0. Q = NOR(NOT 0, 0) = NOR(1, 0) = 0.",
+ miss:{1:["Q = NOR(NOT(NAND), OR) = NOR(1, 0)","= 0, not 1."],2:["P = AND(NAND, OR) = AND(0, 0) = 0.","Q = 0 too."],3:["With A = B = 1 the NAND gives 0,","so P = 0 and Q = 0."]},
+ les:[[
+  "S:Work gate by gate from the inputs, writing each output.",
+  "#First layer","F:d1","NAND(1, 1) = 0","NOT 1 = 0, NOT 1 = 0","OR(0, 0) = 0",
+  "S:P is an AND of the NAND and the OR outputs.",">","#Outputs","P = AND(0, 0) = 0","NOT(NAND) = 1","Q = NOR(1, 0) = 0","!P = 0, Q = 0","?",
+  "S:Answer: P equals 0 and Q equals 0."],[
+  "S:Simplify algebraically. OR of NOT A and NOT B is the same as NAND, by De Morgan.",
+  "#De Morgan","A' + B' = (AB)'","So both P inputs = (AB)'","P = (AB)'",
+  "S:Q is a NOR of something and its opposite.",">","#Q","Q = NOR(AB, (AB)')","x + x' = 1 → NOR = 0","b:Q = 0 always","!A = B = 1: P = 0, Q = 0",
+  "g:A' + B' = (AB)'","S:De Morgan's law turns this circuit into one line."]],
+ chk:{q:"For the same circuit, what are P and Q when A = 0 and B = 0?",o:["P = 1, Q = 0","P = 0, Q = 0","P = 1, Q = 1","P = 0, Q = 1"],a:0,why:"P = (AB)' = 1. Q is always 0."}},
+
+{id:"603421945",key:"6034213224",paper:"2025-04-02_S1",qn:45,unit:"Electronic Devices",tp:"Zener diode",
+ q:"A zener diode with 5 V zener voltage is used to regulate an unregulated dc voltage input of 25 V. For a 400 Ω resistor connected in series, the zener current is found to be 4 times load current. The load current (I_L) and load resistance (R_L) are:",
+ terms:[["5 V zener voltage","The load and zener both sit at 5 V."],["zener current is found to be 4 times load current","Series current splits 4 : 1."]],
+ o:["I_L = 0.02 mA; R_L = 250 Ω","I_L = 20 mA; R_L = 250 Ω","I_L = 10 mA; R_L = 500 Ω","I_L = 10 A; R_L = 0.5 Ω"],a:2,why:"Series resistor drops 20 V: I = 20/400 = 50 mA. I_Z = 4I_L, so 5I_L = 50 mA and I_L = 10 mA. R_L = 5/0.01 = 500 Ω.",
+ miss:{0:["I = 20/400 = 50 mA, split 4 : 1.","I_L = 10 mA, R_L = 500 Ω."],1:["I_L is 1/5 of 50 mA = 10 mA,","not 20 mA."],3:["50 mA total, not amps.","I_L = 10 mA, R_L = 500 Ω."]},
+ les:[[
+  "S:The zener holds the load at 5 volts. The rest drops across the series resistor.",
+  "#Series current","V_R = 25 − 5 = 20 V","I = 20/400 = 50 mA",
+  "S:That current splits: 4 parts through the zener, 1 part through the load.",">","#Split","I_L = 50/5 = 10 mA","I_Z = 40 mA","R_L = 5 V / 10 mA","!I_L = 10 mA, R_L = 500 Ω","?",
+  "S:Answer: 10 milliamps and 500 ohms."],[
+  "S:Check the currents add up.",
+  "#Check","I_Z + I_L = 40 + 10 = 50 mA ✓","V across load = 10 mA × 500 Ω = 5 V ✓",
+  "S:Everything is consistent.",">","#Zener regulator","V_load fixed at V_Z","I_series = (V_in − V_Z)/R","!10 mA, 500 Ω",
+  "g:Series current = zener + load","S:Always start with the series resistor."]],
+ chk:{q:"A 5 V zener is fed from 15 V through a 200 Ω resistor. The zener current equals the load current. The load current and load resistance are",o:["I_L = 25 mA; R_L = 200 Ω","I_L = 50 mA; R_L = 100 Ω","I_L = 25 mA; R_L = 400 Ω","I_L = 12.5 mA; R_L = 400 Ω"],a:0,why:"I = 10/200 = 50 mA, split equally: I_L = 25 mA, R_L = 5/0.025 = 200 Ω."}},
+
+{id:"347577570",key:"3475771950",paper:"2025-04-03_S1",qn:45,unit:"Electronic Devices",tp:"Logic gates",
+ q:"Choose the correct logic circuit for the given truth table having inputs A and B. Inputs A B → Output Y: 0 0 → 0, 0 1 → 0, 1 0 → 1, 1 1 → 1.",
+ terms:[["truth table","Y copies A: Y = 1 exactly when A = 1."],["logic circuit","Each option feeds an OR gate and something else into an AND gate."]],
+ o:["Circuit A","Circuit B","Circuit C","Circuit D"],oi:["d3a","d3b","d3c","d3d"],a:3,why:"The table says Y = A. Circuit D is AND(A, A + B) = A(A + B) = A (absorption law). A gives A'B, B gives B(A + B) = B, C gives A(A + B)' = 0.",
+ miss:{0:["A NOT on A gives Y = A'(A + B)","= A'B. Table needs Y = A."],1:["The wire comes from B:","Y = B(A + B) = B, not A."],2:["A NOT after the OR:","Y = A(A + B)' = 0 always."]},
+ les:[[
+  "S:Read the table first: Y equals A, whatever B is.",
+  "#Table","A = 0 → Y = 0","A = 1 → Y = 1","b:Y = A",
+  "S:Each circuit ANDs an OR output with one more wire.",">","#Circuit D","Y = A · (A + B)","= A + AB = A","!Circuit D","?",
+  "S:Answer: circuit D. In these questions, trace every wire carefully: one wire changes the answer."],[
+  "S:The absorption law: A times (A plus B) equals A.",
+  "#Absorption","A(A + B) = A·A + A·B","= A + AB","= A(1 + B) = A",
+  "S:Check the others quickly.",">","#Others","A: A'(A + B) = A'B","B: B(A + B) = B","C: A(A + B)' = 0","!D gives A",
+  "g:A + AB = A","S:Absorption laws shrink circuits fast."]],
+ chk:{q:"The Boolean expression A·(A + B) simplifies to",o:["A","B","A + B","AB"],a:0,why:"A(A + B) = A + AB = A(1 + B) = A."}},
+
+{id:"347577120",key:"347577417",paper:"2025-04-03_S2",qn:45,unit:"Electronic Devices",tp:"Logic gates",fig:"d4",
+ q:"The truth table corresponding to the circuit given below is:",
+ terms:[["circuit given below","OR(A, B) and a wire from A both feed an AND gate."]],
+ o:["C = 0, 0, 1, 1 for AB = 00, 01, 10, 11","C = 0, 0, 0, 1 for AB = 00, 10, 01, 11","C = 1, 0, 0, 0 for AB = 00, 01, 10, 11","C = 1, 0, 0, 0 for AB = 00, 10, 01, 11"],a:0,why:"C = A · (A + B) = A. So C is 0, 0, 1, 1 for AB = 00, 01, 10, 11.",
+ miss:{1:["That's plain AND: 1 only at 11.","Here C = A(A + B) = A."],2:["That's NOR. This circuit has","no inversion: C = A."],3:["No NOT gate here.","C = A: 0, 0, 1, 1."]},
+ les:[[
+  "S:Trace the wires: A goes to the OR and straight to the AND.",
+  "#Circuit","F:d4","C = A · (A + B)","= A (absorption)",
+  "S:So C simply follows A.",">","#Table","00 → 0","01 → 0","10 → 1","11 → 1","!C = 0, 0, 1, 1","?",
+  "S:Answer: the table with C = 0, 0, 1, 1."],[
+  "S:Check row by row without algebra.",
+  "#Rows","A = 0: AND gets 0 → C = 0","A = 1: OR = 1, AND(1, 1) = 1","b:C = A",
+  "S:B never changes the output.",">","#So","!C = A",
+  "g:Read row order carefully","S:Two options list rows in a different order. Match row by row."]],
+ chk:{q:"An OR gate followed by a NOT gate acts as a",o:["NOR gate","NAND gate","AND gate","XOR gate"],a:0,why:"NOT(A + B) is NOR."}},
+
+{id:"603421793",key:"6034212704",paper:"2025-04-04_S2",qn:43,unit:"Electronic Devices",tp:"Semiconductors",
+ q:"Consider a n-type semiconductor in which n_e and n_h are number of electrons and holes, respectively. (A) Holes are minority carriers (B) The dopant is a pentavalent atom (C) n_e n_h ≠ n_i² (where n_i is number of electrons or holes in semiconductor when it is intrinsic form) (D) n_e n_h ≥ n_i² (E) The holes are not generated due to the donors. Choose the correct answer from the options given below:",
+ terms:[["n-type semiconductor","Doped with pentavalent donors: extra electrons."],["n_i²","Mass action law: n_e n_h = n_i² at equilibrium."]],
+ o:["(A), (B), (E) only","(A), (B), (C) only","(A), (C), (E) only","(A), (C), (D) only"],a:0,why:"A true: electrons are majority, holes minority. B true: pentavalent donors. C, D false: n_e n_h = n_i² (mass action law). E true: donors give electrons; holes come only from thermal generation.",
+ miss:{1:["C is false: mass action law","gives n_e n_h = n_i² exactly."],2:["B is true (pentavalent dopant),","C is false (n_e n_h = n_i²)."],3:["C and D are false: the product","stays exactly n_i²."]},
+ les:[[
+  "S:n-type means extra electrons from a pentavalent dopant.",
+  "#Carriers","Dopant: 5 valence electrons (B ✓)","Electrons: majority","Holes: minority (A ✓)",
+  "S:Doping doesn't change the product of carriers.",">","#Mass action law","n_e n_h = n_i²","C ✗, D ✗ (NTA)","Holes: thermal only (E ✓)","!(A), (B), (E)","?",
+  "S:Answer: A, B and E only."],[
+  "S:Why does the product stay fixed? More electrons fill more holes.",
+  "#Balance","Add donors → n_e ↑","Recombination ↑ → n_h ↓","b:n_e n_h stays n_i²",
+  "S:Donors don't create holes at all.",">","#So","Holes only from heat","!(A), (B), (E)",
+  "g:n_e n_h = n_i², always","S:The mass action law holds in any semiconductor at equilibrium."]],
+ chk:{q:"In a p-type semiconductor, the majority carriers and the dopant are",o:["holes; a trivalent atom","electrons; a pentavalent atom","holes; a pentavalent atom","electrons; a trivalent atom"],a:0,why:"Trivalent acceptors create holes, which become the majority carriers."}},
+
+{id:"3475772130",key:"3475777504",paper:"2025-04-07_S1",qn:45,unit:"Electronic Devices",tp:"Zener diode",fig:"d6",
+ q:"In the following circuit, the reading of the ammeter will be (Take Zener breakdown voltage = 4 V)",
+ terms:[["Zener breakdown voltage = 4 V","Once broken down, it holds 4 V across itself."],["reading of the ammeter","It measures the current through the 400 Ω load."]],
+ o:["24 mA","80 mA","10 mA","60 mA"],a:2,why:"Without the zener the load would get 12 × 400/500 = 9.6 V > 4 V, so the zener conducts and holds 4 V. Load current = 4/400 = 10 mA.",
+ miss:{0:["The load sees 4 V (zener).","I = 4/400 = 10 mA."],1:["80 mA is the series current,","(12 − 4)/100. The load gets 10 mA."],3:["Zener takes 80 − 10 = 70 mA.","The ammeter reads the load: 10 mA."]},
+ les:[[
+  "S:First check whether the zener actually breaks down.",
+  "#Without zener","F:d6","V_load = 12 × 400/500 = 9.6 V","9.6 > 4 → zener conducts",
+  "S:Now the load is held at 4 volts.",">","#Load current","I = 4 V / 400 Ω","!10 mA","?",
+  "S:Answer: 10 milliamps."],[
+  "S:The whole current picture.",
+  "#Currents","Series: (12 − 4)/100 = 80 mA","Load: 4/400 = 10 mA","Zener: 80 − 10 = 70 mA",
+  "S:The ammeter is in the load branch, so it reads 10.",">","#So","!10 mA",
+  "g:Check breakdown first","S:If the load voltage were below 4 volts, the zener would carry nothing."]],
+ chk:{q:"A 5 V zener in parallel with a 500 Ω load is fed from 20 V through a 200 Ω resistor. The load current is",o:["10 mA","75 mA","65 mA","40 mA"],a:0,why:"Load held at 5 V: 5/500 = 10 mA. (Series current 75 mA, zener 65 mA.)"}},
+
+{id:"6034212253",key:"6034217885",paper:"2025-04-07_S2",qn:45,unit:"Electronic Devices",tp:"Logic gates",fig:"d7",note:"The first line of this question was damaged in NTA's PDF.",
+ q:"Consider the following logic circuit. The output is Y = 0 when:",
+ terms:[["logic circuit","AND(A, B) and OR(A', B) feed a NAND."],["Y = 0","A NAND outputs 0 only when both its inputs are 1."]],
+ o:["A = 0 and B = 0","A = 0 and B = 1","A = 1 and B = 0","A = 1 and B = 1"],a:3,why:"Y = NAND(AB, A' + B). Y = 0 needs AB = 1 and A' + B = 1. AB = 1 means A = B = 1, which also makes A' + B = 1.",
+ miss:{0:["AB = 0 here, so the NAND","outputs 1."],1:["AB = 0 when A = 0,","so Y = 1."],2:["AB = 0 when B = 0,","so Y = 1."]},
+ les:[[
+  "S:A NAND gives 0 only when both inputs are 1.",
+  "#NAND = 0","F:d7","needs AB = 1","and A' + B = 1",
+  "S:AB equals 1 only when both are 1.",">","#Check A = B = 1","AB = 1","A' + B = 0 + 1 = 1","Y = NAND(1, 1) = 0","!A = 1 and B = 1","?",
+  "S:Answer: A equals 1 and B equals 1."],[
+  "S:Simplify: Y = (AB · (A' + B))'.",
+  "#Algebra","AB(A' + B) = ABA' + ABB","= 0 + AB = AB","Y = (AB)'",
+  "S:So the whole circuit is just a NAND of A and B.",">","#So","Y = 0 only at 11","!A = 1, B = 1",
+  "g:AA' = 0, BB = B","S:Two rules do all the work here."]],
+ chk:{q:"For the same circuit, the output when A = 0 and B = 0 is",o:["Y = 1","Y = 0","Y depends only on B","Y is undefined"],a:0,why:"Y = (AB)' = (0)' = 1."}},
+
+{id:"3475772532",key:"3475778908",paper:"2025-04-08_S2",qn:45,unit:"Electronic Devices",tp:"Diodes",fig:"d8",
+ q:"The output voltage in the following circuit is (Consider ideal diode case)",
+ terms:[["ideal diode","Zero drop when forward biased, open when reversed."],["output voltage","The node joined to +5 V through a resistor and to both diodes."]],
+ o:["+5 V","0 V","−5 V","10 V"],a:1,why:"D₂ points from the output node to ground, so it's forward biased and pulls V_out to 0 V. D₁ then has 0 V on its anode and +5 V on its cathode: reverse biased.",
+ miss:{0:["D₂ conducts to ground and","clamps V_out to 0 V."],2:["Nothing here is below 0 V.","D₂ clamps the output at 0."],3:["No source adds to 10 V.","D₂ pulls the output to 0."]},
+ les:[[
+  "S:Check which diode can conduct. Current flows from anode to cathode.",
+  "#D₂","F:d8","Anode: output node","Cathode: ground","b:forward biased → conducts",
+  "S:An ideal conducting diode has no voltage drop.",">","#Output","V_out = 0 V","D₁: anode 0 V, cathode 5 V","reverse → off","!V_out = 0 V","?",
+  "S:Answer: 0 volts."],[
+  "S:This is a diode AND gate. Inputs are the diode ends: 5 V (1) and 0 V (0).",
+  "#Diode AND gate","Inputs: 1 and 0","AND(1, 0) = 0","b:output low",
+  "S:Any low input pulls the output low.",">","#So","!0 V",
+  "g:Lowest input wins (AND)","S:With diodes pointing into the inputs, the lowest input sets the output."]],
+ chk:{q:"In the same circuit, if D₂'s input is also connected to +5 V instead of ground, the output becomes",o:["+5 V","0 V","10 V","2.5 V"],a:0,why:"Both diode inputs are at 5 V, so neither pulls the node down. V_out = +5 V."}},
+
+{id:"7364751545",key:"7364755263",paper:"2025-01-28_S1",qn:45,unit:"Electronic Devices",tp:"Logic gates",fig:"d9",
+ q:"Which of the following circuits has the same output as that of the given circuit?",
+ terms:[["given circuit","Y = NOR(A·B', A·B)."]],
+ o:["A NAND gate with both inputs tied to B (a NOT on B)","A NAND gate with both inputs tied to A (a NOT on A)","An AND gate with inputs A and B","An AND gate followed by a NOT gate (NAND of A and B)"],a:1,why:"Top AND: A·B'. Bottom AND: A·B. OR of them: AB' + AB = A. The NOR inverts: Y = A'. A NAND with its inputs joined is a NOT gate, so it's a NOT on A.",
+ miss:{0:["AB' + AB = A, not B.","Y = A', a NOT on A."],2:["The NOR inverts: Y = A',","not AB."],3:["AB' + AB = A(B' + B) = A.","Y = A', not (AB)'."]},
+ les:[[
+  "S:Write each gate's output.",
+  "#Gates","F:d9","Top AND: A · B'","Bottom AND: A · B","NOR: Y = (AB' + AB)'",
+  "S:Factor out A.",">","#Simplify","AB' + AB = A(B' + B) = A","Y = A'","NAND with inputs joined = NOT","!NOT on A","?",
+  "S:Answer: the NAND with both inputs on A."],[
+  "S:Check with two rows.",
+  "#A = 0","both ANDs 0 → NOR = 1","#A = 1","one AND is 1 → NOR = 0","b:Y = A'",
+  "S:B never matters.",">","#So","!Y = NOT A",
+  "g:B + B' = 1","S:When B and not-B both appear, B usually drops out."]],
+ chk:{q:"The Boolean expression AB' + AB simplifies to",o:["A","B","AB","A + B"],a:0,why:"AB' + AB = A(B' + B) = A."}},
+
+{id:"656445420",key:"6564451438",paper:"2025-01-23_S2",qn:45,unit:"Electronic Devices",tp:"Diodes",fig:"d10",
+ q:"What is the current through the battery in the circuit shown below?",
+ terms:[["circuit shown below","Two branches in parallel, each a diode in series with 20 Ω."]],
+ o:["0.25 A","0.5 A","1.0 A","1.5 A"],a:1,why:"Both diodes are forward biased, so both 20 Ω branches conduct in parallel: 10 Ω total. I = 5/10 = 0.5 A.",
+ miss:{0:["Both diodes conduct: two 20 Ω","in parallel = 10 Ω → 0.5 A."],2:["Parallel 20 Ω and 20 Ω = 10 Ω.","5/10 = 0.5 A."],3:["Total resistance is 10 Ω:","I = 0.5 A."]},
+ les:[[
+  "S:Check the diode directions against the battery.",
+  "#Diodes","F:d10","Both point the same way","Both forward biased","b:both branches conduct",
+  "S:Two 20 ohm branches in parallel.",">","#Current","R = 20 ∥ 20 = 10 Ω","I = 5/10","!0.5 A","?",
+  "S:Answer: 0.5 amps."],[
+  "S:If one diode were reversed, only one branch would carry current.",
+  "#One reversed","R = 20 Ω","I = 0.25 A",
+  "S:Here both conduct, so the current doubles.",">","#So","!0.5 A",
+  "g:Reversed diode = open switch","S:Treat a reverse-biased ideal diode as a break in the wire."]],
+ chk:{q:"In the same circuit, one diode is reversed. The battery current becomes",o:["0.25 A","0.5 A","0","1 A"],a:0,why:"Only one 20 Ω branch conducts: 5/20 = 0.25 A."}}
 ];
