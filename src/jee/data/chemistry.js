@@ -1,7 +1,7 @@
 /* Samjho · JEE Main 2025 Chemistry, real NTA questions.
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Same lesson step format as physics.js. Figure names start with "ch". */
-const CFIGS={ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
+const CFIGS={ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
 const CQ=[
 
 {id:"603421276",key:"603421936",paper:"2025-04-02_S2",qn:51,unit:"Solutions",tp:"Molarity and temperature",
@@ -802,5 +802,389 @@ const CQ=[
   "#Hydrogens","NH, C6–H: 2","2 OH: 2","sugar C–H: 6","b:total 10",
   "S:Iodine alone is a third of the mass.",">","#So","!372",
   "g:Count H last","S:Hydrogens hide in skeletal structures."]],
- chk:{q:"The mass of 0.5 mol of glucose (C₆H₁₂O₆) is",o:["90 g","180 g","45 g","360 g"],a:0,why:"M = 180, so 0.5 mol = 90 g."}}
+ chk:{q:"The mass of 0.5 mol of glucose (C₆H₁₂O₆) is",o:["90 g","180 g","45 g","360 g"],a:0,why:"M = 180, so 0.5 mol = 90 g."}},
+
+{id:"347577576",key:"3475771958",paper:"2025-04-03_S1",qn:51,unit:"Some Basic Concepts in Chemistry",tp:"Mole concept",
+ q:"Among 10⁻⁹ g (each) of the following elements, which one will have the highest number of atoms? Element: Pb, Po, Pr and Pt",
+ terms:[["10⁻⁹ g (each)","Same mass: the lightest atoms give the most atoms."]],
+ o:["Pb","Po","Pr","Pt"],a:2,why:"Number of atoms = (mass/atomic mass) × Nₐ. Same mass, so the smallest atomic mass wins: Pr (141) < Pt (195) < Pb (207) < Po (209).",
+ miss:{0:["Pb is 207 u; Pr is only 141 u,","so Pr gives more atoms."],1:["Po (209 u) is the heaviest:","fewest atoms."],3:["Pt is 195 u; Pr (141 u)","is lighter, so more atoms."]},
+ les:[[
+  "S:Same mass of each. Lighter atoms means more of them.",
+  "#Atoms","N = (m/M) × Nₐ","m fixed → N ∝ 1/M",
+  "S:Atomic masses.",">","#Compare","Pr 141","Pt 195, Pb 207, Po 209","b:Pr lightest","!Pr","?",
+  "S:Answer: Pr, praseodymium."],[
+  "S:Like a kilogram of feathers versus a kilogram of bricks: many more feathers.",
+  "#Analogy","same total mass","lighter pieces","b:more pieces",
+  "S:Pr is a lanthanide, in period 6 but lighter than the 6p elements.",">","#So","!Pr",
+  "g:Same mass → lightest wins","S:Same moles would give equal atoms."]],
+ chk:{q:"Which has the most atoms: 1 g each of H₂, He, C, or O₂?",o:["H₂","He","C","O₂"],a:0,why:"1 g H₂ = 0.5 mol H₂ = 1 mol H atoms; the others have far fewer."}},
+
+{id:"347577577",key:"3475771963",paper:"2025-04-03_S1",qn:52,unit:"Atomic Structure",tp:"Bohr model",note:"The last option was damaged in NTA's PDF and was restored.",
+ q:"Which of the following postulate of Bohr's model of hydrogen atom is not in agreement with quantum mechanical model of an atom?",
+ terms:[["quantum mechanical model","Electrons are described by orbitals: probability clouds, not fixed paths."]],
+ o:["An atom can take only certain distinct energies E₁, E₂, E₃, etc. These allowed states of constant energy are called the stationary states of atom.","An atom in a stationary state does not emit electromagnetic radiation as long as it stays in the same state.","When an electron makes a transition from a higher energy stationary state to a lower energy stationary state, then it emits a photon of light.","The electron in a H atom's stationary state moves in a circle around the nucleus."],a:3,why:"Quantum mechanics keeps quantised energies, no radiation in a stationary state, and photon emission on transitions. But it rejects a fixed circular path: position and momentum can't both be known (Heisenberg).",
+ miss:{0:["Quantised energy levels are","kept in quantum mechanics."],1:["Stationary states don't radiate","in quantum mechanics too."],2:["Photon emission on dropping","levels is still true."]},
+ les:[[
+  "S:Which Bohr ideas survived, and which failed?",
+  "#Kept","quantised energies ✓","no radiation when steady ✓","photon on transition ✓",
+  "S:A definite circular orbit needs exact position and speed at once.",">","#Rejected","fixed circular orbit","violates uncertainty","r:Δx·Δp ≥ h/4π","!Circular path","?",
+  "S:Answer: D."],[
+  "S:An orbital is a region where the electron is likely to be, not a track.",
+  "#Orbit vs orbital","orbit: path, 2D","orbital: probability, 3D","b:QM uses orbitals",
+  "S:Bohr got the energies right for hydrogen, but the picture of motion wrong.",">","#So","!D",
+  "g:Heisenberg kills orbits","S:No definite trajectory for an electron."]],
+ chk:{q:"Which principle rules out definite electron orbits?",o:["Heisenberg's uncertainty principle","Pauli exclusion principle","Aufbau principle","Hund's rule"],a:0,why:"Exact position and momentum can't both be known, so no definite path."}},
+
+{id:"347577578",key:"3475771964",paper:"2025-04-03_S1",qn:53,unit:"Chemical Thermodynamics",tp:"Intensive and extensive properties",
+ q:"Which of the following properties will change when system containing solution 1 will become solution 2? Solution 1: 10 mol of solute x + 10 L of water. Solution 2: 1 L of solution 1 + 1 mol of solute x + 1 L of water.",
+ terms:[["solution 1 will become solution 2","Same composition (1 mol per L of water), but a different amount."]],
+ o:["Gibbs free energy","Molar heat capacity","Density","Concentration"],a:0,why:"Both have 1 mol x per litre of water, so intensive properties (density, concentration, molar heat capacity) are the same. The amount differs, so the extensive Gibbs energy changes.",
+ miss:{1:["Molar heat capacity is per mole:","intensive, unchanged."],2:["Density is intensive; same","composition gives the same density."],3:["Both are 1 mol x per L water:","concentration is unchanged."]},
+ les:[[
+  "S:Compare the composition of the two solutions.",
+  "#Composition","Sol 1: 10 mol in 10 L water","Sol 2: 1 mol in 1 L water, added to 1 L of sol 1","b:both 1 mol per L water",
+  "S:Same recipe, different amount.",">","#Which changes?","intensive: same","density, concentration,","molar heat capacity","extensive: changes","!Gibbs free energy","?",
+  "S:Answer: Gibbs free energy."],[
+  "S:Intensive properties don't depend on how much you have. Extensive ones do.",
+  "#Test","cut a sample in half","intensive: stays","extensive: halves",
+  "S:G, H, U, S, V and mass are extensive. Per-mole or per-volume values are intensive.",">","#So","!G",
+  "g:'Molar' or 'per' → intensive","S:Dividing by amount makes an intensive property."]],
+ chk:{q:"Which is an extensive property?",o:["Enthalpy","Temperature","Density","Molar volume"],a:0,why:"Enthalpy doubles when the amount doubles."}},
+
+{id:"347577579",key:"3475771970",paper:"2025-04-03_S1",qn:54,unit:"Solutions",tp:"Elevation of boiling point",
+ q:"2 moles each of ethylene glycol and glucose are dissolved in 500 g of water. The boiling point of the resulting solution is: (Given: Ebullioscopic constant of water = 0.52 K kg mol⁻¹)",
+ terms:[["2 moles each","Both are non-electrolytes: 4 mol particles total."],["Ebullioscopic constant","K_b: ΔT_b = K_b × m."]],
+ o:["379.2 K","277.3 K","377.3 K","375.3 K"],a:2,why:"Total solute 4 mol in 0.5 kg: m = 8 mol/kg. ΔT_b = 0.52 × 8 = 4.16 K. Boiling point = 373.15 + 4.16 ≈ 377.3 K.",
+ miss:{0:["ΔT = 0.52 × 8 = 4.16 K,","so bp = 377.3 K."],1:["Boiling point goes up from","373 K, not from 273 K."],3:["Count both solutes: 4 mol,","m = 8, ΔT = 4.16 K."]},
+ les:[[
+  "S:Colligative properties count all solute particles.",
+  "#Molality","4 mol total","in 0.5 kg water","m = 8 mol/kg",
+  "S:Then the boiling point rise.",">","#Boiling point","ΔT_b = 0.52 × 8 = 4.16 K","373.15 + 4.16","!377.3 K","?",
+  "S:Answer: 377.3 kelvin."],[
+  "S:Neither glucose nor glycol ionises, so the van 't Hoff factor is 1.",
+  "#i = 1","non-electrolytes","b:particles = moles",
+  "S:Don't forget both solutes, and use kilograms.",">","#So","!377.3 K",
+  "g:ΔT_b = i K_b m","S:i = 1 for non-electrolytes."]],
+ chk:{q:"1 mol of NaCl (fully ionised) in 1 kg water raises the boiling point by (K_b = 0.52)",o:["1.04 K","0.52 K","2.08 K","0.26 K"],a:0,why:"i = 2: ΔT = 2 × 0.52 × 1 = 1.04 K."}},
+
+{id:"347577580",key:"3475771972",paper:"2025-04-03_S1",qn:55,unit:"Equilibrium",tp:"Le Chatelier's principle",
+ q:"In the following system, PCl₅(g) ⇌ PCl₃(g) + Cl₂(g) at equilibrium, upon addition of xenon gas at constant T & p, the concentration of",
+ terms:[["xenon gas at constant T & p","Inert gas at constant pressure: the volume grows."]],
+ o:["PCl₃ will increase","Cl₂ will decrease","PCl₅ will increase","PCl₅, PCl₃ & Cl₂ remain constant"],a:0,why:"At constant pressure, adding Xe increases the volume, like lowering the pressure. Equilibrium shifts towards more gas moles: right. So more PCl₃ forms. (Strictly, the amount of PCl₃ rises; NTA's key reads 'increase' in this sense.)",
+ miss:{1:["Shift is to the right,","making more Cl₂, not less."],2:["Lower effective pressure shifts","right: PCl₅ decreases."],3:["At constant p the volume grows,","so the equilibrium shifts."]},
+ les:[[
+  "S:Constant pressure means the container must expand when xenon is added.",
+  "#Effect","V increases","partial pressures of reactants drop","b:like lowering pressure",
+  "S:Le Chatelier: lower pressure favours the side with more gas moles.",">","#Shift","left: 1 mol gas","right: 2 mol gas","shift → right","!More PCl₃","?",
+  "S:Answer: A."],[
+  "S:Compare constant volume: then xenon changes nothing.",
+  "#Inert gas","constant V: no shift","constant P: shift to more moles","b:here, right",
+  "S:That's the classic JEE distinction.",">","#So","!A",
+  "g:Constant P + inert gas = dilution","S:Dilution favours more moles."]],
+ chk:{q:"For N₂ + 3H₂ ⇌ 2NH₃, adding argon at constant pressure shifts the equilibrium",o:["to the left","to the right","not at all","to the right at low T only"],a:0,why:"Volume grows, favouring more gas moles: the left side (4 mol vs 2)."}},
+
+{id:"347577581",key:"3475771979",paper:"2025-04-03_S1",qn:56,unit:"Redox Reactions and Electrochemistry",tp:"Ionic conductivity",
+ q:"Correct order of limiting molar conductivity for cations in water at 298 K is:",
+ terms:[["limiting molar conductivity","λ° at infinite dilution: depends on charge and hydrated size."]],
+ o:["Mg²⁺ > H⁺ > Ca²⁺ > K⁺ > Na⁺","H⁺ > Na⁺ > K⁺ > Ca²⁺ > Mg²⁺","H⁺ > Na⁺ > Ca²⁺ > Mg²⁺ > K⁺","H⁺ > Ca²⁺ > Mg²⁺ > K⁺ > Na⁺"],a:3,why:"λ° (S cm² mol⁻¹): H⁺ 349.6 (proton hopping), Ca²⁺ 119, Mg²⁺ 106, K⁺ 73.5, Na⁺ 50.1.",
+ miss:{0:["H⁺ is by far the highest,","thanks to proton hopping."],1:["2+ ions carry double charge;","Ca²⁺ and Mg²⁺ beat K⁺, Na⁺."],2:["K⁺ (73.5) > Na⁺ (50.1):","smaller hydrated size."]},
+ les:[[
+  "S:H plus is special: it hops between water molecules.",
+  "#Top","H⁺: 349.6 (Grotthuss)",
+  "S:Doubly charged ions carry more current per mole.",">","#Values","Ca²⁺ 119","Mg²⁺ 106","K⁺ 73.5","Na⁺ 50.1","!H⁺ > Ca²⁺ > Mg²⁺ > K⁺ > Na⁺","?",
+  "S:Answer: D."],[
+  "S:Why is K plus faster than Na plus? Smaller ions hold more water around them.",
+  "#Hydration","Na⁺ small → big water shell","K⁺ larger → smaller shell","b:K⁺ moves faster",
+  "S:Same reason Ca2+ beats Mg2+.",">","#So","!D",
+  "g:Hydrated size matters","S:Bare size and hydrated size run opposite."]],
+ chk:{q:"Among Li⁺, Na⁺ and K⁺, the highest ionic mobility in water is for",o:["K⁺","Li⁺","Na⁺","all equal"],a:0,why:"K⁺ is least hydrated, so its moving unit is smallest."}},
+
+{id:"347577582",key:"3475771982",paper:"2025-04-03_S1",qn:57,unit:"Equilibrium",tp:"Catalysts and equilibrium",
+ q:"Given below are two statements: Statement I: A catalyst cannot alter the equilibrium constant (K_c) of the reaction, temperature remaining constant. Statement II: A homogenous catalyst can change the equilibrium composition of a system, temperature remaining constant. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["catalyst","Speeds up forward and backward reactions equally."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are false","Statement I is true but Statement II is false","Statement I is false but Statement II is true"],a:2,why:"A catalyst lowers the activation energy of both directions equally. Equilibrium is reached faster, but K and the equilibrium composition don't change — homogeneous or not.",
+ miss:{0:["No catalyst changes the","equilibrium composition."],1:["I is true: K depends only on","temperature, not on catalysts."],3:["Reversed: I true, II false."," Catalysts don't shift equilibrium."]},
+ les:[[
+  "S:A catalyst lowers the barrier for both directions by the same amount.",
+  "#Effect","k_f and k_b both rise","K = k_f/k_b unchanged","b:I true",
+  "S:Same K at the same temperature means the same composition.",">","#Statement II","composition unchanged","homogeneous or heterogeneous","r:II false","!I true, II false","?",
+  "S:Answer: C."],[
+  "S:A catalyst is like a shortcut over a hill: you arrive sooner, but at the same place.",
+  "#Analogy","faster journey","same destination","b:same equilibrium",
+  "S:Only temperature changes K.",">","#So","!C",
+  "g:Catalyst: rate yes, K no","S:Learn this pair."]],
+ chk:{q:"Adding a catalyst to a reaction at equilibrium",o:["doesn't change the amounts present","shifts it to the right","shifts it to the left","changes K"],a:0,why:"Both rates rise equally, so the equilibrium composition stays the same."}},
+
+{id:"347577583",key:"3475771985",paper:"2025-04-03_S1",qn:58,unit:"Chemical Kinetics",tp:"First-order reactions",
+ q:"In a reaction A + B → C, initial concentrations of A and B are related as [A]₀ = 8[B]₀. The half lives of A and B are 10 min and 40 min, respectively. If they start to disappear at the same time, both following first order kinetics, after how much time will the concentration of both the reactants be same?",
+ terms:[["half lives of A and B are 10 min and 40 min","A halves 4 times faster."]],
+ o:["20 min","40 min","60 min","80 min"],a:1,why:"[A] = 8[B]₀(½)^(t/10), [B] = [B]₀(½)^(t/40). Equal when 8 = 2^(t/10 − t/40) = 2^(3t/40). So 3t/40 = 3 and t = 40 min.",
+ miss:{0:["At 20 min: A = 8/4 = 2, B = 0.71.","Not equal yet; t = 40 min."],2:["At 60 min B would be above A.","Equal at 40 min."],3:["Solve 8 = 2^(3t/40):","t = 40 min."]},
+ les:[[
+  "S:Write each concentration with its half-life.",
+  "#Decay","[A] = 8B₀ (½)^(t/10)","[B] = B₀ (½)^(t/40)",
+  "S:Set them equal.",">","#Solve","8 = 2^(t/10 − t/40)","2³ = 2^(3t/40)","3t/40 = 3","!t = 40 min","?",
+  "S:Answer: 40 minutes."],[
+  "S:Check with a table at 40 minutes.",
+  "#Check","A: 4 half-lives → 8/16 = 0.5","B: 1 half-life → 0.5","b:equal ✓",
+  "S:A starts 8 times bigger but falls 4 times faster.",">","#So","!40 min",
+  "g:Powers of 2","S:Write 8 as 2 cubed and compare exponents."]],
+ chk:{q:"A first-order reactant has half-life 10 min. After 30 min, what fraction remains?",o:["1/8","1/3","1/4","1/6"],a:0,why:"3 half-lives: (½)³ = 1/8."}},
+
+{id:"347577584",key:"3475771989",paper:"2025-04-03_S1",qn:59,unit:"Chemical Bonding and Molecular Structure",tp:"Hybridisation",note:"The first line (Match List-I with List-II) was damaged in NTA's PDF.",
+ q:"Match List-I with List-II. List-I (Molecules/ion): A. PF₅ B. SF₆ C. Ni(CO)₄ D. [PtCl₄]²⁻. List-II (Hybridisation of central atom): I. dsp² II. sp³d III. sp³d² IV. sp³. Choose the correct answer from the options given below:",
+ terms:[["Ni(CO)₄","Ni(0), d¹⁰: tetrahedral, sp³."],["[PtCl₄]²⁻","Pt²⁺, d⁸ (5d): square planar, dsp²."]],
+ o:["A-I, B-II, C-III, D-IV","A-II, B-III, C-IV, D-I","A-III, B-I, C-IV, D-II","A-IV, B-I, C-II, D-III"],a:1,why:"PF₅: 5 bp → sp³d. SF₆: 6 bp → sp³d². Ni(CO)₄: Ni(0) d¹⁰, tetrahedral → sp³. [PtCl₄]²⁻: d⁸ 5d metal, square planar → dsp².",
+ miss:{0:["PF₅ has 5 pairs: sp³d (II),","not dsp²."],2:["PF₅ is sp³d, SF₆ sp³d²;","Pt(II) complex is dsp²."],3:["Ni(CO)₄ is tetrahedral: sp³ (IV).","PF₅ is sp³d."]},
+ les:[[
+  "S:Main-group molecules: count electron pairs.",
+  "#Molecules","PF₅: 5 pairs → sp³d","SF₆: 6 pairs → sp³d²",
+  "S:Complexes: look at d count and shape.",">","#Complexes","Ni(CO)₄: d¹⁰, tetrahedral → sp³","[PtCl₄]²⁻: d⁸, square planar → dsp²","!A-II, B-III, C-IV, D-I","?",
+  "S:Answer: option B."],[
+  "S:Heavy d8 metals, Pd two plus and Pt two plus, are always square planar.",
+  "#d⁸ rule","Ni²⁺: depends on ligand","Pd²⁺, Pt²⁺: square planar","b:dsp²",
+  "S:Ni(0) has a full d shell, so only s and p are free: sp3.",">","#So","!B",
+  "g:5d/4d d⁸ → square planar","S:Large Δ forces pairing."]],
+ chk:{q:"The hybridisation of Ni in [Ni(CN)₄]²⁻ is",o:["dsp²","sp³","sp³d","d²sp³"],a:0,why:"Strong-field CN⁻ pairs Ni²⁺ d⁸: square planar, dsp²."}},
+
+{id:"347577585",key:"3475771993",paper:"2025-04-03_S1",qn:60,unit:"Classification of Elements and Periodicity in Properties",tp:"Periodic properties",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"Which of the following statements are correct? A. The process of adding an electron to a neutral gaseous atom is always exothermic. B. The process of removing an electron from an isolated gaseous atom is always endothermic. C. The 1st ionization energy of boron is less than that of beryllium. D. The electronegativity of C is 2.5 in CH₄ and CCl₄. E. Li is the most electropositive among elements of group I. Choose the correct answer from the options given below:",
+ terms:[["always exothermic","Not for noble gases or Be, N: adding an electron can need energy."],["electronegativity of C","Varies with bonding (hybridisation, attached atoms)."]],
+ o:["B, C and E Only","B and C Only","B and D Only","A, C and D Only"],a:1,why:"A false: noble gases, Be, N have positive electron gain enthalpy. B true: ionisation always needs energy. C true: B's 2p electron is easier to remove than Be's 2s. D false: electronegativity depends on the bonding environment. E false: Cs is the most electropositive.",
+ miss:{0:["E is false: electropositivity rises","down the group; Cs is highest."],2:["D is false: C's electronegativity","changes with what it's bonded to."],3:["A is false: noble gases resist","gaining an electron."]},
+ les:[[
+  "S:Test each statement.",
+  "#A, B","A: noble gases, N: endothermic ✗","B: removing e⁻ always costs ✓",
+  "S:More.",">","#C, D, E","C: B (2p¹) < Be (2s²) ✓","D: EN varies with bonding ✗","E: Cs most electropositive ✗","!B and C only","?",
+  "S:Answer: B and C only."],[
+  "S:Why is boron's ionisation energy lower than beryllium's? Its electron is in 2p, higher in energy and shielded by 2s.",
+  "#B < Be","Be: remove 2s","B: remove 2p","b:2p easier",
+  "S:Similarly O is below N.",">","#So","!B and C",
+  "g:'Always' is a red flag","S:Look for exceptions."]],
+ chk:{q:"Which has a lower first ionisation energy than expected from the period trend?",o:["B (compared with Be)","N (compared with C)","F (compared with O)","Ne (compared with F)"],a:0,why:"B's 2p electron is easier to remove than Be's 2s."}},
+
+{id:"347577586",key:"3475771997",paper:"2025-04-03_S1",qn:61,unit:"p-Block Elements",tp:"Group 15",note:"The first line (Given below are two statements) was damaged in NTA's PDF.",
+ q:"Given below are two statements: Statement I: The N–N single bond is weaker and longer than that of P–P single bond. Statement II: Compounds of group 15 elements in +3 oxidation states readily undergo disproportionation reactions. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["N–N single bond","Weaker than P–P (lone pair repulsion) but shorter (smaller atoms)."],["disproportionation","Same element is both oxidised and reduced."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are false","Statement I is true but Statement II is false","Statement I is false but Statement II is true"],a:1,why:"I false: N–N is weaker than P–P, but shorter, not longer. II false: +3 becomes more stable down the group (inert pair effect); only N and P in +3 tend to disproportionate, so it isn't a general group 15 property.",
+ miss:{0:["N–N is shorter than P–P,","so I is false."],2:["I fails: N–N is weaker but","shorter, not longer."],3:["+3 is stable for heavier members,","so II is false in general."]},
+ les:[[
+  "S:Statement one has two claims: weaker and longer.",
+  "#Statement I","N–N weaker: ✓ (lp repulsion)","N–N longer: ✗ (N is smaller)","r:I false",
+  "S:Statement two: +3 gets more stable going down the group.",">","#Statement II","Bi(III), Sb(III): stable","only N, P (+3) disproportionate","r:not 'readily' for all","!Both false","?",
+  "S:Answer: both statements false."],[
+  "S:Nitrogen's small size puts lone pairs close together, weakening the single bond.",
+  "#Small atom","short bond","but lone pairs clash","b:weak",
+  "S:Same reason the F–F bond is weaker than Cl–Cl.",">","#So","!B",
+  "g:Check every clause","S:One wrong word makes a statement false."]],
+ chk:{q:"Which single bond is weaker?",o:["N–N","P–P","both equal","depends on phase"],a:0,why:"Lone pairs on the small N atoms repel strongly."}},
+
+{id:"347577587",key:"3475772000",paper:"2025-04-03_S1",qn:62,unit:"d- and f-Block Elements",tp:"Magnetic moment",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"The metal ions that have the calculated spin only magnetic moment value of 4.9 B.M. are: A. Cr²⁺ B. Fe²⁺ C. Fe³⁺ D. Co²⁺ E. Mn³⁺. Choose the correct answer from the options given below:",
+ terms:[["4.9 B.M.","√(n(n + 2)) = √24: 4 unpaired electrons."]],
+ o:["A, B and E Only","A, D and E Only","B and E Only","A, C and E Only"],a:0,why:"4.9 BM means 4 unpaired (free ions, high spin). Cr²⁺ d⁴ ✓, Fe²⁺ d⁶ ✓, Mn³⁺ d⁴ ✓. Fe³⁺ d⁵ has 5 (5.92), Co²⁺ d⁷ has 3 (3.87).",
+ miss:{1:["Co²⁺ is d⁷: 3 unpaired,","3.87 BM."],2:["Cr²⁺ (d⁴) also has 4 unpaired.","Answer A, B and E."],3:["Fe³⁺ is d⁵: 5 unpaired,","5.92 BM."]},
+ les:[[
+  "S:Find n from the moment.",
+  "#n","μ = √(n(n + 2))","4.9 = √24 → n = 4",
+  "S:d4 and d6 ions each have 4 unpaired electrons.",">","#Ions","Cr²⁺ d⁴: 4 ✓","Fe²⁺ d⁶: 4 ✓","Fe³⁺ d⁵: 5 ✗","Co²⁺ d⁷: 3 ✗","Mn³⁺ d⁴: 4 ✓","!A, B and E","?",
+  "S:Answer: A, B and E only."],[
+  "S:Handy values to memorise.",
+  "#Spin-only","n = 1: 1.73","n = 2: 2.83","n = 3: 3.87","n = 4: 4.90","n = 5: 5.92",
+  "S:d4 and d6 mirror each other around half-filled d5.",">","#So","!A, B, E",
+  "g:d⁴ and d⁶ → 4 unpaired","S:Same for d³ and d⁷ → 3."]],
+ chk:{q:"The spin-only magnetic moment of Ti³⁺ (d¹) is",o:["1.73 BM","2.83 BM","0 BM","3.87 BM"],a:0,why:"1 unpaired: √3 ≈ 1.73 BM."}},
+
+{id:"347577588",key:"3475772007",paper:"2025-04-03_S1",qn:63,unit:"Co-ordination Compounds",tp:"Spectrochemical series",note:"Option B was unreadable in NTA's PDF; it is shown here as B > C > A > D.",
+ q:"The correct order of the complexes [Co(NH₃)₅(H₂O)]³⁺ (A), [Co(NH₃)₆]³⁺ (B), [Co(CN)₆]³⁻ (C) and [CoCl(NH₃)₅]²⁺ (D) in terms of wavelength of light absorbed is",
+ terms:[["wavelength of light absorbed","λ = hc/Δ: bigger splitting, shorter wavelength."]],
+ o:["C > B > A > D","B > C > A > D","D > C > B > A","D > A > B > C"],a:3,why:"Δₒ order from the spectrochemical series: CN⁻ > NH₃ > H₂O > Cl⁻, so C > B > A > D. Wavelength absorbed is the reverse: D > A > B > C.",
+ miss:{0:["That's the Δ order. λ is the","reverse: D > A > B > C."],1:["Longest λ goes with the weakest","ligand, Cl⁻ (D)."],2:["C (CN⁻) has the biggest Δ,","so it absorbs the shortest λ."]},
+ les:[[
+  "S:Each complex differs by one ligand, or all six for cyanide.",
+  "#Ligand strength","CN⁻ > NH₃ > H₂O > Cl⁻","Δ: C > B > A > D",
+  "S:Energy is inversely related to wavelength.",">","#Wavelength","λ ∝ 1/Δ","reverse the order","!D > A > B > C","?",
+  "S:Answer: D greater than A greater than B greater than C."],[
+  "S:Bigger splitting means a bigger energy jump, so bluer light is absorbed.",
+  "#Colour","large Δ → absorbs blue/violet","small Δ → absorbs red","b:λ opposite to Δ",
+  "S:Always check: is the question about energy or wavelength?",">","#So","!D",
+  "g:I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < en < CN⁻","S:The spectrochemical series."]],
+ chk:{q:"Which complex absorbs light of the shortest wavelength?",o:["[Co(CN)₆]³⁻","[CoF₆]³⁻","[Co(H₂O)₆]³⁺","[Co(NH₃)₆]³⁺"],a:0,why:"CN⁻ gives the largest Δ, so the highest-energy (shortest wavelength) absorption."}},
+
+{id:"347577590",key:"3475772014",paper:"2025-04-03_S1",qn:65,unit:"Hydrocarbons",tp:"Ozonolysis",
+ q:"Which compound would give 3-methyl-6-oxoheptanal upon ozonolysis?",
+ terms:[["3-methyl-6-oxoheptanal","OHC–CH₂–CH(CH₃)–CH₂–CH₂–CO–CH₃"],["ozonolysis","Cuts C=C; each end becomes C=O."]],
+ o:["1,6-dimethylcyclohexene","1,5-dimethylcyclohexene","1,4-dimethylcyclohexene","1,3-dimethylcyclohexene"],oi:["ch3_65a","ch3_65b","ch3_65c","ch3_65d"],a:2,why:"Join the two C=O carbons back into a C=C ring. The ketone carbon (with CH₃) and the aldehyde carbon were C1 and C2. The methyl at C3 of the chain sits on the ring carbon two away from C2: 1,4-dimethylcyclohexene.",
+ miss:{0:["Methyl next to the C=C gives","2-methyl-6-oxoheptanal."],1:["This puts the methyl at C4","of the chain, not C3."],3:["Methyl on the far side gives","5-methyl, not 3-methyl."]},
+ les:[[
+  "S:Draw the product and number it.",
+  "#Product","C1 CHO","C2 CH₂, C3 CH(CH₃)","C4 CH₂, C5 CH₂","C6 C=O, C7 CH₃",
+  "S:Reconnect C1 and C6 with a double bond: a six-membered ring.",">","#Ring","C6 (with CH₃) = C1 (H)","CH₃ on C3: 2 carbons from C1","ring: 1,4-dimethyl","!Option C","?",
+  "S:Answer: 1,4-dimethylcyclohexene."],[
+  "S:Check: cut option C's double bond. The methyl carbon becomes a methyl ketone, the CH becomes an aldehyde.",
+  "#Check","CH₃–C= → CH₃–C=O","=CH → CHO","b:one chain, both ends",
+  "S:A ring gives one molecule with two carbonyls, not two molecules.",">","#So","!C",
+  "g:Ring + ozonolysis → dicarbonyl","S:Join the two C=O ends to go back."]],
+ chk:{q:"Ozonolysis of cyclohexene gives",o:["hexanedial","two molecules of propanal","hexan-2-one","cyclohexanone"],a:0,why:"Cutting the ring C=C gives OHC–(CH₂)₄–CHO."}},
+
+{id:"347577591",key:"3475772019",paper:"2025-04-03_S1",qn:66,unit:"Organic Compounds Containing Nitrogen",tp:"Diazonium salts",fig:"ch3_66",
+ q:"Identify [A], [B] and [C], respectively in the following reaction sequence: [A] → (NaNO₂, HCl, 273–278 K) benzenediazonium chloride → (KI) [B] → (2Na, dry ether) [C]",
+ terms:[["NaNO₂, HCl","Diazotisation: turns ArNH₂ into ArN₂⁺."],["2Na","With an aryl halide in dry ether: Fittig reaction."]],
+ o:["Benzenediazonium, benzene, benzene","Aniline, chlorobenzene, iodobenzene","Nitrobenzene, iodobenzene, biphenyl","Aniline, iodobenzene, biphenyl"],oi:["ch3_66a","ch3_66b","ch3_66c","ch3_66d"],a:3,why:"A: aniline is diazotised. B: KI replaces N₂⁺ with I → iodobenzene. C: 2 C₆H₅I + 2Na → biphenyl (Fittig).",
+ miss:{0:["A must be an amine to give","the diazonium salt."],1:["KI gives iodobenzene, then Na","joins two rings: biphenyl."],2:["Nitrobenzene isn't diazotised;","aniline is."]},
+ les:[[
+  "S:Work backwards from the diazonium salt.",
+  "#A","F:ch3_66","ArN₂⁺ comes from ArNH₂","b:A = aniline",
+  "S:Then forward.",">","#B and C","KI: N₂⁺ → I","B = iodobenzene","2 PhI + 2Na → Ph–Ph","!Aniline, iodobenzene, biphenyl","?",
+  "S:Answer: option D."],[
+  "S:Iodide needs no copper catalyst, unlike chloride or bromide.",
+  "#Replacements","CuCl → ArCl (Sandmeyer)","KI → ArI (no Cu)","CuCN → ArCN",
+  "S:Fittig joins two aryl groups with sodium.",">","#So","!D",
+  "g:Diazonium = gateway","S:N₂ is an excellent leaving group."]],
+ chk:{q:"Benzenediazonium chloride warmed with water gives",o:["phenol","benzene","aniline","chlorobenzene"],a:0,why:"Water replaces N₂⁺ with OH."}},
+
+{id:"347577592",key:"3475772021",paper:"2025-04-03_S1",qn:67,unit:"Organic Compounds Containing Oxygen",tp:"Acidity",fig:"ch3_67",
+ q:"The least acidic compound, among the following is: (A) 3-ethoxyphenol (B) benzenesulfonic acid (C) butanoic acid (D) ethyl propiolate, HC≡C–CO₂Et",
+ terms:[["least acidic","Highest pKa."],["HC≡C–CO₂Et","Its acidic H is on an sp carbon: pKa around 20s."]],
+ o:["B","D","C","A"],a:1,why:"pKa roughly: sulfonic acid < 0, butanoic acid ≈ 4.8, phenol ≈ 10, terminal alkyne H ≈ 20+ (even with the ester). So D is least acidic.",
+ miss:{0:["Sulfonic acids are very strong","(pKa < 0): most acidic."],2:["Carboxylic acids (pKa ~4.8)","are far more acidic than alkynes."],3:["Phenols (pKa ~10) are more","acidic than terminal alkynes."]},
+ les:[[
+  "S:Rank by pKa.",
+  "#pKa","F:ch3_67","B: ArSO₃H < 0","C: RCOOH ≈ 4.8","A: phenol ≈ 10",
+  "S:The alkyne hydrogen is the weakest acid.",">","#D","≡C–H on sp carbon","pKa ≈ 20s","b:least acidic","!D","?",
+  "S:Answer: D."],[
+  "S:Acid strength follows how well the negative charge is stabilised.",
+  "#Conjugate base","RSO₃⁻: 3 O share charge","RCOO⁻: 2 O","ArO⁻: ring","C⁻ (sp): one carbon",
+  "S:Charge on carbon is least stable.",">","#So","!D",
+  "g:O–H beats C–H for acidity","S:Oxygen handles negative charge better."]],
+ chk:{q:"Which is the strongest acid?",o:["Benzenesulfonic acid","Benzoic acid","Phenol","Ethyne"],a:0,why:"Sulfonate spreads the charge over three oxygens."}},
+
+{id:"347577593",key:"3475772027",paper:"2025-04-03_S1",qn:68,unit:"Organic Compounds Containing Oxygen",tp:"Iodoform test",note:"Option B was unreadable in NTA's PDF; it is shown here as 5.",
+ q:"Number of molecules from below which cannot give iodoform reaction is: Ethanol, Isopropyl alcohol, Bromoacetone, 2-Butanol, 2-Butanone, Butanal, 2-Pentanone, 3-Pentanone, Pentanal and 3-Pentanol.",
+ terms:[["iodoform reaction","Needs CH₃CO– or CH₃CH(OH)–."]],
+ o:["2","5","3","4"],a:3,why:"Positive: ethanol, isopropyl alcohol, bromoacetone (CH₃COCH₂Br), 2-butanol, 2-butanone, 2-pentanone. Negative: butanal, 3-pentanone, pentanal, 3-pentanol = 4.",
+ miss:{0:["Aldehydes other than ethanal and","3-pentanone/ol also fail: 4."],1:["Bromoacetone still has CH₃CO–,","so it's positive. Count is 4."],2:["Count again: butanal, pentanal,","3-pentanone, 3-pentanol = 4."]},
+ les:[[
+  "S:Look for a CH3 next to C=O, or next to CH(OH).",
+  "#Positive","ethanol, isopropyl alcohol","bromoacetone (CH₃CO–)","2-butanol, 2-butanone","2-pentanone",
+  "S:The rest.",">","#Negative","butanal, pentanal","3-pentanone (Et–CO–Et)","3-pentanol","!4","?",
+  "S:Answer: 4."],[
+  "S:Ethanol is the only primary alcohol that works: it oxidises to ethanal, CH3CHO.",
+  "#Special cases","ethanol ✓ (→ CH₃CHO)","ethanal ✓","other aldehydes ✗",
+  "S:Symmetric 3-pentanone has ethyl groups on both sides.",">","#So","!4",
+  "g:CH₃–C=O or CH₃–CHOH","S:That's the iodoform fingerprint."]],
+ chk:{q:"Which gives a positive iodoform test?",o:["Propan-2-ol","Propan-1-ol","Propanal","Methanol"],a:0,why:"CH₃CH(OH)CH₃ has the CH₃CH(OH)– unit."}},
+
+{id:"347577594",key:"3475772028",paper:"2025-04-03_S1",qn:69,unit:"Organic Compounds Containing Nitrogen",tp:"Diazonium salts",
+ q:"In the following reactions, which one is NOT correct?",
+ terms:[["NOT correct","Find the wrong product."]],
+ o:["C₆H₅N₂⁺Cl⁻ + EtOH → C₆H₅OEt","C₆H₅N₂⁺Cl⁻ + H₃PO₂/H₂O → C₆H₆","C₆H₅N₂⁺Cl⁻ + CuCN/KCN → C₆H₅CN","C₆H₅N₂⁺Cl⁻ + KI → C₆H₅I"],oi:["ch3_69a","ch3_69b","ch3_69c","ch3_69d"],a:0,why:"Ethanol reduces the diazonium salt to benzene (it is oxidised to ethanal), so ethoxybenzene is the wrong product. The other three are standard.",
+ miss:{1:["H₃PO₂ reduces ArN₂⁺ to ArH:","correct."],2:["CuCN/KCN gives benzonitrile","(Sandmeyer): correct."],3:["KI gives iodobenzene:","correct."]},
+ les:[[
+  "S:Check each replacement of N2 plus.",
+  "#Known reactions","H₃PO₂ → ArH ✓","CuCN → ArCN ✓","KI → ArI ✓",
+  "S:And ethanol?",">","#Ethanol","reduces ArN₂⁺ → ArH","EtOH → CH₃CHO","r:not ArOEt","!Option A","?",
+  "S:Answer: A."],[
+  "S:Both hypophosphorous acid and ethanol are reducing agents here.",
+  "#Reducing agents","H₃PO₂ → H₃PO₃","CH₃CH₂OH → CH₃CHO","b:both give benzene",
+  "S:This is how an NH2 group can be removed from a ring after it has done its job.",">","#So","!A",
+  "g:Deamination","S:ArNH₂ → ArN₂⁺ → ArH."]],
+ chk:{q:"Benzenediazonium chloride with H₃PO₂ gives",o:["benzene","phenol","aniline","chlorobenzene"],a:0,why:"H₃PO₂ replaces N₂⁺ with H."}},
+
+{id:"347577595",key:"3475772033",paper:"2025-04-03_S1",qn:70,unit:"Biomolecules",tp:"Carbohydrates",
+ q:"Which of the following is the correct structure of L-Fructose?",
+ terms:[["L-Fructose","Mirror image of D-fructose: every chiral OH flips side."]],
+ o:["C3 HO left, C4 OH right, C5 HO left","C3 OH right, C4 HO left, C5 HO left","C3 OH, C4 OH, C5 HO left (C3–C4 right)","C3, C4, C5 all HO left"],oi:["ch3_70a","ch3_70b","ch3_70c","ch3_70d"],a:1,why:"D-fructose (Fischer): C3 OH left, C4 right, C5 right. L-fructose is its mirror image: C3 right, C4 left, C5 left — structure B.",
+ miss:{0:["C4 must be left in L-fructose:","every OH of D flips."],2:["Only C5 decides D/L, but all","three flip: C3 R, C4 L, C5 L."],3:["C3's OH goes to the right","in L-fructose."]},
+ les:[[
+  "S:Start from D-fructose in Fischer projection.",
+  "#D-fructose","C1 CH₂OH, C2 C=O","C3 HO– (left)","C4 –OH (right)","C5 –OH (right)",
+  "S:L is the mirror image. Flip all three.",">","#L-fructose","C3 –OH (right)","C4 HO– (left)","C5 HO– (left)","!Structure B","?",
+  "S:Answer: B."],[
+  "S:D or L is set by the OH on the lowest chiral carbon, C5.",
+  "#D/L","C5 OH right → D","C5 OH left → L","b:but the mirror flips all",
+  "S:Changing only C5 would give a different sugar, not the enantiomer.",">","#So","!B",
+  "g:Enantiomer = flip every centre","S:Epimers differ at one centre only."]],
+ chk:{q:"D and L forms of a sugar are",o:["enantiomers","epimers","anomers","identical"],a:0,why:"They are non-superimposable mirror images."}},
+
+{id:"347577596",key:"25",paper:"2025-04-03_S1",qn:71,unit:"Chemical Thermodynamics",tp:"Bond enthalpies",
+ q:"Given: ΔH°sub [C (graphite)] = 710 kJ mol⁻¹, ΔH°(C–H) = 414 kJ mol⁻¹, ΔH°(H–H) = 436 kJ mol⁻¹, ΔH°(C=C) = 611 kJ mol⁻¹. The ΔH°f for CH₂ = CH₂ is ______ kJ mol⁻¹ (nearest integer value)",
+ terms:[["ΔH°sub [C (graphite)]","Energy to turn solid carbon into gaseous atoms."]],
+ o:null,a:25,why:"2C(s) + 2H₂ → C₂H₄. Bonds broken/atomised: 2 × 710 + 2 × 436 = 2292. Bonds formed: 4 × 414 + 611 = 2267. ΔH_f = 2292 − 2267 = 25 kJ/mol.",
+ miss:{n:["Input: 2×710 + 2×436 = 2292.","Output: 4×414 + 611 = 2267 → 25."]},
+ les:[[
+  "S:Formation: elements in standard states make ethene.",
+  "#Reaction","2C(graphite) + 2H₂ → C₂H₄","atomise: 2 × 710 = 1420","break H–H: 2 × 436 = 872",
+  "S:Then form ethene's bonds.",">","#Bonds formed","4 C–H: 1656","1 C=C: 611","total 2267","ΔH = 2292 − 2267","!25 kJ/mol","?",
+  "S:Answer: 25."],[
+  "S:Rule: ΔH = energy in (breaking) minus energy out (forming).",
+  "#Rule","ΔH = Σ broken − Σ formed","b:in minus out",
+  "S:Ethene's positive value means it's slightly less stable than its elements.",">","#So","!25",
+  "g:Sublimation for solid carbon","S:Graphite must be turned into gas atoms first."]],
+ chk:{q:"Using bond enthalpies, ΔH = Σ(bonds broken) − Σ(bonds formed). If 500 kJ is used to break bonds and 600 kJ is released forming bonds, ΔH is",o:["−100 kJ","+100 kJ","+1100 kJ","−1100 kJ"],a:0,why:"500 − 600 = −100 kJ."}},
+
+{id:"347577597",key:"2",paper:"2025-04-03_S1",qn:72,unit:"Co-ordination Compounds",tp:"Isomerism",
+ q:"The number of optical isomers exhibited by the iron complex (A) obtained from the following reaction is ______. FeCl₃ + KOH + H₂C₂O₄ → A",
+ terms:[["H₂C₂O₄","Oxalic acid: oxalate is a bidentate ligand."]],
+ o:null,a:2,why:"A = K₃[Fe(C₂O₄)₃]. Three chelating oxalates around an octahedron form a propeller that exists in two mirror-image forms (Δ and Λ): 2 optical isomers.",
+ miss:{n:["K₃[Fe(ox)₃]: tris-chelate,","Δ and Λ forms → 2."]},
+ les:[[
+  "S:Oxalate grabs iron with two oxygens. Three of them fill the octahedron.",
+  "#Complex","K₃[Fe(C₂O₄)₃]","[M(AA)₃] type",
+  "S:Three chelate rings twist like a propeller, left or right handed.",">","#Isomers","no mirror plane","Δ and Λ","!2","?",
+  "S:Answer: 2."],[
+  "S:The same for tris-ethylenediamine complexes.",
+  "#Chiral types","[M(AA)₃]: 2","cis-[M(AA)₂X₂]: 2","trans: 0 (mirror plane)",
+  "S:A mirror plane means no optical isomers.",">","#So","!2",
+  "g:[M(AA)₃] → chiral","S:Propellers have a handedness."]],
+ chk:{q:"How many optical isomers does [Co(en)₃]³⁺ have?",o:null,a:2,why:"A tris-chelate: Δ and Λ."}},
+
+{id:"347577598",key:"6",paper:"2025-04-03_S1",qn:73,unit:"d- and f-Block Elements",tp:"Chromyl chloride test",note:"The first line (Consider the following reactions) was damaged in NTA's PDF.",
+ q:"Consider the following reactions: A + NaCl + H₂SO₄ → CrO₂Cl₂ + Side Products (A in little amount). CrO₂Cl₂ (Vapour) + NaOH → B + NaCl + H₂O. B + H⁺ → C + H₂O. The number of terminal 'O' present in the compound 'C' is ______.",
+ terms:[["CrO₂Cl₂","Chromyl chloride: red vapours, test for chloride."],["B + H⁺","Chromate turns into dichromate in acid."]],
+ o:null,a:6,why:"A = K₂Cr₂O₇. CrO₂Cl₂ + NaOH → Na₂CrO₄ (B, yellow). Acid turns chromate to dichromate, Cr₂O₇²⁻ (C). Dichromate has 7 O: 1 bridging Cr–O–Cr, 6 terminal.",
+ miss:{n:["C is dichromate Cr₂O₇²⁻:","7 O, 1 bridging → 6 terminal."]},
+ les:[[
+  "S:This is the chromyl chloride test.",
+  "#Steps","A: K₂Cr₂O₇","CrO₂Cl₂ + NaOH → Na₂CrO₄ (B)","2CrO₄²⁻ + 2H⁺ → Cr₂O₇²⁻ (C)",
+  "S:Draw dichromate: two CrO4 tetrahedra sharing one corner oxygen.",">","#Structure","O₃Cr–O–CrO₃","1 bridging O","3 + 3 terminal","!6","?",
+  "S:Answer: 6."],[
+  "S:Colour change shows the chemistry: yellow chromate to orange dichromate in acid.",
+  "#Colours","CrO₂Cl₂: red vapour","CrO₄²⁻: yellow","Cr₂O₇²⁻: orange",
+  "S:Adding base reverses it.",">","#So","!6",
+  "g:Cr₂O₇²⁻: 6 terminal, 1 bridge","S:Both Cr atoms are tetrahedral."]],
+ chk:{q:"Adding acid to a yellow sodium chromate solution turns it",o:["orange (dichromate)","green (Cr³⁺)","colourless","violet"],a:0,why:"2CrO₄²⁻ + 2H⁺ → Cr₂O₇²⁻ + H₂O."}},
+
+{id:"347577599",key:"80",paper:"2025-04-03_S1",qn:74,unit:"Purification and Characterisation of Organic Compounds",tp:"Estimation of carbon",
+ q:"0.5 g of an organic compound on combustion gave 1.46 g of CO₂ and 0.9 g of H₂O. The percentage of carbon in the compound is ______. (Nearest integer) [Given: Molar mass (in g mol⁻¹) C: 12, H: 1, O: 16]",
+ terms:[["1.46 g of CO₂","Carbon is 12/44 of CO₂'s mass."]],
+ o:null,a:80,why:"Mass of C = 1.46 × 12/44 = 0.398 g. % C = 0.398/0.5 × 100 ≈ 79.6 ≈ 80.",
+ miss:{n:["C = 1.46 × 12/44 = 0.398 g.","0.398/0.5 × 100 ≈ 80%."]},
+ les:[[
+  "S:All the carbon ends up in CO2.",
+  "#Carbon","12 g C in 44 g CO₂","1.46 × 12/44 = 0.398 g",
+  "S:Divide by the sample mass.",">","#Percent","0.398/0.5 × 100","= 79.6","!≈ 80","?",
+  "S:Answer: 80."],[
+  "S:The water data is for hydrogen, not needed here.",
+  "#Distractor","0.9 g H₂O → 0.1 g H","b:20% H",
+  "S:Check: 80 percent carbon plus 20 percent hydrogen is 100: it's a hydrocarbon.",">","#So","!80",
+  "g:%C = (12/44) × (m_CO₂/m) × 100","S:Standard formula."]],
+ chk:{q:"1 g of a compound gives 0.9 g of water. The percentage of hydrogen is",o:null,a:10,why:"H = 0.9 × 2/18 = 0.1 g, so 10%."}},
+
+{id:"347577600",key:"109",paper:"2025-04-03_S1",qn:75,unit:"Purification and Characterisation of Organic Compounds",tp:"Estimation of nitrogen",fig:"ch3_75",
+ q:"During estimation of nitrogen by Dumas' method of compound X (0.42 g), piperazine (the ring shown), ______ mL of N₂ gas will be liberated at STP. (nearest integer) (Given molar mass in g mol⁻¹: C: 12, H: 1, N: 14)",
+ terms:[["compound X","Piperazine, C₄H₁₀N₂ (M = 86)."]],
+ o:null,a:109,why:"Piperazine C₄H₁₀N₂, M = 86. Moles = 0.42/86 = 4.88 × 10⁻³. Each molecule gives one N₂: V = 4.88 × 10⁻³ × 22400 ≈ 109 mL.",
+ miss:{n:["M(C₄H₁₀N₂) = 86; 0.42/86 mol N₂.","× 22400 = 109 mL."]},
+ les:[[
+  "S:Identify the compound from the ring.",
+  "#X","F:ch3_75","C₄H₁₀N₂","M = 48 + 10 + 28 = 86",
+  "S:Two N atoms make one N2 molecule.",">","#Volume","n = 0.42/86 = 0.00488","N₂ = 0.00488 mol","× 22400 mL","!≈ 109 mL","?",
+  "S:Answer: 109."],[
+  "S:Check by percent: nitrogen is 28 over 86, about 32.6 percent.",
+  "#Check","N mass = 0.42 × 28/86 = 0.137 g","0.137/28 × 22400 ≈ 109 mL","b:same",
+  "S:Either way works.",">","#So","!109",
+  "g:2 N atoms → 1 N₂","S:Don't double count."]],
+ chk:{q:"At STP, 0.1 mol of N₂ occupies",o:["2240 mL","224 mL","22400 mL","1120 mL"],a:0,why:"0.1 × 22400 = 2240 mL."}}
 ];
