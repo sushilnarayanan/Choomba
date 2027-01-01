@@ -1,7 +1,7 @@
 /* Samjho · JEE Main 2025 Chemistry, real NTA questions.
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Same lesson step format as physics.js. Figure names start with "ch". */
-const CFIGS={ch4_71:[430,280],ch4_67:[575,173],ch4_66:[216,150],ch4_55:[425,313],ch4_67d:[386,256],ch4_67c:[369,253],ch4_67b:[398,196],ch4_67a:[364,196],ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
+const CFIGS={ch5_70:[280,259],ch5_69:[585,218],ch5_65:[268,260],ch5_63:[695,753],ch5_56:[595,234],ch5_55:[415,320],ch5_65d:[257,268],ch5_65c:[307,214],ch5_65b:[319,224],ch5_65a:[300,230],ch4_71:[430,280],ch4_67:[575,173],ch4_66:[216,150],ch4_55:[425,313],ch4_67d:[386,256],ch4_67c:[369,253],ch4_67b:[398,196],ch4_67a:[364,196],ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
 const CQ=[
 
 {id:"603421276",key:"603421936",paper:"2025-04-02_S2",qn:51,unit:"Solutions",tp:"Molarity and temperature",
@@ -1586,5 +1586,389 @@ const CQ=[
   "#Partitions","3 → 2 isomers","2 + 1 → 3 isomers","1 + 1 + 1 → 3 isomers",
   "S:Trimethylbenzenes are hemimellitene, pseudocumene and mesitylene.",">","#So","!8",
   "g:Partition the carbons","S:Then count positions."]],
- chk:{q:"How many aromatic isomers have the formula C₈H₁₀?",o:null,a:4,why:"Ethylbenzene + o-, m-, p-xylene = 4."}}
+ chk:{q:"How many aromatic isomers have the formula C₈H₁₀?",o:null,a:4,why:"Ethylbenzene + o-, m-, p-xylene = 4."}},
+
+{id:"603421801",key:"6034212722",paper:"2025-04-04_S2",qn:51,unit:"Atomic Structure",tp:"Quantum numbers",
+ q:"Consider the ground state of chromium atom (Z = 24). How many electrons are with Azimuthal quantum number l = 1 and l = 2 respectively?",
+ terms:[["chromium atom (Z = 24)","Exception: 3d⁵ 4s¹, not 3d⁴ 4s²."],["Azimuthal quantum number","l = 1 is p, l = 2 is d."]],
+ o:["12 and 4","12 and 5","16 and 4","16 and 5"],a:1,why:"Cr: 1s² 2s² 2p⁶ 3s² 3p⁶ 3d⁵ 4s¹. p electrons (l = 1): 2p⁶ + 3p⁶ = 12. d electrons (l = 2): 3d⁵ = 5.",
+ miss:{0:["Cr is 3d⁵4s¹ (half-filled d),","so d count is 5, not 4."],2:["Only 2p and 3p are filled:","6 + 6 = 12 p electrons."],3:["p electrons: 2p⁶ + 3p⁶ = 12,","not 16."]},
+ les:[[
+  "S:Chromium is an exception: it takes a half-filled d shell.",
+  "#Configuration","1s² 2s² 2p⁶ 3s² 3p⁶","3d⁵ 4s¹","b:not 3d⁴ 4s²",
+  "S:Count by subshell type.",">","#Count","l = 1 (p): 6 + 6 = 12","l = 2 (d): 5","!12 and 5","?",
+  "S:Answer: 12 and 5."],[
+  "S:Copper is the other classic exception: 3d10 4s1.",
+  "#Exceptions","Cr: 3d⁵ 4s¹","Cu: 3d¹⁰ 4s¹","b:half or full d is stable",
+  "S:Exchange energy makes half-filled and filled d shells extra stable.",">","#So","!12 and 5",
+  "g:l: s 0, p 1, d 2, f 3","S:Then count electrons in each type."]],
+ chk:{q:"How many electrons with l = 2 are in a ground-state Cu atom (Z = 29)?",o:["10","9","8","11"],a:0,why:"Cu is 3d¹⁰ 4s¹: 10 d electrons."}},
+
+{id:"603421802",key:"6034212725",paper:"2025-04-04_S2",qn:52,unit:"Chemical Thermodynamics",tp:"Heat of solution",
+ q:"Consider the given data: (a) HCl(g) + 10 H₂O(l) → HCl.10 H₂O ΔH = −69.01 kJ mol⁻¹ (b) HCl(g) + 40 H₂O(l) → HCl.40 H₂O ΔH = −72.79 kJ mol⁻¹. Choose the correct statement:",
+ terms:[["HCl.40 H₂O","More water: compare ΔH with the 10-water case."]],
+ o:["The heat of solution depends on the amount of solvent.","The heat of dilution for the HCl (HCl.10 H₂O to HCl.40 H₂O) is 3.78 kJ mol⁻¹.","Dissolution of gas in water is an endothermic process.","The heat of formation of HCl solution is represented by both (a) and (b)."],a:0,why:"Different amounts of water give different ΔH, so heat of solution depends on the solvent amount. Dilution ΔH = −72.79 − (−69.01) = −3.78 kJ/mol (negative, so B is wrong). Both are exothermic (C wrong). They aren't formation enthalpies (D wrong).",
+ miss:{1:["Dilution ΔH = (b) − (a)","= −3.78 kJ/mol: negative."],2:["Both ΔH values are negative:","exothermic."],3:["Formation is from elements","(H₂, Cl₂), not from HCl(g)."]},
+ les:[[
+  "S:Compare the two data lines.",
+  "#Data","10 H₂O: −69.01","40 H₂O: −72.79","b:ΔH depends on water amount",
+  "S:Heat of dilution is the difference.",">","#Dilution","(b) − (a)","= −72.79 + 69.01","= −3.78 kJ/mol","r:negative, not +3.78","!A","?",
+  "S:Answer: A."],[
+  "S:Heat of solution keeps changing with dilution until the solution is very dilute.",
+  "#Limit","more water → more negative","until infinite dilution","b:then constant",
+  "S:Sign matters in option B.",">","#So","!A",
+  "g:Dilution = final − initial","S:Keep the sign."]],
+ chk:{q:"Dissolving HCl gas in water is",o:["exothermic","endothermic","neither","endothermic only at low T"],a:0,why:"Both given ΔH values are negative."}},
+
+{id:"603421803",key:"6034212731",paper:"2025-04-04_S2",qn:53,unit:"Solutions",tp:"Freezing point depression",
+ q:"Given below are two statements: Statement (I): Molal depression constant K_f is given by M₁RT_f/ΔS_fus, where symbols have their usual meaning. Statement (II): K_f for benzene is less than the K_f for water. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["K_f","K_f = M₁RT_f²/ΔH_fus; and ΔS_fus = ΔH_fus/T_f."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:2,why:"K_f = M₁RT_f²/ΔH_fus. Since ΔH_fus = T_fΔS_fus, K_f = M₁RT_f/ΔS_fus: I correct. K_f(benzene) = 5.12 > K_f(water) = 1.86: II incorrect.",
+ miss:{0:["Benzene's K_f (5.12) is bigger","than water's (1.86)."],1:["I is right: substitute","ΔH_fus = T_fΔS_fus."],3:["Reversed: I correct,","II incorrect."]},
+ les:[[
+  "S:Start from the standard expression.",
+  "#K_f","K_f = M₁RT_f²/ΔH_fus","ΔH_fus = T_f ΔS_fus","→ K_f = M₁RT_f/ΔS_fus ✓",
+  "S:Values to remember.",">","#Statement II","K_f water: 1.86","K_f benzene: 5.12","r:benzene is larger","!I correct, II incorrect","?",
+  "S:Answer: C."],[
+  "S:Water's small K_f comes from its large enthalpy of fusion, due to hydrogen bonding.",
+  "#Why water is small","big ΔH_fus (H-bonds)","small M₁ (18)","b:small K_f",
+  "S:Camphor has a huge K_f, about 40, useful for molar mass work.",">","#So","!C",
+  "g:K_f ∝ M₁T_f²/ΔH_fus","S:Depends only on the solvent."]],
+ chk:{q:"K_f depends on",o:["the solvent only","the solute only","both solute and solvent","the amount of solution"],a:0,why:"It's built from the solvent's M, T_f and ΔH_fus."}},
+
+{id:"603421804",key:"6034212735",paper:"2025-04-04_S2",qn:54,unit:"Chemical Kinetics",tp:"Zero-order reactions",
+ q:"Half life of zero order reaction A → product is 1 hour, when initial concentration of reactant is 2.0 mol L⁻¹. The time required to decrease concentration of A from 0.50 to 0.25 mol L⁻¹ is:",
+ terms:[["zero order","Concentration falls at a constant rate k."]],
+ o:["4 hour","0.5 hour","15 min","60 min"],a:2,why:"t½ = [A]₀/2k → k = 2.0/(2 × 1) = 1 mol L⁻¹ h⁻¹. Drop of 0.25 mol/L takes 0.25/1 = 0.25 h = 15 min.",
+ miss:{0:["Zero order: time = Δ[A]/k","= 0.25/1 = 0.25 h."],1:["Half-life shrinks with [A]₀ for","zero order: 0.25 h."],3:["t½ isn't constant for zero order.","0.25 h = 15 min."]},
+ les:[[
+  "S:Find k from the given half-life.",
+  "#k","t½ = [A]₀/(2k)","1 = 2.0/(2k)","k = 1 mol L⁻¹ h⁻¹",
+  "S:Zero order: a constant amount is used per hour.",">","#Time","Δ[A] = 0.50 − 0.25 = 0.25","t = 0.25/1 = 0.25 h","!15 min","?",
+  "S:Answer: 15 minutes."],[
+  "S:Or use proportionality: zero-order half-life is proportional to starting concentration.",
+  "#Shortcut","t½ ∝ [A]₀","2.0 → 1 h","0.5 → 0.25 h",
+  "S:Same answer.",">","#So","!15 min",
+  "g:Zero order: [A] = [A]₀ − kt","S:Straight-line fall."]],
+ chk:{q:"For a zero-order reaction with k = 0.2 M/min, how long does it take for [A] to fall from 1.0 M to 0.6 M (in minutes)?",o:null,a:2,why:"0.4/0.2 = 2 min."}},
+
+{id:"603421805",key:"6034212737",paper:"2025-04-04_S2",qn:55,unit:"Chemical Kinetics",tp:"Activation energy",fig:"ch5_55",
+ q:"Consider the following plots of log of rate constant k (log k) vs 1/T for three different reactions. The correct order of activation energies of these reactions is:",
+ terms:[["log k) vs 1/T","Slope = −Ea/(2.303R): steeper means larger Ea."]],
+ o:["Ea₂ > Ea₁ > Ea₃","Ea₁ > Ea₂ > Ea₃","Ea₃ > Ea₂ > Ea₁","Ea₁ > Ea₃ > Ea₂"],a:0,why:"log k = log A − Ea/(2.303RT). The steeper the line, the larger Ea. Line 2 is nearly vertical (steepest), line 1 next, line 3 flattest: Ea₂ > Ea₁ > Ea₃.",
+ miss:{1:["Line 2 is the steepest,","so Ea₂ is largest."],2:["Line 3 is the flattest:","smallest Ea."],3:["Order by steepness: 2, then 1,","then 3."]},
+ les:[[
+  "S:Arrhenius in log form is a straight line.",
+  "#Arrhenius","F:ch5_55","slope = −Ea/(2.303R)",
+  "S:Compare the slopes.",">","#Slopes","steeper → larger Ea","2 > 1 > 3 in steepness","!Ea₂ > Ea₁ > Ea₃","?",
+  "S:Answer: A."],[
+  "S:A large activation energy means k is very sensitive to temperature.",
+  "#Meaning","big Ea → k changes a lot with T","small Ea → k barely changes","b:line 3 is nearly flat",
+  "S:Only slope matters, not where the line sits.",">","#So","!A",
+  "g:Ignore the intercept","S:Intercept is log A, not Ea."]],
+ chk:{q:"On an Arrhenius plot (ln k vs 1/T), a reaction with larger activation energy has a",o:["steeper negative slope","flatter slope","positive slope","higher intercept"],a:0,why:"Slope = −Ea/R."}},
+
+{id:"603421806",key:"6034212743",paper:"2025-04-04_S2",qn:56,unit:"Chemical Bonding and Molecular Structure",tp:"VSEPR",fig:"ch5_56",
+ q:"Given below are two statements: Statement (I): For ClF₃, all three possible structures may be drawn as follows (I: both lone pairs equatorial; II: one lone pair axial, one equatorial; III: both lone pairs axial). Statement (II): Structure III is most stable, as the orbitals having the lone pairs are axial, where the lp–bp repulsion is minimum. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["lp–bp repulsion","Least when lone pairs sit equatorial (fewer 90° neighbours)."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:2,why:"All three arrangements can be drawn (I true). But lone pairs prefer equatorial positions, where they have fewer 90° repulsions. Structure I (both lp equatorial, T-shape) is most stable, so II is false.",
+ miss:{0:["Axial lone pairs have more 90°","repulsions: III is least stable."],1:["I is true: all three can be","drawn."],3:["Reversed: I true,","II false."]},
+ les:[[
+  "S:ClF3 has 5 electron pairs: trigonal bipyramid, with 2 lone pairs to place.",
+  "#Options","F:ch5_56","I: both lp equatorial","II: one axial, one equatorial","III: both axial",
+  "S:Axial positions have three 90 degree neighbours; equatorial only two.",">","#Stability","lone pairs → equatorial","I most stable (T-shape)","r:III least stable","!I correct, II incorrect","?",
+  "S:Answer: C."],[
+  "S:Repulsions rank: lone pair–lone pair, then lone pair–bond pair, then bond pair–bond pair.",
+  "#Repulsion order","lp–lp > lp–bp > bp–bp","b:keep lp apart and roomy",
+  "S:That's why ClF3 is T-shaped.",">","#So","!C",
+  "g:Lone pairs go equatorial","S:In every trigonal bipyramid."]],
+ chk:{q:"The shape of ClF₃ is",o:["T-shaped","trigonal planar","trigonal pyramidal","see-saw"],a:0,why:"Two lone pairs equatorial leave a T shape."}},
+
+{id:"603421807",key:"6034212746",paper:"2025-04-04_S2",qn:57,unit:"p-Block Elements",tp:"Group 13 trends",note:"Option D was damaged in NTA's PDF and was restored as B & Tl.",
+ q:"The elements of Group 13 with highest and lowest first ionisation enthalpies are respectively:",
+ terms:[["first ionisation enthalpies","B 801, Al 577, Ga 579, In 558, Tl 589 kJ/mol."]],
+ o:["B & Ga","B & In","Tl & B","B & Tl"],a:1,why:"IE₁ (kJ/mol): B 801, Al 577, Ga 579, In 558, Tl 589. Highest B, lowest In.",
+ miss:{0:["Ga (579) is above Al (577)","and In (558)."],2:["B has the highest, not the","lowest, IE."],3:["Tl (589) is higher than","In (558), Al and Ga."]},
+ les:[[
+  "S:Group 13 ionisation energies don't fall smoothly.",
+  "#IE₁ (kJ/mol)","B 801","Al 577, Ga 579","In 558","Tl 589",
+  "S:Pick highest and lowest.",">","#Result","highest: B","lowest: In","!B & In","?",
+  "S:Answer: B and In."],[
+  "S:Poor shielding by d electrons (Ga) and f electrons (Tl) keeps their IE high.",
+  "#Shielding","Ga after 3d","Tl after 4f","b:IE bumps up",
+  "S:Indium is in between, with the normal trend.",">","#So","!B & In",
+  "g:Group 13 IE: B > Tl > Ga > Al > In","S:Memorise this order."]],
+ chk:{q:"Why is thallium's first ionisation energy higher than indium's?",o:["Poor shielding by 4f and 5d electrons","Tl is smaller than B","Tl has fewer protons","Inert gas configuration"],a:0,why:"Poorly shielding f electrons raise the effective nuclear charge."}},
+
+{id:"603421808",key:"6034212751",paper:"2025-04-04_S2",qn:58,unit:"p-Block Elements",tp:"Group 13 vs 14",
+ q:"Given below are two statements: Statement (I): The first ionisation enthalpy of group 14 elements is higher than the corresponding elements of group 13. Statement (II): Melting points and boiling points of group 13 elements are in general much higher than those of corresponding elements of group 14. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["corresponding elements","Same period: B vs C, Al vs Si, and so on."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:2,why:"Across a period nuclear charge rises, so group 14 IEs are higher (I correct). Group 14 elements like C (diamond) and Si form giant covalent networks with very high melting points, higher than group 13 (II incorrect).",
+ miss:{0:["C and Si melt far higher than","B and Al: II is false."],1:["I is true: IE rises across","a period."],3:["Reversed: I correct,","II incorrect."]},
+ les:[[
+  "S:Same period, one more proton: electrons held tighter.",
+  "#Statement I","B 801 < C 1086","Al 577 < Si 786","b:I correct",
+  "S:Melting points: group 14 forms strong covalent networks.",">","#Statement II","C ~3800 K, Si 1687 K","B 2349 K, Al 933 K","r:group 14 higher","!I correct, II incorrect","?",
+  "S:Answer: C."],[
+  "S:Ga is famous for melting in your hand, about 30 degrees Celsius.",
+  "#Group 13 low mp","Ga: 303 K","In: 430 K","b:weak bonding",
+  "S:Germanium melts at over 1200 K.",">","#So","!C",
+  "g:Covalent networks melt high","S:Diamond, silicon."]],
+ chk:{q:"Which element has an unusually low melting point (about 30 °C)?",o:["Ga","Al","B","Si"],a:0,why:"Gallium melts at 303 K."}},
+
+{id:"603421810",key:"6034212759",paper:"2025-04-04_S2",qn:60,unit:"Co-ordination Compounds",tp:"Magnetic properties",
+ q:"The correct order of [FeF₆]³⁻, [CoF₆]³⁻, [Ni(CO)₄] and [Ni(CN)₄]²⁻ complex species based on the number of unpaired electrons present is:",
+ terms:[["[Ni(CO)₄]","Ni(0), d¹⁰: 0 unpaired."],["[Ni(CN)₄]²⁻","Ni²⁺ d⁸, square planar: 0 unpaired."]],
+ o:["[FeF₆]³⁻ > [CoF₆]³⁻ > [Ni(CN)₄]²⁻ > [Ni(CO)₄]","[CoF₆]³⁻ > [FeF₆]³⁻ > [Ni(CO)₄] > [Ni(CN)₄]²⁻","[FeF₆]³⁻ > [CoF₆]³⁻ > [Ni(CN)₄]²⁻ = [Ni(CO)₄]","[Ni(CN)₄]²⁻ > [FeF₆]³⁻ > [CoF₆]³⁻ > [Ni(CO)₄]"],a:2,why:"[FeF₆]³⁻: Fe³⁺ d⁵ high spin, 5. [CoF₆]³⁻: Co³⁺ d⁶ high spin, 4. [Ni(CN)₄]²⁻: d⁸ square planar, 0. [Ni(CO)₄]: d¹⁰, 0. So 5 > 4 > 0 = 0.",
+ miss:{0:["Both Ni complexes have 0","unpaired: they're equal."],1:["FeF₆³⁻ (5) beats CoF₆³⁻ (4).","Ni complexes tie at 0."],3:["[Ni(CN)₄]²⁻ is diamagnetic","(square planar d⁸)."]},
+ les:[[
+  "S:Fluoride is weak field: high spin.",
+  "#Fluorides","Fe³⁺ d⁵: 5 unpaired","Co³⁺ d⁶: 4 unpaired",
+  "S:The nickel complexes.",">","#Nickel","Ni(CO)₄: Ni⁰ d¹⁰ → 0","[Ni(CN)₄]²⁻: d⁸, CN⁻ pairs → 0","!5 > 4 > 0 = 0","?",
+  "S:Answer: C."],[
+  "S:Watch for ties. Two different complexes can have the same number of unpaired electrons.",
+  "#Tie","both Ni: 0","b:use '='",
+  "S:An order with a strict greater-than between them is wrong.",">","#So","!C",
+  "g:d⁸ + CN⁻ → square planar, 0","S:Strong field pairs all eight."]],
+ chk:{q:"How many unpaired electrons does [NiCl₄]²⁻ (tetrahedral) have?",o:null,a:2,why:"Ni²⁺ d⁸ with weak Cl⁻, tetrahedral: 2 unpaired."}},
+
+{id:"603421811",key:"6034212762",paper:"2025-04-04_S2",qn:61,unit:"d- and f-Block Elements",tp:"Ionisation enthalpy",note:"Option B was partly damaged in NTA's PDF and was restored as Mn²⁺ < Fe²⁺.",
+ q:"The incorrect relationship in the following pairs in relation to ionisation enthalpies is:",
+ terms:[["ionisation enthalpies","Compare the energy to remove the next electron from each ion."]],
+ o:["Mn⁺ < Cr⁺","Mn²⁺ < Fe²⁺","Fe²⁺ < Fe³⁺","Mn⁺ < Mn²⁺"],a:1,why:"Mn²⁺ is 3d⁵ (half-filled, stable), so removing an electron from it (IE₃ of Mn, 3248 kJ/mol) is harder than from Fe²⁺ (3d⁶, IE₃ 2957). So Mn²⁺ < Fe²⁺ is wrong.",
+ miss:{0:["Cr⁺ is 3d⁵: removing from it is","hard. Mn⁺ < Cr⁺ is correct."],2:["Fe³⁺ has higher charge:","harder to ionise. Correct."],3:["Higher charge → higher IE:","Mn⁺ < Mn²⁺ is correct."]},
+ les:[[
+  "S:Half-filled d5 ions resist losing an electron.",
+  "#d counts","Cr⁺: 3d⁵","Mn⁺: 3d⁵4s¹","Mn²⁺: 3d⁵","Fe²⁺: 3d⁶",
+  "S:Check pair B.",">","#Mn²⁺ vs Fe²⁺","Mn²⁺ (d⁵) → d⁴: hard","Fe²⁺ (d⁶) → d⁵: easy","r:Mn²⁺ > Fe²⁺","!B is incorrect","?",
+  "S:Answer: B."],[
+  "S:That's why Fe two plus oxidises easily to Fe three plus, but Mn two plus resists becoming Mn three plus.",
+  "#Chemistry","Fe²⁺ → Fe³⁺: easy (gets d⁵)","Mn²⁺ → Mn³⁺: hard (loses d⁵)",
+  "S:Mn3+ is a strong oxidising agent for the same reason.",">","#So","!B",
+  "g:d⁵ is a comfort zone","S:Going to or staying at d⁵ is favoured."]],
+ chk:{q:"Which is the stronger oxidising agent?",o:["Mn³⁺","Fe³⁺","Cr³⁺","V³⁺"],a:0,why:"Mn³⁺ (d⁴) gains an electron to reach stable d⁵."}},
+
+{id:"603421812",key:"6034212766",paper:"2025-04-04_S2",qn:62,unit:"Purification and Characterisation of Organic Compounds",tp:"Purification methods",
+ q:"Match List - I with List - II. List-I (Separation of): (A) Aniline from aniline-water mixture (B) Glycerol from spent-lye in soap industry (C) Different fractions of crude oil in petroleum industry (D) Chloroform-Aniline mixture. List-II (Separation Technique): (I) Simple distillation (II) Fractional distillation (III) Distillation at reduced pressure (IV) Steam distillation. Choose the correct answer from the options given below:",
+ terms:[["Steam distillation","For steam-volatile liquids that don't mix with water."]],
+ o:["(A)-(I), (B)-(II), (C)-(III), (D)-(IV)","(A)-(IV), (B)-(III), (C)-(II), (D)-(I)","(A)-(III), (B)-(IV), (C)-(I), (D)-(II)","(A)-(II), (B)-(I), (C)-(IV), (D)-(III)"],a:1,why:"Aniline + water: steam distillation. Glycerol: reduced pressure (it decomposes at its bp). Crude oil: fractional distillation. Chloroform (61 °C) + aniline (184 °C): simple distillation.",
+ miss:{0:["Aniline + water needs steam","distillation, not simple."],2:["Crude oil needs fractional","distillation (C-II)."],3:["Chloroform–aniline: simple","distillation (bp far apart)."]},
+ les:[[
+  "S:Same idea as the 2 April question, in a different order.",
+  "#Match","aniline + water → steam (IV)","glycerol → reduced P (III)",
+  "S:The other two.",">","#Match","crude oil → fractional (II)","CHCl₃ + aniline → simple (I)","!A-IV, B-III, C-II, D-I","?",
+  "S:Answer: B."],[
+  "S:Each technique fixes one problem.",
+  "#Problem → fix","bp far apart → simple","bp close → fractional","decomposes → low pressure","immiscible, volatile → steam",
+  "S:Match problems, not names.",">","#So","!B",
+  "g:Four problems, four fixes","S:Memorise once, use often."]],
+ chk:{q:"Which technique separates o-nitrophenol from p-nitrophenol?",o:["Steam distillation","Simple distillation","Sublimation","Filtration"],a:0,why:"o-Nitrophenol is steam volatile (intramolecular H-bond); p-isomer isn't."}},
+
+{id:"603421813",key:"6034212771",paper:"2025-04-04_S2",qn:63,unit:"Some Basic Principles of Organic Chemistry",tp:"Stability of ions",fig:"ch5_63",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"In which pairs, the first ion is more stable than the second? (A) α-methoxy cyclohexyl cation & α-methyl cyclohexyl cation (B) 1-(2-nitrophenyl)cyclohexyl anion & 1-(2-nitrophenyl)cyclohexyl cation (C) cyclohexylmethyl cation & (cyclohex-1-enyl)methyl cation (D) tert-butyl cation & 2-methoxy-2-propyl cation",
+ terms:[["first ion is more stable","Compare the first of each pair with the second."]],
+ o:["(A) & (C) only","(B) & (C) only","(A) & (B) only","(B) & (D) only"],a:2,why:"A: OMe stabilises the cation by lone pair donation (resonance) better than Me: first more stable ✓. B: NO₂ stabilises the anion but destabilises the cation: first more stable ✓. C: the second is allylic, more stable ✗. D: the second has OMe resonance, more stable ✗.",
+ miss:{0:["In C the second cation is","allylic: more stable."],1:["C's second ion (allylic)","is the more stable one."],3:["In D the OMe cation is more","stable than tert-butyl."]},
+ les:[[
+  "S:Check each pair for resonance help.",
+  "#Pairs","F:ch5_63","A: OMe lone pair → C⁺ ✓","B: NO₂ helps C⁻, hurts C⁺ ✓",
+  "S:In C and D the second ion wins.",">","#C and D","C: 2nd is allylic","D: 2nd has OMe resonance","r:first is less stable","!(A) & (B)","?",
+  "S:Answer: A and B only."],[
+  "S:Electron donors stabilise cations; electron acceptors stabilise anions.",
+  "#Rule","C⁺ likes +R, +I groups","C⁻ likes −R, −I groups","b:NO₂ is −R",
+  "S:Resonance beats hyperconjugation.",">","#So","!A & B",
+  "g:OMe on C⁺: oxocarbenium","S:Very stable."]],
+ chk:{q:"Which carbocation is most stable?",o:["CH₃O–CH₂⁺","CH₃–CH₂⁺","CH₃⁺","Cl–CH₂⁺ (inductive only)"],a:0,why:"The O lone pair delocalises into the empty p orbital."}},
+
+{id:"603421814",key:"6034212773",paper:"2025-04-04_S2",qn:64,unit:"Some Basic Principles of Organic Chemistry",tp:"IUPAC naming",note:"Option C was partly damaged in NTA's PDF and was restored.",
+ q:"The IUPAC name of the following compound is: HC≡C–CH₂–CH(OH)–CH₂–CH=CH₂",
+ terms:[["HC≡C–CH₂–CH(OH)–CH₂–CH=CH₂","7-carbon chain with a double bond, a triple bond and an OH."]],
+ o:["Hept-1-en-6-yn-4-ol","Hept-6-en-1-yn-4-ol","4-Hydroxyhept-1-en-6-yne","4-Hydroxyhept-6-en-1-yne"],a:0,why:"OH is the principal group (suffix -ol); it's at C4 either way. Multiple bonds then get {1, 6} either way; on a tie, the double bond gets the lower number: hept-1-en-6-yn-4-ol.",
+ miss:{1:["Tie at {1, 6}: 'ene' gets the","lower locant. Hept-1-en-6-yn-4-ol."],2:["OH is the principal group,","so it's a suffix: -4-ol."],3:["OH must be the suffix (-ol),","not a hydroxy prefix."]},
+ les:[[
+  "S:OH is the principal group, so the name ends in -ol.",
+  "#Chain","7 carbons: hept","OH at C4 either way",
+  "S:Multiple bonds: both directions give 1 and 6.",">","#Tie-break","tie → double bond lower","ene at 1, yne at 6","!Hept-1-en-6-yn-4-ol","?",
+  "S:Answer: A."],[
+  "S:Rule order: principal group, then multiple bonds, then 'ene before yne' on a tie.",
+  "#Order","1. lowest for -ol","2. lowest set for = and ≡","3. tie: ene lower",
+  "S:'en' is written before 'yn' in the name.",">","#So","!A",
+  "g:Tie → double bond wins","S:Only when locant sets are equal."]],
+ chk:{q:"The IUPAC name of CH₂=CH–CH₂–C≡CH is",o:["pent-1-en-4-yne","pent-4-en-1-yne","pent-1-yn-4-ene","penta-1,4-diene"],a:0,why:"Tie {1, 4}: ene gets 1."}},
+
+{id:"603421815",key:"6034212777",paper:"2025-04-04_S2",qn:65,unit:"Hydrocarbons",tp:"Addition of HBr",fig:"ch5_65",
+ q:"Consider the molecule (X) shown, a tricyclic compound with three C=C double bonds. The major product formed when the given molecule (X) is treated with HBr (1 eq) is:",
+ terms:[["HBr (1 eq)","Adds once, through the most stable carbocation (Markovnikov)."]],
+ o:["Br at the ring-fusion carbon (tertiary)","Br on the six-membered ring CH","Br on the left five-membered ring CH","Br on the upper five-membered ring CH"],oi:["ch5_65a","ch5_65b","ch5_65c","ch5_65d"],a:0,why:"HBr protonates the double bond that gives the most stable carbocation. The trisubstituted C=C at the ring fusion gives a tertiary carbocation; Br⁻ adds there. The other double bonds would give only secondary cations.",
+ miss:{1:["That cation would be secondary;","tertiary wins (Markovnikov)."],2:["Secondary cation there.","Protonation gives a 3° cation."],3:["A secondary cation there;","the tertiary one is preferred."]},
+ les:[[
+  "S:One mole of HBr reacts with one double bond: the one giving the most stable cation.",
+  "#Choose the C=C","F:ch5_65","disubstituted C=C → 2° C⁺","trisubstituted C=C → 3° C⁺","b:3° wins",
+  "S:H adds to the CH end, Br goes to the tertiary carbon.",">","#Product","Markovnikov addition","Br on ring-fusion carbon","!Option A","?",
+  "S:Answer: A."],[
+  "S:More substituted alkenes are also more electron rich, so they react faster with electrophiles.",
+  "#Reactivity","more alkyl groups","more electron rich","b:faster with H⁺",
+  "S:Both factors point to the same double bond.",">","#So","!A",
+  "g:Markovnikov: H to the carbon with more H","S:Br to the more substituted carbon."]],
+ chk:{q:"Propene + HBr (no peroxide) gives mainly",o:["2-bromopropane","1-bromopropane","1,2-dibromopropane","propane"],a:0,why:"Markovnikov: the secondary carbocation forms."}},
+
+{id:"603421816",key:"6034212784",paper:"2025-04-04_S2",qn:66,unit:"Organic Compounds Containing Halogens",tp:"Substitution vs elimination",
+ q:"Given below are two statements: Statement (I): Alcohols are formed when alkyl chlorides are treated with aqueous potassium hydroxide by elimination reaction. Statement (II): In alcoholic potassium hydroxide, alkyl chlorides form alkenes by abstracting the hydrogen from the β-carbon. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["aqueous potassium hydroxide","OH⁻ acts as a nucleophile: substitution."],["alcoholic potassium hydroxide","Ethoxide/OH⁻ acts as a base: elimination."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:3,why:"Aqueous KOH gives alcohols by nucleophilic substitution, not elimination (I incorrect). Alcoholic KOH removes a β-H to form an alkene (II correct).",
+ miss:{0:["Alcohol formation is substitution,","not elimination: I false."],1:["II is right: alcoholic KOH","removes β-H."],2:["Reversed: I incorrect,","II correct."]},
+ les:[[
+  "S:Same reagent, different solvent, different reaction.",
+  "#Aqueous KOH","OH⁻ attacks carbon","R–Cl → R–OH","r:substitution, not elimination",
+  "S:In alcohol, the base grabs a beta hydrogen.",">","#Alcoholic KOH","removes β-H","forms C=C","b:elimination ✓","!I incorrect, II correct","?",
+  "S:Answer: D."],[
+  "S:Memory aid: water gives alcohol, alcohol gives alkene.",
+  "#Memory","aq. KOH → alcohol","alc. KOH → alkene",
+  "S:Statement I got the right product but the wrong mechanism.",">","#So","!D",
+  "g:Read the mechanism word","S:One wrong word makes it false."]],
+ chk:{q:"Bromoethane with alcoholic KOH gives",o:["ethene","ethanol","ethane","diethyl ether"],a:0,why:"Elimination of HBr."}},
+
+{id:"603421817",key:"6034212785",paper:"2025-04-04_S2",qn:67,unit:"Organic Compounds Containing Oxygen",tp:"Iodoform test",note:"Option C was partly damaged in NTA's PDF and was restored.",
+ q:"Which among the following compounds give yellow solid when reacted with NaOI/NaOH? (A) CH₃–CH(OH)–C₂H₅ (B) CH₃–CH₂–CH₂–OH (C) CH₃–CO–C₂H₅ (D) CH₃–COOH (E) CH₃–CH₂–CHO. Choose the correct answer from the options given below:",
+ terms:[["yellow solid","Iodoform, CHI₃."],["NaOI/NaOH","Iodoform reagent."]],
+ o:["(A) and (C) Only","(A), (C) and (D) Only","(B), (C) and (E) Only","(C) and (D) Only"],a:0,why:"Iodoform needs CH₃CO– (ketone or aldehyde) or CH₃CH(OH)–. A (butan-2-ol) ✓, C (butan-2-one) ✓. Acetic acid (D) doesn't: the COOH carbon isn't a ketone carbonyl. B and E lack the unit.",
+ miss:{1:["Acetic acid doesn't give","iodoform (COOH, not ketone)."],2:["Propan-1-ol and propanal","lack CH₃CO–/CH₃CHOH–."],3:["Butan-2-ol (A) gives it;","acetic acid (D) doesn't."]},
+ les:[[
+  "S:Look for CH3 next to a ketone or aldehyde carbonyl, or next to CH(OH).",
+  "#Check","A: CH₃CH(OH)– ✓","C: CH₃CO– ✓","B: no ✗, E: no ✗",
+  "S:Acetic acid looks tempting.",">","#Acetic acid","CH₃–COOH","acid, not ketone","r:no iodoform","!(A) and (C)","?",
+  "S:Answer: A and C only."],[
+  "S:Acids and esters don't react: the carbonyl is stabilised by the OH or OR group.",
+  "#Exceptions","CH₃COOH ✗","CH₃COOR ✗","CH₃CONH₂ ✗",
+  "S:Only aldehydes, ketones and the right alcohols.",">","#So","!A",
+  "g:CH₃CO in acids doesn't count","S:A classic trap."]],
+ chk:{q:"Which gives a positive iodoform test?",o:["Acetophenone (C₆H₅COCH₃)","Benzaldehyde","Acetic acid","Methanol"],a:0,why:"It has a CH₃CO– group."}},
+
+{id:"603421818",key:"6034212792",paper:"2025-04-04_S2",qn:68,unit:"Organic Compounds Containing Oxygen",tp:"Reaction sequences",note:"Option A was partly damaged in NTA's PDF and was restored.",
+ q:"A toxic compound \"A\" when reacted with NaCN in aqueous acidic medium yields an edible cooking component and food preservative \"B\". \"B\" is converted to \"C\" by diborane and can be used as an additive to petrol to reduce emission. \"C\" upon reaction with oleum at 140°C yields an inhalable anesthetic \"D\". Identify \"A\", \"B\", \"C\" & \"D\", respectively:",
+ terms:[["edible cooking component and food preservative","Vinegar: acetic acid."],["inhalable anesthetic","Diethyl ether."]],
+ o:["Methanol; formaldehyde; methyl chloride; chloroform","Ethanol; acetonitrile; ethylamine; ethylene","Acetaldehyde; 2-hydroxypropanoic acid; propanoic acid; dipropyl ether","Methanol; acetic acid; ethanol; diethyl ether"],a:3,why:"B = acetic acid (vinegar, preservative). Diborane reduces it to ethanol C (petrol additive). Ethanol + conc. H₂SO₄/oleum at 413 K → diethyl ether D (anaesthetic). A = methanol, toxic.",
+ miss:{0:["Formaldehyde isn't a food","preservative you cook with."],1:["Acetonitrile isn't edible;","B is acetic acid (vinegar)."],2:["Lactic acid isn't reduced to a","petrol additive; ethanol is."]},
+ les:[[
+  "S:Decode the clues from the easiest one.",
+  "#Clues","preservative, cooking: vinegar","B = CH₃COOH","B₂H₆ reduces acid → ethanol (C)",
+  "S:Ethanol at 413 K with acid gives ether.",">","#D","2 C₂H₅OH → (C₂H₅)₂O","anaesthetic","A: toxic methanol","!Methanol; acetic acid; ethanol; diethyl ether","?",
+  "S:Answer: D."],[
+  "S:Diborane reduces carboxylic acids directly to primary alcohols.",
+  "#Reductions","B₂H₆: acid → alcohol","LiAlH₄: also","NaBH₄: no",
+  "S:Ethanol is blended into petrol to cut emissions.",">","#So","!D",
+  "g:Dehydration: 413 K ether, 443 K alkene","S:Temperature decides."]],
+ chk:{q:"Ethanol with conc. H₂SO₄ at 443 K mainly gives",o:["ethene","diethyl ether","ethanal","ethane"],a:0,why:"At higher temperature, intramolecular dehydration gives ethene."}},
+
+{id:"603421819",key:"6034212795",paper:"2025-04-04_S2",qn:69,unit:"Organic Compounds Containing Nitrogen",tp:"Basicity of amides",fig:"ch5_69",note:"Option C was damaged in NTA's PDF and was restored as R > Q > P.",
+ q:"The correct order of basicity for the following molecules is: (P) N-methyl-2-piperidone (Q) N-methyl-5,6-dihydro-2-pyridone (C=C conjugated with C=O) (R) a bicyclic lactam with N at the bridgehead",
+ terms:[["N at the bridgehead","Its lone pair can't line up with C=O: no amide resonance."]],
+ o:["P > Q > R","Q > P > R","R > Q > P","R > P > Q"],a:2,why:"R: at a bridgehead, the N lone pair can't overlap with the C=O π system, so it stays available: most basic. Q: the C=C conjugated with C=O reduces the carbonyl's pull on N, so N is a bit more basic than in P, a normal amide.",
+ miss:{0:["R is the most basic: no amide","resonance at the bridgehead."],1:["R beats both: its lone pair","is free."],3:["Q's C=C competes with N for","the C=O, so Q > P."]},
+ les:[[
+  "S:Amides are weak bases because the N lone pair delocalises into C=O.",
+  "#Amide resonance","N–C=O ↔ N⁺=C–O⁻","lone pair tied up",
+  "S:If that resonance is blocked or weakened, basicity rises.",">","#Compare","F:ch5_69","R: no overlap; Q: C=C competes","!R > Q > P","?",
+  "S:Answer: C."],[
+  "S:Bredt's rule: a bridgehead can't be part of a double bond in a small bicyclic ring.",
+  "#Bredt","N⁺=C at bridgehead impossible","b:lone pair stays on N",
+  "S:So R behaves more like an amine.",">","#So","!C",
+  "g:Twisted amides are basic","S:No overlap, no resonance."]],
+ chk:{q:"Why are amides much weaker bases than amines?",o:["The N lone pair is delocalised onto the C=O","Amides have no nitrogen","Amides are ionic","N is sp³ in amides"],a:0,why:"Resonance with the carbonyl ties up the lone pair."}},
+
+{id:"603421820",key:"6034212797",paper:"2025-04-04_S2",qn:70,unit:"Biomolecules",tp:"Peptides",fig:"ch5_70",
+ q:"A dipeptide, \"x\" on complete hydrolysis gives \"y\" and \"z\". \"y\" on treatment with aq. HNO₂ produces lactic acid. On the other hand \"z\" on heating gives the following cyclic molecule (a 6-membered ring of two –CH₂–NH–CO– units). Based on the information given, the dipeptide X is:",
+ terms:[["lactic acid","CH₃CH(OH)COOH: from alanine, NH₂ → OH with HNO₂."],["cyclic molecule","Glycine's cyclic dimer (diketopiperazine)."]],
+ o:["alanine-glycine","alanine-alanine","valine-glycine","valine-leucine"],a:0,why:"HNO₂ replaces NH₂ by OH: alanine (CH₃CH(NH₂)COOH) gives lactic acid, so y = alanine. The ring has CH₂ groups: two glycines joined, so z = glycine. X = alanine-glycine.",
+ miss:{1:["The ring has CH₂, not CH(CH₃):","z is glycine."],2:["Valine + HNO₂ doesn't give","lactic acid; alanine does."],3:["Neither gives lactic acid","nor a CH₂ ring."]},
+ les:[[
+  "S:Nitrous acid turns an amino group into OH.",
+  "#Clues","F:ch5_70","y + HNO₂ → lactic acid","b:y = alanine",
+  "S:Now the cyclic molecule.",">","#z","CH₂ in ring: glycine dimer","!Alanine-glycine","?",
+  "S:Answer: A."],[
+  "S:Heating amino acids can join two into a cyclic diamide, a diketopiperazine.",
+  "#Diketopiperazine","2 amino acids","2 amide bonds in a ring","b:side chains on ring carbons",
+  "S:CH2 in the ring means no side chain: glycine.",">","#So","!A",
+  "g:HNO₂: NH₂ → OH","S:Identifies the α-carbon's R group."]],
+ chk:{q:"Glycine treated with aqueous HNO₂ gives",o:["glycolic acid (HOCH₂COOH)","lactic acid","acetic acid","formic acid"],a:0,why:"NH₂ is replaced by OH."}},
+
+{id:"603421821",key:"3",paper:"2025-04-04_S2",qn:71,unit:"Equilibrium",tp:"pH",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"x mg of Mg(OH)₂ (molar mass = 58) is required to be dissolved in 1.0 L of water to produce a pH of 10.0 at 298 K. The value of x is ______ mg. (Nearest integer) (Given: Mg(OH)₂ is assumed to dissociate completely in H₂O)",
+ terms:[["pH of 10.0","pOH = 4, [OH⁻] = 10⁻⁴ M."]],
+ o:null,a:3,why:"[OH⁻] = 10⁻⁴ M. Each Mg(OH)₂ gives 2 OH⁻: [Mg(OH)₂] = 5 × 10⁻⁵ M. In 1 L: 5 × 10⁻⁵ × 58 = 2.9 × 10⁻³ g = 2.9 mg ≈ 3.",
+ miss:{n:["[OH⁻] = 10⁻⁴ → Mg(OH)₂ 5 × 10⁻⁵ mol.","× 58 g = 2.9 mg ≈ 3."]},
+ les:[[
+  "S:pH 10 means pOH 4.",
+  "#OH⁻","pOH = 14 − 10 = 4","[OH⁻] = 10⁻⁴ M",
+  "S:Each formula unit gives two hydroxides.",">","#Mass","n = 10⁻⁴/2 = 5 × 10⁻⁵ mol","× 58 = 2.9 × 10⁻³ g","!2.9 mg ≈ 3","?",
+  "S:Answer: 3."],[
+  "S:Forgetting the factor 2 gives 5.8 milligrams.",
+  "#Trap","Mg(OH)₂ → Mg²⁺ + 2OH⁻","b:halve the OH⁻",
+  "S:Always check the stoichiometry of the base.",">","#So","!3",
+  "g:pH + pOH = 14","S:At 298 K."]],
+ chk:{q:"The pH of a 0.005 M Ba(OH)₂ solution (complete dissociation) is",o:null,a:12,why:"[OH⁻] = 0.01, pOH = 2, pH = 12."}},
+
+{id:"603421822",key:"3",paper:"2025-04-04_S2",qn:72,unit:"Redox Reactions and Electrochemistry",tp:"Kohlrausch's law",
+ q:"The molar conductance of an infinitely dilute solution of ammonium chloride was found to be 185 S cm² mol⁻¹ and the ionic conductance of hydroxyl and chloride ions are 170 and 70 S cm² mol⁻¹, respectively. If molar conductance of 0.02 M solution of ammonium hydroxide is 85.5 S cm² mol⁻¹, its degree of dissociation is given by x × 10⁻¹. The value of x is ______. (Nearest integer)",
+ terms:[["infinitely dilute","Λ° is the sum of ionic contributions (Kohlrausch)."],["degree of dissociation","α = Λ/Λ°."]],
+ o:null,a:3,why:"Λ°(NH₄OH) = Λ°(NH₄Cl) + λ°(OH⁻) − λ°(Cl⁻) = 185 + 170 − 70 = 285. α = 85.5/285 = 0.3 = 3 × 10⁻¹.",
+ miss:{n:["Λ°(NH₄OH) = 185 + 170 − 70 = 285.","α = 85.5/285 = 0.3 → 3."]},
+ les:[[
+  "S:Kohlrausch: swap chloride for hydroxide.",
+  "#Λ°(NH₄OH)","= Λ°(NH₄Cl) − λ(Cl⁻) + λ(OH⁻)","= 185 − 70 + 170","= 285",
+  "S:Degree of dissociation for a weak electrolyte.",">","#α","α = Λ/Λ°","= 85.5/285","!0.3 → x = 3","?",
+  "S:Answer: 3."],[
+  "S:Weak electrolytes can't be measured at infinite dilution directly, so we build Λ° from strong ones.",
+  "#Why Kohlrausch","NH₄OH: weak","use NH₄Cl + ion swaps","b:indirect Λ°",
+  "S:Same trick for acetic acid.",">","#So","!3",
+  "g:α = Λ/Λ°","S:Fraction of full conductance."]],
+ chk:{q:"For a weak acid, Λ = 39 and Λ° = 390 S cm² mol⁻¹. The degree of dissociation is",o:["0.1","0.01","1","10"],a:0,why:"39/390 = 0.1."}},
+
+{id:"603421823",key:"2",paper:"2025-04-04_S2",qn:73,unit:"Solutions",tp:"Concentration terms",
+ q:"Sea water, which can be considered as a 6 molar (6 M) solution of NaCl, has a density of 2 g mL⁻¹. The concentration of dissolved oxygen (O₂) in sea water is 5.8 ppm. Then the concentration of dissolved oxygen (O₂) in sea water, is x × 10⁻⁴ m. x = ______. (Nearest integer) Given: Molar mass of NaCl is 58.5 g mol⁻¹, Molar mass of O₂ is 32 g mol⁻¹",
+ terms:[["m","Molality: moles per kg of solvent (water)."],["5.8 ppm","5.8 g O₂ per 10⁶ g of solution."]],
+ o:null,a:2,why:"1 L = 2000 g. NaCl = 6 × 58.5 = 351 g, so water = 1649 g. O₂ = 5.8 × 10⁻⁶ × 2000 = 0.0116 g = 3.63 × 10⁻⁴ mol. Molality = 3.63 × 10⁻⁴/1.649 = 2.2 × 10⁻⁴ m.",
+ miss:{n:["O₂ = 0.0116 g = 3.63 × 10⁻⁴ mol.","Water 1.649 kg → 2.2 × 10⁻⁴ m."]},
+ les:[[
+  "S:Take 1 litre of sea water.",
+  "#Masses","solution: 2000 g","NaCl: 6 × 58.5 = 351 g","water: 1649 g",
+  "S:Oxygen from ppm, then molality.",">","#O₂","5.8 × 10⁻⁶ × 2000 = 0.0116 g","/32 = 3.63 × 10⁻⁴ mol","/1.649 kg","!2.2 × 10⁻⁴ m → 2","?",
+  "S:Answer: 2."],[
+  "S:ppm is by mass of the whole solution; molality divides by solvent mass only.",
+  "#Careful","ppm: per solution mass","m: per kg water","b:subtract NaCl",
+  "S:Using 2 kg instead of 1.649 gives 1.8: still rounds to 2, but be exact.",">","#So","!2",
+  "g:m = mol solute / kg solvent","S:Never per litre."]],
+ chk:{q:"A solution contains 10 ppm of a solute by mass. How many mg are in 1 kg of solution?",o:["10 mg","1 mg","100 mg","0.1 mg"],a:0,why:"10 ppm = 10 g per 10⁶ g = 10 mg per kg."}},
+
+{id:"603421824",key:"63",paper:"2025-04-04_S2",qn:74,unit:"Some Basic Concepts in Chemistry",tp:"Stoichiometry",
+ q:"The amount of calcium oxide produced on heating 150 kg limestone (75% pure) is ______ kg. (Nearest integer) Given: Molar mass (in g mol⁻¹) of Ca-40, O-16, C-12",
+ terms:[["75% pure","Only 112.5 kg is CaCO₃."]],
+ o:null,a:63,why:"CaCO₃ = 0.75 × 150 = 112.5 kg. CaCO₃ (100) → CaO (56): 112.5 × 56/100 = 63 kg.",
+ miss:{n:["Pure CaCO₃ = 112.5 kg.","× 56/100 = 63 kg CaO."]},
+ les:[[
+  "S:Only the pure part reacts.",
+  "#Pure CaCO₃","150 × 0.75 = 112.5 kg",
+  "S:CaCO3 → CaO + CO2.",">","#CaO","100 kg → 56 kg","112.5 × 0.56","!63 kg","?",
+  "S:Answer: 63."],[
+  "S:Kilograms work just like grams when you use ratios.",
+  "#Ratio","mass ratio 56/100","b:no need for moles",
+  "S:The rest, 49.5 kg, leaves as CO2.",">","#Check","112.5 − 63 = 49.5 kg CO₂","44/100 × 112.5 ✓","!63 kg",
+  "g:Purity first","S:Then the reaction ratio."]],
+ chk:{q:"How much CaO (kg) forms from 50 kg of pure CaCO₃?",o:null,a:28,why:"50 × 56/100 = 28 kg."}},
+
+{id:"603421825",key:"2",paper:"2025-04-04_S2",qn:75,unit:"Co-ordination Compounds",tp:"Isomerism",
+ q:"A metal complex with a formula MCl₄·3NH₃ is involved in sp³d² hybridisation. It upon reaction with excess of AgNO₃ solution gives 'x' moles of AgCl. Consider 'x' is equal to the number of lone pairs of electron present in central atom of BrF₅. Then the number of geometrical isomers exhibited by the complex is ______.",
+ terms:[["BrF₅","5 bond pairs + 1 lone pair on Br."],["excess of AgNO₃","Precipitates only ionisable (outside) Cl⁻."]],
+ o:null,a:2,why:"BrF₅ has 1 lone pair, so x = 1: one Cl⁻ is outside. Complex: [M(NH₃)₃Cl₃]Cl, octahedral (sp³d²) MA₃B₃ type → fac and mer: 2 geometrical isomers.",
+ miss:{n:["x = 1 (BrF₅ has 1 lp): [M(NH₃)₃Cl₃]Cl.","MA₃B₃ → fac, mer = 2."]},
+ les:[[
+  "S:First x: lone pairs on bromine in BrF5.",
+  "#BrF₅","Br: 7 valence electrons","5 bonds + 1 lone pair","x = 1",
+  "S:One chloride precipitates, so three are inside.",">","#Complex","[M(NH₃)₃Cl₃]Cl","octahedral MA₃B₃","fac and mer","!2","?",
+  "S:Answer: 2."],[
+  "S:Fac: the three identical ligands on one face. Mer: around a meridian.",
+  "#fac/mer","fac: 90° apart","mer: in a plane","b:2 isomers",
+  "S:Neither is chiral, so no optical isomers.",">","#So","!2",
+  "g:MA₃B₃ → 2","S:MA₄B₂ → 2 (cis, trans)."]],
+ chk:{q:"How many geometrical isomers does [Co(NH₃)₄Cl₂]⁺ have?",o:null,a:2,why:"MA₄B₂: cis and trans."}}
 ];
