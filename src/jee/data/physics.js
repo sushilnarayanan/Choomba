@@ -2558,7 +2558,7 @@ const PQ=[
   "S:Answer: option B, as in NTA's key."],[
   "S:Check each term's form.",
   "#Spot the wrong terms","ln(L₁²/L₀²): doubles the log ✗","Mg/2: piston rises full height ✗","k/3 with cubes: wrong integral ✗",
-  "S:Integrating k x cubed gives k x to the fourth over 4.",">","#So","only option 2 fits","!Option 2",
+  "S:Integrating k x cubed gives k x to the fourth over 4.",">","#So","only option 2 fits","!B",
   "g:∫xⁿ dx = xⁿ⁺¹/(n+1)","S:For a force going as x cubed, energy goes as x to the fourth over 4."]],
  chk:{q:"n moles of an ideal gas expand isothermally at temperature T from volume V to 2V. The work done by the gas is",o:["nRT ln 2","nRT","2nRT","zero"],a:0,why:"W = nRT ln(V₂/V₁) = nRT ln 2."}},
 

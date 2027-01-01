@@ -1335,12 +1335,12 @@ const MQ=[
 {id:"34757784",key:"347577288",paper:"2025-04-03_S2",qn:9,unit:"Statistics and Probability",tp:"Mean and variance",note:"Option B was unreadable in NTA's PDF; it is shown here as 16.4.",
  q:"Let the Mean and Variance of five observations x₁ = 1, x₂ = 3, x₃ = a, x₄ = 7 and x₅ = b, a > b, be 5 and 10 respectively. Then the Variance of the observations n + xₙ, n = 1, 2, ...., 5 is",
  terms:[["n + xₙ","New data: 2, 5, 3 + a, 11, 5 + b."]],
- o:["16","16.4","17","17.4"],a:0,why:"a + b = 14; a² + b² = 5(10 + 25) − 59 = 116 → a = 10, b = 4. New data: 2, 5, 13, 11, 10. Mean 41/5 = 8.2; Σy² = 419; variance = 419/5 − 67.24 = 16.",
- miss:{1:["Data 2, 5, 13, 11, 10:","variance 83.8 − 67.24 = 16."],2:["Recompute Σy² = 419:","419/5 − 8.2² = 16."],3:["a = 10, b = 4 (a > b):","variance 16."]},
+ o:["16","16.4","17","17.4"],a:0,why:"a + b = 14; a² + b² = 5(10 + 25) − 59 = 116 → a = 10, b = 4. New data: 2, 5, 13, 11, 9. Mean 40/5 = 8; Σy² = 400; variance = 400/5 − 64 = 16.",
+ miss:{1:["Data 2, 5, 13, 11, 9:","variance 80 − 64 = 16."],2:["Recompute Σy² = 400:","400/5 − 8² = 16."],3:["a = 10, b = 4 (a > b):","variance 16."]},
  les:[[
   "S:Find a and b first.",
   "#a, b","sum = 25 → a + b = 14","Σx² = 5(10 + 25) = 175","a² + b² = 175 − 59 = 116","a = 10, b = 4",
-  "S:New data adds 1, 2, 3, 4, 5.",">","#New data","2, 5, 13, 11, 10","mean 8.2, Σy² = 419","419/5 − 67.24","!16","?",
+  "S:New data adds 1, 2, 3, 4, 5.",">","#New data","2, 5, 13, 11, 9","mean 8, Σy² = 400","400/5 − 64","!16","?",
   "S:Answer: 16."],[
   "S:Adding different amounts to each value does change the variance, unlike adding a constant.",
   "#Careful","adding a constant: σ² same","adding n: σ² changes","b:recompute",

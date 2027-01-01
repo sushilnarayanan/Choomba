@@ -2791,7 +2791,7 @@ const CQ=[
 {id:"3475772540",key:"3475778925",paper:"2025-04-08_S2",qn:53,unit:"Solutions",tp:"van 't Hoff factor",note:"Option B was partly damaged in NTA's PDF and was restored as 1.38 × 10⁻³.",
  q:"HA(aq) ⇌ H⁺(aq) + A⁻(aq). The freezing point depression of a 0.1 m aqueous solution of a monobasic weak acid HA is 0.20 °C. The dissociation constant for the acid is. Given: K_f(H₂O) = 1.8 K kg mol⁻¹, molality ≡ molarity",
  terms:[["freezing point depression","ΔT_f = i K_f m gives i."]],
- o:["1.1 × 10⁻²","1.38 × 10⁻³","1.89 × 10⁻¹","1.90 × 10⁻³"],a:1,why:"i = 0.20/(1.8 × 0.1) = 1.111 → α = 0.111. Kₐ = cα²/(1 − α) = 0.1 × 0.01235/0.889 = 1.39 × 10⁻³.",
+ o:["1.1 × 10⁻²","1.38 × 10⁻³","1.89 × 10⁻¹","1.90 × 10⁻³"],a:1,why:"i = 0.20/(1.8 × 0.1) = 1.111 → α = 0.111. Kₐ = cα²/(1 − α) = 0.1 × 0.01235/0.889 ≈ 1.39 × 10⁻³, which rounds to the listed 1.38 × 10⁻³ (NTA used slightly rounded values).",
  miss:{0:["Kₐ = cα²/(1 − α), with","α = 0.111: ≈ 1.38 × 10⁻³."],2:["That's about α, not Kₐ.","Kₐ = 0.1α²/(1 − α)."],3:["Don't drop (1 − α):","0.001235/0.889 = 1.38 × 10⁻³."]},
  les:[[
   "S:Find the van 't Hoff factor from the freezing point.",
