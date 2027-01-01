@@ -1,7 +1,7 @@
 /* Samjho · JEE Main 2025 Chemistry, real NTA questions.
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Same lesson step format as physics.js. Figure names start with "ch". */
-const CFIGS={ch8_68:[316,118],ch8_63:[290,165],ch8_68d:[196,160],ch8_68c:[176,176],ch8_68b:[138,135],ch8_68a:[145,160],ch8_65d:[131,102],ch8_65c:[121,112],ch8_65b:[165,112],ch8_65a:[153,110],ch7_66:[660,185],ch6_75:[460,183],ch6_66:[470,540],ch6_65:[245,195],ch6_52:[745,285],ch6_68d:[206,183],ch6_68c:[152,139],ch6_68b:[168,69],ch6_68a:[225,136],ch6_57d:[467,222],ch6_57c:[470,208],ch6_57b:[462,220],ch6_57a:[470,228],ch5_70:[280,259],ch5_69:[585,218],ch5_65:[268,260],ch5_63:[695,753],ch5_56:[595,234],ch5_55:[415,320],ch5_65d:[257,268],ch5_65c:[307,214],ch5_65b:[319,224],ch5_65a:[300,230],ch4_71:[430,280],ch4_67:[575,173],ch4_66:[216,150],ch4_55:[425,313],ch4_67d:[386,256],ch4_67c:[369,253],ch4_67b:[398,196],ch4_67a:[364,196],ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
+const CFIGS={ch9_75:[910,210],ch9_73:[460,280],ch9_64:[775,225],ch8_68:[316,118],ch8_63:[290,165],ch8_68d:[196,160],ch8_68c:[176,176],ch8_68b:[138,135],ch8_68a:[145,160],ch8_65d:[131,102],ch8_65c:[121,112],ch8_65b:[165,112],ch8_65a:[153,110],ch7_66:[660,185],ch6_75:[460,183],ch6_66:[470,540],ch6_65:[245,195],ch6_52:[745,285],ch6_68d:[206,183],ch6_68c:[152,139],ch6_68b:[168,69],ch6_68a:[225,136],ch6_57d:[467,222],ch6_57c:[470,208],ch6_57b:[462,220],ch6_57a:[470,228],ch5_70:[280,259],ch5_69:[585,218],ch5_65:[268,260],ch5_63:[695,753],ch5_56:[595,234],ch5_55:[415,320],ch5_65d:[257,268],ch5_65c:[307,214],ch5_65b:[319,224],ch5_65a:[300,230],ch4_71:[430,280],ch4_67:[575,173],ch4_66:[216,150],ch4_55:[425,313],ch4_67d:[386,256],ch4_67c:[369,253],ch4_67b:[398,196],ch4_67a:[364,196],ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
 const CQ=[
 
 {id:"603421276",key:"603421936",paper:"2025-04-02_S2",qn:51,unit:"Solutions",tp:"Molarity and temperature",
@@ -3138,5 +3138,293 @@ const CQ=[
   "#Acid dependence","each pH unit: −0.138 V","b:weak oxidant in base",
   "S:That's why dichromate titrations are done in acid.",">","#So","!10",
   "g:log(1/[H⁺]ⁿ) = n·pH","S:Handy substitution."]],
- chk:{q:"For MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O, raising the pH makes MnO₄⁻",o:["a weaker oxidant","a stronger oxidant","no different","a reductant"],a:0,why:"Fewer H⁺ lowers the reduction potential."}}
+ chk:{q:"For MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O, raising the pH makes MnO₄⁻",o:["a weaker oxidant","a stronger oxidant","no different","a reductant"],a:0,why:"Fewer H⁺ lowers the reduction potential."}},
+
+{id:"7364751552",key:"7364755277",paper:"2025-01-28_S1",qn:52,unit:"Chemical Bonding and Molecular Structure",tp:"VSEPR",
+ q:"The molecules having square pyramidal geometry are",
+ terms:[["square pyramidal","6 electron pairs with 1 lone pair."]],
+ o:["BrF₅ & PCl₅","SbF₅ & XeOF₄","BrF₅ & XeOF₄","SbF₅ & PCl₅"],a:2,why:"BrF₅: 5 bp + 1 lp on Br → square pyramidal. XeOF₄: 5 bonds + 1 lp on Xe → square pyramidal. PCl₅ and SbF₅ have 5 bp, 0 lp → trigonal bipyramidal.",
+ miss:{0:["PCl₅ has no lone pair:","trigonal bipyramidal."],1:["SbF₅ has 5 bp, 0 lp:","trigonal bipyramidal."],3:["Both have 0 lone pairs:","trigonal bipyramidal."]},
+ les:[[
+  "S:Square pyramidal means octahedral arrangement with one lone pair.",
+  "#Count pairs","BrF₅: 5 bp + 1 lp ✓","XeOF₄: 5 bonds + 1 lp ✓",
+  "S:The others have no lone pairs.",">","#Others","PCl₅: 5 bp → TBP","SbF₅: 5 bp → TBP","!BrF₅ & XeOF₄","?",
+  "S:Answer: C."],[
+  "S:Five atoms around the centre can be TBP or square pyramidal: the lone pair decides.",
+  "#5 atoms","0 lp → trigonal bipyramidal","1 lp → square pyramidal",
+  "S:Bromine has 7 valence electrons, so after 5 bonds it keeps one pair.",">","#So","!C",
+  "g:AB₅E → square pyramid","S:AB₅ → TBP."]],
+ chk:{q:"The shape of IF₅ is",o:["square pyramidal","trigonal bipyramidal","octahedral","pentagonal planar"],a:0,why:"5 bp + 1 lp on iodine."}},
+
+{id:"7364751553",key:"7364755281",paper:"2025-01-28_S1",qn:53,unit:"Solutions",tp:"Freezing point depression",
+ q:"What is the freezing point depression constant of a solvent, 50 g of which contain 1 g non volatile solute (molar mass 256 g mol⁻¹) and the decrease in freezing point is 0.40 K?",
+ terms:[["freezing point depression constant","K_f = ΔT_f / m."]],
+ o:["1.86 K kg mol⁻¹","3.72 K kg mol⁻¹","5.12 K kg mol⁻¹","4.43 K kg mol⁻¹"],a:2,why:"m = (1/256)/0.050 = 0.0781 mol/kg. K_f = 0.40/0.0781 = 5.12 K kg mol⁻¹ (benzene's value).",
+ miss:{0:["That's water's K_f. Here","K_f = 0.40/0.0781 = 5.12."],1:["m = 1/256 ÷ 0.05 kg = 0.0781;","0.40/0.0781 = 5.12."],3:["Check the arithmetic:","0.40 × 256 × 0.05 = 5.12."]},
+ les:[[
+  "S:Molality first.",
+  "#Molality","moles = 1/256","kg solvent = 0.050","m = 0.0781",
+  "S:Then K_f.",">","#K_f","K_f = ΔT_f/m","= 0.40/0.0781","!5.12 K kg mol⁻¹","?",
+  "S:Answer: 5.12."],[
+  "S:Quick form: K_f = ΔT × M × W / (1000 × w).",
+  "#Formula","0.40 × 256 × 50","/ (1000 × 1)","= 5.12",
+  "S:5.12 is benzene's constant.",">","#So","!5.12",
+  "g:Kf: water 1.86, benzene 5.12","S:Worth memorising."]],
+ chk:{q:"0.1 mol of a non-electrolyte in 1 kg water lowers its freezing point by (K_f = 1.86)",o:["0.186 K","1.86 K","18.6 K","0.0186 K"],a:0,why:"1.86 × 0.1 = 0.186 K."}},
+
+{id:"7364751554",key:"7364755285",paper:"2025-01-28_S1",qn:54,unit:"Chemical Thermodynamics",tp:"Phase equilibrium",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"Ice and water are placed in a closed container at a pressure of 1 atm and temperature 273.15 K. If pressure of the system is increased 2 times, keeping temperature constant, then identify correct observation from following",
+ terms:[["pressure of the system is increased","Le Chatelier: favours the denser phase, water."]],
+ o:["Liquid phase disappears completely.","The amount of ice decreases.","The solid phase (ice) disappears completely.","Volume of system increases."],a:2,why:"Water is denser than ice, so higher pressure favours liquid and lowers the melting point below 273.15 K. At 273.15 K and 2 atm, ice is no longer stable: it melts completely.",
+ miss:{0:["Pressure favours the denser","liquid, not ice."],1:["Ice doesn't just decrease:","at 273.15 K it melts entirely."],3:["Melting ice shrinks the volume,","since water is denser."]},
+ les:[[
+  "S:Ice is less dense than water. Squeezing favours the smaller volume.",
+  "#Le Chatelier","ice ⇌ water","water: smaller volume","b:pressure → water",
+  "S:Higher pressure lowers water's melting point.",">","#Result","mp < 273.15 K at 2 atm","273.15 K is now above mp","all ice melts","!Ice disappears","?",
+  "S:Answer: C."],[
+  "S:Water's solid–liquid line slopes backwards on its phase diagram: unusual.",
+  "#Phase diagram","negative slope","pressure melts ice",
+  "S:That's why ice under pressure can melt.",">","#So","!C",
+  "g:Ice floats → pressure melts it","S:Density explains both."]],
+ chk:{q:"Increasing pressure on ice at 0 °C",o:["lowers its melting point","raises its melting point","doesn't change it","freezes more water"],a:0,why:"Water is denser than ice, so pressure favours melting."}},
+
+{id:"7364751556",key:"7364755293",paper:"2025-01-28_S1",qn:56,unit:"Redox Reactions and Electrochemistry",tp:"Types of redox reactions",
+ q:"Match the LIST-I with LIST-II. LIST-I (Redox Reaction): A. CH₄(g) + 2O₂(g) → (Δ) CO₂(g) + 2H₂O(l) B. 2NaH(s) → (Δ) 2Na(s) + H₂(g) C. V₂O₅(s) + 5Ca(s) → (Δ) 2V(s) + 5CaO(s) D. 2H₂O₂(aq) → (Δ) 2H₂O(l) + O₂(g). LIST-II (Type of Redox Reaction): I. Disproportionation reaction II. Combination reaction III. Decomposition reaction IV. Displacement reaction. Choose the correct answer from the options given below:",
+ terms:[["Disproportionation","One element is both oxidised and reduced."]],
+ o:["A-III, B-IV, C-I, D-II","A-IV, B-I, C-II, D-III","A-II, B-III, C-IV, D-I","A-II, B-III, C-I, D-IV"],a:2,why:"A: combustion classed as combination (NCERT). B: NaH breaks into elements: decomposition. C: Ca displaces V from its oxide: displacement. D: O in H₂O₂ (−1) goes to −2 and 0: disproportionation.",
+ miss:{0:["CH₄ burning is classed as","combination, not decomposition."],1:["NaH splitting into elements","is decomposition (III)."],3:["H₂O₂ → H₂O + O₂ is","disproportionation (I)."]},
+ les:[[
+  "S:Identify each type.",
+  "#Types","A: CH₄ + O₂ → combination (II)","B: NaH → Na + H₂: decomposition (III)",
+  "S:The last two.",">","#Types","C: Ca replaces V: displacement (IV)","D: O −1 → −2 and 0: disproportionation (I)","!A-II, B-III, C-IV, D-I","?",
+  "S:Answer: C."],[
+  "S:Disproportionation needs one element in an intermediate state going both up and down.",
+  "#H₂O₂","O: −1","→ H₂O (−2): reduced","→ O₂ (0): oxidised",
+  "S:Peroxide is the classic example.",">","#So","!C",
+  "g:Same element up and down","S:= disproportionation."]],
+ chk:{q:"Which is a disproportionation reaction?",o:["Cl₂ + 2OH⁻ → Cl⁻ + ClO⁻ + H₂O","Zn + Cu²⁺ → Zn²⁺ + Cu","2Mg + O₂ → 2MgO","CaCO₃ → CaO + CO₂"],a:0,why:"Cl goes from 0 to −1 and +1."}},
+
+{id:"7364751557",key:"7364755297",paper:"2025-01-28_S1",qn:57,unit:"Chemical Kinetics",tp:"Order from half-life",
+ q:"For a given reaction R → P, t½ is related to [A]₀ as given in table: [A]₀ = 0.100 mol L⁻¹, t½ = 200 min; [A]₀ = 0.025 mol L⁻¹, t½ = 100 min. Given: log 2 = 0.30. Which of the following is true? A. The order of the reaction is 1/2. B. If [A]₀ is 1M, then t½ is 200√10 min. C. The order of the reaction changes to 1 if the concentration of reactant changes from 0.100 M to 0.500 M. D. t½ is 800 min for [A]₀ = 1.6 M. Choose the correct answer from the options given below:",
+ terms:[["t½ is related to [A]₀","t½ ∝ [A]₀^(1 − n)."]],
+ o:["A and B Only","A and C Only","A, B and D Only","C and D Only"],a:2,why:"[A]₀ × 4 gives t½ × 2, so 1 − n = ½ → n = ½ (A ✓). t½ ∝ √[A]₀: at 1 M, 200 × √10 (B ✓). At 1.6 M (16 × 0.1), t½ = 200 × 4 = 800 (D ✓). Order doesn't change with concentration (C ✗).",
+ miss:{0:["D is also true: 1.6 = 16 × 0.1,","t½ = 200 × 4 = 800."],1:["C is false: order is a constant","for the reaction."],3:["A is true (n = ½); C is false."]},
+ les:[[
+  "S:Half-life depends on starting concentration to the power 1 minus n.",
+  "#Order","t½ ∝ [A]₀^(1−n)","[A]₀ ×4 → t½ ×2","1 − n = ½ → n = ½ ✓",
+  "S:Use t½ ∝ √[A]₀.",">","#Check B, D","1 M = 10 × 0.1 → 200√10 ✓","1.6 M = 16 × 0.1 → 800 ✓","C: order fixed ✗","!A, B and D","?",
+  "S:Answer: C."],[
+  "S:Memorise the half-life rule for any order.",
+  "#t½ and order","n = 0: ∝ [A]₀","n = 1: constant","n = 2: ∝ 1/[A]₀","n = ½: ∝ √[A]₀",
+  "S:Order is a property of the mechanism, not the concentration.",">","#So","!C",
+  "g:t½ ∝ [A]₀^(1−n)","S:Works for any n."]],
+ chk:{q:"For a reaction, t½ doubles when [A]₀ doubles. The order is",o:["0","1","2","½"],a:0,why:"t½ ∝ [A]₀ means 1 − n = 1, n = 0."}},
+
+{id:"7364751558",key:"7364755301",paper:"2025-01-28_S1",qn:58,unit:"Classification of Elements and Periodicity in Properties",tp:"Atomic radius",note:"Option D was damaged in NTA's PDF and was restored as Si > P > Cl > F.",
+ q:"The incorrect decreasing order of atomic radii is",
+ terms:[["atomic radii","Decrease across a period, increase down a group."]],
+ o:["Al > B > N > F","Mg > Al > C > O","Be > Mg > Al > Si","Si > P > Cl > F"],a:2,why:"Mg (period 3) is bigger than Be (period 2), so Be > Mg is wrong. The other orders are correct.",
+ miss:{0:["Al > B (down), B > N > F (across):","correct."],1:["Mg > Al (across), then period 2","C > O: correct."],3:["Si > P > Cl (across), then F","is smallest: correct."]},
+ les:[[
+  "S:Check each order.",
+  "#Option C","Be: period 2","Mg: period 3","r:Mg > Be",
+  "S:The others follow both trends.",">","#Others","Al > B > N > F ✓","Mg > Al > C > O ✓","Si > P > Cl > F ✓","!C is incorrect","?",
+  "S:Answer: C."],[
+  "S:A new shell makes a big jump in size.",
+  "#Down a group","Be 112 pm","Mg 160 pm","b:much bigger",
+  "S:Across a period, size shrinks more gently.",">","#So","!C",
+  "g:Shell number beats nuclear charge","S:For size."]],
+ chk:{q:"Which has the largest atomic radius?",o:["K","Na","Mg","Ca"],a:0,why:"K is in period 4, group 1."}},
+
+{id:"7364751560",key:"7364755307",paper:"2025-01-28_S1",qn:60,unit:"Redox Reactions and Electrochemistry",tp:"Oxidising agents",
+ q:"Which of the following oxidation reactions are carried out by both K₂Cr₂O₇ and KMnO₄ in acidic medium? A. I⁻ → I₂ B. S²⁻ → S C. Fe²⁺ → Fe³⁺ D. I⁻ → IO₃⁻ E. S₂O₃²⁻ → SO₄²⁻. Choose the correct answer from the options given below:",
+ terms:[["acidic medium","Both are strong oxidants in acid."]],
+ o:["A, B and C Only","B, C and D Only","C, D and E Only","A, D and E Only"],a:0,why:"In acid, both dichromate and permanganate oxidise I⁻ to I₂, S²⁻ to S and Fe²⁺ to Fe³⁺. I⁻ → IO₃⁻ is done by KMnO₄ in neutral/alkaline medium, and thiosulphate → sulphate isn't a common shared acidic reaction.",
+ miss:{1:["I⁻ → IO₃⁻ is KMnO₄ in neutral/","alkaline medium."],2:["In acid, iodide goes only to I₂,","not IO₃⁻."],3:["D and E aren't shared acidic","reactions of both oxidants."]},
+ les:[[
+  "S:List what each does in acid.",
+  "#Both in acid","I⁻ → I₂","S²⁻ → S","Fe²⁺ → Fe³⁺",
+  "S:The other two.",">","#Not shared","I⁻ → IO₃⁻: KMnO₄ neutral/alkaline","S₂O₃²⁻ → SO₄²⁻: not this pair","!A, B and C","?",
+  "S:Answer: A."],[
+  "S:Medium changes permanganate's products.",
+  "#KMnO₄ by medium","acid: → Mn²⁺","neutral/alkaline: → MnO₂","b:different oxidations",
+  "S:Dichromate works only in acid.",">","#So","!A",
+  "g:Learn the acidic reactions","S:They're the common titrations."]],
+ chk:{q:"In acidic medium, KMnO₄ is reduced to",o:["Mn²⁺","MnO₂","MnO₄²⁻","Mn"],a:0,why:"MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O."}},
+
+{id:"7364751563",key:"7364755319",paper:"2025-01-28_S1",qn:63,unit:"Organic Compounds Containing Halogens",tp:"Neighbouring group participation",
+ q:"Given below are two statements: Statement I: Et₂N–CH₂CH₂–Cl will undergo alkaline hydrolysis at a faster rate than Et₂CH–CH₂CH₂–Cl. Statement II: In Et₂N–CH₂CH₂–Cl, intramolecular substitution takes place first by involving lone pair of electrons on nitrogen. In the light of the above statements, choose the most appropriate answer from the options given below",
+ terms:[["intramolecular substitution","Nitrogen's lone pair pushes out Cl⁻, forming a three-membered aziridinium ring."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:0,why:"The N lone pair attacks the C–Cl carbon from inside the molecule, forming an aziridinium ion fast; OH⁻ then opens it. This neighbouring group participation makes hydrolysis much faster than for the carbon analogue. Both true, II explains I.",
+ miss:{1:["Both are true: this is","neighbouring group participation."],2:["II is true: N's lone pair does","the first substitution."],3:["I is true: the N compound","reacts much faster."]},
+ les:[[
+  "S:Nitrogen has a lone pair two carbons away from the C–Cl.",
+  "#Step 1","N: attacks C–Cl","forms aziridinium ring","Cl⁻ leaves fast",
+  "S:Then hydroxide opens the strained ring.",">","#Step 2","OH⁻ opens ring","→ Et₂N–CH₂CH₂–OH","b:faster overall","!Both correct","?",
+  "S:Answer: A."],[
+  "S:The carbon analogue has no lone pair to help, so it waits for an ordinary SN2.",
+  "#Compare","N version: internal help","CH version: none","b:N much faster",
+  "S:Nitrogen mustards, used in chemotherapy, react this way.",">","#So","!A",
+  "g:Neighbouring group participation","S:Speeds up substitution."]],
+ chk:{q:"Neighbouring group participation usually causes",o:["faster reaction","slower reaction","no reaction","only elimination"],a:0,why:"The internal nucleophile displaces the leaving group quickly."}},
+
+{id:"7364751564",key:"7364755323",paper:"2025-01-28_S1",qn:64,unit:"Some Basic Principles of Organic Chemistry",tp:"Carbocation stability",fig:"ch9_64",
+ q:"The correct order of stability of following carbocations is: A. triphenylmethyl (Ph₃C⁺) B. diphenylmethyl (Ph₂CH⁺) C. tropylium (cycloheptatrienyl) cation D. sec-butyl cation (CH₃CH₂CH⁺CH₃)",
+ terms:[["tropylium","Aromatic: 6 π electrons over 7 carbons."]],
+ o:["C > A > B > D","A > B > C > D","C > B > A > D","B > C > A > D"],a:0,why:"Tropylium is aromatic: most stable. Trityl (three phenyls sharing the charge) > benzhydryl (two) > sec-butyl (only hyperconjugation).",
+ miss:{1:["Tropylium is aromatic:","it beats trityl."],2:["Three phenyls (A) beat two (B).","C > A > B > D."],3:["Aromatic tropylium (C) is top;","A beats B."]},
+ les:[[
+  "S:Aromaticity is the strongest stabilisation.",
+  "#Top","F:ch9_64","C: tropylium, 6π aromatic","b:most stable",
+  "S:Then count phenyl rings sharing the positive charge.",">","#Rest","A: 3 Ph","B: 2 Ph","D: alkyl only","!C > A > B > D","?",
+  "S:Answer: A."],[
+  "S:Tropylium bromide is actually an ionic salt, soluble in water.",
+  "#Evidence","C₇H₇⁺Br⁻: ionic","b:very stable cation",
+  "S:More resonance structures mean more stability.",">","#So","!A",
+  "g:Aromatic > resonance > hyperconjugation","S:Stability ranking."]],
+ chk:{q:"Which carbocation is aromatic?",o:["Cyclopropenyl cation","Cyclopentadienyl cation","Cyclobutenyl cation","Allyl cation"],a:0,why:"2 π electrons (4n + 2, n = 0) in a planar ring."}},
+
+{id:"7364751566",key:"7364755334",paper:"2025-01-28_S1",qn:66,unit:"Organic Compounds Containing Halogens",tp:"Ambident nucleophiles",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"The products A and B in the following reactions, respectively are: A ← (Ag–NO₂) CH₃–CH₂–CH₂–Br → (AgCN) B",
+ terms:[["Ag–NO₂","Silver nitrite: attacks through N, giving a nitroalkane."],["AgCN","Silver cyanide: attacks through N, giving an isocyanide."]],
+ o:["CH₃–CH₂–CH₂–NO₂, CH₃–CH₂–CH₂–CN","CH₃–CH₂–CH₂–ONO, CH₃–CH₂–CH₂–CN","CH₃–CH₂–CH₂–ONO, CH₃–CH₂–CH₂–NC","CH₃–CH₂–CH₂–NO₂, CH₃–CH₂–CH₂–NC"],a:3,why:"Silver salts are covalent: the nucleophile attacks through nitrogen. AgNO₂ → nitroalkane R–NO₂. AgCN → isocyanide R–NC. (KNO₂ and KCN give the nitrite ester and nitrile.)",
+ miss:{0:["AgCN gives isocyanide (R–NC);","KCN gives R–CN."],1:["AgNO₂ gives R–NO₂,","KNO₂ gives R–ONO."],2:["AgNO₂ gives the nitroalkane,","not the nitrite ester."]},
+ les:[[
+  "S:NO2 minus and CN minus can attack through two different atoms.",
+  "#Ambident","NO₂⁻: via N or O","CN⁻: via C or N",
+  "S:Silver salts are covalent, leaving nitrogen to attack.",">","#Silver salts","AgNO₂ → R–NO₂","AgCN → R–NC","!Nitropropane, propyl isocyanide","?",
+  "S:Answer: D."],[
+  "S:Potassium salts are ionic: the more electronegative or more available atom attacks.",
+  "#Compare","KCN → R–CN","KNO₂ → R–O–N=O","b:opposite of silver",
+  "S:A favourite JEE pair.",">","#So","!D",
+  "g:Ag → N-attack","S:For NO₂⁻ and CN⁻."]],
+ chk:{q:"Ethyl bromide with KCN mainly gives",o:["ethyl cyanide (CH₃CH₂CN)","ethyl isocyanide","ethane","ethanol"],a:0,why:"Ionic KCN attacks through carbon."}},
+
+{id:"7364751567",key:"7364755335",paper:"2025-01-28_S1",qn:67,unit:"Organic Compounds Containing Oxygen",tp:"Carbonyl reactions",note:"Option C was damaged in NTA's PDF and was restored as B, C and D Only.",
+ q:"Both acetaldehyde and acetone (individually) undergo which of the following reactions? A. Iodoform Reaction B. Cannizaro Reaction C. Aldol Condensation D. Tollen's Test E. Clemmensen Reduction. Choose the correct answer from the options given below:",
+ terms:[["individually","Each compound on its own must give the reaction."]],
+ o:["A, C and E Only","C and E Only","B, C and D Only","A, B and D Only"],a:0,why:"Both have CH₃CO– (iodoform ✓), α-hydrogens (aldol ✓), and a C=O reducible to CH₂ (Clemmensen ✓). Cannizzaro needs no α-H (neither). Tollens' is for aldehydes only (acetaldehyde only).",
+ miss:{1:["Iodoform (A) works for both:","each has CH₃CO–."],2:["Cannizzaro needs no α-H; Tollens'","fails for acetone."],3:["Cannizzaro and Tollens'","don't work for both."]},
+ les:[[
+  "S:Check each reaction's requirement.",
+  "#Both ✓","iodoform: CH₃CO– ✓","aldol: α-H ✓","Clemmensen: C=O → CH₂ ✓",
+  "S:And the failures.",">","#Not both","Cannizzaro: needs no α-H ✗","Tollens': aldehydes only ✗","!A, C and E","?",
+  "S:Answer: A."],[
+  "S:Acetaldehyde is the only aldehyde that gives the iodoform test.",
+  "#Special","CH₃CHO: iodoform ✓","other aldehydes ✗",
+  "S:So both compounds share it.",">","#So","!A",
+  "g:Requirement → reaction","S:Match structure to test."]],
+ chk:{q:"Which does NOT undergo aldol condensation?",o:["Benzaldehyde","Acetaldehyde","Acetone","Propanal"],a:0,why:"Benzaldehyde has no α-hydrogen."}},
+
+{id:"7364751569",key:"7364755346",paper:"2025-01-28_S1",qn:69,unit:"Biomolecules",tp:"Glucose",note:"Option B was damaged in NTA's PDF and was restored.",
+ q:"Given below are two statements: Statement I: D-glucose pentaacetate reacts with 2,4-dinitrophenylhydrazine. Statement II: Starch, on heating with concentrated sulfuric acid at 100°C and 2-3 atmosphere pressure produces glucose. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["D-glucose pentaacetate","All five OH acetylated; no free anomeric OH, so no open-chain CHO."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are false","Statement I is true but Statement II is false","Statement I is false but Statement II is true"],a:3,why:"Glucose pentaacetate can't open to the free aldehyde (the anomeric OH is acetylated), so it doesn't react with DNP or hydroxylamine (I false). Starch is hydrolysed by acid under heat and pressure to glucose — the commercial method (II true; NCERT uses dilute acid).",
+ miss:{0:["Pentaacetate has no free CHO:","no DNP reaction. I false."],1:["II is true: acid hydrolysis of","starch gives glucose."],2:["Reversed: I false,","II true."]},
+ les:[[
+  "S:Statement one: can the pentaacetate form a free aldehyde?",
+  "#Statement I","C1 OH acetylated","ring can't open","r:no DNP reaction",
+  "S:Statement two: hydrolysis of starch.",">","#Statement II","starch + acid, heat, pressure","→ glucose","b:true","!I false, II true","?",
+  "S:Answer: D."],[
+  "S:This is evidence that glucose exists mainly as a ring.",
+  "#Ring evidence","no reaction with NaHSO₃","no Schiff's test","pentaacetate inert to NH₂OH",
+  "S:A free aldehyde would react with all of these.",">","#So","!D",
+  "g:Blocked C1 → no CHO","S:Glucose's ring structure."]],
+ chk:{q:"Glucose does not give which test, showing its ring structure?",o:["Schiff's test","Tollens' test","Fehling's test","Reaction with HCN"],a:0,why:"Free aldehydes give Schiff's test; glucose doesn't."}},
+
+{id:"7364751570",key:"7364755347",paper:"2025-01-28_S1",qn:70,unit:"Principles Related to Practical Chemistry",tp:"Redox titrations",note:"Option B was damaged in NTA's PDF and was restored.",
+ q:"Given below are two statements: Statement I: In the oxalic acid vs KMnO₄ (in the presence of dil H₂SO₄) titration the solution needs to be heated initially to 60°C, but no heating is required in Ferrous ammonium sulphate (FAS) vs KMnO₄ titration (in the presence of dil H₂SO₄). Statement II: In oxalic acid vs KMnO₄ titration, the initial formation of MnSO₄ takes place at high temperature, which then acts as catalyst for further reaction. In the case of FAS vs KMnO₄, heating oxidizes Fe²⁺ into Fe³⁺ by oxygen of air and error may be introduced in the experiment. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["MnSO₄","Mn²⁺ autocatalyses the permanganate–oxalate reaction."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are false","Statement I is true but Statement II is false","Statement I is false but Statement II is true"],a:0,why:"The oxalate–permanganate reaction is slow at first; warming starts it and the Mn²⁺ formed catalyses it (autocatalysis). Fe²⁺ reacts fast at room temperature, and heating would let air oxidise it. Both true.",
+ miss:{1:["Both are standard lab facts","about these titrations."],2:["II is true: Mn²⁺ autocatalysis,","and air oxidises hot Fe²⁺."],3:["I is true: oxalic acid needs","warming, FAS doesn't."]},
+ les:[[
+  "S:Oxalic acid with permanganate starts slowly.",
+  "#Oxalic acid","warm to 60 °C","Mn²⁺ forms","Mn²⁺ catalyses → speeds up",
+  "S:Ferrous ions react instantly, but heating causes trouble.",">","#FAS","fast at room temperature","heat: air oxidises Fe²⁺","error in titre","!Both true","?",
+  "S:Answer: A."],[
+  "S:Autocatalysis: a product speeds up its own reaction.",
+  "#Autocatalysis","slow start","product catalyses","b:then fast",
+  "S:The first drops of permanganate decolourise slowly, then quickly.",">","#So","!A",
+  "g:Mn²⁺ is the autocatalyst","S:In oxalate titrations."]],
+ chk:{q:"In KMnO₄ titrations, which acid is used?",o:["Dilute H₂SO₄","HCl","HNO₃","Acetic acid"],a:0,why:"HCl is oxidised by KMnO₄, and HNO₃ is itself an oxidant."}},
+
+{id:"7364751571",key:"125",paper:"2025-01-28_S1",qn:71,unit:"Some Basic Concepts in Chemistry",tp:"Molarity",
+ q:"The molarity of a 70% (mass/mass) aqueous solution of a monobasic acid (X) is ______ × 10⁻¹ M (Nearest integer) [Given: Density of aqueous solution of (X) is 1.25 g mL⁻¹. Molar mass of the acid is 70 g mol⁻¹]",
+ terms:[["70% (mass/mass)","70 g acid in 100 g solution."]],
+ o:null,a:125,why:"100 g solution has 70 g acid = 1 mol. Volume = 100/1.25 = 80 mL. M = 1/0.080 = 12.5 M = 125 × 10⁻¹.",
+ miss:{n:["1 mol acid in 80 mL solution.","M = 1/0.08 = 12.5 → 125."]},
+ les:[[
+  "S:Take 100 grams of solution.",
+  "#Amounts","acid: 70 g = 1 mol","volume = 100/1.25 = 80 mL",
+  "S:Molarity is moles per litre.",">","#Molarity","1/0.080","= 12.5 M","!125","?",
+  "S:Answer: 125."],[
+  "S:General formula: M = 10 × %w × density / molar mass.",
+  "#Formula","M = 10 × 70 × 1.25 / 70","= 12.5",
+  "S:Same answer.",">","#So","!125",
+  "g:M = 10·x·d/M_w","S:x in %, d in g/mL."]],
+ chk:{q:"A 49% (w/w) H₂SO₄ solution has density 1.5 g/mL (M = 98). Its molarity is",o:null,a:7.5,why:"10 × 49 × 1.5/98 = 7.5 M."}},
+
+{id:"7364751572",key:"466",paper:"2025-01-28_S1",qn:72,unit:"Chemical Thermodynamics",tp:"Bond enthalpy",
+ q:"The formation enthalpies, ΔH°f for H(g) and O(g) are 220.0 and 250.0 kJ mol⁻¹, respectively, at 298.15 K, and ΔH°f for H₂O(g) is −242.0 kJ mol⁻¹ at the same temperature. The average bond enthalpy of the O–H bond in water at 298.15 K is ______ kJ mol⁻¹ (nearest integer).",
+ terms:[["average bond enthalpy","Half the energy to break H₂O(g) into 2H + O."]],
+ o:null,a:466,why:"H₂O(g) → 2H(g) + O(g): ΔH = 2(220) + 250 − (−242) = 932 kJ/mol. Two O–H bonds: 932/2 = 466.",
+ miss:{n:["Atomisation = 440 + 250 + 242 = 932.","÷ 2 bonds = 466 kJ/mol."]},
+ les:[[
+  "S:Break water into atoms.",
+  "#Atomisation","H₂O → 2H + O","ΔH = 2(220) + 250 − (−242)","= 932 kJ/mol",
+  "S:Two O–H bonds share it.",">","#Bond enthalpy","932/2","!466 kJ/mol","?",
+  "S:Answer: 466."],[
+  "S:Products minus reactants, using formation enthalpies.",
+  "#Hess","Σ ΔH_f(products) − Σ ΔH_f(reactants)","atoms: 690","water: −242",
+  "S:690 minus minus 242 is 932.",">","#So","!466",
+  "g:Average over both bonds","S:The two O–H bonds actually differ slightly."]],
+ chk:{q:"If atomising CH₄(g) needs 1664 kJ/mol, the average C–H bond enthalpy is",o:["416 kJ/mol","1664 kJ/mol","832 kJ/mol","208 kJ/mol"],a:0,why:"1664/4 = 416."}},
+
+{id:"7364751573",key:"150",paper:"2025-01-28_S1",qn:73,unit:"Redox Reactions and Electrochemistry",tp:"Conductivity",fig:"ch9_73",
+ q:"Given below is the plot of the molar conductivity vs √concentration for KCl in aqueous solution (Λm = 150 at √c = 0.10; Λm = 100 at √c = 0.15). If, for the higher concentration of KCl solution, the resistance of the conductivity cell is 100 Ω, then the resistance of the same cell with the dilute solution is 'x' Ω. The value of x is ______ (Nearest integer)",
+ terms:[["resistance of the same cell","Same cell constant: R ∝ 1/κ."]],
+ o:null,a:150,why:"κ = Λm × c. Concentrated: c = 0.0225, κ ∝ 100 × 0.0225 = 2.25. Dilute: c = 0.01, κ ∝ 150 × 0.01 = 1.5. R ∝ 1/κ: x = 100 × 2.25/1.5 = 150 Ω.",
+ miss:{n:["κ ∝ Λc: 2.25 (conc) vs 1.5 (dilute).","x = 100 × 2.25/1.5 = 150 Ω."]},
+ les:[[
+  "S:Read the graph and square root c back.",
+  "#Data","F:ch9_73","dilute: √c 0.10 → c 0.01, Λ 150","conc: √c 0.15 → c 0.0225, Λ 100",
+  "S:Conductivity is Λ times c; resistance goes as 1 over κ.",">","#Resistance","κ: 1.5 vs 2.25","R_dil = 100 × 2.25/1.5","!150 Ω","?",
+  "S:Answer: 150."],[
+  "S:Molar conductivity rises on dilution, but conductivity falls because there are fewer ions.",
+  "#Two quantities","Λ: per mole, rises","κ: total, falls","b:so R rises",
+  "S:Don't confuse the two.",">","#So","!150",
+  "g:κ = Λc, R = G*/κ","S:Same cell, same G*."]],
+ chk:{q:"On diluting a strong electrolyte solution, its conductivity κ",o:["decreases","increases","stays the same","becomes zero"],a:0,why:"Fewer ions per unit volume."}},
+
+{id:"7364751574",key:"1655",paper:"2025-01-28_S1",qn:74,unit:"Purification and Characterisation of Organic Compounds",tp:"Empirical formula",
+ q:"Quantitative analysis of an organic compound (X) shows following % composition. C: 14.5%, Cl: 64.46%, H: 1.8%. (Empirical formula mass of the compound (X) is ______ × 10⁻¹ (Given molar mass in g mol⁻¹ of C: 12, H: 1, O: 16, Cl: 35.5)",
+ terms:[["% composition","The missing percentage is oxygen."]],
+ o:null,a:1655,why:"O = 100 − 80.76 = 19.24%. Moles: C 1.21, H 1.8, Cl 1.82, O 1.20 → 1 : 1.5 : 1.5 : 1 → C₂H₃Cl₃O₂. Mass = 24 + 3 + 106.5 + 32 = 165.5 = 1655 × 10⁻¹.",
+ miss:{n:["O = 19.24%: ratio 2 : 3 : 3 : 2.","C₂H₃Cl₃O₂ = 165.5 → 1655."]},
+ les:[[
+  "S:Oxygen by difference, then moles.",
+  "#Moles","C: 14.5/12 = 1.21","H: 1.8/1 = 1.8","Cl: 64.46/35.5 = 1.82","O: 19.24/16 = 1.20",
+  "S:Divide by the smallest, then clear the halves.",">","#Formula","1 : 1.5 : 1.5 : 1","× 2 → C₂H₃Cl₃O₂","M = 165.5","!1655","?",
+  "S:Answer: 1655."],[
+  "S:This is chloral hydrate, CCl3CH(OH)2.",
+  "#Identity","C₂H₃Cl₃O₂","chloral hydrate",
+  "S:Whenever a ratio ends in .5, double everything.",">","#So","!1655",
+  "g:Don't forget O","S:It's the percentage left over."]],
+ chk:{q:"A compound has C : H in mole ratio 1 : 1.5. Its simplest whole-number formula is",o:["C₂H₃","CH₂","CH","C₃H₂"],a:0,why:"Double 1 : 1.5 to get 2 : 3."}},
+
+{id:"7364751575",key:"93",paper:"2025-01-28_S1",qn:75,unit:"Organic Compounds Containing Nitrogen",tp:"Hofmann bromamide",fig:"ch9_75",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"Consider the following sequence of reactions: Chlorobenzene → (i) Mg, dry ether (ii) CO₂, H₃O⁺ (iii) NH₃, Δ → A → (Br₂, NaOH) B. 11.25 mg of chlorobenzene will produce ______ × 10⁻¹ mg of product B. (Consider the reactions result in complete conversion.) [Given molar mass of C, H, O, N and Cl as 12, 1, 16, 14 and 35.5 g mol⁻¹ respectively]",
+ terms:[["Br₂, NaOH","Hofmann bromamide: amide → amine with one carbon fewer."]],
+ o:null,a:93,why:"PhCl → PhMgCl → PhCOOH → PhCONH₂ (A) → Hofmann → PhNH₂ (B). 11.25 mg / 112.5 = 0.1 mmol. Aniline: 0.1 × 93 = 9.3 mg = 93 × 10⁻¹.",
+ miss:{n:["PhCl → … → aniline (93 g/mol).","0.1 mmol × 93 = 9.3 mg → 93."]},
+ les:[[
+  "S:Follow the carbon chain.",
+  "#Sequence","F:ch9_75","PhCl → PhMgCl → PhCOOH","+ NH₃, Δ → PhCONH₂ (A)","Hofmann → PhNH₂ (B)",
+  "S:One mole in, one mole out.",">","#Mass","112.5 g/mol → 0.1 mmol","aniline M = 93","!9.3 mg → 93","?",
+  "S:Answer: 93."],[
+  "S:The carbon added by CO2 is removed again by the Hofmann reaction.",
+  "#Net","add C (CO₂)","lose C (Hofmann, as CO₂)","b:Ph–Cl → Ph–NH₂",
+  "S:A roundabout way to replace Cl with NH2.",">","#So","!93",
+  "g:Hofmann: RCONH₂ → RNH₂","S:One carbon shorter."]],
+ chk:{q:"Hofmann bromamide reaction of acetamide gives",o:["methylamine","ethylamine","acetic acid","acetonitrile"],a:0,why:"The amine has one carbon fewer than the amide."}}
 ];
