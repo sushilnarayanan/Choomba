@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -2031,5 +2031,229 @@ const PQ=[
   "#Log method","ln E = 3 ln α − βt","ΔE/E = 3Δα/α + βΔt","b:errors add",
   "S:Put in the numbers.",">","#Numbers","3(1.2%) + 0.3 × (1.6% × 5)","= 3.6% + 2.4%","!6%",
   "g:Exponentials: error = β × Δt","S:An error in an exponent turns into a plain fractional error."]],
- chk:{q:"E = α²e^(−βt), with β = 0.2 s⁻¹. Errors in α and t are 1% and 2%. At t = 5 s, the maximum percentage error in E is",o:["4%","2%","6%","3%"],a:0,why:"2 × 1% + βt × 2% = 2% + 1 × 2% = 4%."}}
+ chk:{q:"E = α²e^(−βt), with β = 0.2 s⁻¹. Errors in α and t are 1% and 2%. At t = 5 s, the maximum percentage error in E is",o:["4%","2%","6%","3%"],a:0,why:"2 × 1% + βt × 2% = 2% + 1 × 2% = 4%."}},
+
+{id:"603421263",key:"603421901",paper:"2025-04-02_S2",qn:38,unit:"Atoms and Nuclei",tp:"Binding energy",
+ q:"Energy released when two deuterons (₁H²) fuse to form a helium nucleus (₂He⁴) is: (Given: Binding energy per nucleon of ₁H² = 1.1 MeV and binding energy per nucleon of ₂He⁴ = 7.0 MeV)",
+ terms:[["Binding energy per nucleon","Multiply by the number of nucleons to get the total binding energy."],["fuse","Energy released = BE after − BE before."]],
+ o:["8.1 MeV","5.9 MeV","23.6 MeV","26.8 MeV"],a:2,why:"Before: 2 × (2 × 1.1) = 4.4 MeV. After: 4 × 7.0 = 28 MeV. Released = 28 − 4.4 = 23.6 MeV.",
+ miss:{0:["Multiply by nucleons: 2 deuterons","= 4 × 1.1 = 4.4; He = 4 × 7 = 28."],1:["7.0 − 1.1 = 5.9 is per nucleon.","Times 4 nucleons: 23.6 MeV."],3:["Subtract, don't add: 28 − 4.4","= 23.6 MeV."]},
+ les:[[
+  "S:Energy released in a reaction is the gain in total binding energy.",
+  "#Total binding energy","Each ₁H²: 2 × 1.1 = 2.2 MeV","Two deuterons: 4.4 MeV","₂He⁴: 4 × 7.0 = 28 MeV",
+  "S:The products are more tightly bound. The difference comes out as energy.",">","#Released","Q = 28 − 4.4","!Q = 23.6 MeV","?",
+  "S:Answer: 23.6 MeV."],[
+  "S:Shortcut: four nucleons each gain 7.0 minus 1.1 MeV of binding.",
+  "#Per nucleon gain","7.0 − 1.1 = 5.9 MeV","× 4 nucleons","b:= 23.6 MeV",
+  "S:Same answer. This is why fusing light nuclei releases energy.",">","#Why fusion works","BE/nucleon rises up to iron","Light nuclei fuse → release","!23.6 MeV",
+  "g:Q = BE(products) − BE(reactants)","S:More binding after means energy out."]],
+ chk:{q:"₁H³ (BE per nucleon 2.8 MeV) and ₁H² (1.1 MeV per nucleon) fuse to ₂He⁴ (7.0 MeV per nucleon) plus a neutron. The energy released is",o:["17.4 MeV","28 MeV","10.6 MeV","21.6 MeV"],a:0,why:"Before: 3 × 2.8 + 2 × 1.1 = 10.6 MeV. After: 28 MeV. Released 17.4 MeV."}},
+
+{id:"603421265",key:"603421909",paper:"2025-04-02_S2",qn:40,unit:"Atoms and Nuclei",tp:"Bohr model",note:"Option 4 was partly damaged in NTA's PDF and was restored as 9.",
+ q:"Assuming the validity of Bohr's atomic model for hydrogen like ions the radius of Li⁺⁺ ion in its ground state is given by (1/X) a₀, where X = ______. (Where a₀ is the first Bohr's radius.)",
+ terms:[["hydrogen like ions","One electron left: r = a₀ n²/Z."],["Li⁺⁺","Lithium, Z = 3, with one electron."]],
+ o:["1","2","3","9"],a:2,why:"r = a₀n²/Z. Ground state n = 1, Z = 3, so r = a₀/3 and X = 3.",
+ miss:{0:["Stronger nucleus pulls closer:","r = a₀/Z = a₀/3."],1:["Lithium has Z = 3, not 2.","r = a₀/3."],3:["Radius goes as 1/Z, not 1/Z².","Energy goes as Z². X = 3."]},
+ les:[[
+  "S:In Bohr's model the radius grows with n squared and shrinks with Z.",
+  "#Bohr radius","rₙ = a₀ n² / Z","Li⁺⁺: Z = 3","Ground state: n = 1",
+  "S:Put them in.",">","#Radius","r = a₀ × 1 / 3","!X = 3","?",
+  "S:Answer: 3."],[
+  "S:Radius and energy scale differently with Z. Keep them apart.",
+  "#Scaling","r ∝ n²/Z","E ∝ Z²/n²","v ∝ Z/n",
+  "S:For radius, only one power of Z.",">","#So","Li⁺⁺ ground: a₀/3","!X = 3",
+  "g:Z² is for energy, not radius","S:Using Z squared here gives 9, the most common slip."]],
+ chk:{q:"In Bohr's model, the radius of He⁺ in its first excited state is",o:["2a₀","a₀/2","4a₀","a₀"],a:0,why:"r = a₀n²/Z = a₀ × 4/2 = 2a₀."}},
+
+{id:"603421943",key:"6034213214",paper:"2025-04-02_S1",qn:43,unit:"Atoms and Nuclei",tp:"Bohr model",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"Considering Bohr's atomic model for hydrogen atom: (A) the energy of H atom in ground state is same as energy of He⁺ ion in its first excited state. (B) the energy of H atom in ground state is same as that for Li⁺⁺ ion in its second excited state. (C) the energy of H atom in its ground state is same as that of He⁺ ion for its ground state. (D) the energy of He⁺ ion in its first excited state is same as that for Li⁺⁺ ion in its ground state. Choose the correct answer from the options given below:",
+ terms:[["first excited state","n = 2."],["second excited state","n = 3."]],
+ o:["(A), (B) only","(A), (C) only","(B), (D) only","(A), (D) only"],a:0,why:"E ∝ Z²/n². H ground: 1. He⁺ n = 2: 4/4 = 1 (A true). Li⁺⁺ n = 3: 9/9 = 1 (B true). He⁺ ground: 4 (C false). Li⁺⁺ ground: 9 ≠ 1 (D false).",
+ miss:{1:["C is false: He⁺ ground is 4×","hydrogen's energy (Z² = 4)."],2:["D is false: Li⁺⁺ ground has","Z²/n² = 9, not 1."],3:["D is false: 9 ≠ 1.","B is true: 3²/3² = 1."]},
+ les:[[
+  "S:In Bohr's model energy goes as Z squared over n squared. Compute that ratio for each.",
+  "#Z²/n²","H, n = 1: 1","He⁺, n = 2: 4/4 = 1","Li⁺⁺, n = 3: 9/9 = 1",
+  "S:Now the ones that don't match.",">","#Others","He⁺, n = 1: 4","Li⁺⁺, n = 1: 9","A ✓ B ✓ C ✗ D ✗","!(A), (B) only","?",
+  "S:Answer: A and B only."],[
+  "S:Pattern: n equal to Z always gives hydrogen's ground state energy.",
+  "#n = Z","He⁺ (Z=2) at n = 2","Li⁺⁺ (Z=3) at n = 3","b:all −13.6 eV",
+  "S:Remember 'excited' counts from the ground: first excited is n = 2.",">","#Counting states","ground: n = 1","first excited: n = 2","second excited: n = 3","!A and B",
+  "S:Miscounting excited states is the usual trap."]],
+ chk:{q:"The energy of Li⁺⁺ in its ground state is how many times that of hydrogen in its ground state?",o:["9","3","1","27"],a:0,why:"E ∝ Z²/n² = 9/1."}},
+
+{id:"347577569",key:"3475771943",paper:"2025-04-03_S1",qn:44,unit:"Atoms and Nuclei",tp:"Nuclear reactions",
+ q:"Match the LIST-I with LIST-II. A. ₀n¹ + ₉₂U²³⁵ → ₅₄Xe¹⁴⁰ + ₃₈Sr⁹⁴ + 2₀n¹, B. 2H₂ + O₂ → 2H₂O, C. ₁H² + ₁H² → ₂He³ + ₀n¹, D. ₁H¹ + ₁H³ → ₁H² + ₁H². I. Chemical reaction, II. Fusion with +ve Q value, III. Fission, IV. Fusion with −ve Q value. Choose the correct answer from the options given below:",
+ terms:[["Fusion with +ve Q value","Light nuclei join and release energy."],["Fusion with −ve Q value","The products are less tightly bound: energy must be supplied."]],
+ o:["A-III, B-I, C-II, D-IV","A-II, B-I, C-IV, D-III","A-III, B-I, C-IV, D-II","A-II, B-I, C-III, D-IV"],a:0,why:"A splits uranium: fission (III). B rearranges molecules: chemical (I). C, D + D → He-3 + n, releases energy: fusion +Q (II). D, p + T → D + D, needs energy: fusion −Q (IV).",
+ miss:{1:["A splits a heavy nucleus:","that's fission (III)."],2:["D + D → He-3 releases energy (+Q).","p + T → D + D needs energy (−Q)."],3:["A is fission (III), not fusion.","C is fusion with +Q (II)."]},
+ les:[[
+  "S:Sort by what happens to the nuclei.",
+  "#Sort","A: heavy nucleus splits → fission (III)","B: only molecules change → chemical (I)",
+  "S:C and D both join light nuclei. The difference is energy in or out.",">","#C and D","C: D + D → ³He + n, Q > 0 → (II)","D: p + T → D + D, Q < 0 → (IV)","!A-III, B-I, C-II, D-IV","?",
+  "S:Answer: A three, B one, C two, D four."],[
+  "S:Why is D negative? Tritium is more tightly bound than two deuterons.",
+  "#Binding energies","T: ≈ 8.5 MeV total","p: 0","2 D: ≈ 4.4 MeV","b:less binding after",
+  "S:Less binding after means energy must go in.",">","#So","Q(D) ≈ −4 MeV","!D is −ve Q fusion",
+  "g:Sign of Q: binding after − before","S:Always compare total binding before and after."]],
+ chk:{q:"Fusing two very light nuclei into a heavier one usually releases energy because",o:["binding energy per nucleon increases","mass number decreases","charge is destroyed","neutrons are created from nothing"],a:0,why:"Up to iron, binding energy per nucleon rises, so the products are more tightly bound."}},
+
+{id:"347577119",key:"347577413",paper:"2025-04-03_S2",qn:44,unit:"Atoms and Nuclei",tp:"Bohr model",note:"Option 1 (the answer) was partly damaged in NTA's PDF and was restored.",
+ q:"Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Assertion A: The Bohr model is applicable to hydrogen and hydrogen-like atoms only. Reason R: The formulation of Bohr model does not include repulsive force between electrons. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["hydrogen-like atoms","One electron only: H, He⁺, Li⁺⁺."],["repulsive force between electrons","Matters as soon as there are two or more electrons."]],
+ o:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"],a:0,why:"Bohr's model treats one electron orbiting a nucleus. It has no electron–electron repulsion, so it only works for one-electron systems. R explains A.",
+ miss:{1:["R is exactly why: no e–e repulsion,","so only one-electron atoms work."],2:["R is true: Bohr's model has","no electron–electron repulsion."],3:["A is true: it fails for","multi-electron atoms."]},
+ les:[[
+  "S:Bohr's model has one electron and one nucleus. Nothing else.",
+  "#What Bohr includes","Nucleus–electron attraction","Quantised angular momentum","r:No electron–electron repulsion",
+  "S:So it only works when there's a single electron.",">","#Verdict","A true","R true, and it's the reason","!R explains A","?",
+  "S:Answer: both true, and R explains A."],[
+  "S:Try helium: two electrons repel each other.",
+  "#Helium","2 electrons","repulsion changes energies","b:Bohr's formula fails",
+  "S:He⁺ has one electron, so Bohr works again.",">","#One electron OK","H, He⁺, Li⁺⁺","!R explains A",
+  "S:One electron, Bohr works. Two or more, it doesn't."]],
+ chk:{q:"Bohr's model fails for the neutral helium atom mainly because it",o:["ignores electron–electron repulsion","ignores the nucleus","uses quantised angular momentum","uses Coulomb's law"],a:0,why:"With two electrons, their repulsion matters, and Bohr's model leaves it out."}},
+
+{id:"347577125",key:"2",paper:"2025-04-03_S2",qn:50,unit:"Atoms and Nuclei",tp:"Hydrogen spectrum",
+ q:"An electron in the hydrogen atom initially in the fourth excited state makes a transition to nth energy state by emitting a photon of energy 2.86 eV. The integer value of n will be ______.",
+ terms:[["fourth excited state","n = 5."],["emitting a photon of energy 2.86 eV","E₅ − Eₙ = 2.86 eV."]],
+ o:null,a:2,why:"E₅ = −13.6/25 = −0.544 eV. Eₙ = −0.544 − 2.86 = −3.40 eV = −13.6/4, so n = 2.",
+ miss:{n:["Fourth excited state is n = 5.","E = −0.544 − 2.86 = −3.40 eV → n = 2."]},
+ les:[[
+  "S:Count carefully: the fourth excited state is n = 5.",
+  "#Start","E₅ = −13.6/25","= −0.544 eV",
+  "S:The photon carries away 2.86 eV.",">","#End","Eₙ = −0.544 − 2.86","= −3.40 eV","= −13.6/4","!n = 2","?",
+  "S:Answer: 2."],[
+  "S:This is a Balmer line. Transitions ending at n = 2 are visible light.",
+  "#5 → 2","ΔE = 13.6(1/4 − 1/25)","= 13.6 × 21/100","= 2.86 eV ✓",
+  "S:2.86 eV is violet light, about 434 nanometres.",">","#So","Balmer series, n = 2","!n = 2",
+  "g:excited state k → n = k + 1","S:The kth excited state is n equals k plus 1."]],
+ chk:{q:"An electron in hydrogen in its third excited state emits a 12.75 eV photon. Find the final n.",o:null,a:1,why:"Third excited is n = 4, E = −0.85 eV. −0.85 − 12.75 = −13.6 eV, so n = 1."}},
+
+{id:"603421791",key:"6034212698",paper:"2025-04-04_S2",qn:41,unit:"Atoms and Nuclei",tp:"Bohr model",
+ q:"Given below are two statements: Statement (I): The dimensions of Planck's constant and angular momentum are same. Statement (II): In Bohr's model electron revolve around the nucleus only in those orbits for which angular momentum is integral multiple of Planck's constant. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["integral multiple of Planck's constant","Bohr's rule is L = nh/2π, a multiple of h/2π."]],
+ o:["Both Statement I and Statement II are correct","Both Statement I and Statement II are incorrect","Statement I is correct but Statement II is incorrect","Statement I is incorrect but Statement II is correct"],a:2,why:"I: both are J s, correct. II: Bohr's condition is L = nh/2π, a multiple of ħ, not of h. So II is incorrect.",
+ miss:{0:["Bohr: L = nh/2π, a multiple","of h/2π, not of h itself."],1:["I is correct: h and L are","both J s."],3:["I is correct (both J s).","II is wrong: it's h/2π."]},
+ les:[[
+  "S:Check the units first.",
+  "#Statement I","h: J s","L = mvr: kg m²/s = J s","b:Same: correct",
+  "S:Now Bohr's rule. The detail matters.",">","#Statement II","Bohr: L = nh/2π","multiple of h/2π, not h","r:Incorrect","!I correct, II incorrect","?",
+  "S:Answer: statement one correct, statement two incorrect."],[
+  "S:h over 2 pi has its own name: h-bar.",
+  "#ħ = h/2π","L = nħ","n = 1: L = ħ ≈ 1.05 × 10⁻³⁴ J s","b:not h ≈ 6.6 × 10⁻³⁴",
+  "S:The factor 2 pi is easy to miss.",">","#So","II misses the 2π","!I correct, II incorrect",
+  "S:Statements with 'Planck's constant' often hide a missing 2 pi."]],
+ chk:{q:"In Bohr's model, the angular momentum of an electron in the nth orbit is",o:["nh/2π","nh","h/(2πn)","2πnh"],a:0,why:"Bohr's quantisation: L = nh/2π."}},
+
+{id:"603421792",key:"6034212700",paper:"2025-04-04_S2",qn:42,unit:"Atoms and Nuclei",tp:"Radioactivity",
+ q:"A radioactive material P first decays into Q and then Q decays to non-radioactive material R. Which of the following figure represents time dependent mass of P, Q and R?",
+ terms:[["first decays into Q","P only falls: exponential decay."],["non-radioactive material R","R only builds up and levels off."]],
+ o:["Graph A","Graph B","Graph C","Graph D"],oi:["n8a","n8b","n8c","n8d"],a:0,why:"P falls exponentially. Q rises from zero, peaks, then falls as it decays. R starts at zero and rises towards P's original amount. Only graph A shows all three.",
+ miss:{1:["Q can't keep rising: it decays","to R, so it must peak and fall."],2:["Q can't level off: it keeps","decaying. It peaks, then falls."],3:["R is stable: it only rises.","Q is the one that peaks."]},
+ les:[[
+  "S:Think about each substance's story over time.",
+  "#P","Starts full","Only decays","b:falls exponentially",
+  "S:Q is made from P but also decays.",">","#Q and R","Q: 0 → peak → 0","R: 0 → rises → levels off","b:R ends near P's start","!Graph A","?",
+  "S:Answer: graph A."],[
+  "S:Check the ends: at the start and after a long time.",
+  "#At t = 0","P full, Q = 0, R = 0","#After a long time","P → 0, Q → 0","R → all of it",
+  "S:Only one graph fits both ends.",">","#So","Q must peak in between","!Graph A",
+  "S:Whenever a middle product decays, it rises then falls."]],
+ chk:{q:"In the chain P → Q → R (R stable), after a very long time the amount of R",o:["approaches the initial amount of P","goes back to zero","equals the amount of Q","keeps growing without limit"],a:0,why:"Every P nucleus ends up as R, so R approaches P's starting amount."}},
+
+{id:"3475772128",key:"3475777495",paper:"2025-04-07_S1",qn:43,unit:"Atoms and Nuclei",tp:"Hydrogen spectrum",
+ q:"For a hydrogen atom, the ratio of the largest wavelength of Lyman series to that of the Balmer series is",
+ terms:[["largest wavelength of Lyman series","Smallest energy jump to n = 1: from n = 2."],["Balmer series","Transitions ending at n = 2; longest from n = 3."]],
+ o:["3 : 4","5 : 27","27 : 5","5 : 36"],a:1,why:"Lyman longest: 1/λ = R(1 − 1/4) = 3R/4. Balmer longest: 1/λ = R(1/4 − 1/9) = 5R/36. λ_L/λ_B = (4/3R) ÷ (36/5R) = 5/27.",
+ miss:{0:["3R/4 is 1/λ for Lyman.","Compare λs: (4/3) ÷ (36/5) = 5/27."],2:["Upside down: Lyman is shorter.","λ_L : λ_B = 5 : 27."],3:["Use the ratio of λs, not of","1/λ: 5/27."]},
+ les:[[
+  "S:Largest wavelength means smallest energy jump within each series.",
+  "#Lyman (to n = 1)","longest: 2 → 1","1/λ = R(1 − 1/4) = 3R/4",
+  "S:Balmer ends at n = 2. Smallest jump is from 3.",">","#Balmer (to n = 2)","longest: 3 → 2","1/λ = R(1/4 − 1/9) = 5R/36","λ_L/λ_B = (5/36)/(3/4)","!5 : 27","?",
+  "S:Answer: 5 to 27."],[
+  "S:Lyman is ultraviolet, Balmer is visible. So Lyman wavelengths are shorter.",
+  "#Numbers","Lyman α: 122 nm","Balmer α: 656 nm","122/656 ≈ 0.186",
+  "S:And 5 over 27 is 0.185.",">","#Check","5/27 ≈ 0.185 ✓","!5 : 27",
+  "g:Ratio of λ = inverse ratio of 1/λ","S:Don't forget to flip when going from 1 over lambda to lambda."]],
+ chk:{q:"For hydrogen, the ratio of the shortest wavelength of the Lyman series to the shortest wavelength of the Balmer series is",o:["1 : 4","4 : 1","5 : 27","3 : 4"],a:0,why:"Series limits: 1/λ_L = R, 1/λ_B = R/4. λ_L : λ_B = 1 : 4."}},
+
+{id:"3475772129",key:"3475777499",paper:"2025-04-07_S1",qn:44,unit:"Atoms and Nuclei",tp:"Bohr model",
+ q:"In a hydrogen like ion, the energy difference between the 2nd excitation energy state and ground is 108.8 eV. The atomic number of the ion is:",
+ terms:[["2nd excitation energy state","n = 3."],["hydrogen like ion","Eₙ = −13.6Z²/n² eV."]],
+ o:["1","3","2","4"],a:1,why:"ΔE = 13.6Z²(1 − 1/9) = 12.09Z² = 108.8, so Z² = 9 and Z = 3.",
+ miss:{0:["Z = 1 gives only 12.09 eV.","Z² = 108.8/12.09 = 9, Z = 3."],2:["Z = 2 gives 48.4 eV.","Z² = 9, so Z = 3."],3:["Z = 4 gives 193 eV.","Z² = 9, so Z = 3."]},
+ les:[[
+  "S:Second excited state means n = 3. The jump is from 3 down to 1.",
+  "#Energy jump","ΔE = 13.6 Z² (1 − 1/9)","= 13.6 × 8/9 × Z²","= 12.09 Z² eV",
+  "S:Set it equal to 108.8.",">","#Solve","12.09 Z² = 108.8","Z² = 9","!Z = 3 (Li⁺⁺)","?",
+  "S:Answer: 3."],[
+  "S:Compare with hydrogen. Hydrogen's 3 to 1 jump is 12.09 eV.",
+  "#Scale","Hydrogen: 12.09 eV","Ion: 108.8 eV","ratio = 9 = Z²",
+  "S:Energy scales as Z squared.",">","#So","Z = √9 = 3","!Z = 3",
+  "S:Lithium with two electrons removed: Li⁺⁺."]],
+ chk:{q:"For a hydrogen-like ion, the energy difference between n = 2 and n = 1 is 40.8 eV. Its atomic number is",o:["2","1","3","4"],a:0,why:"10.2 Z² = 40.8, so Z² = 4 and Z = 2."}},
+
+{id:"6034212252",key:"6034217881",paper:"2025-04-07_S2",qn:44,unit:"Atoms and Nuclei",tp:"Nuclear size and density",note:"The first line of this question was damaged in NTA's PDF.",
+ q:"Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): The density of the copper (₂₉Cu⁶⁴) nucleus is greater than that of the carbon (₆C¹²) nucleus. Reason (R): The nucleus of mass number A has a radius proportional to A^(1/3). In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["radius proportional to A^(1/3)","R = R₀A^(1/3), so volume ∝ A."],["density","Mass ÷ volume: A ÷ A, the same for all nuclei."]],
+ o:["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],a:3,why:"R ∝ A^(1/3) means volume ∝ A. Mass ∝ A too, so nuclear density is the same for all nuclei. A is false, R is true.",
+ miss:{0:["R ∝ A^(1/3) gives volume ∝ A,","so density is the same. A is false."],1:["A is false: all nuclei have","about the same density."],2:["R is true (R = R₀A^⅓).","A is the false one."]},
+ les:[[
+  "S:From R proportional to A to the one third, find how volume grows.",
+  "#Volume","R = R₀A^(1/3)","V ∝ R³ ∝ A",
+  "S:Mass is also proportional to A.",">","#Density","ρ = mass/volume ∝ A/A","b:same for every nucleus","A: false, R: true","!A false, R true","?",
+  "S:Answer: A is not correct but R is correct."],[
+  "S:Nuclear density is enormous, about 2 times 10 to the 17 kilograms per cubic metre, for every nucleus.",
+  "#Numbers","ρ ≈ 2.3 × 10¹⁷ kg/m³","Cu-64: same","C-12: same",
+  "S:So copper's nucleus is bigger but not denser.",">","#So","bigger A → bigger nucleus","same density","!A false, R true",
+  "S:Nuclei are like drops of the same liquid: bigger drops, same density."]],
+ chk:{q:"The radius of a nucleus with A = 64 is how many times that of a nucleus with A = 8?",o:["2","8","4","1"],a:0,why:"R ∝ A^(1/3): (64/8)^(1/3) = 8^(1/3) = 2."}},
+
+{id:"3475772531",key:"3475778906",paper:"2025-04-08_S2",qn:44,unit:"Atoms and Nuclei",tp:"Nuclear size and density",
+ q:"For a nucleus of mass number A and radius R, the mass density of nucleus can be represented as",
+ terms:[["radius R","R = R₀A^(1/3)."],["mass density","Mass ∝ A, volume ∝ R³ ∝ A."]],
+ o:["A³","A^(2/3)","A^(1/3)","Independent of A"],a:3,why:"Mass ∝ A and volume ∝ R³ = R₀³A. Density ∝ A/A, independent of A.",
+ miss:{0:["Volume also grows with A.","Density ∝ A/A: independent."],1:["R ∝ A^⅓, so volume ∝ A.","Mass ∝ A. Density is constant."],2:["Volume ∝ R³ ∝ A.","So density doesn't depend on A."]},
+ les:[[
+  "S:Nuclear radius grows as the cube root of A.",
+  "#Volume","R = R₀A^(1/3)","V = (4/3)πR³ ∝ A",
+  "S:Mass grows in proportion to A too.",">","#Density","ρ = m/V ∝ A/A","!Independent of A","?",
+  "S:Answer: independent of A."],[
+  "S:Picture nucleons as marbles packed tightly. More marbles, bigger ball, same packing.",
+  "#Close packing","Each nucleon takes the same space","b:density fixed",
+  "S:That's why the liquid-drop model works.",">","#So","ρ ≈ 2.3 × 10¹⁷ kg/m³","!Independent of A",
+  "g:R ∝ A^⅓ ⇔ ρ constant","S:These two facts always go together."]],
+ chk:{q:"The ratio of the nuclear densities of ₈O¹⁶ and ₂₆Fe⁵⁶ is",o:["1 : 1","2 : 7","7 : 2","4 : 7"],a:0,why:"Nuclear density does not depend on A."}},
+
+{id:"7364751544",key:"7364755260",paper:"2025-01-28_S1",qn:44,unit:"Atoms and Nuclei",tp:"Radioactivity",
+ q:"Choose the correct nuclear process from the below options [p: proton, n: neutron, e⁻: electron, e⁺: positron, ν: neutrino, ν̄: antineutrino]",
+ terms:[["neutrino","Emitted with a positron (β⁺ decay)."],["antineutrino","Emitted with an electron (β⁻ decay)."]],
+ o:["n → p + e⁻ + ν","n → p + e⁺ + ν̄","n → p + e⁻ + ν̄","n → p + e⁺ + ν"],a:2,why:"β⁻ decay: n → p + e⁻ + ν̄. Charge is conserved (0 = +1 − 1), and the electron is paired with an antineutrino to conserve lepton number.",
+ miss:{0:["Lepton number: an electron (+1)","needs an antineutrino (−1)."],1:["Charge: 0 ≠ +1 + 1.","n → p needs an electron, e⁻."],3:["Charge isn't conserved: +1 + 1.","It must be e⁻ and ν̄."]},
+ les:[[
+  "S:Check charge first, then lepton number.",
+  "#Charge","n: 0","p: +1","b:need −1 → e⁻",
+  "S:An electron is a lepton. Lepton number must stay zero.",">","#Lepton number","e⁻: +1","so need −1: ν̄","!n → p + e⁻ + ν̄","?",
+  "S:Answer: n goes to p plus e minus plus antineutrino."],[
+  "S:Pairs to remember: electron with antineutrino, positron with neutrino.",
+  "#Beta decays","β⁻: n → p + e⁻ + ν̄","β⁺: p → n + e⁺ + ν",
+  "S:Free protons don't β plus decay; it happens inside some nuclei.",">","#So","!n → p + e⁻ + ν̄",
+  "g:Matter + antimatter partner","S:An emitted particle always comes with an antiparticle partner."]],
+ chk:{q:"Which correctly describes β⁺ decay?",o:["p → n + e⁺ + ν","p → n + e⁻ + ν̄","p → n + e⁺ + ν̄","p → n + e⁻ + ν"],a:0,why:"Charge: +1 = 0 + 1. A positron (lepton number −1) pairs with a neutrino (+1)."}},
+
+{id:"656445419",key:"6564451435",paper:"2025-01-23_S2",qn:44,unit:"Atoms and Nuclei",tp:"Binding energy",
+ q:"Given below are two statements. One is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): The binding energy per nucleon is found to be practically independent of the atomic number A, for nuclei with mass numbers between 30 and 170. Reason (R): Nuclear force is long range. In the light of the above statements, choose the correct answer from the options given below:",
+ terms:[["binding energy per nucleon","About 8 MeV, nearly flat from A = 30 to 170."],["Nuclear force","Very strong but short range (about 1 fm)."]],
+ o:["Both (A) and (R) are true and (R) is the correct explanation of (A)","Both (A) and (R) are true but (R) is NOT the correct explanation of (A)","(A) is true but (R) is false","(A) is false but (R) is true"],a:2,why:"A is true: the curve is nearly flat, about 8 MeV, for A = 30 to 170. R is false: the nuclear force is short range, and that is actually why the curve flattens (each nucleon only feels its neighbours).",
+ miss:{0:["Nuclear force is short range.","R is false."],1:["R is false: nuclear force acts","only over ~1 fm."],3:["A is true: BE per nucleon is","~8 MeV from A = 30 to 170."]},
+ les:[[
+  "S:Check each statement against the binding energy curve.",
+  "#Assertion","BE/A ≈ 8 MeV, nearly flat","for A ≈ 30 to 170","b:A true",
+  "S:Now the nuclear force.",">","#Reason","Nuclear force: short range (~1 fm)","r:R says long range: false","!A true, R false","?",
+  "S:Answer: A is true but R is false."],[
+  "S:The flat curve actually comes from the short range.",
+  "#Saturation","Each nucleon bonds only","to its nearest neighbours","b:so BE per nucleon is constant",
+  "S:If the force were long range, every nucleon would pull on every other, and BE per nucleon would keep rising.",">","#So","short range → flat curve","!A true, R false",
+  "S:Short range is the reason for A, not long range."]],
+ chk:{q:"The nuclear force is",o:["short range and nearly charge independent","long range like gravity","only between protons","the same as the electrostatic force"],a:0,why:"It acts over about a femtometre and acts equally between p–p, n–n and n–p."}}
 ];
