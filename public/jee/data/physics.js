@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={c7d:[325,250],c7c:[325,177],c7b:[325,157],c7a:[325,178],c10:[485,160],c8:[310,270],c3:[333,230],d10:[400,303],d9:[742,206],d8:[417,317],d7:[492,175],d6:[377,194],d4:[507,92],d3d:[462,103],d3c:[462,108],d3b:[462,100],d3a:[462,108],d1:[455,188],w3:[375,155],t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={p8:[368,268],p2:[542,142],c7d:[325,250],c7c:[325,177],c7b:[325,157],c7a:[325,178],c10:[485,160],c8:[310,270],c3:[333,230],d10:[400,303],d9:[742,206],d8:[417,317],d7:[492,175],d6:[377,194],d4:[507,92],d3d:[462,103],d3c:[462,108],d3b:[462,100],d3a:[462,108],d1:[455,188],w3:[375,155],t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -3168,5 +3168,149 @@ const PQ=[
   "#Two nodes","Three r/3 resistors","between the same two points","b:parallel",
   "S:Three equal resistors in parallel: divide by 3.",">","#So","(r/3)/3","!r/9",
   "g:Same two nodes → parallel","S:Name nodes first: wires merge them, which makes hidden parallels obvious."]],
- chk:{q:"Three resistors of r each are connected between the same two points. The equivalent resistance is",o:["r/3","3r","r","r/9"],a:0,why:"Three equal resistors in parallel: r/3."}}
+ chk:{q:"Three resistors of r each are connected between the same two points. The equivalent resistance is",o:["r/3","3r","r","r/9"],a:0,why:"Three equal resistors in parallel: r/3."}},
+
+{id:"347577553",key:"3475771880",paper:"2025-04-03_S1",qn:28,unit:"Work, Energy and Power",tp:"Conservation of energy",
+ q:"A particle is released from height S above the surface of the earth. At certain height its kinetic energy is three times its potential energy. The height from the surface of the earth and the speed of the particle at that instant are respectively.",
+ terms:[["released from height S","Starts at rest: total energy mgS."],["kinetic energy is three times its potential energy","KE = 3 PE, so PE is a quarter of the total."]],
+ o:["S/4, 3gS/2","S/4, √(3gS/2)","S/2, √(3gS/2)","S/2, 3gS/2"],a:1,why:"Total energy mgS = KE + PE = 4 PE, so PE = mgS/4 and h = S/4. KE = 3mgS/4 = ½mv², v = √(3gS/2).",
+ miss:{0:["3gS/2 is v², not v.","v = √(3gS/2)."],2:["PE is a quarter of the total:","h = S/4, not S/2."],3:["h = S/4 (PE = ¼ of total),","and take the square root for v."]},
+ les:[[
+  "S:Total energy stays mgS. Split it into one part PE and three parts KE.",
+  "#Energy split","KE + PE = mgS","KE = 3 PE → 4 PE = mgS","b:PE = mgS/4 → h = S/4",
+  "S:The rest is kinetic.",">","#Speed","KE = 3mgS/4","½mv² = 3mgS/4","v² = 3gS/2","!S/4, √(3gS/2)","?",
+  "S:Answer: S over 4, and root of 3gS over 2."],[
+  "S:Check with the fall distance: it has fallen 3S over 4.",
+  "#Free fall","fallen = S − S/4 = 3S/4","v² = 2g(3S/4) = 3gS/2 ✓",
+  "S:Same answer from kinematics.",">","#So","!S/4, √(3gS/2)",
+  "g:KE = n·PE → h = S/(n+1)","S:A quick rule: KE equals n times PE at height S over n plus 1."]],
+ chk:{q:"A particle is released from height S. Where its kinetic energy equals its potential energy, its height and speed are",o:["S/2, √(gS)","S/4, √(gS)","S/2, √(2gS)","S/3, √(gS)"],a:0,why:"PE = KE = mgS/2, so h = S/2 and ½mv² = mgS/2 gives v = √(gS)."}},
+
+{id:"347577104",key:"347577356",paper:"2025-04-03_S2",qn:29,unit:"Work, Energy and Power",tp:"Collisions",fig:"p2",
+ q:"Consider two blocks A and B of masses m₁ = 10 kg and m₂ = 5 kg that are placed on a frictionless table. The block A moves with a constant speed v = 3 m/s towards the block B kept at rest. A spring with spring constant k = 3000 N/m is attached with the block B as shown in the figure. After the collision, suppose that the blocks A and B, along with the spring in constant compression state, move together, then the compression in the spring is, (Neglect the mass of the spring)",
+ terms:[["move together","Common velocity: momentum is conserved."],["constant compression state","The lost kinetic energy is stored in the spring."]],
+ o:["0.4 m","0.3 m","0.2 m","0.1 m"],a:3,why:"Momentum: 10 × 3 = 15v, v = 2 m/s. KE lost = 45 − 30 = 15 J = ½kx². x² = 30/3000 = 0.01, x = 0.1 m.",
+ miss:{0:["KE lost = 15 J = ½ × 3000 × x².","x = 0.1 m."],1:["Common speed 2 m/s, KE lost 15 J.","x² = 0.01 → 0.1 m."],2:["½kx² = 15 gives x² = 0.01,","x = 0.1 m."]},
+ les:[[
+  "S:When they move together, momentum gives the common speed.",
+  "#Momentum","F:p2","10 × 3 = (10 + 5) v","v = 2 m/s",
+  "S:Kinetic energy before and after. The difference sits in the spring.",">","#Energy","Before: ½ × 10 × 9 = 45 J","After: ½ × 15 × 4 = 30 J","½ × 3000 × x² = 15","!x = 0.1 m","?",
+  "S:Answer: 0.1 metre."],[
+  "S:A shortcut for the energy stored at maximum compression.",
+  "#Reduced mass","μ = m₁m₂/(m₁ + m₂) = 10/3 kg","E = ½μv² = ½ × 10/3 × 9 = 15 J",
+  "S:Same 15 joules.",">","#So","x = √(2E/k) = √(30/3000)","!0.1 m",
+  "g:Moving together ⇒ max compression","S:The spring is most compressed exactly when the blocks share one speed."]],
+ chk:{q:"A 2 kg block at 4 m/s hits a spring attached to a 2 kg block at rest (k = 1600 N/m, frictionless). At maximum compression they move together. The compression is",o:["0.1 m","0.2 m","0.05 m","0.14 m"],a:0,why:"v = 2 m/s. KE lost = 16 − 8 = 8 J = ½ × 1600 × x², x = 0.1 m."}},
+
+{id:"347577106",key:"347577362",paper:"2025-04-03_S2",qn:31,unit:"Work, Energy and Power",tp:"Work–energy theorem",
+ q:"A block of mass 1 kg, moving along x with speed vᵢ = 10 m/s enters a rough region ranging from x = 0.1 m to x = 1.9 m. The retarding force acting on the block in this range is F_r = −kx N, with k = 10 N/m. Then the final speed of the block as it crosses rough region is.",
+ terms:[["retarding force","It takes energy away: work = −∫kx dx."],["ranging from x = 0.1 m to x = 1.9 m","Integrate between these limits."]],
+ o:["10 m/s","8 m/s","6 m/s","4 m/s"],a:1,why:"Work lost = ∫kx dx from 0.1 to 1.9 = 5(1.9² − 0.1²) = 5 × 3.6 = 18 J. KE = 50 − 18 = 32 J = ½v², v = 8 m/s.",
+ miss:{0:["The rough region takes 18 J,","so the block slows: v = 8 m/s."],2:["Work = 5(1.9² − 0.1²) = 18 J.","KE left 32 J → v = 8."],3:["Only 18 J is lost:","½v² = 32 → v = 8 m/s."]},
+ les:[[
+  "S:A variable force: integrate to get the work.",
+  "#Work done by friction","W = −∫ kx dx (0.1 → 1.9)","= −(k/2)(1.9² − 0.1²)","= −5 × 3.6 = −18 J",
+  "S:Work–energy theorem.",">","#Final speed","KE₀ = ½ × 1 × 100 = 50 J","KE = 50 − 18 = 32 J","½v² = 32","!v = 8 m/s","?",
+  "S:Answer: 8 metres per second."],[
+  "S:Graph view: work is the area under force against x, a trapezium.",
+  "#Trapezium","F at 0.1: 1 N","F at 1.9: 19 N","area = ½(1 + 19) × 1.8 = 18 J",
+  "S:Same 18 joules.",">","#So","!8 m/s",
+  "g:W = area under F–x","S:For any force graph, work is the area under it."]],
+ chk:{q:"A 1 kg block at 10 m/s crosses a rough strip from x = 0 to x = 2 m where the retarding force is F = −16x N. Its speed after the strip is",o:["6 m/s","8 m/s","4 m/s","2√7 m/s"],a:0,why:"Work lost = 8 × 2² = 32 J. KE = 50 − 32 = 18 J, v = 6 m/s."}},
+
+{id:"603421794",key:"6034212708",paper:"2025-04-04_S2",qn:44,unit:"Work, Energy and Power",tp:"Work with friction",note:"NTA's answer uses g = 9.8 m/s².",
+ q:"A block of mass 25 kg is pulled along a horizontal surface by a force at an angle 45° with the horizontal. The friction coefficient between the block and the surface is 0.25. The block travels at a uniform velocity. The workdone by the applied force during a displacement of 5 m of the block is:",
+ terms:[["force at an angle 45°","Its vertical part lifts the block a little, reducing the normal force."],["uniform velocity","Horizontal forces balance: F cos 45° = friction."]],
+ o:["245 J","490 J","735 J","970 J"],a:0,why:"F cos 45° = μ(mg − F sin 45°). With cos = sin: F cos 45° (1 + μ) = μmg, so F cos 45° = 0.25 × 245/1.25 = 49 N. Work = 49 × 5 = 245 J.",
+ miss:{1:["The vertical pull reduces friction.","F cos 45° = 49 N → W = 245 J."],2:["Balance: F cos θ = μ(mg − F sin θ).","That gives 49 N × 5 m = 245 J."],3:["Only the horizontal part works:","F cos 45° × 5 = 245 J."]},
+ les:[[
+  "S:Uniform velocity means the horizontal forces balance. The pull's upward part lowers the normal force.",
+  "#Balance","N = mg − F sin 45°","F cos 45° = μN","b:F cos 45° (1 + μ) = μmg",
+  "S:With g = 9.8, mg = 245 newtons.",">","#Horizontal pull","F cos 45° = 0.25 × 245 / 1.25","= 49 N","W = 49 × 5","!245 J","?",
+  "S:Answer: 245 joules."],[
+  "S:Only the horizontal part of the force does work along the floor.",
+  "#Work","W = F d cos 45°","vertical part: no displacement","b:W = (F cos 45°) × d",
+  "S:And with uniform velocity, that equals the work done against friction.",">","#Check","friction = μN = 49 N","49 × 5 = 245 J","!245 J",
+  "g:Constant v ⇒ W_applied = W_friction","S:At steady speed, all the applied work goes into friction."]],
+ chk:{q:"A 10 kg block is pulled at constant velocity by a force at 45° (μ = 0.5, g = 10 m/s²). The work done by the force over 3 m is",o:["100 J","150 J","50 J","200 J"],a:0,why:"F cos 45° × 1.5 = 0.5 × 100, so F cos 45° = 33.3 N. W = 33.3 × 3 = 100 J."}},
+
+{id:"3475772113",key:"3475777435",paper:"2025-04-07_S1",qn:28,unit:"Work, Energy and Power",tp:"Power",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"An object of mass 1000 g experiences a time dependent force F = (2t î + 3t² ĵ) N. The power generated by the force at time t is:",
+ terms:[["mass 1000 g","1 kg, so a = F numerically."],["power generated by the force","P = F · v."]],
+ o:["(2t² + 3t³) W","(2t³ + 3t⁵) W","(2t² + 18t³) W","(3t³ + 5t⁵) W"],a:1,why:"a = F/m = 2t î + 3t² ĵ. Starting from rest: v = t² î + t³ ĵ. P = F · v = 2t · t² + 3t² · t³ = 2t³ + 3t⁵.",
+ miss:{0:["Integrate a to get v first:","v = t² î + t³ ĵ. Then F · v."],2:["v_y = ∫3t² dt = t³.","P = 2t³ + 3t⁵."],3:["F · v: (2t)(t²) + (3t²)(t³)","= 2t³ + 3t⁵."]},
+ les:[[
+  "S:Power is force dot velocity. So find the velocity first.",
+  "#Velocity","m = 1 kg → a = F","v = ∫a dt (from rest)","= t² î + t³ ĵ",
+  "S:Dot product: multiply matching components and add.",">","#Power","P = (2t)(t²) + (3t²)(t³)","= 2t³ + 3t⁵","!(2t³ + 3t⁵) W","?",
+  "S:Answer: 2t cubed plus 3t to the fifth watts."],[
+  "S:Check with energy: power is the rate of change of kinetic energy.",
+  "#KE route","KE = ½(t⁴ + t⁶)","dKE/dt = 2t³ + 3t⁵ ✓",
+  "S:Same answer.",">","#So","!2t³ + 3t⁵",
+  "g:P = F·v = dKE/dt","S:Two routes, one answer: a good habit for checking."]],
+ chk:{q:"A 2 kg body starts from rest under F = 4t î N. The power delivered at time t is",o:["4t³ W","2t² W","8t³ W","4t² W"],a:0,why:"a = 2t, v = t². P = 4t × t² = 4t³."}},
+
+{id:"6034212238",key:"6034217825",paper:"2025-04-07_S2",qn:30,unit:"Work, Energy and Power",tp:"Conservative forces",
+ q:"Which one of the following forces cannot be expressed in terms of potential energy?",
+ terms:[["expressed in terms of potential energy","Only conservative forces have a potential energy."]],
+ o:["Coulomb's force","Gravitational force","Restoring force","Frictional force"],a:3,why:"Friction's work depends on the path and turns energy into heat, so it's non-conservative and has no potential energy.",
+ miss:{0:["Coulomb force is conservative:","U = kq₁q₂/r."],1:["Gravity is conservative:","U = −GMm/r or mgh."],2:["A spring's restoring force has","U = ½kx². Friction doesn't."]},
+ les:[[
+  "S:A force has a potential energy only if its work doesn't depend on the path.",
+  "#Conservative","Gravity: U = mgh ✓","Coulomb: U = kq₁q₂/r ✓","Spring: U = ½kx² ✓",
+  "S:Friction always opposes motion, so a longer path means more work lost.",">","#Friction","Work depends on path","Energy → heat","!Frictional force","?",
+  "S:Answer: frictional force."],[
+  "S:Test: go round a closed loop and come back.",
+  "#Closed loop","Conservative: net work 0","Friction: net work < 0","b:never returns energy",
+  "S:That's why there's no friction potential energy.",">","#So","!Friction",
+  "g:Closed-loop work = 0 ⇔ conservative","S:If a round trip costs energy, the force isn't conservative."]],
+ chk:{q:"The work done by a conservative force on an object taken around a closed path is",o:["zero","always positive","always negative","equal to the path length"],a:0,why:"Conservative forces return all the energy over a round trip."}},
+
+{id:"3475772516",key:"3475778845",paper:"2025-04-08_S2",qn:29,unit:"Work, Energy and Power",tp:"Spring energy",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"A block of mass 2 kg is attached to one end of a massless spring whose other end is fixed at a wall. The spring-mass system moves on a frictionless horizontal table. The spring's natural length is 2 m and spring constant is 200 N/m. The block is pushed such that the length of the spring becomes 1 m and then released. At distance x m (x < 2) from the wall, the speed of the block will be",
+ terms:[["natural length is 2 m","At x from the wall, the compression is (2 − x)."],["pushed such that the length of the spring becomes 1 m","Starting compression 1 m."]],
+ o:["10[1 − (2 − x)]^(3/2) m/s","10[1 − (2 − x)²]² m/s","10[1 − (2 − x)²]^(1/2) m/s","10[1 − (2 − x)²] m/s"],a:2,why:"½ × 200 × 1² = ½ × 2v² + ½ × 200(2 − x)². So v² = 100[1 − (2 − x)²] and v = 10[1 − (2 − x)²]^(1/2).",
+ miss:{0:["Spring energy uses (2 − x)²,","and v needs a square root."],1:["v² = 100[1 − (2 − x)²].","Take the square root, not square."],3:["That's v²/10. Take the root:","v = 10[1 − (2 − x)²]^½."]},
+ les:[[
+  "S:Spring energy turns into kinetic energy. Compression at position x is 2 minus x.",
+  "#Energy","Start: ½ × 200 × 1² = 100 J","At x: ½ × 2 × v² + ½ × 200 (2 − x)²",
+  "S:Set them equal.",">","#Solve","v² + 100(2 − x)² = 100","v² = 100[1 − (2 − x)²]","!v = 10[1 − (2 − x)²]^½","?",
+  "S:Answer: 10 times root of 1 minus (2 minus x) squared."],[
+  "S:Check two points. At x = 1 it's released from rest.",
+  "#Checks","x = 1: v = 10 √(1 − 1) = 0 ✓","x = 2: v = 10 √1 = 10 m/s (max)",
+  "S:Fastest at the natural length, where all energy is kinetic.",">","#SHM","ω = √(k/m) = 10","v = ω√(A² − y²)","!10√(1 − (2−x)²)",
+  "g:SHM: v = ω√(A² − y²)","S:It's simple harmonic motion with amplitude 1 metre."]],
+ chk:{q:"In the same system (m = 2 kg, k = 200 N/m), the block is released from a compression of 0.5 m. Its speed as the spring passes its natural length is",o:["5 m/s","10 m/s","2.5 m/s","7.07 m/s"],a:0,why:"v = ωA = 10 × 0.5 = 5 m/s."}},
+
+{id:"7364751527",key:"7364755193",paper:"2025-01-28_S1",qn:27,unit:"Work, Energy and Power",tp:"Conservation of energy",fig:"p8",
+ q:"A bead of mass 'm' slides without friction on the wall of a vertical circular hoop of radius 'R' as shown in figure. The bead moves under the combined action of gravity and a massless spring (k) attached to the bottom of the hoop. The equilibrium length of the spring is 'R'. If the bead is released from top of the hoop with (negligible) zero initial speed, velocity of bead, when the length of spring becomes 'R', would be (spring constant is 'k', g is accleration due to gravity)",
+ terms:[["equilibrium length of the spring is 'R'","At the top the spring is 2R long: stretched by R."],["length of spring becomes 'R'","Natural length: no spring energy. The bead is then R/2 above the bottom."]],
+ o:["2√(gR + kR²/m)","√(2Rg + 4kR²/m)","√(2Rg + kR²/m)","√(3Rg + kR²/m)"],a:3,why:"Spring energy at the top: ½kR². A chord of length R from the bottom of a circle of radius R reaches height R/2, so the bead drops 3R/2. ½mv² = mg(3R/2) + ½kR², v = √(3gR + kR²/m).",
+ miss:{0:["Energy: ½mv² = 3mgR/2 + ½kR².","v = √(3gR + kR²/m)."],1:["Spring stretch at top is R:","energy ½kR², not 2kR²."],2:["The bead drops 3R/2, not R.","v = √(3gR + kR²/m)."]},
+ les:[[
+  "S:Two sources of energy: the drop in height and the stretched spring relaxing.",
+  "#Spring","F:p8","Top: length 2R, stretch R","Later: length R, stretch 0","b:releases ½kR²",
+  "S:Where is the bead when the spring is R long? A chord of length R from the bottom.",">","#Height","chord² = 2R × height","R² = 2R h → h = R/2","drop = 2R − R/2 = 3R/2","½mv² = 3mgR/2 + ½kR²","!√(3gR + kR²/m)","?",
+  "S:Answer: root of 3gR plus kR squared over m."],[
+  "S:The chord rule: from the lowest point, chord squared equals diameter times height.",
+  "#Chord rule","c² = (2R)h","c = R → h = R/2",
+  "S:That geometry step is the whole trick.",">","#Energy","gravity: mg(3R/2)","spring: ½kR²","!√(3Rg + kR²/m)",
+  "g:No friction ⇒ energy conserved","S:Smooth hoop, no friction: energy in, energy out."]],
+ chk:{q:"A bead slides from rest at the top of a smooth vertical hoop of radius R (no spring). Its speed when it is R/2 above the bottom is",o:["√(3gR)","√(2gR)","√(gR)","2√(gR)"],a:0,why:"Drop = 3R/2, so v² = 2g × 3R/2 = 3gR."}},
+
+{id:"7364751528",key:"7364755195",paper:"2025-01-28_S1",qn:28,unit:"Work, Energy and Power",tp:"Conservative forces",
+ q:"Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Assertion A: In a central force field, the work done is independent of the path chosen. Reason R: Every force encountered in mechanics does not have an associated potential energy. In the light of the above statements, choose the most appropriate answer from the options given below",
+ terms:[["central force field","Force along the line to a fixed centre, depending only on distance."],["associated potential energy","Only conservative forces have one."]],
+ o:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"],a:1,why:"A: a central force depending only on r is conservative, so work is path independent. R: friction, for example, has no potential energy. Both true, but R doesn't explain A.",
+ miss:{0:["R is true but says nothing about","why central forces are conservative."],2:["R is true: friction has no","potential energy."],3:["A is true: central forces like","gravity are conservative."]},
+ les:[[
+  "S:Check each statement on its own.",
+  "#Assertion","Central force: F(r) along r","Gravity, Coulomb","b:conservative → path independent",
+  "S:The reason is true too: friction has no potential energy.",">","#Reason","Friction: no U","b:R true","But R doesn't explain A","!Both true, R not the reason","?",
+  "S:Answer: both true, but R is not the correct explanation."],[
+  "S:Why do central forces conserve energy? Only the radial part of a path does work.",
+  "#Path","Sideways steps: F ⊥ step → 0","Radial steps: depend only on r","b:total depends on endpoints",
+  "S:That reason is different from R.",">","#So","!Both true, R not the reason",
+  "S:Ask: does R actually answer 'why A'? Here it doesn't."]],
+ chk:{q:"Gravitational force is called conservative because",o:["the work it does depends only on the start and end points","it always does positive work","it is always attractive","it acts at a distance"],a:0,why:"Path independence of work is the definition of a conservative force."}}
 ];
