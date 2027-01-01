@@ -19,7 +19,8 @@ for(const q of ctx.PQ){
         if(!keys.includes(oid))err(q,`answer option ${oid} ≠ NTA key ${q.key}`)}}
     if(q.oi&&q.oi.length!==4)err(q,'oi needs 4 images');
     for(const i of Object.keys(q.miss||{}))if(+i===q.a)err(q,'miss written for the correct option');
-    for(let i=0;i<4;i++)if(i!==q.a&&!(q.miss||{})[i])err(q,'no miss lines for option '+i);
+    for(let i=0;i<4;i++)if(i!==q.a&&!(q.alt||[]).includes(i)&&!(q.miss||{})[i])err(q,'no miss lines for option '+i);
+    for(const i of q.alt||[]){const meta=qdir&&JSON.parse(fs.readFileSync(path.join(qdir,q.paper,'meta.json'),'utf8')).find(m=>m.q===q.qn);if(meta&&!String(q.key).includes(meta.opts[i]))err(q,'alt answer not in NTA key')}
   }else{
     if(String(q.a)!==String(q.key))err(q,`numeric answer ${q.a} ≠ NTA key ${q.key}`);
     if(!q.miss||!q.miss.n)err(q,'numeric needs miss.n');

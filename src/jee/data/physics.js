@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -1503,5 +1503,293 @@ const PQ=[
   "#Surfaces","Air bubble in liquid: 1 → 2T/r","Soap bubble in air: 2 → 4T/r","b:Here: 2T/r",
   "S:Then add the depth pressure on top.",">","#So","190 + 2000","!2190 N/m²",
   "S:Forgetting the depth term is the most common slip."]],
- chk:{q:"An air bubble of radius 0.5 mm is 10 cm below the surface of water (T = 0.07 N/m, ρ = 1000 kg/m³, g = 10 m/s²). Find the pressure inside minus atmospheric pressure, in N/m².",o:null,a:1280,why:"ρgh + 2T/r = 1000 + 0.14/(5 × 10⁻⁴) = 1000 + 280 = 1280 N/m²."}}
+ chk:{q:"An air bubble of radius 0.5 mm is 10 cm below the surface of water (T = 0.07 N/m, ρ = 1000 kg/m³, g = 10 m/s²). Find the pressure inside minus atmospheric pressure, in N/m².",o:null,a:1280,why:"ρgh + 2T/r = 1000 + 0.14/(5 × 10⁻⁴) = 1000 + 280 = 1280 N/m²."}},
+
+{id:"603421253",key:"603421861",paper:"2025-04-02_S2",qn:28,unit:"Rotational Motion",tp:"Moment of inertia",
+ q:"The moment of inertia of a circular ring of mass M and diameter r about a tangential axis lying in the plane of the ring is:",
+ terms:[["diameter r","So the radius is r/2."],["tangential axis lying in the plane of the ring","Parallel to a diameter, touching the ring's edge."]],
+ o:["2 Mr²","(3/2) Mr²","(3/8) Mr²","(1/2) Mr²"],a:2,why:"About a diameter: MR²/2. Parallel axes, shift R: MR²/2 + MR² = (3/2)MR². With R = r/2: (3/2)M(r²/4) = (3/8)Mr².",
+ miss:{0:["2MR² is the tangent perpendicular","to the plane. And R = r/2 here."],1:["r is the diameter. Use R = r/2:","(3/2)M(r/2)² = (3/8)Mr²."],3:["Add the shift MR² (parallel axes).","Then put R = r/2: (3/8)Mr²."]},
+ les:[[
+  "S:Watch the trap: r here is the diameter. The radius is r over 2.",
+  "#Radius","R = r/2",
+  "S:Start from a diameter, then shift to the edge with the parallel axis theorem.","I_diameter = MR²/2",">","#Parallel axis","I_tangent = MR²/2 + MR²","= (3/2)MR²","= (3/2)M(r/2)²","!(3/8) Mr²","?",
+  "S:Answer: 3 eighths M r squared."],[
+  "S:Four ring axes to know, all from MR².",
+  "#Ring axes","⊥ plane, centre: MR²","diameter: MR²/2","tangent in plane: 3MR²/2","tangent ⊥ plane: 2MR²",
+  "S:The question wants the in-plane tangent.",">","#Then R = r/2","(3/2) × M × r²/4","!(3/8) Mr²",
+  "g:Always check radius vs diameter","S:Half the marks lost here come from the diameter."]],
+ chk:{q:"A ring has mass M and radius R. Its moment of inertia about a tangent perpendicular to its plane is",o:["2MR²","(3/2)MR²","MR²","(1/2)MR²"],a:0,why:"MR² about the centre, plus MR² for the shift: 2MR²."}},
+
+{id:"603421271",key:"1",paper:"2025-04-02_S2",qn:46,unit:"Rotational Motion",tp:"Torque",fig:"r2",
+ q:"A wheel of radius 0.2 m rotates freely about its center when a string that is wrapped over its rim is pulled by force of 10 N as shown in figure. The established torque produces an angular acceleration of 2 rad/s². Moment of inertia of the wheel is ______ kg m². (Acceleration due to gravity = 10 m/s²)",
+ terms:[["wrapped over its rim","The pull acts at the rim, at distance R from the centre."],["angular acceleration of 2 rad/s²","τ = Iα."]],
+ o:null,a:1,why:"τ = FR = 10 × 0.2 = 2 N m. I = τ/α = 2/2 = 1 kg m².",
+ miss:{n:["τ = F × R = 10 × 0.2 = 2 N m.","I = τ/α = 2/2 = 1."]},
+ les:[[
+  "S:A rope pulled at the rim gives torque F times R.",
+  "#Torque","F:r2","τ = F × R","= 10 × 0.2 = 2 N m",
+  "S:Newton's law for rotation: torque equals I alpha.",">","#I","I = τ / α","= 2 / 2","!1 kg m²","?",
+  "S:Answer: 1."],[
+  "S:Think of it as F = ma, but for turning.",
+  "#Rotation ↔ straight line","F ↔ τ","m ↔ I","a ↔ α",
+  "S:So I equals torque divided by angular acceleration.",">","#So","I = 2/2","!1 kg m²",
+  "g:g is not needed here","S:The given g is a distractor: nothing hangs on the rope."]],
+ chk:{q:"A string wrapped on a wheel of radius 0.5 m is pulled with 20 N, giving an angular acceleration of 5 rad/s². Find the wheel's moment of inertia in kg m².",o:null,a:2,why:"τ = 20 × 0.5 = 10 N m. I = 10/5 = 2 kg m²."}},
+
+{id:"603421928",key:"6034213155",paper:"2025-04-02_S1",qn:28,unit:"Rotational Motion",tp:"Rotational energy",fig:"r3",note:"The first line of this question was partly damaged in NTA's PDF and was restored.",
+ q:"A cord of negligible mass is wound around the rim of a wheel supported by spokes with negligible mass. The mass of wheel is 10 kg and radius is 10 cm and it can freely rotate without any friction. Initially the wheel is at rest. If a steady pull of 20 N is applied on the cord, the angular velocity of the wheel, after the cord is unwound by 1 m, would be:",
+ terms:[["spokes with negligible mass","All the mass is in the rim: I = MR², like a ring."],["unwound by 1 m","Work done = force × 1 m."]],
+ o:["10 rad/s","20 rad/s","30 rad/s","0 rad/s"],a:1,why:"I = MR² = 10 × 0.01 = 0.1 kg m². Work = 20 × 1 = 20 J = ½Iω², so ω² = 400 and ω = 20 rad/s.",
+ miss:{0:["Use I = MR² = 0.1 (all mass at rim).","20 J = ½ × 0.1 × ω² → ω = 20."],2:["½ × 0.1 × ω² = 20","gives ω² = 400, ω = 20 rad/s."],3:["A steady pull does work: 20 J.","The wheel speeds up to 20 rad/s."]},
+ les:[[
+  "S:The pull does work, and it all becomes rotational kinetic energy.",
+  "#Work done","W = F × d = 20 × 1","= 20 J",
+  "S:Spokes are massless, so it's a ring: I = M R squared.","I = 10 × 0.1² = 0.1 kg m²",">","#Energy","½ I ω² = 20","0.05 ω² = 20","ω² = 400","!ω = 20 rad/s","?",
+  "S:Answer: 20 radians per second."],[
+  "S:Check it with torque and angular acceleration.",
+  "#Torque route","τ = 20 × 0.1 = 2 N m","α = τ/I = 20 rad/s²","angle turned = 1 m / 0.1 m = 10 rad",
+  "S:Now use omega squared equals 2 alpha theta.",">","#ω² = 2αθ","= 2 × 20 × 10 = 400","!ω = 20 rad/s",
+  "S:Same answer both ways."]],
+ chk:{q:"The same wheel (ring-like, 10 kg, radius 10 cm) starts from rest and is pulled with 5 N until 1 m of cord unwinds. Its angular velocity becomes",o:["10 rad/s","20 rad/s","5 rad/s","14.1 rad/s"],a:0,why:"½ × 0.1 × ω² = 5 J, so ω² = 100 and ω = 10 rad/s."}},
+
+{id:"603421930",key:"6034213164",paper:"2025-04-02_S1",qn:30,unit:"Rotational Motion",tp:"Equilibrium",fig:"r4",note:"The first line of this question was damaged in NTA's PDF and was restored from the figure.",
+ q:"A square Lamina OABC of length 10 cm is pivoted at O. Forces act at Lamina as shown in figure. If Lamina remains stationary, then the magnitude of F is:",
+ terms:[["pivoted at O","Take torques about O."],["remains stationary","Net torque about O is zero."]],
+ o:["0 (zero)","20 N","10 N","10√2 N"],a:2,why:"About O (anticlockwise +), with side 0.1 m: F at C gives +0.1F. At B: up 10 N gives +1, right 10 N gives −1. At A: right 10 N gives 0, down 10 N gives −1. So 0.1F − 1 = 0 and F = 10 N.",
+ miss:{0:["B's two forces cancel, but A's","downward 10 N doesn't. F = 10 N."],1:["Only A's downward force needs","balancing: 0.1F = 1 → 10 N."],3:["Take torques about O force by","force: 0.1F − 1 = 0 → F = 10 N."]},
+ les:[[
+  "S:Take torques about the pivot O. Forces through O, or pointing along a line through O, give nothing.",
+  "#Torques about O","F:r4","C: up 10 N → 0 (through O line)","C: F left → +0.1F",
+  "S:Now corner B and corner A.",">","#B and A","B: up 10 → +1, right 10 → −1","A: right 10 → 0","A: down 10 → −1","Sum: 0.1F − 1 = 0","!F = 10 N","?",
+  "S:Answer: 10 newtons."],[
+  "S:Torque is force times its perpendicular distance from O.",
+  "#Perpendicular distances","Horizontal force: arm = height","Vertical force: arm = sideways distance","b:Side = 0.1 m",
+  "S:Only two torques survive: F at C, and the downward 10 at A.",">","#Balance","F × 0.1 = 10 × 0.1","!F = 10 N",
+  "g:Line of action through O → 0","S:A force whose line passes through the pivot can't turn anything."]],
+ chk:{q:"In the same lamina, the downward force at A is changed to 20 N, everything else the same. For equilibrium, F must be",o:["20 N","10 N","0","10√2 N"],a:0,why:"0.1F − 2 = 0, so F = 20 N."}},
+
+{id:"603421932",key:"6034213173",paper:"2025-04-02_S1",qn:32,unit:"Rotational Motion",tp:"Moment of inertia",
+ q:"Moment of inertia of a rod of mass 'M' and length 'L' about an axis passing through its center and normal to its length is 'α'. Now the rod is cut into two equal parts and these parts are joined symmetrically to form a cross shape. Moment of inertia of cross about an axis passing through its center and normal to plane containing cross is:",
+ terms:[["cut into two equal parts","Each piece: mass M/2, length L/2."],["joined symmetrically to form a cross shape","Both pieces cross at their centres."]],
+ o:["α","α/2","α/8","α/4"],a:3,why:"α = ML²/12. Each half about its centre: (M/2)(L/2)²/12 = ML²/96. Two halves: ML²/48 = α/4.",
+ miss:{0:["The pieces are shorter: I ∝ mL².","Each is (M/2)(L/2)² → α/8, two → α/4."],1:["Length halves too, so each piece","is α/8. Two pieces: α/4."],2:["That's one piece. The cross has","two: 2 × α/8 = α/4."]},
+ les:[[
+  "S:For a rod about its centre, I is m L squared over 12. Halving both mass and length shrinks it a lot.",
+  "#Whole rod","α = ML²/12",
+  "S:Each half has mass M over 2 and length L over 2.","Half: (M/2)(L/2)²/12","b:= ML²/96 = α/8",">","#Cross","Two halves, both through centre","2 × α/8","!α/4","?",
+  "S:Answer: alpha over 4."],[
+  "S:Scaling rule: I goes as mass times length squared.",
+  "#Scaling","mass × ½","length² × ¼","b:each piece: α × ⅛",
+  "S:Rotating a piece around its own centre doesn't change its I about that point.",">","#So","2 pieces × α/8","!α/4",
+  "g:I ∝ mL²","S:Halving a rod's length and mass cuts its I to one eighth."]],
+ chk:{q:"A rod with moment of inertia α (about its centre, perpendicular) is cut into 3 equal pieces, which are joined at their centres like a six-pointed star. The moment of inertia about the common centre, perpendicular to the plane, is",o:["α/9","α/3","α","α/27"],a:0,why:"Each piece: (1/3)(1/3)² = 1/27 of α. Three pieces: α/9."}},
+
+{id:"347577556",key:"3475771894",paper:"2025-04-03_S1",qn:31,unit:"Rotational Motion",tp:"Rolling",fig:"r6",note:"The first line of this question was damaged in NTA's PDF and was restored from the figure and options.",
+ q:"A force of 49 N acts tangentially at the highest point of a sphere (solid) of mass 20 kg, kept on a rough horizontal plane. If the sphere rolls without slipping, then the acceleration of the center of the sphere is",
+ terms:[["tangentially at the highest point","The force is horizontal, at height 2R above the ground."],["rolls without slipping","a = αR."]],
+ o:["0.25 m/s²","2.5 m/s²","0.35 m/s²","3.5 m/s²"],a:3,why:"Torque about the contact point: F × 2R = (7/5)mR² × a/R. So a = 10F/(7m) = 490/140 = 3.5 m/s².",
+ miss:{0:["Use torque about the contact point:","F·2R = (7/5)mR α → a = 3.5 m/s²."],1:["F/m = 2.45. The top push also","spins it: a = 10F/7m = 3.5."],2:["a = 10 × 49/(7 × 20) = 3.5.","Not 0.35."]},
+ les:[[
+  "S:Take torques about the point touching the ground. Friction acts there, so it drops out.",
+  "#About the contact point","F:r6","Arm of F = 2R","I_contact = (2/5)mR² + mR² = (7/5)mR²",
+  "S:Rolling without slipping: alpha equals a over R.",">","#Solve","F × 2R = (7/5)mR² × a/R","a = 10F / 7m","= 490 / 140","!a = 3.5 m/s²","?",
+  "S:Answer: 3.5 metres per second squared."],[
+  "S:Another route: forces and torques about the centre, with friction f.",
+  "#About the centre","F + f = ma","(F − f)R = (2/5)mR²(a/R)","F − f = 0.4ma",
+  "S:Add the two equations. Friction cancels.",">","#Add","2F = 1.4ma","a = 98/28","!3.5 m/s²",
+  "g:Push at top → friction forward","S:Pushing at the top, friction actually helps push the sphere forward."]],
+ chk:{q:"A horizontal force of 30 N acts at the top of a solid cylinder of mass 10 kg on a rough floor. It rolls without slipping. The acceleration of its centre is",o:["4 m/s²","3 m/s²","2 m/s²","6 m/s²"],a:0,why:"F + f = ma and F − f = 0.5ma. Adding: 2F = 1.5ma, a = 60/15 = 4 m/s²."}},
+
+{id:"603421778",key:"6034212646",paper:"2025-04-04_S2",qn:28,unit:"Rotational Motion",tp:"Rolling",
+ q:"A wheel is rolling on a plane surface. The speed of a particle on the highest point of the rim is 8 m/s. The speed of the particle on the rim of the wheel at the same level as the centre of wheel, will be:",
+ terms:[["rolling on a plane surface","Without slipping: the contact point is momentarily at rest."],["highest point of the rim","Moves at 2v, twice the centre's speed."]],
+ o:["4 m/s","8 m/s","4√2 m/s","8√2 m/s"],a:2,why:"Top = 2v = 8, so v = 4 m/s. A point level with the centre has forward v plus vertical ωR = v: speed √2 v = 4√2 m/s.",
+ miss:{0:["That's the centre's speed. The","side point adds a vertical v: 4√2."],1:["Only the top moves at 2v.","The side point: √2 × 4 = 4√2."],3:["v = 4 (not 8). Side point:","√(4² + 4²) = 4√2 m/s."]},
+ les:[[
+  "S:Each rim point moves forward with the centre, plus around it at the same speed v.",
+  "#Rolling","Top: v + v = 2v = 8","b:v = 4 m/s",
+  "S:At the side point, the 'around' part is vertical.",">","#Side point","forward: 4 m/s","vertical: 4 m/s","speed = √(4² + 4²)","!4√2 m/s","?",
+  "S:Answer: 4 root 2 metres per second."],[
+  "S:Shortcut: rolling is pure rotation about the contact point.",
+  "#About the contact point","speed = ω × distance from ground point","Top: ω × 2R = 8","Side: ω × √2 R",
+  "S:So the side speed is root 2 over 2 of the top speed.",">","#Ratio","8 × √2/2","!4√2 m/s",
+  "g:Bottom point: speed 0","S:The contact point is momentarily still. That's what rolling means."]],
+ chk:{q:"A wheel rolls without slipping. The top of its rim moves at 10 m/s. The speed of its centre is",o:["5 m/s","10 m/s","0","7.07 m/s"],a:0,why:"Top = 2v, so v = 5 m/s."}},
+
+{id:"603421800",key:"32",paper:"2025-04-04_S2",qn:50,unit:"Rotational Motion",tp:"Angular momentum",
+ q:"A solid sphere with uniform density and radius R is rotating initially with constant angular velocity (ω₁) about its diameter. After some time during the rotation its starts loosing mass at a uniform rate, with no change in its shape. The angular velocity of the sphere when its radius become R/2 is xω₁. The value of x is ______.",
+ terms:[["uniform density","Mass ∝ R³ as it shrinks."],["no change in its shape","Still a solid sphere: I = (2/5)MR²."]],
+ o:null,a:32,why:"M ∝ R³, so I ∝ MR² ∝ R⁵. At R/2, I falls to 1/32. Angular momentum Iω is conserved, so ω rises 32 times.",
+ miss:{n:["I ∝ MR² and M ∝ R³, so I ∝ R⁵.","(2)⁵ = 32: ω becomes 32ω₁."]},
+ les:[[
+  "S:No outside torque, so angular momentum I omega stays constant.",
+  "#How I changes","M ∝ R³ (same density)","I = (2/5)MR² ∝ R⁵","b:R → R/2: I → I/32",
+  "S:Less moment of inertia means faster spin.",">","#Conserve L","I₁ω₁ = (I₁/32)ω₂","ω₂ = 32ω₁","!x = 32","?",
+  "S:Answer: 32."],[
+  "S:Like a skater pulling in her arms, but much more extreme.",
+  "#Mass and radius","Mass: (1/2)³ = 1/8","Radius²: (1/2)² = 1/4","b:I: 1/8 × 1/4 = 1/32",
+  "S:So the sphere spins 32 times faster.",">","#So","ω₂ = 32ω₁","!32",
+  "g:L = Iω conserved","S:Whenever no torque acts, use I₁ω₁ = I₂ω₂."]],
+ chk:{q:"A uniform disc of constant thickness spins freely. It loses mass at its rim so that its radius halves, keeping its density and thickness. Its angular velocity becomes x times. Find x.",o:null,a:16,why:"M ∝ R², so I ∝ R⁴. Halving R gives I/16, so ω rises 16 times."}},
+
+{id:"347577178",key:"347577604,347577606",paper:"2025-04-04_S1",qn:28,unit:"Rotational Motion",tp:"Torque",
+ q:"Which of the following are correct expression for torque acting on a body? A. τ = r × L B. τ = d/dt (r × p) C. τ = r × dp/dt D. τ = Iα E. τ = r × F (r = position vector; p = linear momentum; L = angular momentum; α = angular acceleration; I = moment of inertia; F = force; t = time) Choose the correct answer from the options given below:",
+ terms:[["τ = d/dt (r × p)","Rate of change of angular momentum L = r × p."],["τ = Iα","Valid for rotation about a fixed axis."]],
+ o:["B, D and E Only","A, B, D and E Only","B, C, D and E Only","C and D Only"],a:2,alt:[0],why:"τ = r × F (E) = r × dp/dt (C) = dL/dt = d/dt(r × p) (B), and τ = Iα (D) for a fixed axis. A is wrong: r × L isn't torque. NTA accepted both B, D, E and B, C, D, E.",
+ miss:{1:["A is wrong: r × L has the wrong","units. τ = dL/dt, not r × L."],3:["B and E are also torque:","dL/dt and r × F."]},
+ les:[[
+  "S:Torque is the rate of change of angular momentum, and also r cross F.",
+  "#Torque, three ways","τ = r × F (E) ✓","F = dp/dt → r × dp/dt (C) ✓","τ = dL/dt = d/dt(r × p) (B) ✓",
+  "S:And for a body turning about a fixed axis, torque is I alpha.",">","#Check A and D","D: τ = Iα ✓","A: r × L → units kg m³/s ✗","!B, C, D, E","?",
+  "S:Answer: B, C, D and E. NTA also accepted B, D and E."],[
+  "S:Units catch the wrong one fast.",
+  "#Units","τ: N m = kg m²/s²","L: kg m²/s","r × L: kg m³/s","r:not torque",
+  "S:Everything else has torque's units.",">","#So","A is out","!B, C, D, E",
+  "g:Check units to kill options","S:A quick unit check removes wrong formulas in seconds."]],
+ chk:{q:"For r = 2î m and F = 3ĵ N, the torque τ = r × F is",o:["6k̂ N m","−6k̂ N m","6î N m","0"],a:0,why:"î × ĵ = k̂, so τ = 2 × 3 k̂ = 6k̂ N m."}},
+
+{id:"3475772114",key:"3475777439",paper:"2025-04-07_S1",qn:29,unit:"Rotational Motion",tp:"Centre of mass",fig:"r10",note:"Option 2 (the answer) was damaged in NTA's PDF and was restored as 4î + 9ĵ, which matches NTA's key.",
+ q:"A rod of length 5 L is bent right angle keeping one side length as 2 L. The position of the centre of mass of the system: (Consider L = 10 cm)",
+ terms:[["bent right angle","One arm 3L along y, the other 2L along x."],["centre of mass","Weighted average of each arm's midpoint, weights ∝ length."]],
+ o:["2î + 3ĵ","4î + 9ĵ","3î + 7ĵ","5î + 8ĵ"],a:1,why:"Masses ∝ 3 and 2. Vertical arm's centre (0, 1.5L), horizontal arm's (L, 0). x = 2L/5 = 4 cm, y = 4.5L/5 = 9 cm.",
+ miss:{0:["Weight by length: x = (2 × L)/5,","y = (3 × 1.5L)/5. With L = 10: (4, 9)."],2:["Vertical arm's midpoint is 1.5L up.","y = 3 × 15/5 = 9 cm."],3:["x = (2 × 10)/5 = 4 cm,","y = (3 × 15)/5 = 9 cm."]},
+ les:[[
+  "S:Treat each straight arm as a point mass at its middle.",
+  "#Two arms","F:r10","Vertical: mass 3, centre (0, 15 cm)","Horizontal: mass 2, centre (10, 0)",
+  "S:Average them, weighted by mass.",">","#Centre of mass","x = (3·0 + 2·10)/5 = 4 cm","y = (3·15 + 2·0)/5 = 9 cm","!4î + 9ĵ","?",
+  "S:Answer: 4 i plus 9 j."],[
+  "S:Sanity check: the centre of mass sits between the two arm midpoints.",
+  "#On the line between","(0, 15) and (10, 0)","closer to the heavier arm","b:(4, 9) is 2/5 of the way",
+  "S:It's closer to the longer, heavier vertical arm.",">","#Check","from (0,15) to (10,0): ×2/5","(4, 9) ✓","!4î + 9ĵ",
+  "g:COM can be off the rod","S:For bent shapes, the centre of mass often lies in empty space."]],
+ chk:{q:"A rod of length 4L is bent at a right angle into two equal arms along the x and y axes from the origin. With L = 10 cm, its centre of mass is at",o:["5î + 5ĵ cm","10î + 10ĵ cm","2.5î + 2.5ĵ cm","5î + 10ĵ cm"],a:0,why:"Each arm's centre is at L along its axis with equal weights: (L/2, L/2) = (5, 5) cm."}},
+
+{id:"3475772131",key:"199",paper:"2025-04-07_S1",qn:46,unit:"Rotational Motion",tp:"Moment of inertia",fig:"r11",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"A, B and C are disc, solid sphere and spherical shell respectively with same radii and masses. These masses are placed as shown in figure. The moment of inertia of the given system about PQ axis is (x/15) I, where I is the moment of inertia of the disc about its diameter. The value of x is ______.",
+ terms:[["disc about its diameter","I = MR²/4."],["PQ axis","Through A's centre; B and C each touch it, so their centres are R away."]],
+ o:null,a:199,why:"A (disc, about diameter): MR²/4. B: (2/5 + 1)MR² = 7/5 MR². C: (2/3 + 1)MR² = 5/3 MR². Total = MR²(1/4 + 7/5 + 5/3) = (199/60)MR² = (199/15) I.",
+ miss:{n:["B and C need the parallel axis","shift MR². Sum = (199/60)MR²."]},
+ les:[[
+  "S:Add the three moments of inertia, each about PQ.",
+  "#A: disc","F:r11","Axis along a diameter","b:MR²/4",
+  "S:B and C have centres R away from PQ. Shift with parallel axes.",">","#B and C","B: (2/5)MR² + MR² = (7/5)MR²","C: (2/3)MR² + MR² = (5/3)MR²","Sum = MR²(15 + 84 + 100)/60","= (199/60)MR²","!= (199/15)I, x = 199","?",
+  "S:Answer: 199."],[
+  "S:Use a common denominator of 60.",
+  "#Fractions over 60","1/4 = 15/60","7/5 = 84/60","5/3 = 100/60",
+  "S:Total 199 over 60. Now express in units of I = MR² over 4.",">","#In units of I","(199/60)MR² ÷ (MR²/4)","= 199/15","!x = 199",
+  "g:Shell > sphere (mass farther out)","S:The shell has more inertia than the solid sphere: its mass is all at the edge."]],
+ chk:{q:"The moment of inertia of a solid sphere about a tangent is (x/5)MR². Find x.",o:null,a:7,why:"(2/5)MR² + MR² = (7/5)MR²."}},
+
+{id:"6034212254",key:"9",paper:"2025-04-07_S2",qn:46,unit:"Rotational Motion",tp:"Moment of inertia",fig:"r12",
+ q:"M and R be the mass and radius of a disc. A small disc of radius R/3 is removed from the bigger disc as shown in figure. The moment of inertia of remaining part of bigger disc about an axis AB passing through the centre O and perpendicular to the plane of disc is (4/x) MR². The value of x is ______.",
+ terms:[["small disc of radius R/3 is removed","Its mass is M/9 (area ∝ r²), centre 2R/3 from O."],["perpendicular to the plane of disc","Whole disc: MR²/2."]],
+ o:null,a:9,why:"Removed: mass M/9, about O: (M/9)(R/3)²/2 + (M/9)(2R/3)² = MR²/162 + 4MR²/81 = MR²/18. Remaining: MR²/2 − MR²/18 = (4/9)MR². x = 9.",
+ miss:{n:["Hole about O: MR²/162 + 4MR²/81","= MR²/18. Then 1/2 − 1/18 = 4/9."]},
+ les:[[
+  "S:Find I of the piece that was cut out, about O, then subtract.",
+  "#Cut-out disc","F:r12","mass = M × (1/3)² = M/9","centre 2R/3 from O",
+  "S:Its own I plus the parallel-axis shift.",">","#About O","(M/9)(R/3)²/2 = MR²/162","(M/9)(2R/3)² = 4MR²/81","sum = MR²/18","MR²/2 − MR²/18","!= (4/9)MR², x = 9","?",
+  "S:Answer: 9."],[
+  "S:Negative mass trick: the hole is the whole disc minus a small disc.",
+  "#Subtract","Whole: 9/18 MR²","Hole: 1/18 MR²","b:Left: 8/18 = 4/9 MR²",
+  "S:That matches the form 4 over x.",">","#So","4/x = 4/9","!x = 9",
+  "g:Cut-outs: subtract I about the same axis","S:Always compute both moments about the same axis before subtracting."]],
+ chk:{q:"From a uniform disc (M, R), a disc of radius R/2 touching the rim is cut out. The moment of inertia of the rest about the perpendicular axis through O is (13/x)MR². Find x.",o:null,a:32,why:"Cut-out: mass M/4, centre R/2 from O: (M/4)(R²/4)/2 + (M/4)(R²/4) = 3MR²/32. Remaining: 16/32 − 3/32 = 13/32."}},
+
+{id:"3475772515",key:"3475778840",paper:"2025-04-08_S2",qn:28,unit:"Rotational Motion",tp:"Moment of inertia",note:"Option 1 was an unreadable image in NTA's PDF; λL³/2π² is a restored distractor. The answer (option 2) is unaffected.",
+ q:"A rod of linear mass density 'λ' and length 'L' is bent to form a ring of radius 'R'. Moment of inertia of ring about any of its diameter is.",
+ terms:[["bent to form a ring","Circumference L = 2πR, so R = L/2π."],["about any of its diameter","I = MR²/2 for a ring."]],
+ o:["λL³/2π²","λL³/8π²","λL³/4π²","λL³/16π²"],a:1,why:"M = λL and R = L/2π. I = MR²/2 = λL × L²/(4π²) / 2 = λL³/8π².",
+ miss:{0:["R = L/2π, so R² = L²/4π².","I = ½ × λL × L²/4π² = λL³/8π²."],2:["That's MR², about the central","perpendicular axis. Diameter: ÷2."],3:["Ring about diameter: MR²/2, not /4.","I = λL³/8π²."]},
+ les:[[
+  "S:Bending doesn't change the mass. The length becomes the circumference.",
+  "#Mass and radius","M = λL","2πR = L → R = L/2π",
+  "S:A ring about a diameter has half of M R squared.",">","#I about diameter","I = MR²/2","= λL × (L/2π)² / 2","= λL³ / 8π²","!λL³/8π²","?",
+  "S:Answer: lambda L cubed over 8 pi squared."],[
+  "S:Why half? Perpendicular axes theorem.",
+  "#Perpendicular axes","I_z = I_x + I_y","I_z = MR² (all mass at R)","b:I_diameter = MR²/2",
+  "S:Then substitute the rod's values.",">","#Substitute","M = λL, R² = L²/4π²","!λL³/8π²",
+  "g:Ring: MR² (centre), MR²/2 (diameter)","S:Both ring results come from all mass sitting at distance R."]],
+ chk:{q:"A rod of linear density λ and length L is bent into a ring. Its moment of inertia about the axis through its centre, perpendicular to its plane, is",o:["λL³/4π²","λL³/8π²","λL³/2π²","λL³/16π²"],a:0,why:"I = MR² = λL × L²/4π² = λL³/4π²."}},
+
+{id:"3475772534",key:"40",paper:"2025-04-08_S2",qn:47,unit:"Rotational Motion",tp:"Angular impulse",
+ q:"A thin solid disk of 1 kg is rotating along its diameter axis at the speed of 1800 rpm. By applying an external torque of 25π Nm for 40s, the speed increases to 2100 rpm. The diameter of the disk is ______ m.",
+ terms:[["rotating along its diameter axis","I = MR²/4."],["torque of 25π Nm for 40s","Angular impulse τt = IΔω."]],
+ o:null,a:40,why:"Δω = 300 rpm = 10π rad/s. τt = 25π × 40 = 1000π = I × 10π, so I = 100. MR²/4 = 100 with M = 1 gives R = 20 m, diameter 40 m.",
+ miss:{n:["Δω = 300 rpm = 10π rad/s, I = 100.","MR²/4 = 100 → R = 20, D = 40 m."]},
+ les:[[
+  "S:Torque times time changes angular momentum.",
+  "#Angular impulse","τ t = I Δω","Δω = 300 rpm = 300 × 2π/60","b:= 10π rad/s",
+  "S:Solve for I.","25π × 40 = I × 10π","b:I = 100 kg m²",">","#Disc about diameter","I = MR²/4 = 100","R² = 400 (M = 1)","R = 20 m","!Diameter = 40 m","?",
+  "S:Answer: 40."],[
+  "S:Units first: rpm to radians per second means times 2 pi over 60.",
+  "#rpm → rad/s","× 2π/60 = × π/30","300 rpm → 10π rad/s",
+  "S:Then the question asks for diameter, not radius.",">","#Careful","R = 20 m","D = 2R","!40 m",
+  "g:Disc: MR²/2 (⊥), MR²/4 (diameter)","S:A huge 40 metre disc of 1 kilogram: the numbers are made up to be clean."]],
+ chk:{q:"A thin 2 kg disc spins about a diameter. A torque of 5π N m for 4 s raises its speed from 600 rpm to 900 rpm. Its diameter in metres is",o:null,a:4,why:"Δω = 10π rad/s. 20π = I × 10π, I = 2 = 2R²/4, R = 2 m, D = 4 m."}},
+
+{id:"7364751526",key:"7364755187",paper:"2025-01-28_S1",qn:26,unit:"Rotational Motion",tp:"Centre of mass",fig:"r15",
+ q:"The center of mass of a thin rectangular plate (fig - x) with sides of length a and b, whose mass per unit area (σ) varies as σ = σ₀x/(ab) (where σ₀ is a constant), would be ______",
+ terms:[["mass per unit area (σ) varies as","Heavier towards larger x."],["σ = σ₀x/(ab)","Depends on x only, so y_cm stays at b/2."]],
+ o:["(a/2, b/2)","(2a/3, b/2)","(2a/3, 2b/3)","(a/3, b/2)"],a:1,why:"x_cm = ∫x·x dx / ∫x dx over 0 to a = (a³/3)/(a²/2) = 2a/3. σ doesn't depend on y, so y_cm = b/2.",
+ miss:{0:["Mass grows with x, so the centre","shifts right: x = 2a/3."],2:["σ doesn't change with y,","so y_cm stays at b/2."],3:["Heavier at large x, so the centre","is past the middle: 2a/3."]},
+ les:[[
+  "S:Density grows with x, so the centre of mass slides towards the heavy side.",
+  "#x-coordinate","x_cm = ∫ x σ dA / ∫ σ dA","σ ∝ x → ∫x² dx / ∫x dx","= (a³/3)/(a²/2) = 2a/3",
+  "S:Nothing changes with y.",">","#y-coordinate","σ same for all y","y_cm = b/2","!(2a/3, b/2)","?",
+  "S:Answer: 2a over 3, b over 2."],[
+  "S:Same as a triangle's centroid! Density rising linearly is like a triangle of mass.",
+  "#Triangle picture","Mass ∝ x","like a triangle, point at x = 0","centroid at 2/3 from the point",
+  "S:So x is two thirds of a.",">","#So","x = 2a/3","y = b/2","!(2a/3, b/2)",
+  "g:Linear density → 2/3 point","S:Whenever density rises linearly from zero, the centre sits at two thirds."]],
+ chk:{q:"A rectangular plate with sides a (along x) and b (along y) has σ proportional to y. Its centre of mass is at",o:["(a/2, 2b/3)","(2a/3, b/2)","(a/2, b/2)","(a/3, 2b/3)"],a:0,why:"σ depends only on y, so x = a/2, and y = 2b/3 by the same integral."}},
+
+{id:"7364751548",key:"16",paper:"2025-01-28_S1",qn:48,unit:"Rotational Motion",tp:"Moment of inertia",
+ q:"Two iron solid discs of negligible thickness have radii R₁ and R₂ and moment of intertia I₁ and I₂, respectively. For R₂ = 2R₁, the ratio of I₁ and I₂ would be 1/x, where x = ______.",
+ terms:[["iron solid discs of negligible thickness","Same material and thickness, so mass ∝ area ∝ R²."],["moment of intertia","I = MR²/2."]],
+ o:null,a:16,why:"M ∝ R², so I = MR²/2 ∝ R⁴. I₁/I₂ = (1/2)⁴ = 1/16. x = 16.",
+ miss:{n:["Mass grows too: M ∝ R².","So I ∝ R⁴: (2)⁴ = 16."]},
+ les:[[
+  "S:Bigger disc means more mass too, not just bigger radius.",
+  "#Mass","same thickness and material","M ∝ area ∝ R²",
+  "S:So I grows as the fourth power of R.",">","#I","I = MR²/2 ∝ R² × R² = R⁴","I₁/I₂ = (R₁/R₂)⁴ = 1/16","!x = 16","?",
+  "S:Answer: 16."],[
+  "S:Common slip: keeping mass fixed gives only 4.",
+  "#Two effects","R doubles → R² × 4","Mass × 4 too","b:Total × 16",
+  "S:Both effects multiply.",">","#So","I₂ = 16 I₁","!x = 16",
+  "g:Same material: M ∝ R² (disc), R³ (sphere)","S:For solid spheres of the same material, I would go as R to the fifth."]],
+ chk:{q:"Two discs of the same material and thickness have R₂ = 3R₁. Then I₂/I₁ is",o:null,a:81,why:"I ∝ R⁴, so 3⁴ = 81."}},
+
+{id:"7364751549",key:"4",paper:"2025-01-28_S1",qn:49,unit:"Rotational Motion",tp:"Moment of inertia",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"The moment of inertia of a solid disc rotating along its diameter is 2.5 times higher than the moment of inertia of a ring rotating in similar way. The moment of inertia of a solid sphere which has same radius as the disc and rotating in similar way, is n times higher than the moment of inertia of the given ring. Here, n = ______. Consider all the bodies have equal masses.",
+ terms:[["2.5 times higher","MR_d²/4 = 2.5 × MR_r²/2, so R_d² = 5R_r²."],["same radius as the disc","Sphere radius = R_d."]],
+ o:null,a:4,why:"MR_d²/4 = 2.5 × MR_r²/2 gives R_d² = 5R_r². Sphere: (2/5)MR_d² = 2MR_r². Ring: MR_r²/2. n = 2 ÷ 0.5 = 4.",
+ miss:{n:["R_d² = 5R_r². Sphere (2/5)M × 5R_r²","= 2MR_r², ring MR_r²/2: n = 4."]},
+ les:[[
+  "S:Equal masses but different radii. Use the 2.5 to link the radii.",
+  "#Disc vs ring (diameter)","Disc: MR_d²/4","Ring: MR_r²/2","MR_d²/4 = 2.5 × MR_r²/2","b:R_d² = 5R_r²",
+  "S:Now the sphere, with the disc's radius.",">","#Sphere","(2/5)M × 5R_r² = 2MR_r²","Ring: 0.5 MR_r²","!n = 4","?",
+  "S:Answer: 4."],[
+  "S:Keep a list of 'about a diameter' results.",
+  "#About a diameter","Ring: MR²/2","Disc: MR²/4","Solid sphere: 2MR²/5","Shell: 2MR²/3",
+  "S:Then it's just substitution.",">","#So","sphere/ring = 2/0.5","!n = 4",
+  "S:With equal radii the sphere would be 4/5 of the ring; the bigger radius makes it 4 times."]],
+ chk:{q:"A ring and a solid sphere have equal mass and equal radius. The ratio of their moments of inertia about a diameter, sphere : ring, is",o:["4/5","5/4","2/5","1"],a:0,why:"(2/5)MR² ÷ (1/2)MR² = 4/5."}},
+
+{id:"656445404",key:"6564451374",paper:"2025-01-23_S2",qn:29,unit:"Rotational Motion",tp:"Rotational power",
+ q:"A circular disk of radius R meter and mass M kg is rotating around the axis perpendicular to the disk. An external torque is applied to the disk such that θ(t) = 5t² − 8t, where θ(t) is the angular position of the rotating disc as a function of time t. How much power is delivered by the applied torque, when t = 2 s?",
+ terms:[["axis perpendicular to the disk","I = MR²/2."],["θ(t) = 5t² − 8t","ω = dθ/dt, α = dω/dt."]],
+ o:["8 MR²","60 MR²","72 MR²","108 MR²"],a:1,why:"ω = 10t − 8 = 12 rad/s at t = 2. α = 10 rad/s². τ = Iα = 5MR². P = τω = 60MR².",
+ miss:{0:["ω(2) = 10 × 2 − 8 = 12 rad/s.","P = 5MR² × 12 = 60MR²."],2:["I = MR²/2, so τ = 5MR².","P = 5 × 12 = 60 MR²."],3:["τ = Iα = (MR²/2) × 10 = 5MR².","P = τω = 60MR²."]},
+ les:[[
+  "S:Power in rotation is torque times angular velocity.",
+  "#Differentiate","ω = 10t − 8","ω(2) = 12 rad/s","α = 10 rad/s²",
+  "S:Torque from I alpha.",">","#Power","τ = (MR²/2) × 10 = 5MR²","P = τω = 5MR² × 12","!P = 60 MR²","?",
+  "S:Answer: 60 M R squared."],[
+  "S:Check with energy: power is the rate of change of kinetic energy.",
+  "#Energy route","KE = ½Iω² = ¼MR²ω²","dKE/dt = ½MR² ω α","= ½MR² × 12 × 10",
+  "S:Same answer.",">","#Result","= 60 MR²","!60 MR²",
+  "g:P = τω (like P = Fv)","S:Rotational power mirrors straight-line power, F v."]],
+ chk:{q:"A disc (M, R) turns about its perpendicular axis with θ = 3t² + 2t. The power delivered by the torque at t = 1 s is",o:["24 MR²","12 MR²","48 MR²","6 MR²"],a:0,why:"ω(1) = 8, α = 6, τ = (MR²/2) × 6 = 3MR². P = 3 × 8 = 24 MR²."}}
 ];
