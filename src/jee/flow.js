@@ -9,7 +9,7 @@ function FLOW(steps,figs){
     if(raw.startsWith('S:')){ops.push({t:'say',s:raw.slice(2)});continue}
     if(raw==='>'){if(col==='L'){col='R';y=TOP;first=true}continue}
     if(raw==='?'){room(84);ops.push({t:'miss',c:col,x:14,y:y+28});y+=84;first=false;continue}
-    if(raw.startsWith('F:')){const k=raw.slice(2),d=(figs&&figs[k])||[300,200],w=Math.min(440,d[0]*1.5),h=Math.round(w*d[1]/d[0]);room(h+14);ops.push({t:'img',c:col,x:10,y:y+4,w,h,src:'fig/'+k+'.webp'});y+=h+14;first=false;continue}
+    if(raw.startsWith('F:')){const k=raw.slice(2),d=(figs&&figs[k])||[300,200];let w=Math.min(440,d[0]*1.5),h=Math.round(w*d[1]/d[0]);if(h>200){h=200;w=Math.round(h*d[0]/d[1])};room(h+14);ops.push({t:'img',c:col,x:10,y:y+4,w,h,src:'fig/'+k+'.webp'});y+=h+14;first=false;continue}
     if(raw.startsWith('#')){const gap=first?0:10;room(gap+56);y+=first?0:gap;ops.push({t:'h',c:col,x:10,y:y+36,s:raw.slice(1)});y+=56;first=false;continue}
     if(raw.startsWith('!')){const s=raw.slice(1),lines=wrap(s,27);for(const l of lines){room(62);ops.push({t:'w',c:col,x:22,y:y+40,s:l,i:'g',z:30});ops.push({t:'d',c:col,d:`M8 ${y+6} H460 V${y+56} H8 Z`,i:'g',sw:2.5,ar:false});y+=62}first=false;continue}
     let ink='k',s=raw;const m=raw.match(/^([brg]):(.*)$/);if(m){ink=m[1];s=m[2]}

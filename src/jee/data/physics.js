@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -746,5 +746,392 @@ const PQ=[
   "#Lens in liquid","1/f ∝ (μ_lens/μ_liquid − 1)","b:f changes","#Mirror in liquid","f = R/2","b:f doesn't change",
   "S:That's the whole trick.",">","#Rule","Reflection: medium-free","Refraction: medium-dependent","!f",
   "S:Whenever a question dips a mirror in liquid, the focal length stays put."]],
- chk:{q:"A glass convex lens (μ = 1.5) of focal length f in air is dipped in water (μ = 4/3). Its focal length becomes",o:["4f","f","3f/4","f/4"],a:0,why:"f_w/f_a = 0.5/(1.125 − 1) = 4. A lens changes in water; a mirror would not."}}
+ chk:{q:"A glass convex lens (μ = 1.5) of focal length f in air is dipped in water (μ = 4/3). Its focal length becomes",o:["4f","f","3f/4","f/4"],a:0,why:"f_w/f_a = 0.5/(1.125 − 1) = 4. A lens changes in water; a mirror would not."}},
+
+{id:"603421266",key:"603421914",paper:"2025-04-02_S2",qn:41,unit:"Electrostatics",tp:"Dielectrics",
+ q:"Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): Net dipole moment of a polar linear isotropic dielectric substance is not zero even in the absence of an external electric field. Reason (R): In absence of an external electric field, the different permanent dipoles of a polar dielectric substance are oriented in random directions. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["polar","Each molecule has its own permanent dipole, like water."],["oriented in random directions","Dipoles point every which way, so they cancel."]],
+ o:["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],a:3,why:"With no field, the permanent dipoles point randomly and cancel, so the net dipole moment is zero. A is false, R is true.",
+ miss:{0:["Random dipoles cancel out.","So the net moment is zero: A false."],1:["A is false: random directions","add to zero net dipole moment."],2:["R is the true one. Random","orientation makes A false."]},
+ les:[[
+  "S:Each molecule in a polar dielectric is a tiny dipole. What matters is how they line up.",
+  "#No external field","Dipoles point randomly","Vector sum → 0","b:Net dipole moment = 0",
+  "S:So the assertion is false, and the reason is exactly why.",">","#Verdict","A: false","R: true","!A false, R true","?",
+  "S:Answer: A is not correct but R is correct."],[
+  "S:Think of arrows drawn in random directions.",
+  "#Many random arrows","Each arrow: p","Add them tip to tail","b:They wander back near zero",
+  "S:Switch on a field, and they partly line up. Only then is there a net moment.",">","#With a field","Dipoles tilt along E","Net moment ≠ 0","!No field: zero",
+  "g:Polarisation needs a field","S:That partial lining up is called polarisation."]],
+ chk:{q:"In the absence of an external electric field, the net dipole moment of a polar dielectric is",o:["zero","maximum","the sum of all molecular dipole moments","infinite"],a:0,why:"The permanent dipoles point randomly and cancel."}},
+
+{id:"603421267",key:"603421916",paper:"2025-04-02_S2",qn:42,unit:"Electrostatics",tp:"Electric potential",fig:"e2",
+ q:"Two large plane parallel conducting plates are kept 10 cm apart as shown in figure. The potential difference between them is V. The potential difference between the points A and B (shown in the figure) is:",
+ terms:[["plane parallel conducting plates","Uniform field E = V/d between them, pointing across the gap."],["potential difference between the points A and B","Only the distance along the field counts."]],
+ o:["V/4","2V/5","3V/4","1 V"],a:1,why:"E = V/0.1 m. AC (3 cm) is parallel to the plates, so no change there. CB = √(5² − 3²) = 4 cm is along the field. V_AB = E × 0.04 = 0.4V = 2V/5.",
+ miss:{0:["Only the 4 cm along the field","counts: 4/10 of V = 2V/5."],2:["The 3 cm part is parallel to the","plates: no PD. Use 4 cm: 2V/5."],3:["A and B are only 4 cm apart along","the field, not the full 10 cm."]},
+ les:[[
+  "S:Between parallel plates the field is uniform. Potential changes only as you move along the field.",
+  "#Uniform field","F:e2","E = V/d = V/(10 cm)","AC: parallel to plates","b:no PD along AC",
+  "S:The part along the field is CB. Pythagoras gives it.",">","#Along the field","CB = √(5² − 3²) = 4 cm","ΔV = E × 4 cm","= V × 4/10","!2V/5","?",
+  "S:Answer: 2V over 5."],[
+  "S:Picture equipotential lines: they run parallel to the plates.",
+  "#Equipotentials","Lines parallel to plates","A and C on the same line","b:V_A = V_C",
+  "S:So the PD from A to B equals the PD from C to B.",">","#C to B","4 cm of 10 cm","V_CB = 0.4V","!2V/5",
+  "g:Moving ∥ plates costs nothing","S:Moving parallel to the plates costs no energy. Only crossing towards a plate does."]],
+ chk:{q:"Two large parallel plates are 20 cm apart with a potential difference of 100 V. Points A and B are 10 cm apart, with 6 cm of that separation parallel to the plates. The potential difference between A and B is",o:["40 V","30 V","50 V","100 V"],a:0,why:"Along the field: √(10² − 6²) = 8 cm. ΔV = 100 × 8/20 = 40 V."}},
+
+{id:"603421269",key:"603421925",paper:"2025-04-02_S2",qn:44,unit:"Electrostatics",tp:"Electric field",
+ q:"Consider a circular loop that is uniformly charged and has a radius a√2. Find the position along the positive z-axis of the cartesian coordinate system where the electric field is maximum if the ring was assumed to be placed in xy plane at the origin:",
+ terms:[["uniformly charged","Charge spread evenly around the ring."],["along the positive z-axis","On the ring's axis: E = kQz/(R² + z²)^(3/2)."]],
+ o:["a/√2","a/2","a","0"],a:2,why:"On the axis of a ring, E is maximum at z = R/√2. With R = a√2, z = a.",
+ miss:{0:["Maximum is at z = R/√2,","and R = a√2, so z = a."],1:["z = R/√2 = a√2/√2 = a.","Not a/2."],3:["At the centre the pulls cancel:","E = 0 there, the minimum."]},
+ les:[[
+  "S:On a ring's axis the field starts at zero, rises, then falls off. It peaks at a definite point.",
+  "#Field on the axis","E = kQz / (R² + z²)^(3/2)","z = 0: E = 0","z → ∞: E → 0",
+  "S:Set dE by dz to zero. The peak is at R over root 2.",">","#Peak","z = R/√2","R = a√2","z = a√2/√2","!z = a","?",
+  "S:Answer: a."],[
+  "S:Why zero at the centre? Every bit of charge is pulled back by the bit opposite.",
+  "#At the centre","Opposite pieces cancel","b:E = 0",
+  "S:Far away the ring looks like a point charge, fading as one over z squared.",">","#In between","Rises from 0, then falls","Peak at z = R/√2","!z = a",
+  "g:Memorise: z_max = R/√2","S:Remember the peak sits at R over root 2."]],
+ chk:{q:"A uniformly charged ring of radius 2 cm lies in the xy-plane with its centre at the origin. On the z-axis, the electric field is maximum at about",o:["1.41 cm","1 cm","2 cm","0"],a:0,why:"z = R/√2 = 2/√2 ≈ 1.41 cm."}},
+
+{id:"603421934",key:"6034213178",paper:"2025-04-02_S1",qn:34,unit:"Electrostatics",tp:"Electric field",fig:"e4",
+ q:"A small bob of mass 100 mg and charge +10 μC is connected to an insulating string of length 1 m. It is brought near to an infinitely long non-conducting sheet of charge density 'σ' as shown in figure. If string subtends an angle of 45° with the sheet at equilibrium the charge density of sheet will be. (Given, ε₀ = 8.85 × 10⁻¹² F/m and acceleration due to gravity, g = 10 m/s²)",
+ terms:[["non-conducting sheet","Field E = σ/2ε₀ on each side."],["45° with the sheet","tan 45° = qE/mg, so qE = mg."]],
+ o:["1.77 nC/m²","0.885 nC/m²","17.7 nC/m²","885 nC/m²"],a:0,why:"At 45°, qE = mg = 10⁻⁴ × 10 = 10⁻³ N, so E = 10⁻³/10⁻⁵ = 100 N/C. σ = 2ε₀E = 2 × 8.85 × 10⁻¹² × 100 = 1.77 nC/m².",
+ miss:{1:["Non-conducting sheet: E = σ/2ε₀,","so σ = 2ε₀E, not ε₀E."],2:["100 mg = 10⁻⁴ kg. Then E = 100 N/C","and σ = 1.77 nC/m²."],3:["Check units: σ = 2ε₀E","= 1.77 × 10⁻⁹ C/m²."]},
+ les:[[
+  "S:The bob hangs at 45 degrees, pulled sideways by the sheet and down by gravity.",
+  "#Forces","F:e4","tan 45° = qE / mg","b:qE = mg",
+  "S:Work out E in units of newtons per coulomb.","mg = 10⁻⁴ × 10 = 10⁻³ N","E = 10⁻³ / 10⁻⁵ = 100 N/C",">",
+  "S:A non-conducting sheet gives sigma over 2 epsilon nought.","#Sheet","E = σ/2ε₀","σ = 2 × 8.85 × 10⁻¹² × 100","!σ = 1.77 nC/m²","?",
+  "S:Answer: 1.77 nanocoulombs per square metre."],[
+  "S:Sheet fields are worth memorising.",
+  "#Two sheets to know","Non-conducting: E = σ/2ε₀","Conducting (outside): E = σ/ε₀","b:Here: non-conducting",
+  "S:Forty-five degrees means the two forces are equal.",">","#Equal forces","qE = mg","E = 100 N/C","σ = 2ε₀E","!1.77 nC/m²",
+  "g:mg: 100 mg = 10⁻⁴ kg","S:Units are where most mistakes happen: milligrams to kilograms first."]],
+ chk:{q:"A bob of mass 10 g and charge 1 μC hangs near a large non-conducting sheet and makes 45° with it. The sheet's charge density is (ε₀ = 8.85 × 10⁻¹² F/m, g = 10 m/s²)",o:["1.77 μC/m²","0.885 μC/m²","17.7 μC/m²","3.54 μC/m²"],a:0,why:"qE = mg = 0.1 N, E = 10⁵ N/C, σ = 2ε₀E = 1.77 × 10⁻⁶ C/m²."}},
+
+{id:"603421937",key:"6034213190",paper:"2025-04-02_S1",qn:37,unit:"Electrostatics",tp:"Electric field",
+ q:"Consider two infinitely large plane parallel conducting plates as shown below. The plates are uniformly charged with a surface charge density +σ and −2σ. The force experienced by a point charge +q placed at the mid point between two plates will be:",
+ terms:[["+σ and −2σ","Left plate +σ, right plate −2σ. Each makes a field of (its σ)/2ε₀."],["mid point between two plates","Both fields point the same way here: away from + and towards −."]],
+ o:["3σq/2ε₀","σq/2ε₀","3σq/4ε₀","σq/4ε₀"],a:0,why:"+σ pushes +q to the right with σq/2ε₀. −2σ pulls it right with 2σq/2ε₀. Total 3σq/2ε₀.",
+ miss:{1:["Both plates push the same way","here: σ/2ε₀ + 2σ/2ε₀ = 3σ/2ε₀."],2:["Each sheet gives σ/2ε₀,","not σ/4ε₀. Sum: 3σq/2ε₀."],3:["Add the fields, don't subtract:","σ/2ε₀ + 2σ/2ε₀."]},
+ les:[[
+  "S:Treat each plate as a sheet making its own field, then add.",
+  "#Each plate","+σ: σ/2ε₀, away from it","−2σ: 2σ/2ε₀, towards it",
+  "S:Between them, away from the left and towards the right both point right.",">","#Between the plates","E = σ/2ε₀ + σ/ε₀","= 3σ/2ε₀","F = qE","!3σq/2ε₀","?",
+  "S:Answer: 3 sigma q over 2 epsilon nought."],[
+  "S:Draw arrows at the middle point.",
+  "#Arrows at the charge","From +σ: → (pushed away)","From −2σ: → (pulled in)","b:Same direction",
+  "S:So the sizes add.",">","#Add","σ/2ε₀ + 2σ/2ε₀","= 3σ/2ε₀","!F = 3σq/2ε₀",
+  "g:Outside: fields subtract","S:To the left of both plates, the arrows point opposite ways and subtract."]],
+ chk:{q:"Two large parallel plates carry charge densities +σ and +2σ. The force on a charge +q placed midway between them is",o:["σq/2ε₀","3σq/2ε₀","σq/ε₀","zero"],a:0,why:"Both push +q away: 2σ/2ε₀ one way, σ/2ε₀ the other. Net σ/2ε₀, so F = σq/2ε₀."}},
+
+{id:"603421939",key:"6034213199",paper:"2025-04-02_S1",qn:39,unit:"Electrostatics",tp:"Electric field",
+ q:"A point charge +q is placed at the origin. A second point charge +9q is placed at (d, 0, 0) in Cartesian coordinate system. The point in between them where the electric field vanishes is:",
+ terms:[["+q is placed at the origin","The smaller charge."],["where the electric field vanishes","The two fields are equal and opposite there."]],
+ o:["(3d/4, 0, 0)","(d/4, 0, 0)","(d/3, 0, 0)","(4d/3, 0, 0)"],a:1,why:"q/x² = 9q/(d − x)² gives d − x = 3x, so x = d/4. The null point is closer to the smaller charge.",
+ miss:{0:["The null point is nearer the","smaller charge: x = d/4."],2:["√9 = 3: d − x = 3x,","so x = d/4, not d/3."],3:["Between two like charges the null","point lies between them: d/4."]},
+ les:[[
+  "S:Between two like charges the fields oppose. They cancel where they're equal.",
+  "#Equal fields","kq/x² = k(9q)/(d − x)²","Square root both sides","(d − x)/x = 3",
+  "S:Solve for x.",">","#Solve","d − x = 3x","x = d/4","!(d/4, 0, 0)","?",
+  "S:Answer: d over 4."],[
+  "S:A quick rule: the null point divides the gap in the ratio of the square roots of the charges.",
+  "#Ratio rule","√q : √9q = 1 : 3","Gap d split 1 : 3","b:x = d/4 from +q",
+  "S:It's nearer the smaller charge, because that field falls off sooner.",">","#Check at d/4","E₁ = kq/(d/4)² = 16kq/d²","E₂ = 9kq/(3d/4)² = 16kq/d² ✓","!(d/4, 0, 0)",
+  "S:Both fields equal 16 kq over d squared. They cancel."]],
+ chk:{q:"Charges +q and +4q are at the origin and at (d, 0, 0). The electric field is zero at",o:["(d/3, 0, 0)","(d/5, 0, 0)","(2d/3, 0, 0)","(d/2, 0, 0)"],a:0,why:"√q : √4q = 1 : 2, so x = d/3."}},
+
+{id:"347577563",key:"3475771920",paper:"2025-04-03_S1",qn:38,unit:"Electrostatics",tp:"Capacitors",fig:"e7",
+ q:"A parallel plate capacitor is filled equally (half) with two dielectrics of dielectric constants ε₁ and ε₂, as shown in figures. The distance between the plates is d and area of each plate is A. If capacitance in first configuration and second configuration are C₁ and C₂ respectively, then C₁/C₂ is:",
+ terms:[["first configuration","Layers stacked between the plates: capacitors in series."],["second configuration","Slabs side by side: capacitors in parallel."]],
+ o:["ε₀(ε₁ + ε₂)/2","4ε₁ε₂/(ε₁ + ε₂)²","ε₁ε₂/(ε₁ + ε₂)","ε₁ε₂/(ε₁ + ε₂)²"],a:1,why:"Series: C₁ = 2ε₀Aε₁ε₂/[d(ε₁ + ε₂)]. Parallel: C₂ = ε₀A(ε₁ + ε₂)/2d. C₁/C₂ = 4ε₁ε₂/(ε₁ + ε₂)².",
+ miss:{0:["A ratio of capacitances has no ε₀.","C₁/C₂ = 4ε₁ε₂/(ε₁ + ε₂)²."],2:["That's only part of C₁. Divide","by C₂ = ε₀A(ε₁+ε₂)/2d too."],3:["You lost the factor 4 from the","halves: 2 × 2 = 4."]},
+ les:[[
+  "S:Layers one above the other act in series. Slabs side by side act in parallel.",
+  "#Series (layers)","Each: ε₀Aε/(d/2)","C₁ = 2ε₀Aε₁ε₂ / d(ε₁ + ε₂)",
+  "S:Now side by side, each half the area.",">","#Parallel (side by side)","Each: ε₀(A/2)ε/d","C₂ = ε₀A(ε₁ + ε₂) / 2d","#Divide","!4ε₁ε₂/(ε₁ + ε₂)²","?",
+  "S:Answer: 4 ε₁ ε₂ over (ε₁ plus ε₂) squared."],[
+  "S:Test with equal dielectrics. Then both configurations must be the same.",
+  "#ε₁ = ε₂ = ε","4ε²/(2ε)² = 1 ✓","b:C₁ = C₂, as it must",
+  "S:Try unequal ones, 1 and 3.",">","#ε₁ = 1, ε₂ = 3","4 × 3/16 = 0.75","Series is smaller","!4ε₁ε₂/(ε₁ + ε₂)²",
+  "g:Series ≤ parallel, always","S:The ratio is never more than 1. Series always gives less."]],
+ chk:{q:"With dielectric constants ε₁ = 2 and ε₂ = 6 in the same two configurations, C₁/C₂ is",o:["3/4","1","4/3","1/2"],a:0,why:"4 × 2 × 6 / (2 + 6)² = 48/64 = 3/4."}},
+
+{id:"347577564",key:"3475771925",paper:"2025-04-03_S1",qn:39,unit:"Electrostatics",tp:"Electric potential",note:"Option 1 was damaged in NTA's PDF; 40 V, 40 V, 80 V is a restored distractor. The answer (option 3) is unaffected.",
+ q:"The electrostatic potential on the surface of uniformly charged spherical shell of radius R = 10 cm is 120 V. The potential at the centre of shell, at a distance r = 5 cm from centre, and at a distance r = 15 cm from the centre of the shell respectively, are:",
+ terms:[["spherical shell","Charge only on the surface. No field inside."],["potential on the surface","V = kQ/R = 120 V."]],
+ o:["40 V, 40 V, 80 V","0 V, 120 V, 40 V","120 V, 120 V, 80 V","0 V, 0 V, 80 V"],a:2,why:"Inside a shell E = 0, so V is constant at the surface value: 120 V at the centre and at 5 cm. Outside V ∝ 1/r: 120 × 10/15 = 80 V.",
+ miss:{0:["Inside, V equals the surface","value, 120 V, everywhere."],1:["Field is zero inside, not V.","V stays 120 V inside."],3:["E = 0 inside, but V isn't:","it's 120 V throughout."]},
+ les:[[
+  "S:Inside a charged shell there's no field. No field means potential doesn't change.",
+  "#Inside (r ≤ R)","E = 0","V = V_surface","b:= 120 V at r = 0 and 5 cm",
+  "S:Outside, the shell acts like a point charge at its centre.",">","#Outside (r > R)","V ∝ 1/r","V(15) = 120 × 10/15","= 80 V","!120 V, 120 V, 80 V","?",
+  "S:Answer: 120, 120 and 80 volts."],[
+  "S:A common slip: zero field is not zero potential.",
+  "#Zero field ≠ zero V","E = −dV/dr","E = 0 means V is flat","b:flat at 120 V",
+  "S:Picture the graph: flat inside, then falling like one over r.",">","#V vs r","Flat 120 V up to 10 cm","then 1200/r (r in cm)","!120, 120, 80 V",
+  "S:At 15 centimetres, 1200 over 15 is 80."]],
+ chk:{q:"A uniformly charged spherical shell of radius 20 cm has potential 90 V at its surface. The potentials at the centre, at 10 cm and at 30 cm from the centre are",o:["90 V, 90 V, 60 V","0 V, 90 V, 60 V","0 V, 0 V, 60 V","90 V, 45 V, 60 V"],a:0,why:"Inside V = 90 V everywhere. Outside 90 × 20/30 = 60 V."}},
+
+{id:"347577113",key:"347577390",paper:"2025-04-03_S2",qn:38,unit:"Electrostatics",tp:"Capacitors",
+ q:"Using a battery, a 100 pF capacitor is charged to 60 V and then the battery is removed. After that, a second uncharged capacitor is connected to the first capacitor in parallel. If the final voltage across the second capacitor is 20 V, its capacitance is: (in pF)",
+ terms:[["battery is removed","Charge is now fixed: Q = 100 × 60 = 6000 pC."],["in parallel","Charge spreads until both have the same voltage."]],
+ o:["100","200","600","400"],a:1,why:"Charge is conserved: 6000 pC = (100 + C) × 20, so 100 + C = 300 and C = 200 pF.",
+ miss:{0:["Charge is conserved: 6000 pC","= (100 + C) × 20 → C = 200."],2:["6000 ÷ 20 = 300 is the total.","Subtract 100: C = 200 pF."],3:["Total C = 6000/20 = 300 pF.","So C = 300 − 100 = 200."]},
+ les:[[
+  "S:Once the battery is gone, the charge has nowhere to go. It just shares out.",
+  "#Charge stays fixed","Q = CV = 100 pF × 60 V","b:= 6000 pC",
+  "S:In parallel they end at the same voltage.",">","#Share","6000 = (100 + C) × 20","100 + C = 300","!C = 200 pF","?",
+  "S:Answer: 200."],[
+  "S:Think of it as water levels. The voltage drops to a third.",
+  "#Voltage drop","60 V → 20 V: one third","So total C is three times","b:3 × 100 = 300 pF",
+  "S:The new capacitor supplies the extra.",">","#So","300 − 100","!200 pF",
+  "g:Energy is lost, charge isn't","S:Some energy is lost as heat in the wires, but charge is always conserved."]],
+ chk:{q:"A 50 pF capacitor is charged to 100 V and disconnected. An uncharged capacitor is connected across it, and the common voltage becomes 25 V. The second capacitor is (in pF)",o:["150","200","50","100"],a:0,why:"5000 pC = (50 + C) × 25, so 50 + C = 200 and C = 150 pF."}},
+
+{id:"603421785",key:"6034212674",paper:"2025-04-04_S2",qn:35,unit:"Electrostatics",tp:"Capacitors",fig:"e10",
+ q:"Three parallel plate capacitors C₁, C₂ and C₃ each of capacitance 5 μF are connected as shown in figure. The effective capacitance between points A and B, when the space between the parallel plates of C₁ capacitor is filled with a dielectric medium having dielectric constant of 4, is:",
+ terms:[["connected as shown in figure","C₁ and C₂ in series, and that pair in parallel with C₃."],["dielectric constant of 4","C₁ becomes 4 × 5 = 20 μF."]],
+ o:["7.5 μF","30 μF","9 μF","22.5 μF"],a:2,why:"C₁ = 20 μF. Series with C₂: 20 × 5/25 = 4 μF. Parallel with C₃: 4 + 5 = 9 μF.",
+ miss:{0:["Remember the dielectric: C₁ = 20 μF.","Then 4 + 5 = 9 μF."],1:["C₁ and C₂ are in series:","20 × 5/(20 + 5) = 4 μF."],3:["Series pair first: 4 μF.","Then add C₃: 9 μF."]},
+ les:[[
+  "S:First update C₁ for the dielectric, then read the circuit.",
+  "#Dielectric","C₁ = 4 × 5 = 20 μF","F:e10",
+  "S:C₁ and C₂ are in series on the top line.","Series: 20 × 5/(20 + 5) = 4 μF",">","#Add C₃","C₃ is in parallel","4 + 5","!9 μF","?",
+  "S:Answer: 9 microfarads."],[
+  "S:Series capacitors: the smaller one dominates.",
+  "#Series rule","1/C = 1/20 + 1/5 = 5/20","b:C = 4 μF, just under 5",
+  "S:Parallel capacitors simply add.",">","#Parallel rule","4 + 5","!9 μF",
+  "g:Series ≈ smallest; parallel = sum","S:Series is a bit less than the smallest. Parallel is the total."]],
+ chk:{q:"Three capacitors of 6 μF each are connected the same way (C₁ and C₂ in series, the pair parallel to C₃). C₁ is filled with a dielectric of constant 2. The effective capacitance is",o:["10 μF","9 μF","18 μF","7.2 μF"],a:0,why:"C₁ = 12 μF. Series with 6: 4 μF. Plus 6: 10 μF."}},
+
+{id:"603421788",key:"6034212686",paper:"2025-04-04_S2",qn:38,unit:"Electrostatics",tp:"Electric field",fig:"e11",note:"Option 2 was partly damaged in NTA's PDF and was restored as E/2.",
+ q:"A metallic ring is uniformly charged as shown in figure. AC and BD are two mutually perpendicular diameters. Electric field due to arc AB at 'O' is 'E' in magnitude. What would be the magnitude of electric field at 'O' due to arc ABC?",
+ terms:[["arc AB","A quarter of the ring."],["arc ABC","Half the ring: quarters AB and BC."]],
+ o:["2E","E/2","√2 E","Zero"],a:2,why:"Arc ABC = AB + BC. Each quarter gives E at O, and the two fields are at 90° to each other. Sum = √2 E.",
+ miss:{0:["The two quarter fields are at 90°.","Add as vectors: √2 E, not 2E."],1:["Half a ring has more charge than a","quarter. Vector sum: √2 E."],3:["Zero is for the full ring.","A half ring gives √2 E."]},
+ les:[[
+  "S:Split the half ring into two quarter arcs. Each gives E, but pointing differently.",
+  "#Two quarters","F:e11","AB gives E along its middle (45°)","BC gives E rotated by 90°",
+  "S:Two equal vectors at right angles.",">","#Vector sum","√(E² + E²)","!√2 E","?",
+  "S:Answer: root 2 E."],[
+  "S:Check with the full ring: four quarters, all cancelling.",
+  "#Symmetry","Full ring: E = 0 at centre","Opposite quarters cancel","b:AB cancels CD, BC cancels DA",
+  "S:Half a ring is left unbalanced.",">","#Half ring","AB + BC","at 90°","!√2 E",
+  "g:Add field vectors, not sizes","S:Fields are vectors. Angles matter."]],
+ chk:{q:"For the same uniformly charged ring, the field at O due to quarter arc AB is E. The field at O due to the three-quarter arc ABCD (everything except DA) is",o:["E","3E","√2 E","zero"],a:0,why:"The full ring gives zero, so three quarters give the same size as the missing quarter: E."}},
+
+{id:"3475772123",key:"3475777477",paper:"2025-04-07_S1",qn:38,unit:"Electrostatics",tp:"Electric potential",fig:"e12",note:"The first line of this question was damaged in NTA's PDF and was restored from the figure.",
+ q:"Two charges q₁ and q₂ are separated by a distance of 30 cm. A third charge q₃ initially at C as shown in the figure, is moved along the circular path of radius 40 cm from C to D. If the difference in potential energy due to movement of q₃ from C to D is given by q₃K/4πε₀, the value of K is:",
+ terms:[["circular path of radius 40 cm","Centred on q₁ at A, so q₃ stays 40 cm from q₁."],["difference in potential energy","Only q₂'s distance to q₃ changes."]],
+ o:["8q₁","6q₂","6q₁","8q₂"],a:3,why:"q₃ stays 40 cm from q₁, so q₁ adds nothing. Distance to q₂: 50 cm at C, 10 cm at D. ΔU = kq₂q₃(1/0.1 − 1/0.5) = kq₂q₃ × 8. K = 8q₂.",
+ miss:{0:["q₃ stays 40 cm from q₁ the whole","way. Only q₂ matters: 8q₂."],1:["1/0.1 − 1/0.5 = 10 − 2 = 8.","K = 8q₂."],2:["q₁'s distance never changes.","K comes from q₂: 8q₂."]},
+ les:[[
+  "S:The path is a circle around q₁. So q₁ doesn't change the energy at all.",
+  "#q₁: no change","F:e12","CA = DA = 40 cm","b:ΔU from q₁ = 0",
+  "S:Now q₂ at B, 30 centimetres from A.",">","#q₂ distances","C to B: √(40² + 30²) = 50 cm","D to B: 40 − 30 = 10 cm","ΔU = kq₂q₃(1/0.1 − 1/0.5)","= kq₂q₃ × 8","!K = 8q₂","?",
+  "S:Answer: 8 q₂."],[
+  "S:A circle centred on a charge is an equipotential for that charge.",
+  "#Equipotential","Circle around q₁","V from q₁ is constant","b:No work against q₁",
+  "S:So only q₂ counts.",">","#q₂ only","10 − 2 = 8 (per metre)","!K = 8q₂",
+  "g:Check for hidden equipotentials","S:Look for paths that keep a distance fixed. They save a lot of work."]],
+ chk:{q:"In the same setup, how much does the potential energy of q₃ change due to q₁ alone when it moves from C to D?",o:["Zero","kq₁q₃/0.4","kq₁q₃ × 8","kq₁q₃/0.3"],a:0,why:"The path is a circle centred on q₁, so q₃'s distance from q₁ stays 40 cm."}},
+
+{id:"6034212245",key:"6034217851",paper:"2025-04-07_S2",qn:37,unit:"Electrostatics",tp:"Electric dipole",
+ q:"A dipole with two electric charges of 2 μC magnitude each, with separation distance 0.5 μm, is placed between the plates of a capacitor such that its axis is parallel to an electric field established between the plates when a potential difference of 5 V is applied. Separation between the plates is 0.5 mm. If the dipole is rotated by 30° from the axis, it tends to realign in the direction due to a torque. The value of torque is:",
+ terms:[["separation distance 0.5 μm","p = q × d = 2 × 10⁻⁶ × 0.5 × 10⁻⁶ C m."],["Separation between the plates is 0.5 mm","E = V/d = 5/(0.5 × 10⁻³) = 10⁴ V/m."]],
+ o:["5 × 10⁻³ Nm","5 × 10⁻⁹ Nm","2.5 × 10⁻⁹ Nm","2.5 × 10⁻¹² Nm"],a:1,why:"p = 10⁻¹² C m, E = 10⁴ V/m. τ = pE sin 30° = 10⁻¹² × 10⁴ × 0.5 = 5 × 10⁻⁹ Nm.",
+ miss:{0:["Micro is 10⁻⁶: p = 10⁻¹² C m.","τ = 5 × 10⁻⁹ Nm."],2:["sin 30° = 0.5 once: 10⁻⁸ × 0.5","= 5 × 10⁻⁹ Nm."],3:["E = 5 / 0.5 mm = 10⁴ V/m.","τ = 5 × 10⁻⁹ Nm."]},
+ les:[[
+  "S:Torque on a dipole is p E sine theta. Get p and E first.",
+  "#Dipole moment","p = qd","= 2 × 10⁻⁶ × 0.5 × 10⁻⁶","b:= 10⁻¹² C m",
+  "S:Field between the plates.","E = V/d = 5 / 0.5 × 10⁻³","b:= 10⁴ V/m",">",
+  "#Torque","τ = pE sin θ","= 10⁻¹² × 10⁴ × ½","!τ = 5 × 10⁻⁹ Nm","?",
+  "S:Answer: 5 times 10 to the minus 9 newton metre."],[
+  "S:Keep powers of ten in a tidy column.",
+  "#Powers of ten","q: 10⁻⁶ (×2)","d: 10⁻⁶ (×0.5)","E: 10⁴ (×1)",
+  "S:Multiply the plain numbers, then add the exponents.",">","#Combine","2 × 0.5 × 1 × 0.5 = 0.5","10⁻⁶⁻⁶⁺⁴ = 10⁻⁸","!5 × 10⁻⁹ Nm",
+  "g:θ = 0: no torque; θ = 90°: max","S:Torque is biggest at 90 degrees and zero when aligned."]],
+ chk:{q:"A dipole of moment 2 × 10⁻¹² C m sits in a uniform field of 10⁵ V/m, at 30° to the field. The torque on it is",o:["1 × 10⁻⁷ Nm","2 × 10⁻⁷ Nm","1.7 × 10⁻⁷ Nm","5 × 10⁻⁸ Nm"],a:0,why:"τ = pE sin 30° = 2 × 10⁻¹² × 10⁵ × 0.5 = 10⁻⁷ Nm."}},
+
+{id:"6034212246",key:"6034217854",paper:"2025-04-07_S2",qn:38,unit:"Electrostatics",tp:"Conductors",
+ q:"Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): The outer body of an air craft is made of metal which protects persons sitting inside from lightning-strikes. Reason (R): The electric field inside the cavity enclosed by a conductor is zero. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["outer body of an air craft is made of metal","The metal skin acts as a closed conductor around the passengers."],["cavity enclosed by a conductor","An empty space inside a conductor, with no charge in it."]],
+ o:["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],a:0,why:"Charge stays on the outside of a conductor and the field in its cavity is zero (electrostatic shielding). That is why the metal body protects passengers.",
+ miss:{1:["R is exactly why A works:","zero field inside = shielding."],2:["R is true: the field inside a","charge-free cavity is zero."],3:["A is true: this is how planes","and cars shield people."]},
+ les:[[
+  "S:Charge on a conductor sits on its outer surface. Inside a hollow, there's no field.",
+  "#Shielding","Charge on outer surface","Field in cavity = 0","b:R is true",
+  "S:A plane's metal skin is that hollow conductor, with people inside.",">","#So","Lightning current runs on the skin","No field reaches inside","!A true, R explains A","?",
+  "S:Answer: both true, and R is the correct explanation."],[
+  "S:This is called a Faraday cage.",
+  "#Faraday cage","Closed metal shell","Outside field: charges rearrange","b:Inside stays field-free",
+  "S:Cars work the same way in a storm.",">","#Everyday examples","Aircraft, cars","Metal boxes for electronics","!R explains A",
+  "S:That's why staying inside a car during lightning is safe."]],
+ chk:{q:"Sensitive instruments are often kept inside closed metal boxes. This is because",o:["the electric field inside a closed conductor is zero","metal absorbs electric charge","metal increases the field inside","charge collects on the inner surface"],a:0,why:"Electrostatic shielding: the field inside a charge-free cavity of a conductor is zero."}},
+
+{id:"6034212257",key:"5",paper:"2025-04-07_S2",qn:49,unit:"Electrostatics",tp:"Capacitors",
+ q:"A parallel plate capacitor has charge 5 × 10⁻⁶ C. A dielectric slab is inserted between the plates and almost fills the space between the plates. If the induced charge on one face of the slab is 4 × 10⁻⁶ C then the dielectric constant of the slab is ______.",
+ terms:[["induced charge on one face of the slab","q′ = q(1 − 1/K)."],["almost fills the space","Treat it as filling the gap fully."]],
+ o:null,a:5,why:"q′ = q(1 − 1/K). 4 = 5(1 − 1/K), so 1/K = 1/5 and K = 5.",
+ miss:{n:["Induced charge q′ = q(1 − 1/K).","4 = 5(1 − 1/K) gives K = 5."]},
+ les:[[
+  "S:The slab's surfaces pick up opposite charge that partly cancels the plates' field.",
+  "#Induced charge","q′ = q(1 − 1/K)","q = 5 μC, q′ = 4 μC",
+  "S:Put the numbers in.",">","#Solve","4 = 5(1 − 1/K)","1 − 1/K = 0.8","1/K = 0.2","!K = 5","?",
+  "S:Answer: 5."],[
+  "S:Think in fields. Net field is the plate field minus the induced part.",
+  "#Fields","E = E₀ − E′","E ∝ q − q′ = 1 μC","E₀ ∝ q = 5 μC",
+  "S:K is how much the field is reduced.",">","#K","K = E₀/E","= 5/1","!K = 5",
+  "g:Bigger K → q′ closer to q","S:A metal slab is like K infinite: q′ equals q."]],
+ chk:{q:"A capacitor has charge 8 μC. A dielectric slab filling the gap has induced charge 6 μC on its face. Find its dielectric constant.",o:null,a:4,why:"6 = 8(1 − 1/K), so 1/K = 1/4 and K = 4."}},
+
+{id:"6034212258",key:"15",paper:"2025-04-07_S2",qn:50,unit:"Electrostatics",tp:"Gauss's law",
+ q:"The electric field in a region is given by E = (2î + 4ĵ + 6k̂) × 10³ N/C. The flux of the field through a rectangular surface parallel to x-z plane is 6.0 Nm²C⁻¹. The area of the surface is ______ cm².",
+ terms:[["parallel to x-z plane","Its normal points along y."],["flux","Φ = E · A: only the component along the normal counts."]],
+ o:null,a:15,why:"Normal along ĵ, so Φ = E_y × A = 4000 × A = 6. A = 1.5 × 10⁻³ m² = 15 cm².",
+ miss:{n:["Surface ∥ x-z: normal along y.","Φ = 4000 × A = 6 → 15 cm²."]},
+ les:[[
+  "S:Flux counts only the part of the field that pierces the surface.",
+  "#Which component?","Surface ∥ x-z plane","Normal along y","b:Use E_y = 4 × 10³ N/C",
+  "S:Then flux is E y times area.",">","#Solve","6 = 4000 × A","A = 1.5 × 10⁻³ m²","× 10⁴ cm²/m²","!15 cm²","?",
+  "S:Answer: 15."],[
+  "S:A surface's normal is the axis not in its plane.",
+  "#Normals","x-y plane → z","y-z plane → x","x-z plane → y",
+  "S:The other field components slide along the surface and don't count.",">","#So","Φ = E_y A","A = 6/4000 m²","!15 cm²",
+  "g:1 m² = 10⁴ cm²","S:Watch the unit change at the end."]],
+ chk:{q:"E = (3î + 5ĵ + 2k̂) × 10³ N/C. The flux through a flat surface parallel to the x-y plane is 4 Nm²C⁻¹. Find its area in cm².",o:null,a:20,why:"Normal along z: Φ = 2000 × A = 4, A = 2 × 10⁻³ m² = 20 cm²."}},
+
+{id:"3475772522",key:"3475778867",paper:"2025-04-08_S2",qn:35,unit:"Electrostatics",tp:"Electric potential",
+ q:"Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Assertion A: Work done in moving a test charge between two points inside a uniformly charged spherical shell is zero, no matter which path is chosen. Reason R: Electrostatic potential inside a uniformly charged spherical shell is constant and is same as that on the surface of the shell. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["inside a uniformly charged spherical shell","No field inside, so the potential is the same everywhere there."],["no matter which path","Work = q × ΔV depends only on the end points."]],
+ o:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"],a:0,why:"V is constant inside the shell (equal to the surface value), so ΔV = 0 between any two inside points and W = qΔV = 0.",
+ miss:{1:["W = qΔV, and R says ΔV = 0.","So R explains A directly."],2:["R is true: V inside equals","the surface potential."],3:["A is true: ΔV = 0 inside,","so no work is done."]},
+ les:[[
+  "S:Work done by the field equals charge times potential difference.",
+  "#Work","W = q(V_B − V_A)","Inside shell: V constant","b:V_B − V_A = 0",
+  "S:So the work is zero, whatever path you take.",">","#Verdict","A true","R true, and it's the reason","!R explains A","?",
+  "S:Answer: both true, and R explains A."],[
+  "S:Look at it through the field instead.",
+  "#Field inside","Gauss: no charge enclosed","E = 0 inside","b:No force → no work",
+  "S:No force on the charge means no work, along any path.",">","#Same answer","E = 0 ⇔ V constant","W = 0","!R explains A",
+  "S:Zero field and constant potential are the same fact, said two ways."]],
+ chk:{q:"The electric field inside a uniformly charged spherical shell is",o:["zero","the same as at the surface","largest at the centre","proportional to the distance from the centre"],a:0,why:"A Gaussian sphere inside encloses no charge, so E = 0."}},
+
+{id:"3475772523",key:"3475778874",paper:"2025-04-08_S2",qn:36,unit:"Electrostatics",tp:"Gauss's law",note:"Option 3 was an unreadable image in NTA's PDF; 1.44π is a restored distractor. The answer (option 4) is unaffected.",
+ q:"An infinitely long wire has uniform linear charge density λ = 2 nC/m. The net flux through a Gaussian cube of side length √3 cm, if the wire passes through any two corners of the cube, that are maximally displaced from each other, would be x Nm²C⁻¹, where x is: [Neglect any edge effects and use 1/4πε₀ = 9 × 10⁹ SI units]",
+ terms:[["maximally displaced from each other","Opposite corners: the wire runs along the body diagonal."],["net flux through a Gaussian cube","Φ = charge enclosed / ε₀."]],
+ o:["0.72 π","6.48 π","1.44 π","2.16 π"],a:3,why:"Body diagonal = √3 × √3 cm = 3 cm. Charge inside = 2 nC/m × 0.03 m = 6 × 10⁻¹¹ C. Φ = q/ε₀ = 6 × 10⁻¹¹ × 4π × 9 × 10⁹ = 2.16π.",
+ miss:{0:["The wire inside is the body","diagonal, 3 cm: q = 6 × 10⁻¹¹ C."],1:["Use 1/ε₀ = 4π × 9 × 10⁹.","Φ = 6 × 10⁻¹¹ × 36π × 10⁹."],2:["Body diagonal, not face diagonal:","√3 × side = 3 cm."]},
+ les:[[
+  "S:Gauss's law: flux depends only on the charge inside.",
+  "#Length inside","Body diagonal = √3 × side","= √3 × √3 cm = 3 cm","b:q = 2 nC/m × 0.03 m = 6 × 10⁻¹¹ C",
+  "S:Now divide by epsilon nought.",">","#Flux","1/ε₀ = 4π × 9 × 10⁹","Φ = 6 × 10⁻¹¹ × 36π × 10⁹","= 216π × 10⁻²","!2.16π","?",
+  "S:Answer: 2.16 pi."],[
+  "S:The cube's shape doesn't matter, only how much wire it holds.",
+  "#Only q_enclosed","Corners opposite → body diagonal","Longest line in a cube","b:length = side × √3",
+  "S:That's why the side was chosen as root 3.",">","#Neat numbers","√3 × √3 = 3 cm","q = 6 × 10⁻¹¹ C","!Φ = 2.16π",
+  "g:Face diagonal = side × √2","S:Face diagonal is side times root 2; body diagonal is side times root 3."]],
+ chk:{q:"A long wire with λ = 4 nC/m passes through the centres of two opposite faces of a cube of side 2 cm. The net flux through the cube is x Nm²C⁻¹ (1/4πε₀ = 9 × 10⁹). x is",o:["2.88π","1.44π","5.76π","0.72π"],a:0,why:"Length inside 2 cm: q = 8 × 10⁻¹¹ C. Φ = 8 × 10⁻¹¹ × 36π × 10⁹ = 2.88π."}},
+
+{id:"3475772524",key:"3475778877",paper:"2025-04-08_S2",qn:37,unit:"Electrostatics",tp:"Conductors",fig:"e19",
+ q:"Electric charge is transferred to an irregular metallic disk as shown in figure. If σ₁, σ₂, σ₃ and σ₄ are charge densities at given points then, choose the correct answer from the options given below: A. σ₁ > σ₃; σ₂ = σ₄ B. σ₁ > σ₂; σ₃ > σ₄ C. σ₁ > σ₃ > σ₂ = σ₄ D. σ₁ < σ₃ < σ₂ = σ₄ E. σ₁ = σ₂ = σ₃ = σ₄",
+ terms:[["irregular metallic disk","Charge spreads so that the surface is one equipotential."],["charge densities","Charge piles up where the surface curves most sharply."]],
+ o:["D and E Only","B and C Only","A, B and C Only","A and C Only"],a:2,why:"σ is largest where the radius of curvature is smallest. The tip σ₁ is sharpest; the bottom at σ₃ curves more sharply than the sides σ₂ and σ₄, which match each other. So σ₁ > σ₃ > σ₂ = σ₄: A, B and C are all true.",
+ miss:{0:["Charge piles up at sharp points:","σ₁ is largest. D and E are false."],1:["A is also true: σ₁ > σ₃ and","σ₂ = σ₄ by symmetry."],3:["B is true too: σ₁ > σ₂, and the","bottom σ₃ curves more than σ₄."]},
+ les:[[
+  "S:On a conductor, charge crowds where the surface is most sharply curved.",
+  "#σ ∝ 1/radius of curve","F:e19","σ₁: sharp tip → largest","σ₂, σ₄: same curve → equal",
+  "S:Look closely at the bottom: the outline curves a bit more than at the sides.",">","#Ranking","σ₁ > σ₃ > σ₂ = σ₄","A ✓  B ✓  C ✓","D ✗  E ✗","!A, B and C","?",
+  "S:Answer: A, B and C only."],[
+  "S:Why sharp points? Picture two spheres joined by a wire.",
+  "#Two joined spheres","Same potential: kq/r equal","q ∝ r","σ = q/4πr² ∝ 1/r",
+  "S:Smaller radius, larger charge density.",">","#So","Sharper → more σ","This is why lightning rods are pointed","!A, B and C",
+  "g:Tip > bottom > sides","S:Rank the points by how tightly the surface bends."]],
+ chk:{q:"On an irregularly shaped charged conductor, the surface charge density is greatest",o:["at the sharpest point","at the flattest part","at the centre","equally everywhere"],a:0,why:"σ is inversely related to the radius of curvature, so it peaks at sharp points."}},
+
+{id:"3475772525",key:"3475778881",paper:"2025-04-08_S2",qn:38,unit:"Electrostatics",tp:"Conductors",
+ q:"Two metal spheres of radius R and 3R have same surface charge density σ. If they are brought in contact and then separated, the surface charge density on smaller and bigger sphere becomes σ₁ and σ₂, respectively. The ratio σ₁/σ₂ is",
+ terms:[["brought in contact","Charge flows until both spheres are at the same potential."],["surface charge density","σ = q/4πR²."]],
+ o:["9","1/3","3","1/9"],a:2,why:"Same potential: q/R equal, so q ∝ R. Then σ = q/4πR² ∝ 1/R. σ₁/σ₂ = 3R/R = 3.",
+ miss:{0:["σ ∝ 1/R, not 1/R².","σ₁/σ₂ = 3R/R = 3."],1:["Upside down: the smaller sphere","gets the larger density. Ratio 3."],3:["Equal potential gives q ∝ R,","so σ ∝ 1/R: ratio 3."]},
+ les:[[
+  "S:After touching, both spheres sit at the same potential.",
+  "#Same potential","kq₁/R = kq₂/(3R)","b:q₁ : q₂ = 1 : 3",
+  "S:Now divide each charge by its area.",">","#Densities","σ = q/4πR²","σ₁ ∝ 1/R², σ₂ ∝ 3/(9R²)","σ₁/σ₂ = 1 ÷ (1/3)","!3","?",
+  "S:Answer: 3."],[
+  "S:One line version: at equal potential, sigma goes as one over R.",
+  "#Rule","V = σR/ε₀ (same for both)","σ ∝ 1/R","b:σ₁/σ₂ = R₂/R₁",
+  "S:The starting charges don't matter.",">","#Apply","R₂/R₁ = 3R/R","!3",
+  "g:Smaller sphere → higher σ","S:The same idea explains why charge crowds at sharp points."]],
+ chk:{q:"Two metal spheres of radii R and 2R are touched together and separated. The ratio of their surface charge densities, smaller to bigger, is",o:["2","1/2","4","1"],a:0,why:"At equal potential σ ∝ 1/R, so σ₁/σ₂ = 2R/R = 2."}},
+
+{id:"3475772536",key:"15",paper:"2025-04-08_S2",qn:49,unit:"Electrostatics",tp:"Capacitors",fig:"e21",
+ q:"Space between the plates of a parallel plate capacitor of plate area 4 cm² and separation of (d) 1.77 mm, is filled with uniform dielectric materials with dielectric constants (3 and 5) as shown in figure. Another capacitor of capacitance 7.5 pF is connected in parallel with it. The effective capacitance of this combination is ______ pF. (Given ε₀ = 8.85 × 10⁻¹² F/m)",
+ terms:[["dielectric constants (3 and 5)","Two layers, each d/2 thick: capacitors in series."],["connected in parallel","Capacitances simply add."]],
+ o:null,a:15,why:"ε₀A/d = 8.85 × 10⁻¹² × 4 × 10⁻⁴ / 1.77 × 10⁻³ = 2 pF. Layers in series: C = 2 × 2 × (3 × 5)/(3 + 5) = 7.5 pF. Plus 7.5 pF = 15 pF.",
+ miss:{n:["Layers are in series: C = 7.5 pF.","Parallel with 7.5 pF gives 15 pF."]},
+ les:[[
+  "S:First the empty capacitor value, then the layers.",
+  "#Empty value","ε₀A/d = 8.85e-12 × 4e-4 / 1.77e-3","b:= 2 pF",
+  "S:Each layer is half the gap, so each alone is 2 times 2 times K.","Layer K=3: 12 pF","Layer K=5: 20 pF",">","#Series, then parallel","12 × 20/(12 + 20) = 7.5 pF","7.5 + 7.5","!15 pF","?",
+  "S:Answer: 15."],[
+  "S:A formula for two equal-thickness layers in series.",
+  "#Two layers, each d/2","C = (ε₀A/d) × 2K₁K₂/(K₁ + K₂)","= 2 × 2 × 15/8","b:= 7.5 pF",
+  "S:Adding the other capacitor in parallel just adds.",">","#Total","7.5 + 7.5","!15 pF",
+  "g:1.77 = 2 × 0.885: made to cancel","S:The numbers were chosen so epsilon nought cancels neatly."]],
+ chk:{q:"The same capacitor (ε₀A/d = 2 pF) is filled with two equal layers of K = 2 and K = 6 and connected in parallel with 7.5 pF. The effective capacitance in pF is",o:null,a:13.5,why:"Series layers: 2 × 2 × 12/8 = 6 pF. 6 + 7.5 = 13.5 pF."}},
+
+{id:"7364751539",key:"7364755240",paper:"2025-01-28_S1",qn:39,unit:"Electrostatics",tp:"Electric potential",
+ q:"Three infinitely long wires with linear charge density λ are placed along the x-axis, y-axis and z-axis respectively. Which of the following denotes an equipotential surface?",
+ terms:[["infinitely long wires","Each gives V = −(λ/2πε₀) ln(r) + constant, r = distance from the wire."],["equipotential surface","The total potential is the same at every point on it."]],
+ o:["xyz = constant","(x + y)(y + z)(z + x) = constant","(x² + y²)(y² + z²)(z² + x²) = constant","xy + yz + zx = constant"],a:2,why:"Distances from the three axes are √(y² + z²), √(z² + x²), √(x² + y²). Total V ∝ −ln of their product, so V is constant when (x² + y²)(y² + z²)(z² + x²) is constant.",
+ miss:{0:["Potential depends on distance from","each axis: √(y² + z²) etc."],1:["Distance from the z-axis is","√(x² + y²), not x + y."],3:["Logs add, so distances multiply:","(x²+y²)(y²+z²)(z²+x²)."]},
+ les:[[
+  "S:A long wire's potential depends on the log of distance from it.",
+  "#One wire","V = −(λ/2πε₀) ln r + c","r = distance from the wire",
+  "S:Distance from each axis.","x-axis: √(y² + z²)","y-axis: √(z² + x²)","z-axis: √(x² + y²)",">",
+  "S:Logs add, so the distances multiply.","#Total","V ∝ −ln(r₁ r₂ r₃)","V constant ⇔ product constant","!(x²+y²)(y²+z²)(z²+x²) = c","?",
+  "S:Answer: the product of the three squared distances is constant."],[
+  "S:Check with a single wire first.",
+  "#One wire along z","V depends on √(x² + y²)","Equipotential: x² + y² = c","b:a cylinder",
+  "S:Three wires: their log terms add.",">","#Three wires","ln a + ln b + ln c = ln(abc)","!Product of squares = c",
+  "g:ln adds ⇒ product stays fixed","S:Whenever potentials are logs, equipotentials are products."]],
+ chk:{q:"A single infinitely long line charge lies along the z-axis. Its equipotential surfaces are given by",o:["x² + y² = constant","x + y = constant","z = constant","x² + y² + z² = constant"],a:0,why:"V depends only on the distance √(x² + y²) from the z-axis, so equipotentials are cylinders."}},
+
+{id:"656445413",key:"6564451411",paper:"2025-01-23_S2",qn:38,unit:"Electrostatics",tp:"Electric potential",
+ q:"Two charges 7 μC and −4 μC are placed at (−7 cm, 0, 0) and (7 cm, 0, 0) respectively. Given, ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻², the electrostatic potential energy of the charge configuration is:",
+ terms:[["(−7 cm, 0, 0) and (7 cm, 0, 0)","The charges are 14 cm apart."],["electrostatic potential energy","U = kq₁q₂/r."]],
+ o:["−1.2 J","−1.5 J","−1.8 J","−2.0 J"],a:2,why:"r = 0.14 m. U = 9 × 10⁹ × 7 × 10⁻⁶ × (−4 × 10⁻⁶)/0.14 = −0.252/0.14 = −1.8 J.",
+ miss:{0:["They're 14 cm apart: U = −0.252/0.14","= −1.8 J."],1:["k q₁q₂ = −0.252 J m.","÷ 0.14 m = −1.8 J."],3:["Use r = 0.14 m:","−0.252/0.14 = −1.8 J."]},
+ les:[[
+  "S:Potential energy of a pair of charges is k q₁ q₂ over r.",
+  "#Distance","From −7 cm to +7 cm","r = 14 cm = 0.14 m",
+  "S:Put in the numbers. The product of charges is negative.",">","#U = kq₁q₂/r","9 × 10⁹ × 7 × 10⁻⁶ × (−4 × 10⁻⁶)","= −0.252 J m","÷ 0.14","!U = −1.8 J","?",
+  "S:Answer: minus 1.8 joules."],[
+  "S:The minus sign means the charges attract. You'd need 1.8 joules to pull them apart.",
+  "#Sign","Opposite charges → U < 0","Bound together","b:Need +1.8 J to separate",
+  "S:Notice 7 times 4 is 28, and 28 over 14 is 2. Clean numbers.",">","#Shortcut","9 × 28 × 10⁻³ / 0.14","= 0.252/0.14","!−1.8 J",
+  "S:Numbers in JEE are usually chosen to cancel like this."]],
+ chk:{q:"Charges of 5 μC and −2 μC are 10 cm apart. Their electrostatic potential energy is (1/4πε₀ = 9 × 10⁹)",o:["−0.9 J","−0.45 J","−9 J","+0.9 J"],a:0,why:"U = 9 × 10⁹ × 5 × 10⁻⁶ × (−2 × 10⁻⁶)/0.1 = −0.9 J."}},
+
+{id:"656445425",key:"16",paper:"2025-01-23_S2",qn:50,unit:"Electrostatics",tp:"Capacitors",fig:"e24",
+ q:"At steady state the charge on the capacitor, as shown in the circuit below, is ______ μC.",
+ terms:[["At steady state","The capacitor is fully charged: no current through it."],["charge on the capacitor","Q = CV, with V across the 10 Ω it is connected across."]],
+ o:null,a:16,why:"No current through the capacitor. I = 5/(10 + 15) = 0.2 A. V across 10 Ω = 2 V. Q = 8 μF × 2 V = 16 μC.",
+ miss:{n:["Capacitor is across the 10 Ω only:","V = 0.2 × 10 = 2 V, Q = 16 μC."]},
+ les:[[
+  "S:At steady state, no current flows into the capacitor. It just holds the voltage across what it's connected to.",
+  "#Current","F:e24","I = 5 V / (10 + 15) Ω","b:= 0.2 A",
+  "S:The capacitor is across the 10 ohm resistor.",">","#Voltage and charge","V = 0.2 × 10 = 2 V","Q = CV = 8 μF × 2 V","!Q = 16 μC","?",
+  "S:Answer: 16."],[
+  "S:Think of the capacitor as a gap in the wire once it's charged.",
+  "#Remove the capacitor","Circuit: 10 Ω + 15 Ω in series","Voltage splits 2 : 3","b:10 Ω gets 2 V",
+  "S:The capacitor reads the voltage across that resistor.",">","#Charge","Q = 8 × 2","!16 μC",
+  "g:Steady state: C = open circuit","S:In DC steady state, treat every capacitor as an open switch."]],
+ chk:{q:"A 10 μF capacitor is connected across a 20 Ω resistor, which is in series with a 30 Ω resistor and a 10 V battery. At steady state the charge on the capacitor (in μC) is",o:null,a:40,why:"I = 10/50 = 0.2 A. V across 20 Ω = 4 V. Q = 10 × 4 = 40 μC."}}
 ];
