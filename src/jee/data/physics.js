@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -218,5 +218,533 @@ const PQ=[
   "S:50 joules out of 200 is a quarter.",">",
   "#General rule","KE_top = KE cos²θ","θ = 60°: cos² = ¼","!KE/4",
   "g:θ = 45° → KE/2","S:Remember KE at top equals KE times cos squared theta."]],
- chk:{q:"A ball is projected with kinetic energy K at 45° to the horizontal. Its kinetic energy at the highest point is",o:["K/4","K/2","K/√2","0"],a:1,why:"KE_top = K cos² 45° = K/2."}}
+ chk:{q:"A ball is projected with kinetic energy K at 45° to the horizontal. Its kinetic energy at the highest point is",o:["K/4","K/2","K/√2","0"],a:1,why:"KE_top = K cos² 45° = K/2."}},
+
+{id:"603421261",key:"603421892",paper:"2025-04-02_S2",qn:36,unit:"Optics",tp:"Mirrors",
+ q:"Two identical objects are placed in front of convex mirror and concave mirror having same radii of curvature of 12 cm, at same distance of 18 cm from the respective mirrors. The ratio of sizes of the images formed by convex mirror and by concave mirror is:",
+ terms:[["same radii of curvature of 12 cm","So both mirrors have focal length 6 cm: f = R/2."],["ratio of sizes","Compare |m| = |v/u| for each mirror."]],
+ o:["3","1/2","2","1/3"],a:1,why:"f = 6 cm. Convex: v = +4.5 cm, |m| = 0.25. Concave: v = −9 cm, |m| = 0.5. Ratio 0.25 : 0.5 = 1/2.",
+ miss:{0:["Work out each v with the mirror","formula, then |m| = |v/u|."],2:["Upside down: convex over concave","is 0.25 ÷ 0.5 = 1/2."],3:["Concave: 1/v = −1/6 + 1/18,","so v = −9 cm and |m| = 0.5."]},
+ les:[[
+  "S:Same R means same focal length: 6 cm. Then use the mirror formula for each.",
+  "#Convex mirror, f = +6","u = −18 cm","1/v = 1/6 + 1/18 = 4/18","b:v = +4.5 cm, |m| = 4.5/18 = ¼",
+  "S:Now the concave mirror. Its focal length is negative.",">","#Concave mirror, f = −6","1/v = −1/6 + 1/18 = −2/18","b:v = −9 cm, |m| = 9/18 = ½",
+  "!Ratio = ¼ : ½ = 1/2","?","S:Answer: one half."],[
+  "S:A quicker formula for magnification: m = f over f minus u.",
+  "#m = f / (f − u)","Convex: 6 / (6 + 18) = ¼","Concave: −6 / (−6 + 18) = −½","b:Sizes: ¼ and ½",
+  "S:The minus sign only says the concave image is inverted.",">","#Ratio of sizes","¼ ÷ ½","!1/2",
+  "g:Convex mirror images: always smaller","S:A convex mirror always gives a small, upright image. That's why car mirrors use them."]],
+ chk:{q:"Identical objects are placed 20 cm in front of a convex mirror and a concave mirror, each with radius of curvature 20 cm. The ratio of image sizes, convex : concave, is",o:["1/3","3","1/2","1"],a:0,why:"f = 10 cm. Convex |m| = 10/(10 + 20) = 1/3. Concave |m| = 10/|10 − 20| = 1. Ratio 1/3."}},
+
+{id:"603421262",key:"603421897",paper:"2025-04-02_S2",qn:37,unit:"Optics",tp:"Lens maker's formula",
+ q:"A bi-convex lens has radius of curvature of both the surfaces same as 1/6 cm. If this lens is required to be replaced by another convex lens having different radii of curvatures on both sides (R₁ ≠ R₂), without any change in lens power then possible combination of R₁ and R₂ is:",
+ terms:[["bi-convex","Both faces bulge outward."],["without any change in lens power","Same material, so 1/R₁ + 1/R₂ must stay the same."]],
+ o:["1/6 cm and 1/9 cm","1/3 cm and 1/3 cm","1/5 cm and 1/7 cm","1/3 cm and 1/7 cm"],a:2,why:"P = (μ − 1)(1/R₁ + 1/R₂). Now 1/R₁ + 1/R₂ = 6 + 6 = 12 per cm. Only 5 + 7 = 12 with R₁ ≠ R₂.",
+ miss:{0:["6 + 9 = 15 per cm. The sum","must stay 6 + 6 = 12."],1:["R₁ must differ from R₂, and","3 + 3 = 6, not 12."],3:["3 + 7 = 10 per cm. You need","1/R₁ + 1/R₂ = 12."]},
+ les:[[
+  "S:For a thin lens, power depends on the sum of one over each radius.",
+  "#Lens maker","P = (μ − 1)(1/R₁ + 1/R₂)","Same glass, so keep","b:1/R₁ + 1/R₂ the same",
+  "S:With R = 1/6 cm, one over R is 6.","Now: 6 + 6 = 12 per cm",">","#Test the options","1/6, 1/9: 6 + 9 = 15","1/3, 1/3: equal radii","1/5, 1/7: 5 + 7 = 12","!1/5 cm and 1/7 cm","?",
+  "S:Answer: one fifth and one seventh centimetre."],[
+  "S:Radii written as fractions make this easy. Flip them.",
+  "#Flip each radius","R = 1/6 → 1/R = 6","Need two different numbers","adding to 12",
+  "S:Pairs like 5 and 7, or 4 and 8, all work.","b:5 + 7 = 12 ✓",">","#Option C","1/R₁ = 5, 1/R₂ = 7","!R = 1/5 cm, 1/7 cm",
+  "g:Power ∝ sum of curvatures","S:Curvature is one over radius. Power goes with the total curvature."]],
+ chk:{q:"A biconvex lens has both radii equal to 20 cm. It is replaced by a lens of the same glass with R₁ ≠ R₂ and the same power. A possible pair is",o:["15 cm and 30 cm","10 cm and 30 cm","20 cm and 40 cm","25 cm and 25 cm"],a:0,why:"Need 1/R₁ + 1/R₂ = 1/20 + 1/20 = 1/10. 1/15 + 1/30 = 3/30 = 1/10."}},
+
+{id:"603421274",key:"45",paper:"2025-04-02_S2",qn:49,unit:"Optics",tp:"Prism",
+ q:"A ray of light suffers minimum deviation when incident on a prism having angle of the prism equal to 60°. The refractive index of the prism material is √2. The angle of incidence (in degrees) is ______.",
+ terms:[["minimum deviation","The ray passes symmetrically: angle inside r = A/2, and i = e."],["angle of the prism","A, the angle at the top of the prism."]],
+ o:null,a:45,why:"At minimum deviation r = A/2 = 30°. sin i = √2 × sin 30° = 1/√2, so i = 45°.",
+ miss:{n:["At minimum deviation r = A/2 = 30°.","Then sin i = μ sin r = 1/√2."]},
+ les:[[
+  "S:At minimum deviation the ray goes through the prism symmetrically.",
+  "#Minimum deviation","r₁ = r₂ = A/2","= 60°/2 = 30°",
+  "S:Apply Snell's law at the first face.","sin i = μ sin r","= √2 × ½",">","#Solve","sin i = 1/√2","!i = 45°","?",
+  "S:Answer: 45 degrees."],[
+  "S:Another route through the deviation formula.",
+  "#Deviation formula","μ = sin((A+δ)/2) / sin(A/2)","√2 = sin((60+δ)/2) / sin 30°","sin((60+δ)/2) = 1/√2","(60 + δ)/2 = 45° → δ = 30°",
+  "S:At minimum deviation, i equals A plus delta over 2.",">","#Angle of incidence","i = (A + δ)/2","= (60 + 30)/2","!i = 45°",
+  "g:Min deviation: i = e, r = A/2","S:Remember both facts: i equals e, and r is half the prism angle."]],
+ chk:{q:"A prism of angle 60° has refractive index √3. At minimum deviation, find the angle of incidence in degrees.",o:null,a:60,why:"r = 30°, sin i = √3 × ½ = √3/2, i = 60°."}},
+
+{id:"603421940",key:"6034213205",paper:"2025-04-02_S1",qn:40,unit:"Optics",tp:"Wavefronts",
+ q:"A light wave is propagating with plane wave fronts of the type x + y + z = constant. The angle made by the direction of wave propagation with the x-axis is:",
+ terms:[["plane wave fronts","Flat surfaces of equal phase. Light travels perpendicular to them."],["x + y + z = constant","The normal to this plane points along (1, 1, 1)."]],
+ o:["cos⁻¹(√(2/3))","cos⁻¹(1/3)","cos⁻¹(2/3)","cos⁻¹(1/√3)"],a:3,why:"Light travels along the normal to the wavefront, (1, 1, 1). cos θ = 1/√(1 + 1 + 1) = 1/√3.",
+ miss:{0:["√(2/3) is the sine of the angle.","cos θ = 1/√3."],1:["Divide by the length √3,","not by 3: cos θ = 1/√3."],2:["The normal is (1, 1, 1), length √3.","cos θ = 1/√3."]},
+ les:[[
+  "S:Light always travels at right angles to its wavefronts.",
+  "#Direction of travel","Plane: x + y + z = c","Normal = (1, 1, 1)","b:Light travels along (1, 1, 1)",
+  "S:Angle with the x-axis comes from the x-part over the length.",">","#Direction cosine","length = √(1² + 1² + 1²) = √3","cos θ = 1/√3","!θ = cos⁻¹(1/√3)","?",
+  "S:Answer: cos inverse of 1 over root 3."],[
+  "S:For any plane ax + by + cz = constant, the normal is (a, b, c).",
+  "#Rule","ax + by + cz = c₀","normal = (a, b, c)","cos θₓ = a / √(a² + b² + c²)",
+  "S:Here a, b and c are all 1.",">","#Apply","cos θₓ = 1/√3 ≈ 0.577","θ ≈ 54.7°","!cos⁻¹(1/√3)",
+  "g:Same angle with y and z axes","S:By symmetry it makes the same angle with all three axes."]],
+ chk:{q:"Plane wavefronts are given by x + 2y + 2z = constant. The angle between the direction of propagation and the x-axis is",o:["cos⁻¹(1/3)","cos⁻¹(2/3)","cos⁻¹(1/√3)","cos⁻¹(1/9)"],a:0,why:"Normal (1, 2, 2) has length 3, so cos θ = 1/3."}},
+
+{id:"603421941",key:"6034213209",paper:"2025-04-02_S1",qn:41,unit:"Optics",tp:"Lenses",fig:"o5",
+ q:"A slanted object AB is placed on one side of convex lens as shown in the diagram. The image is formed on the opposite side. Angle made by the image with principal axis is:",
+ terms:[["slanted object","A lies on the axis 30 cm away. B is 1 cm closer to the lens and 2 cm above the axis."],["principal axis","The line through the centre of the lens, along which A sits."]],
+ o:["−α/2","+45°","−α","−45°"],a:3,why:"A at 30 cm images at 60 cm (m = −2). B at 29 cm images at 64.4 cm with height −4.44 cm. The image rises −4.44 over 4.44: slope −1, so −45°.",
+ miss:{0:["Image each end separately:","A' at 60 cm, B' at (64.4, −4.4)."],1:["The image is inverted, so it","slopes down: −45°, not +45°."],2:["Lengthwise and sideways scale","differently: m² vs m. Not −α."]},
+ les:[[
+  "S:Image each end of the object separately, then join them.",
+  "#End A, u = −30 cm","F:o5","1/v = 1/20 − 1/30","b:v = 60 cm, on the axis",
+  "S:B is 1 centimetre closer to the lens and 2 centimetres up.",">","#End B, u = −29 cm","1/v = 1/20 − 1/29 → v = 64.4 cm","m = −64.4/29 = −2.22","height = −2.22 × 2 = −4.44 cm",
+  "S:From A' to B': 4.44 along, 4.44 down.","!slope = −1 → −45°","?","S:Answer: minus 45 degrees."],[
+  "S:A shortcut: sideways size scales by m, lengthwise size by m squared.",
+  "#Two magnifications","At A: m = −60/30 = −2","sideways: × m = × (−2)","lengthwise: × m² = × 4",
+  "S:Apply them to the 1 centimetre and 2 centimetre sides.",">","#New sides","along: 1 × 4 = 4 cm","up: 2 × (−2) = −4 cm","tan = −4/4 = −1","!−45°",
+  "g:Lengthwise ≈ m², sideways = m","S:That's why a slanted object changes its angle through a lens."]],
+ chk:{q:"With the same lens (f = 20 cm) and end A at 30 cm, a slanted object has B 1 cm closer to the lens and 4 cm above the axis. The angle of its image with the principal axis is",o:["−tan⁻¹ 2","−45°","−tan⁻¹ 4","+tan⁻¹ 2"],a:0,why:"A' at 60 cm. B at 29 cm images at 64.4 cm with height −2.22 × 4 = −8.89 cm. Slope −8.89/4.44 = −2."}},
+
+{id:"603421942",key:"6034213210",paper:"2025-04-02_S1",qn:42,unit:"Optics",tp:"Refraction at a curved surface",fig:"o6",
+ q:"A spherical surface separates two media of refractive indices 1 and 1.5 as shown in figure. Distance of the image of an object 'O', is: (C is the center of curvature of the spherical surface and R is the radius of curvature)",
+ terms:[["spherical surface separates two media","Use n₂/v − n₁/u = (n₂ − n₁)/R."],["C is the center of curvature","C is on the right, so R = +0.4 m."]],
+ o:["0.4 m left to the spherical surface","0.4 m right to the spherical surface","0.24 m left to the spherical surface","0.24 m right to the spherical surface"],a:0,why:"1.5/v − 1/(−0.2) = 0.5/0.4. So 1.5/v = 1.25 − 5 = −3.75 and v = −0.4 m: 0.4 m to the left (virtual).",
+ miss:{1:["v came out negative: the image is","on the object's side, the left."],2:["1.5/v = 1.25 − 5 = −3.75,","so v = −0.4 m, not 0.24."],3:["1.5/v = −3.75 gives v = −0.4 m:","0.4 m on the left."]},
+ les:[[
+  "S:Use the single-surface formula with signs measured from the surface.",
+  "#Signs","F:o6","u = −0.2 m (object left)","R = +0.4 m (C on right)","n₁ = 1, n₂ = 1.5",
+  "S:Put them into the formula.",">","#n₂/v − n₁/u = (n₂ − n₁)/R","1.5/v + 1/0.2 = 0.5/0.4","1.5/v = 1.25 − 5 = −3.75","v = −0.4 m","!0.4 m left (virtual)","?",
+  "S:Answer: 0.4 metre to the left."],[
+  "S:Why is the image on the left? The object is too close to the surface.",
+  "#Focal point on the right","f = n₂R/(n₂ − n₁)","= 1.5 × 0.4 / 0.5 = 1.2 m","Object at only 0.2 m",
+  "S:Inside the focal distance, a converging surface can't form a real image.",">","#So","Image is virtual","on the object's side","!0.4 m left",
+  "g:Negative v = same side as object","S:A negative v always means the image is on the same side as the object."]],
+ chk:{q:"For the same surface (n₁ = 1, n₂ = 1.5, R = +0.4 m), the object is now 1.2 m to the left. Where is the image?",o:["3.6 m right of the surface","3.6 m left of the surface","1.2 m right of the surface","0.9 m left of the surface"],a:0,why:"1.5/v + 1/1.2 = 1.25, so 1.5/v = 0.4167 and v = +3.6 m, on the right."}},
+
+{id:"603421950",key:"6",paper:"2025-04-02_S1",qn:50,unit:"Optics",tp:"Diffraction",
+ q:"If the measured angular separation between the second minimum to the left of the central maximum and the third minimum to the right of the central maximum is 30° in a single slit diffraction pattern recorded using 628 nm light, then the width of the slit is ______ μm.",
+ terms:[["second minimum to the left","At angle 2λ/a on the left side."],["third minimum to the right","At angle 3λ/a on the right side."],["single slit diffraction","Minima at a sin θ = nλ."]],
+ o:null,a:6,why:"Small angles: 2λ/a + 3λ/a = 5λ/a = 30° = π/6. a = 30λ/π = 30 × 628 nm / 3.14 = 6 μm.",
+ miss:{n:["Left and right add: 2λ/a + 3λ/a","= 5λ/a = π/6 rad."]},
+ les:[[
+  "S:Minima in single-slit diffraction sit at n lambda over a, on both sides.",
+  "#Minima positions","θₙ ≈ nλ/a","2nd left: 2λ/a","3rd right: 3λ/a",
+  "S:They're on opposite sides, so the angles add.","b:Separation = 5λ/a",">","#Solve","5λ/a = 30° = π/6","a = 30λ/π","= 30 × 628 nm / 3.14","!a = 6 μm","?",
+  "S:Answer: 6 micrometres."],[
+  "S:Picture it as steps of lambda over a from the centre.",
+  "#Count steps","← 2 steps | centre | 3 steps →","Total = 5 steps","Each step = λ/a",
+  "S:Thirty degrees in radians is pi over six.","5λ/a = 0.5236 rad",">","#So","λ/a = 0.1047","a = 628 nm / 0.1047","!a = 6 μm",
+  "g:Use radians for small angles","S:Always convert degrees to radians before using the small-angle rule."]],
+ chk:{q:"In a single slit pattern with 500 nm light, the angular separation between the first minimum on the left and the second minimum on the right is 0.03 rad. Find the slit width in μm.",o:null,a:50,why:"λ/a + 2λ/a = 3λ/a = 0.03, so a = 100λ = 50 μm."}},
+
+{id:"347577566",key:"3475771931",paper:"2025-04-03_S1",qn:41,unit:"Optics",tp:"Prism",
+ q:"Consider following statements for refraction of light through prism, when angle of deviation is minimum. A. The refracted ray inside prism becomes parallel to the base. B. Larger angle prisms provide smaller angle of minimum deviation. C. Angle of incidence and angle of emergence becomes equal. D. There are always two sets of angle of incidence for which deviation will be same except at minimum deviation setting. E. Angle of refraction becomes double of prism angle. Choose the correct answer from the options given below:",
+ terms:[["angle of deviation is minimum","The symmetric path: i = e and r = A/2."],["two sets of angle of incidence","Swapping i and e gives the same deviation."]],
+ o:["A, C and D Only","A, B and E Only","B, C and D Only","B, D and E Only"],a:0,why:"A true (symmetric path). B false: a larger prism angle gives larger δmin. C true. D true: i and e can swap. E false: r = A/2, half, not double.",
+ miss:{1:["B is false: larger A gives larger","δmin. E is false: r = A/2."],2:["B is false: a bigger prism angle","bends light more, not less."],3:["B and E are false.","At δmin, r = A/2, not 2A."]},
+ les:[[
+  "S:At minimum deviation the path through the prism is perfectly symmetric.",
+  "#Symmetric path","C: i = e ✓","A: ray ∥ base ✓","E: r = A/2, not 2A ✗",
+  "S:Now the other two statements.","D: swap i and e, same δ ✓",">","#Statement B","δmin grows with A","r:Larger A, larger δmin ✗","!A, C and D","?",
+  "S:Answer: A, C and D only."],[
+  "S:Check B with numbers. Glass with mu equal to 1.5.",
+  "#μ = 1.5","A = 30°: δmin ≈ 15.7°","A = 60°: δmin ≈ 37.2°","b:Bigger A, bigger δmin",
+  "S:So B is false. E is false because the inside angle is half the prism angle.",">","#Summary","True: A, C, D","False: B, E","!A, C and D",
+  "g:δ vs i curve: one minimum","S:The deviation curve dips to one minimum. Every other deviation happens at two angles."]],
+ chk:{q:"A prism has angle 60°. At minimum deviation, the angle of refraction inside the prism at the first face is",o:["30°","60°","120°","45°"],a:0,why:"At minimum deviation r = A/2 = 30°."}},
+
+{id:"347577567",key:"3475771938",paper:"2025-04-03_S1",qn:42,unit:"Optics",tp:"Lens maker's formula",
+ q:"The radii of curvature for a thin convex lens are 10 cm and 15 cm respectively. The focal length of the lens is 12 cm. The refractive index of the lens material is",
+ terms:[["thin convex lens","Use 1/f = (μ − 1)(1/R₁ − 1/R₂) with signs; for biconvex this is (μ − 1)(1/10 + 1/15)."],["focal length of the lens is 12 cm","So 1/f = 1/12 per cm."]],
+ o:["1.2","1.8","1.4","1.5"],a:3,why:"1/10 + 1/15 = 1/6. (μ − 1)/6 = 1/12, so μ − 1 = 0.5 and μ = 1.5.",
+ miss:{0:["1/10 + 1/15 = 1/6.","(μ − 1)/6 = 1/12 gives μ = 1.5."],1:["(μ − 1) = 6/12 = 0.5,","so μ = 1.5, not 1.8."],2:["Add curvatures: 1/10 + 1/15 = 1/6.","Then μ − 1 = 0.5."]},
+ les:[[
+  "S:For a biconvex lens both curvatures add.",
+  "#Lens maker","1/f = (μ − 1)(1/R₁ + 1/R₂)","1/10 + 1/15 = 3/30 + 2/30","b:= 1/6 per cm",
+  "S:Set it equal to one over twelve.",">","#Solve","(μ − 1) × 1/6 = 1/12","μ − 1 = 6/12 = 0.5","!μ = 1.5","?",
+  "S:Answer: 1.5."],[
+  "S:Check it the other way. Start from mu equal to 1.5.",
+  "#Check μ = 1.5","1/f = 0.5 × (1/10 + 1/15)","= 0.5 × 1/6 = 1/12","b:f = 12 cm ✓",
+  "S:It matches the given focal length.",">","#Rule of thumb","Glass ≈ 1.5","b:f ≈ R for equal radii","!μ = 1.5",
+  "g:Biconvex: add 1/R₁ + 1/R₂","S:With signs, biconvex means R₁ positive and R₂ negative, so the terms add."]],
+ chk:{q:"A thin biconvex lens has radii 20 cm and 30 cm and focal length 20 cm. The refractive index of its material is",o:["1.5","1.6","1.4","1.8"],a:1,why:"1/20 + 1/30 = 1/12. (μ − 1)/12 = 1/20, so μ − 1 = 0.6 and μ = 1.6."}},
+
+{id:"347577575",key:"24",paper:"2025-04-03_S1",qn:50,unit:"Optics",tp:"Interference",
+ q:"Two coherent monochromatic light beams of intensities 4I and 9I are superimposed. The difference between the maximum and minimum intensities in the resulting interference pattern is xI. The value of x is ______.",
+ terms:[["coherent","Fixed phase relation, so they interfere."],["maximum and minimum intensities","Imax = (√I₁ + √I₂)², Imin = (√I₁ − √I₂)²."]],
+ o:null,a:24,why:"Imax = (2 + 3)²I = 25I, Imin = (3 − 2)²I = I. Difference = 24I.",
+ miss:{n:["Add amplitudes, not intensities:","Imax = (√4 + √9)² I = 25I."]},
+ les:[[
+  "S:Intensities don't add directly. Amplitudes do. Amplitude is the square root of intensity.",
+  "#Amplitudes","√(4I) = 2√I","√(9I) = 3√I",
+  "S:In phase they add, out of phase they subtract.",">","#Max and min","Imax = (2 + 3)² I = 25I","Imin = (3 − 2)² I = I","!Difference = 24I","?",
+  "S:Answer: 24."],[
+  "S:There's a neat shortcut: Imax minus Imin equals four root I₁ I₂.",
+  "#Shortcut","Imax − Imin = 4√(I₁I₂)","= 4√(4I × 9I)","= 4 × 6I",
+  "S:Same answer, one line.",">","#Result","!24I",
+  "g:Imax + Imin = 2(I₁ + I₂)","S:And the sum is always twice the total: here 26I, which checks out."]],
+ chk:{q:"Two coherent beams of intensities I and 4I interfere. The difference between maximum and minimum intensity is xI. Find x.",o:null,a:8,why:"Imax = (1 + 2)²I = 9I, Imin = (2 − 1)²I = I. Difference 8I."}},
+
+{id:"347577116",key:"347577401",paper:"2025-04-03_S2",qn:41,unit:"Optics",tp:"Interference",note:"The first line of this question was damaged in NTA's PDF. It was restored as intensities in the ratio 1 : 9, which matches NTA's key.",
+ q:"Two monochromatic light beams have intensities in the ratio 1 : 9. An interference pattern is obtained by these beams. The ratio of the intensities of maximum to minimum is",
+ terms:[["intensities in the ratio 1 : 9","So the amplitudes are in the ratio 1 : 3."],["maximum to minimum","(a₁ + a₂)² : (a₁ − a₂)²."]],
+ o:["4:1","3:1","8:1","9:1"],a:0,why:"Amplitudes 1 : 3. Imax : Imin = (3 + 1)² : (3 − 1)² = 16 : 4 = 4 : 1.",
+ miss:{1:["Square the sums: (1 + 3)² : (3 − 1)²","= 16 : 4 = 4 : 1."],2:["Use amplitudes 1 and 3:","(4)² : (2)² = 4 : 1."],3:["9 : 1 is the intensity ratio given.","Max : min uses amplitudes."]},
+ les:[[
+  "S:Turn the intensity ratio into an amplitude ratio first.",
+  "#Amplitudes","I ratio 1 : 9","b:a ratio 1 : 3",
+  "S:Bright fringes add the amplitudes, dark ones subtract them.",">","#Max : min","Imax ∝ (1 + 3)² = 16","Imin ∝ (3 − 1)² = 4","!4 : 1","?",
+  "S:Answer: 4 to 1."],[
+  "S:Use the ratio r of amplitudes in one formula.",
+  "#Formula","r = √(I₂/I₁) = 3","Imax/Imin = ((r+1)/(r−1))²","= (4/2)² = 4",
+  "S:A common slip is to use the intensity ratio, 9, in that formula.",">","#Watch out","r is amplitude ratio","r:not 9, but √9 = 3","!4 : 1",
+  "S:Square roots first, then the ratio."]],
+ chk:{q:"Two coherent beams have intensities in the ratio 1 : 4. The ratio of maximum to minimum intensity in their interference pattern is",o:["9 : 1","4 : 1","3 : 1","16 : 1"],a:0,why:"Amplitudes 1 : 2. (1 + 2)² : (2 − 1)² = 9 : 1."}},
+
+{id:"347577117",key:"347577405",paper:"2025-04-03_S2",qn:42,unit:"Optics",tp:"Refraction",
+ q:"A monochromatic light of frequency 5 × 10¹⁴ Hz travelling through air, is incident on a medium of refractive index '2'. Wavelength of the refracted light will be:",
+ terms:[["frequency 5 × 10¹⁴ Hz","Frequency never changes when light enters a new medium."],["refractive index '2'","Light slows to c/2, so the wavelength halves."]],
+ o:["300 nm","400 nm","500 nm","600 nm"],a:0,why:"In air λ = c/f = 3 × 10⁸ / 5 × 10¹⁴ = 600 nm. In the medium λ/n = 300 nm.",
+ miss:{1:["In air λ = 600 nm. Divide by","n = 2: 300 nm."],2:["λ = c/f = 600 nm in air,","then ÷ 2 in the medium."],3:["600 nm is the wavelength in air.","Inside, divide by n = 2."]},
+ les:[[
+  "S:When light enters glass or water, its frequency stays the same. Its speed and wavelength drop.",
+  "#In air","λ₀ = c / f","= 3 × 10⁸ / 5 × 10¹⁴","b:= 6 × 10⁻⁷ m = 600 nm",
+  "S:In a medium of index n, the wavelength is divided by n.",">","#In the medium","λ = λ₀ / n","= 600 / 2","!300 nm","?",
+  "S:Answer: 300 nanometres."],[
+  "S:Think of it as speed over frequency.",
+  "#Speed in medium","v = c / n = 1.5 × 10⁸ m/s","f stays 5 × 10¹⁴ Hz",
+  "S:Wavelength is speed divided by frequency.",">","#Wavelength","λ = v / f","= 1.5 × 10⁸ / 5 × 10¹⁴","!300 nm",
+  "g:f fixed; v and λ ÷ n","S:Colour is set by frequency, which is why light keeps its colour under water."]],
+ chk:{q:"Light of frequency 6 × 10¹⁴ Hz in air enters a medium of refractive index 1.5. Its wavelength in the medium is about",o:["333 nm","500 nm","750 nm","250 nm"],a:0,why:"λ₀ = 3 × 10⁸ / 6 × 10¹⁴ = 500 nm. In the medium 500/1.5 ≈ 333 nm."}},
+
+{id:"347577118",key:"347577410",paper:"2025-04-03_S2",qn:43,unit:"Optics",tp:"Interference",
+ q:"Width of one of the two slits in a Young's double slit interference experiment is half of the other slit. The ratio of the maximum to the minimum intensity in the interference pattern is:",
+ terms:[["Width of one of the two slits","Intensity through a slit is proportional to its width."],["half of the other","Intensities 1 : 2, so amplitudes 1 : √2."]],
+ o:["3 : 1","(3 + 2√2) : (3 − 2√2)","(2√2 + 1) : (2√2 − 1)","9 : 1"],a:1,why:"I ∝ width, so I₁ : I₂ = 1 : 2 and amplitudes 1 : √2. Imax : Imin = (√2 + 1)² : (√2 − 1)² = (3 + 2√2) : (3 − 2√2).",
+ miss:{0:["Intensity ∝ width: 1 : 2.","Amplitudes 1 : √2, then square."],2:["Amplitudes are 1 and √2, not","1 and 2√2. Square (√2 ± 1)."],3:["9 : 1 treats amplitude ∝ width.","It's intensity ∝ width here."]},
+ les:[[
+  "S:More slit width lets through more light. Intensity is proportional to width.",
+  "#Intensities","widths 1 : 2","b:I₁ : I₂ = 1 : 2","amplitudes 1 : √2",
+  "S:Now square the sum and the difference.",">","#Max : min","(√2 + 1)² = 3 + 2√2","(√2 − 1)² = 3 − 2√2","!(3 + 2√2) : (3 − 2√2)","?",
+  "S:Answer: 3 plus 2 root 2, to 3 minus 2 root 2."],[
+  "S:Put numbers in to see the size of it.",
+  "#Numbers","√2 ≈ 1.414","Imax ∝ 2.414² ≈ 5.83","Imin ∝ 0.414² ≈ 0.17",
+  "S:That's about 34 to 1.",">","#So","ratio ≈ 34 : 1","!(3 + 2√2) : (3 − 2√2)",
+  "g:I ∝ width, a ∝ √width","S:The key step: intensity follows width, amplitude follows its square root."]],
+ chk:{q:"In a YDSE one slit is 4 times as wide as the other. Taking intensity proportional to slit width, the ratio of maximum to minimum intensity is",o:["9 : 1","25 : 9","4 : 1","16 : 1"],a:0,why:"I 1 : 4, amplitudes 1 : 2. (1 + 2)² : (2 − 1)² = 9 : 1."}},
+
+{id:"347577124",key:"4",paper:"2025-04-03_S2",qn:49,unit:"Optics",tp:"Refraction at a curved surface",
+ q:"Light from a point source in air falls on a spherical glass surface (refractive index, μ = 1.5 and radius of curvature = 50 cm). The image is formed at a distance of 200 cm from the glass surface inside the glass. The magnitude of distance of the light source from the glass surface is ______ m.",
+ terms:[["spherical glass surface","Use n₂/v − n₁/u = (n₂ − n₁)/R, with R = +50 cm."],["inside the glass","The image is real, v = +200 cm."]],
+ o:null,a:4,why:"1.5/200 − 1/u = 0.5/50. 0.0075 − 1/u = 0.01, so 1/u = −0.0025 and u = −400 cm. Distance 4 m.",
+ miss:{n:["1.5/200 − 1/u = 0.5/50 gives","u = −400 cm = 4 m."]},
+ les:[[
+  "S:Single refracting surface. Measure everything from the surface, light going left to right.",
+  "#Given","n₁ = 1, n₂ = 1.5","R = +50 cm","v = +200 cm (in glass)",
+  "S:Solve for u.",">","#n₂/v − n₁/u = (n₂ − n₁)/R","1.5/200 − 1/u = 0.5/50","0.0075 − 1/u = 0.01","u = −400 cm","!4 m","?",
+  "S:Answer: 4 metres."],[
+  "S:Sanity check: where would parallel rays focus?",
+  "#Focal length in glass","f₂ = n₂R/(n₂ − n₁)","= 1.5 × 50 / 0.5 = 150 cm","b:Object at ∞ → image at 150 cm",
+  "S:Our image is farther, 200 centimetres, so the source must be at a finite distance.",">","#Consistent","Image beyond 150 cm","→ object at finite u","!u = 4 m",
+  "g:Units: answer asked in m","S:The formula gave centimetres. The question wants metres."]],
+ chk:{q:"Light from a point source in air falls on a convex glass surface (μ = 1.5, R = 20 cm). The image forms 90 cm inside the glass. Find the distance of the source from the surface, in cm.",o:null,a:120,why:"1.5/90 − 1/u = 0.5/20. 0.01667 − 1/u = 0.025, so u = −120 cm."}},
+
+{id:"603421789",key:"6034212689",paper:"2025-04-04_S2",qn:39,unit:"Optics",tp:"Mirrors",
+ q:"A finite size object is placed normal to the principal axis at a distance of 30 cm from a convex mirror of focal length 30 cm. A plane mirror is now placed in such a way that the image produced by both the mirrors coincide with each other. The distance between the two mirrors is:",
+ terms:[["convex mirror of focal length 30 cm","Forms a virtual image behind the mirror."],["image produced by both the mirrors coincide","The plane mirror's image must land exactly where the convex mirror's image is."]],
+ o:["45 cm","7.5 cm","15 cm","22.5 cm"],a:1,why:"Convex: 1/v = 1/30 + 1/30, v = 15 cm behind it. Object-to-image = 45 cm, so the plane mirror sits halfway, 22.5 cm from the object, which is 30 − 22.5 = 7.5 cm from the convex mirror.",
+ miss:{0:["45 cm is object to image. The","plane mirror goes halfway."],2:["15 cm is where the convex image","is. The mirrors are 7.5 cm apart."],3:["22.5 cm is from the object.","From the convex mirror: 7.5 cm."]},
+ les:[[
+  "S:First find the convex mirror's image.",
+  "#Convex mirror","f = +30, u = −30","1/v = 1/30 + 1/30","b:v = 15 cm behind mirror",
+  "S:A plane mirror forms its image as far behind as the object is in front.",">","#Plane mirror","Object to image = 30 + 15 = 45","Plane mirror at halfway","= 22.5 cm from object","Gap = 30 − 22.5","!7.5 cm","?",
+  "S:Answer: 7.5 centimetres."],[
+  "S:Draw it on a line. Object at 0, convex mirror at 30, its image at 45.",
+  "#On a line","Object: 0","Convex mirror: 30","Image: 45",
+  "S:The plane mirror must sit at the midpoint of 0 and 45.",">","#Midpoint","(0 + 45)/2 = 22.5","Convex at 30","30 − 22.5","!7.5 cm",
+  "g:Plane mirror = midpoint","S:A plane mirror always sits halfway between the object and its image."]],
+ chk:{q:"An object is 20 cm from a convex mirror of focal length 20 cm. A plane mirror is placed so that both images coincide. The distance between the two mirrors is",o:["5 cm","15 cm","10 cm","30 cm"],a:0,why:"Convex image at 10 cm behind. Object to image = 30 cm, plane mirror at 15 cm from object, 20 − 15 = 5 cm from the convex mirror."}},
+
+{id:"603421790",key:"6034212695",paper:"2025-04-04_S2",qn:40,unit:"Optics",tp:"Polarisation",
+ q:"Two polarisers P₁ and P₂ are placed in such a way that the intensity of the transmitted light will be zero. A third polariser P₃ is inserted in between P₁ and P₂, at particular angle between P₂ and P₃. The transmitted intensity of the light passing through all three polarisers is maximum. The angle between the polarisers P₂ and P₃ is:",
+ terms:[["intensity of the transmitted light will be zero","P₁ and P₂ are crossed, at 90°."],["P₃ is inserted in between","Light goes P₁ → P₃ → P₂, with Malus's law at each step."]],
+ o:["π/8","π/6","π/3","π/4"],a:3,why:"If P₃ is at θ to P₁, it is at 90° − θ to P₂. I = (I₀/2) cos²θ sin²θ = (I₀/8) sin²2θ, largest at θ = 45°. So P₂–P₃ angle is π/4.",
+ miss:{0:["I ∝ sin²2θ, biggest when 2θ = 90°,","so θ = 45° = π/4."],1:["At 30°: sin²60° = 0.75 < 1.","Maximum is at 45°."],2:["At 60°: sin²120° = 0.75.","Maximum needs 45°, π/4."]},
+ les:[[
+  "S:Apply Malus's law at each polariser in turn.",
+  "#Step by step","After P₁: I₀/2","After P₃ (θ): × cos²θ","After P₂ (90° − θ): × sin²θ",
+  "S:Combine the two trig terms.",">","#Simplify","I = (I₀/2) cos²θ sin²θ","= (I₀/8) sin²2θ","Max when 2θ = 90°","!θ = 45° = π/4","?",
+  "S:Answer: pi over 4."],[
+  "S:Symmetry helps. P₃ splits the 90 degrees between P₁ and P₂.",
+  "#Symmetry","θ to P₁, 90° − θ to P₂","The best split is equal","b:45° and 45°",
+  "S:Check the intensity at 45 degrees.",">","#At 45°","I = (I₀/2) × ½ × ½","= I₀/8","!π/4",
+  "g:Crossed pair + middle at 45° → I₀/8","S:Remember: one eighth of the original gets through, the most possible."]],
+ chk:{q:"Unpolarised light of intensity I₀ passes through P₁, then P₃ at 30° to P₁, then P₂ crossed with P₁. The final intensity is",o:["3I₀/32","I₀/8","3I₀/8","I₀/32"],a:0,why:"(I₀/2) × cos²30° × sin²30° = (I₀/2) × ¾ × ¼ = 3I₀/32."}},
+
+{id:"603421796",key:"15",paper:"2025-04-04_S2",qn:46,unit:"Optics",tp:"Diffraction",
+ q:"In a Young's double slit experiment, two slits are located 1.5 mm apart. The distance of screen from slits is 2 m and the wavelength of the source is 400 nm. If the 20 maxima of the double slit pattern are contained within the central maximum of the single slit diffraction pattern, then the width of each slit is x × 10⁻³ cm, where x-value is ______.",
+ terms:[["20 maxima of the double slit pattern","20 fringe widths fit inside the central bright band."],["central maximum of the single slit","Its full width is 2λD/a."]],
+ o:null,a:15,why:"20 × (λD/d) = 2λD/a, so a = d/10 = 0.15 mm = 15 × 10⁻³ cm.",
+ miss:{n:["Set 20 λD/d = 2λD/a. λ and D","cancel: a = d/10 = 0.15 mm."]},
+ les:[[
+  "S:Two patterns at once: narrow double-slit fringes inside a wide single-slit band.",
+  "#Widths","Fringe width β = λD/d","Central band = 2λD/a",
+  "S:Twenty fringes fill the central band.","20 λD/d = 2λD/a",">","#Solve","λ and D cancel","a = 2d/20 = d/10","= 1.5 mm / 10 = 0.15 mm","!15 × 10⁻³ cm","?",
+  "S:Answer: 15."],[
+  "S:Check with the numbers given, even though they cancel.",
+  "#Numbers","β = 400e-9 × 2 / 1.5e-3","≈ 0.533 mm","20β ≈ 10.7 mm",
+  "S:Now the central band with a equal to 0.15 millimetre.",">","#Central band","2λD/a = 2 × 400e-9 × 2 / 1.5e-4","≈ 10.7 mm ✓","!x = 15",
+  "g:N fringes in centre: a = 2d/N","S:A quick rule: the slit width is 2d over the number of fringes."]],
+ chk:{q:"In a YDSE the slits are 2 mm apart. If 10 double-slit maxima fit inside the central maximum of the single-slit pattern, the width of each slit is x × 10⁻³ cm. Find x.",o:null,a:40,why:"a = 2d/10 = 0.4 mm = 40 × 10⁻³ cm."}},
+
+{id:"3475772112",key:"3475777431",paper:"2025-04-07_S1",qn:27,unit:"Optics",tp:"Lens combinations",
+ q:"Two thin convex lenses of focal lengths 30 cm and 10 cm are placed coaxially, 10 cm apart. The power of this combination is:",
+ terms:[["placed coaxially, 10 cm apart","Use 1/F = 1/f₁ + 1/f₂ − d/(f₁f₂)."],["power","P = 1/F with F in metres, in dioptres."]],
+ o:["1 D","10 D","5 D","20 D"],a:1,why:"1/F = 1/30 + 1/10 − 10/300 = 1/10 per cm. F = 10 cm = 0.1 m, so P = 10 D.",
+ miss:{0:["F = 10 cm = 0.1 m.","P = 1/0.1 = 10 D, not 1 D."],2:["1/30 + 1/10 − 10/300","= 1/10, so F = 10 cm: 10 D."],3:["20 D ignores the gap. Subtract","d/(f₁f₂) = 10/300."]},
+ les:[[
+  "S:Two lenses with a gap between them. The gap reduces the combined power.",
+  "#Lenses with a gap","1/F = 1/f₁ + 1/f₂ − d/(f₁f₂)","= 1/30 + 1/10 − 10/300",
+  "S:Put everything over 300.","= (10 + 30 − 10)/300 = 30/300",">","#Result","1/F = 1/10 per cm","F = 10 cm = 0.1 m","!P = 10 D","?",
+  "S:Answer: 10 dioptres."],[
+  "S:Same idea in dioptres directly. Convert focal lengths to metres first.",
+  "#In dioptres","P₁ = 1/0.3 ≈ 3.33 D","P₂ = 1/0.1 = 10 D","d = 0.1 m",
+  "S:The formula in powers: P = P₁ + P₂ − d P₁ P₂.",">","#P = P₁ + P₂ − dP₁P₂","= 3.33 + 10 − 0.1 × 33.3","= 13.33 − 3.33","!10 D",
+  "g:Always metres for dioptres","S:Dioptres need the focal length in metres."]],
+ chk:{q:"Two convex lenses, each of focal length 20 cm, are placed coaxially 10 cm apart. The power of the combination is",o:["7.5 D","10 D","5 D","2.5 D"],a:0,why:"1/F = 1/20 + 1/20 − 10/400 = 0.075 per cm. F = 13.3 cm, P = 7.5 D."}},
+
+{id:"3475772126",key:"3475777486",paper:"2025-04-07_S1",qn:41,unit:"Optics",tp:"Superposition",note:"The first line of this question was damaged in NTA's PDF and was restored from the rest of the question.",
+ q:"Two plane polarized light waves combine at a certain point whose electric field components are E₁ = E₀ sin ωt, E₂ = E₀ sin(ωt + π/3). Find the amplitude of the resultant wave.",
+ terms:[["E₂ = E₀ sin(ωt + π/3)","Same amplitude, ahead by 60°."],["amplitude of the resultant wave","A = √(E₀² + E₀² + 2E₀² cos φ)."]],
+ o:["1.7 E₀","E₀","0.9 E₀","3.4 E₀"],a:0,why:"A = √(2E₀² + 2E₀² cos 60°) = √3 E₀ ≈ 1.7 E₀.",
+ miss:{1:["A = √(2 + 2 cos 60°) E₀","= √3 E₀ ≈ 1.73 E₀."],2:["Use cos 60° = ½, not 0.","A = √3 E₀ ≈ 1.73 E₀."],3:["3.4 doubles √3. Equal amplitudes:","A = 2E₀ cos 30° = 1.73 E₀."]},
+ les:[[
+  "S:Adding two waves of the same frequency is like adding two arrows at an angle.",
+  "#Resultant amplitude","A² = E₀² + E₀² + 2E₀² cos φ","φ = π/3 = 60°","A² = 2E₀² + E₀² = 3E₀²",
+  "S:Take the square root.",">","#So","A = √3 E₀","!≈ 1.7 E₀","?",
+  "S:Answer: 1.7 E₀."],[
+  "S:For equal amplitudes there's a neat shortcut.",
+  "#Equal amplitudes","A = 2E₀ cos(φ/2)","= 2E₀ cos 30°","= 2E₀ × 0.866",
+  "S:Same answer, quicker.",">","#Result","!A ≈ 1.73 E₀",
+  "g:φ = 0 → 2E₀, φ = π → 0","S:In phase they double. Opposite phase, they cancel."]],
+ chk:{q:"Two waves E₀ sin ωt and E₀ sin(ωt + 2π/3) superpose. The amplitude of the resultant is",o:["E₀","1.7 E₀","2E₀","0"],a:0,why:"A = 2E₀ cos 60° = E₀."}},
+
+{id:"3475772127",key:"3475777491",paper:"2025-04-07_S1",qn:42,unit:"Optics",tp:"Lenses in a medium",note:"Option 3 was damaged in NTA's PDF; 355 mm is a restored distractor. The answer (option 2) is unaffected.",
+ q:"A lens having refractive index 1.6 has focal length of 12 cm, when it is in air. Find the focal length of the lens when it is placed in water. (Take refractive index of water as 1.28)",
+ terms:[["focal length of 12 cm, when it is in air","1/f ∝ (μ − 1) in air."],["placed in water","Now 1/f ∝ (μ/μw − 1): the lens bends light less."]],
+ o:["555 mm","288 mm","355 mm","655 mm"],a:1,why:"f_w / f_a = (μ − 1)/(μ/μw − 1) = 0.6/(1.25 − 1) = 2.4. f_w = 2.4 × 12 = 28.8 cm = 288 mm.",
+ miss:{0:["f_w/f_a = 0.6/0.25 = 2.4,","so f_w = 28.8 cm = 288 mm."],2:["Use μ/μw = 1.6/1.28 = 1.25.","Ratio 0.6/0.25 = 2.4 → 288 mm."],3:["f_w = 12 × 0.6/0.25 = 28.8 cm.","That's 288 mm."]},
+ les:[[
+  "S:In water the lens glass is compared with water, not air. So it bends light less.",
+  "#Two lens-maker equations","Air: 1/f_a = (1.6 − 1) K","Water: 1/f_w = (1.6/1.28 − 1) K","K is the same curvature term",
+  "S:Divide one by the other. The curvature cancels.",">","#Ratio","f_w/f_a = 0.6 / 0.25 = 2.4","f_w = 2.4 × 12 cm","= 28.8 cm","!288 mm","?",
+  "S:Answer: 288 millimetres."],[
+  "S:Think of it as the lens's 'bending strength' relative to its surroundings.",
+  "#Bending strength","In air: 1.6 − 1 = 0.6","In water: 1.25 − 1 = 0.25","b:Weaker by 0.6/0.25 = 2.4",
+  "S:Weaker lens, longer focal length.",">","#So","f = 12 × 2.4","= 28.8 cm","!288 mm",
+  "g:Lens in denser medium → longer f","S:If the liquid matched the glass, the lens would vanish: infinite focal length."]],
+ chk:{q:"A glass lens (μ = 1.5) has focal length 20 cm in air. Its focal length in water (μ = 4/3) is",o:["80 cm","40 cm","26.7 cm","60 cm"],a:0,why:"f_w/f_a = 0.5/(1.125 − 1) = 4, so f_w = 80 cm."}},
+
+{id:"3475772135",key:"80",paper:"2025-04-07_S1",qn:50,unit:"Optics",tp:"Apparent depth",
+ q:"A container contains a liquid with refractive index of 1.2 up to a height of 60 cm and another liquid having refractive index 1.6 is added to height H above first liquid. If viewed from above, the apparent shift in the position of bottom of container is 40 cm. The value of H is ______ cm. (Consider liquids are immisible)",
+ terms:[["apparent shift","Real depth minus apparent depth: t(1 − 1/μ) for each layer."],["Consider liquids are immisible","They stay as two separate layers."]],
+ o:null,a:80,why:"Shift = 60(1 − 1/1.2) + H(1 − 1/1.6) = 10 + 0.375H = 40, so H = 80 cm.",
+ miss:{n:["Each layer shifts by t(1 − 1/μ).","10 + 0.375H = 40 → H = 80."]},
+ les:[[
+  "S:Each layer lifts the image of the bottom by its thickness times one minus one over mu.",
+  "#Shift per layer","Δ = t(1 − 1/μ)","Layer 1: 60(1 − 1/1.2)","b:= 60 × 1/6 = 10 cm",
+  "S:The second layer adds its own shift.","Layer 2: H(1 − 1/1.6) = 0.375H",">","#Total","10 + 0.375H = 40","0.375H = 30","!H = 80 cm","?",
+  "S:Answer: 80."],[
+  "S:Another route: add up apparent depths.",
+  "#Apparent depths","60/1.2 = 50 cm","H/1.6","Real total = 60 + H",
+  "S:Real minus apparent equals 40.","(60 + H) − (50 + H/1.6) = 40",">","#Solve","10 + 0.375H = 40","H = 80","!80 cm",
+  "g:Shifts add layer by layer","S:Layers stack: just add each layer's shift."]],
+ chk:{q:"Water (μ = 4/3) fills a tank to 40 cm. Oil (μ = 1.5) of height H floats on it. Seen from above, the bottom appears raised by 20 cm. Find H in cm.",o:null,a:30,why:"40(1 − 3/4) + H(1 − 2/3) = 10 + H/3 = 20, so H = 30 cm."}},
+
+{id:"6034212248",key:"6034217863",paper:"2025-04-07_S2",qn:40,unit:"Optics",tp:"Mirrors",
+ q:"A mirror is used to produce an image with magnification of 1/4. If the distance between object and its image is 40 cm, then the focal length of the mirror is ______.",
+ terms:[["magnification of 1/4","Image is a quarter the size."],["distance between object and its image is 40 cm","Fixes u and v together."]],
+ o:["10 cm","10.7 cm","15 cm","12.7 cm"],a:1,why:"Convex, m = +1/4: u = −x, v = x/4 and x + x/4 = 40, so x = 32, v = 8. 1/f = 1/8 − 1/32 = 3/32, f ≈ 10.7 cm. (The concave case also gives 10.7 cm.)",
+ miss:{0:["v = u/4 and |u| + |v| = 40 gives","u = 32, v = 8. f = 32/3 ≈ 10.7."],2:["1/f = 1/8 − 1/32 = 3/32,","f = 10.7 cm."],3:["Find u and v first: 32 and 8 cm.","Then 1/f = 3/32."]},
+ les:[[
+  "S:A quarter-size upright image comes from a convex mirror. The image is behind it.",
+  "#Convex mirror","u = −x, v = +x/4","Object to image = x + x/4 = 40","b:x = 32 cm, v = 8 cm",
+  "S:Now the mirror formula.",">","#1/f = 1/v + 1/u","= 1/8 − 1/32","= 3/32","!f ≈ 10.7 cm","?",
+  "S:Answer: 10.7 centimetres."],[
+  "S:Check the other possibility: a concave mirror with an inverted image.",
+  "#Concave, m = −1/4","u = −x, v = −x/4","gap = x − x/4 = 40","x = 160/3, v = −40/3",
+  "S:Work out f.",">","#Result","1/f = −3/40 − 3/160 = −15/160","|f| = 10.7 cm","!Same 10.7 cm",
+  "S:Both readings give the same size of focal length."]],
+ chk:{q:"A mirror forms an upright image one-third the size of the object. The object and image are 32 cm apart. The magnitude of the focal length is",o:["12 cm","6 cm","8 cm","16 cm"],a:0,why:"Convex: x + x/3 = 32 gives x = 24, v = 8. 1/f = 1/8 − 1/24 = 1/12, f = 12 cm."}},
+
+{id:"6034212249",key:"6034217868",paper:"2025-04-07_S2",qn:41,unit:"Optics",tp:"Refractive index",
+ q:"Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): Refractive index of glass is higher than that of air. Reason (R): Optical density of a medium is directly proportionate to its mass density which results in a proportionate refractive index. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["Refractive index","n = c/v: how much light slows down in the medium."],["Optical density","How strongly a medium slows light. Not the same as mass per volume."]],
+ o:["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],a:2,why:"A is true: glass ≈ 1.5, air ≈ 1. R is false: optical density is not proportional to mass density. Kerosene is lighter than water but has a higher refractive index.",
+ miss:{0:["R is false. Kerosene is less dense","than water but n is higher."],1:["R itself is false, so it can't","be a correct statement at all."],3:["A is true: glass ≈ 1.5 > air ≈ 1.","R is the false one."]},
+ les:[[
+  "S:Check each statement on its own first.",
+  "#Assertion","n(glass) ≈ 1.5","n(air) ≈ 1.0003","b:A is true",
+  "S:Now the reason. Is refractive index set by mass density?",">","#Reason","Kerosene: lighter than water","but n = 1.44 > 1.33","r:So R is false","!A true, R false","?",
+  "S:Answer: A is correct but R is not."],[
+  "S:Refractive index is about how fast light travels, n equals c over v.",
+  "#What n means","n = c / v","depends on how the medium's","electrons respond to light",
+  "S:That isn't the same as how heavy a litre of the stuff is.",">","#Optical ≠ mass density","Optically denser: slower light","Mass density: kg per m³","!A true, R false",
+  "g:Check R alone before 'explains'","S:In assertion-reason questions, test the reason by itself first."]],
+ chk:{q:"The refractive index of a medium is decided by",o:["the speed of light in the medium","the mass density of the medium","the intensity of light","the thickness of the medium"],a:0,why:"n = c/v. It depends on how fast light travels in the medium."}},
+
+{id:"6034212250",key:"6034217872",paper:"2025-04-07_S2",qn:42,unit:"Optics",tp:"Total internal reflection",fig:"o24",
+ q:"A transparent block A having refractive index μ = 1.25 is surrounded by another medium of refractive index μ = 1.0 as shown in figure. A light ray is incident on the flat face of the block with incident angle θ as shown in figure. What is the maximum value of θ for which light suffers total internal reflection at the top surface of the block?",
+ terms:[["total internal reflection","Happens when the angle inside hits the critical angle or more: sin θc = 1/μ."],["incident angle θ","Measured from the normal to the side face."]],
+ o:["tan⁻¹(3/4)","cos⁻¹(3/4)","sin⁻¹(3/4)","tan⁻¹(4/3)"],a:2,why:"sin θc = 1/1.25 = 0.8, so cos θc = 0.6. The refracted angle r = 90° − θc, so sin θ = 1.25 cos θc = 0.75. θmax = sin⁻¹(3/4).",
+ miss:{0:["sin θ = 1.25 × cos θc = 0.75.","Use sin⁻¹, not tan⁻¹."],1:["It's the sine that equals 3/4:","sin θ = μ cos θc."],3:["sin θ = 0.75 gives sin⁻¹(3/4),","not tan⁻¹(4/3)."]},
+ les:[[
+  "S:Two surfaces at right angles. The angle inside at the side face decides the angle at the top.",
+  "#Critical angle","F:o24","sin θc = 1/1.25 = 4/5","cos θc = 3/5",
+  "S:The two normals are perpendicular, so r = 90° − θc.",">","#Snell at the side face","sin θ = 1.25 sin r","= 1.25 cos θc","= 1.25 × 3/5 = 3/4","!θmax = sin⁻¹(3/4)","?",
+  "S:Answer: sin inverse of 3 over 4."],[
+  "S:A general result for this setup: sin theta max equals root of mu squared minus 1.",
+  "#General formula","sin θ = μ cos θc","= μ √(1 − 1/μ²)","= √(μ² − 1)",
+  "S:Put mu equal to 1.25.",">","#Apply","√(1.5625 − 1) = √0.5625","= 0.75","!sin⁻¹(3/4)",
+  "g:μ ≥ √2 → TIR for every θ","S:If mu is root 2 or more, light is trapped for any angle. Optical fibres use this."]],
+ chk:{q:"The same setup with a block of μ = 1.2 in air. The maximum angle of incidence θ on the side face for total internal reflection at the top is",o:["sin⁻¹(0.66)","sin⁻¹(0.83)","45°","sin⁻¹(0.55)"],a:0,why:"sin θ = √(μ² − 1) = √0.44 ≈ 0.66."}},
+
+{id:"3475772528",key:"3475778891",paper:"2025-04-08_S2",qn:41,unit:"Optics",tp:"Lens combinations",
+ q:"A concave-convex lens of refractive index 1.5 and the radii of curvature of its surfaces are 30 cm and 20 cm, respectively. The concave surface is upwards and is filled with a liquid of refractive index 1.3. The focal length of the liquid–glass combination will be",
+ terms:[["concave-convex lens","A meniscus lens: one side curves in, one out."],["filled with a liquid","The liquid forms a plano-convex lens sitting in the hollow."]],
+ o:["600/11 cm","700/11 cm","500/11 cm","800/11 cm"],a:0,why:"Glass: 1/f = 0.5(1/20 − 1/30) = 1/120. Liquid lens (radius 30): 1/f = 0.3/30 = 1/100. Total 1/120 + 1/100 = 11/600, f = 600/11 cm.",
+ miss:{1:["Glass 1/120 + liquid 1/100","= 11/600, so f = 600/11."],2:["Liquid lens: 0.3/30 = 1/100.","Sum with 1/120 → 600/11."],3:["Add powers: 1/120 + 1/100","= 11/600 → 600/11 cm."]},
+ les:[[
+  "S:Two lenses in contact: the glass meniscus and a liquid lens filling its hollow.",
+  "#Glass meniscus","Convex R = 20, concave R = 30","1/f = 0.5(1/20 − 1/30)","b:= 1/120",
+  "S:The liquid fills the 30 centimetre hollow, flat on top.",">","#Liquid lens","1/f = 0.3 × 1/30 = 1/100","#In contact: add","1/120 + 1/100 = 11/600","!f = 600/11 cm","?",
+  "S:Answer: 600 over 11 centimetres."],[
+  "S:Check the size: about 54.5 centimetres.",
+  "#Alone","Glass alone: 120 cm","Liquid alone: 100 cm","b:Together shorter: 54.5 cm",
+  "S:Two converging lenses together always give a shorter focal length.",">","#Rule","1/F = 1/f₁ + 1/f₂","= 11/600","!600/11 cm",
+  "g:Lenses in contact: add powers","S:Powers add; focal lengths don't."]],
+ chk:{q:"A glass meniscus lens (μ = 1.5) has a convex surface of radius 20 cm and a concave surface of radius 40 cm. Its concave side is filled with water (μ = 4/3). The focal length of the combination is",o:["48 cm","80 cm","120 cm","30 cm"],a:0,why:"Glass 0.5(1/20 − 1/40) = 1/80. Water lens (1/3)/40 = 1/120. Total 1/80 + 1/120 = 1/48."}},
+
+{id:"3475772529",key:"3475778897",paper:"2025-04-08_S2",qn:42,unit:"Optics",tp:"Interference",
+ q:"In a Young's double slit experiment, the source is white light. One of the slits is covered by red filter and another by a green filter. In this case",
+ terms:[["red filter","Lets only red light through that slit."],["green filter","Lets only green light through the other slit."]],
+ o:["there shall be alternate interference fringes of red and green.","there shall be an interference pattern for red distinct from that for green.","there shall be no interference fringes.","there shall be an interference pattern, where each fringe's pattern center is green and outer edges is red."],a:2,why:"Red and green have different frequencies, so the two slits are not coherent. No steady interference pattern forms.",
+ miss:{0:["Fringes need the same frequency","from both slits. Red ≠ green."],1:["Each colour comes from only one slit.","One slit alone can't interfere."],3:["Different frequencies can't keep","a fixed phase. No fringes at all."]},
+ les:[[
+  "S:Interference needs two sources with the same frequency and a fixed phase difference.",
+  "#Coherence","Slit 1: red only","Slit 2: green only","r:Different frequencies",
+  "S:Their phase difference keeps drifting, too fast for any pattern to stay.",">","#Result","No steady bright/dark bands","Screen looks evenly lit","!No interference fringes","?",
+  "S:Answer: there will be no interference fringes."],[
+  "S:Picture the two waves ticking at different rates.",
+  "#Beats too fast","Red ≈ 4.5 × 10¹⁴ Hz","Green ≈ 5.7 × 10¹⁴ Hz","Phase slips 10¹⁴ times a second",
+  "S:Any bright spot turns dark almost instantly. The eye sees an average.",">","#So","Average = uniform light","!No fringes",
+  "g:Same colour through both slits","S:For fringes, both slits must carry the same colour from the same source."]],
+ chk:{q:"The two slits of a YDSE are lit by two separate, identical sodium lamps. On the screen you see",o:["uniform illumination, no steady fringes","fringes brighter than usual","fringes of double width","fringes only at the centre"],a:0,why:"Independent lamps are not coherent: their phase difference changes randomly, so no steady pattern forms."}},
+
+{id:"3475772530",key:"3475778901",paper:"2025-04-08_S2",qn:43,unit:"Optics",tp:"Lens combinations",note:"Option 1 was damaged in NTA's PDF; 60/7 is a restored distractor. The answer (option 3) is unaffected.",
+ q:"A convex lens of focal length 30 cm is placed in contact with a concave lens of focal length 20 cm. An object is placed at 20 cm to the left of this lens system. The distance of the image from the lens in cm is ______.",
+ terms:[["placed in contact","Powers add: 1/F = 1/f₁ + 1/f₂."],["concave lens of focal length 20 cm","f = −20 cm."]],
+ o:["60/7","30","15","45"],a:2,why:"1/F = 1/30 − 1/20 = −1/60, F = −60 cm (diverging). 1/v = −1/60 − 1/20 = −4/60, v = −15 cm: 15 cm from the lens.",
+ miss:{0:["F = −60 cm. Then 1/v = −1/60 − 1/20","= −1/15, so |v| = 15 cm."],1:["Combine first: F = −60 cm.","Then v = −15 cm."],3:["The combination diverges, F = −60.","1/v = −4/60 → 15 cm."]},
+ les:[[
+  "S:First combine the two lenses into one.",
+  "#Combined lens","1/F = 1/30 + 1/(−20)","= (2 − 3)/60 = −1/60","b:F = −60 cm (diverging)",
+  "S:Now the lens formula with u equal to minus 20.",">","#1/v − 1/u = 1/F","1/v = −1/60 + 1/(−20)","= −4/60","v = −15 cm","!15 cm","?",
+  "S:Answer: 15."],[
+  "S:A diverging lens always gives a virtual image between the lens and the object.",
+  "#Sanity check","Object at 20 cm","Image must be closer: |v| < 20","b:15 cm fits",
+  "S:And the minus sign means the image is on the same side as the object.",">","#So","Virtual, upright, smaller","!15 cm",
+  "g:Stronger lens decides the type","S:The concave lens is stronger, 20 against 30, so the pair diverges."]],
+ chk:{q:"A convex lens of focal length 20 cm is in contact with a concave lens of focal length 30 cm. An object is 30 cm in front. The distance of the image from the lens (in cm) is",o:["60","20","12","30"],a:0,why:"1/F = 1/20 − 1/30 = 1/60, F = 60 cm. 1/v = 1/60 − 1/30 = −1/60, v = −60 cm."}},
+
+{id:"7364751541",key:"7364755247",paper:"2025-01-28_S1",qn:41,unit:"Optics",tp:"Refraction",fig:"o28",
+ q:"A hemispherical vessel is completely filled with a liquid of refractive index μ. A small coin is kept at the lowest point (O) of the vessel as shown in figure. The minimum value of the refractive index of the liquid so that a person can see the coin from point E (at the level of the vessel) is ______.",
+ terms:[["at the level of the vessel","E is level with the surface, so the ray must leave the liquid grazing along it."],["lowest point (O)","The ray from O to the rim B makes 45° with the vertical."]],
+ o:["3/2","√2","√3/2","√3"],a:1,why:"The ray O → B meets the surface at 45° to the normal. To leave grazing (90°) towards E: μ sin 45° = 1, so μ = √2.",
+ miss:{0:["The ray O→B hits the surface at","45°. μ sin 45° = 1 → μ = √2."],2:["μ must be more than 1 to bend the","ray flat. μ = 1/sin 45° = √2."],3:["√3 needs a 60° ray.","O→B makes 45°: μ = √2."]},
+ les:[[
+  "S:To reach E, the light must come out skimming along the surface, at 90 degrees.",
+  "#Ray from O to the rim","F:o28","O is R below C, B is R along","b:angle at surface = 45°",
+  "S:Snell's law with the exit angle at 90 degrees.",">","#Snell","μ sin 45° = 1 × sin 90°","μ × 1/√2 = 1","!μ = √2","?",
+  "S:Answer: root 2."],[
+  "S:This is really a critical angle question.",
+  "#Critical angle","Grazing exit ⇔ i = θc","sin θc = 1/μ","i = 45°",
+  "S:So the critical angle must be 45 degrees.",">","#So","1/μ = sin 45° = 1/√2","!μ = √2",
+  "g:Bigger μ: still visible","S:A larger mu bends the ray even more, so root 2 is the minimum."]],
+ chk:{q:"In the same hemispherical bowl, a ray goes from the coin at O to the rim B. Its angle of incidence at the liquid surface is",o:["45°","30°","60°","90°"],a:0,why:"O is R below the centre C, and B is R to the side, so the ray makes 45° with the vertical normal."}},
+
+{id:"7364751542",key:"7364755250",paper:"2025-01-28_S1",qn:42,unit:"Optics",tp:"Prism",
+ q:"A thin prism P₁ with angle 4° made of glass having refractive index 1.54, is combined with another thin prism P₂ made of glass having refractive index 1.72 to get dispersion without deviation. The angle of the prism P₂ in degrees is",
+ terms:[["thin prism","Deviation δ = (μ − 1)A."],["dispersion without deviation","The two deviations cancel: (μ₁ − 1)A₁ = (μ₂ − 1)A₂."]],
+ o:["3","16/3","4","1.5"],a:0,why:"(1.54 − 1) × 4 = (1.72 − 1) × A₂. 2.16 = 0.72 A₂, so A₂ = 3°.",
+ miss:{1:["Set 0.54 × 4 = 0.72 × A₂.","A₂ = 2.16/0.72 = 3°."],2:["Different glass, different angle:","0.54 × 4 = 0.72 A₂ → 3°."],3:["2.16 ÷ 0.72 = 3, not 1.5.","A₂ = 3°."]},
+ les:[[
+  "S:A thin prism deviates light by mu minus 1 times its angle.",
+  "#Thin prism","δ = (μ − 1)A","P₁: 0.54 × 4° = 2.16°",
+  "S:For no deviation, the second prism must bend it back by the same amount.",">","#Cancel","0.72 × A₂ = 2.16","A₂ = 2.16/0.72","!A₂ = 3°","?",
+  "S:Answer: 3 degrees."],[
+  "S:Why does colour still spread? Because mu differs for each colour in each glass.",
+  "#Idea","Mean deviations cancel","Colour spread doesn't","b:Net: dispersion only",
+  "S:The stronger glass needs a smaller angle.",">","#Check","0.72 × 3 = 2.16 ✓","!3°",
+  "g:Angles opposite: prisms point opposite ways","S:The two prisms are placed pointing opposite ways."]],
+ chk:{q:"A thin prism of angle 6° with μ = 1.5 is combined with a thin prism of μ = 1.75 for zero deviation. The angle of the second prism is",o:["4°","6°","3°","5.14°"],a:0,why:"0.5 × 6 = 0.75 × A₂, so A₂ = 4°."}},
+
+{id:"7364751550",key:"11",paper:"2025-01-28_S1",qn:50,unit:"Optics",tp:"Interference",
+ q:"A double slit interference experiment performed with a light of wavelength 600 nm forms an interference fringe pattern on a screen with 10th bright fringe having its centre at a distance of 10 mm from the central maximum. Distance of the centre of the same 10th bright fringe from the central maximum when the source of light is replaced by another source of wavelength 660 nm would be ______ mm.",
+ terms:[["10th bright fringe","Position y = 10λD/d."],["replaced by another source","Same slits, same screen: only λ changes."]],
+ o:null,a:11,why:"y ∝ λ. 10 mm × 660/600 = 11 mm.",
+ miss:{n:["Fringe position ∝ λ:","10 × 660/600 = 11 mm."]},
+ les:[[
+  "S:Bright fringe n sits at n lambda D over d.",
+  "#Fringe position","yₙ = nλD/d","Same n, D, d","b:y ∝ λ",
+  "S:So just scale by the wavelength ratio.",">","#Scale","y = 10 × 660/600","= 10 × 1.1","!11 mm","?",
+  "S:Answer: 11."],[
+  "S:Find the fringe width first, if you like.",
+  "#Fringe width","600 nm: β = 10/10 = 1 mm","660 nm: β = 1.1 mm",
+  "S:The tenth fringe is ten widths out.",">","#So","y = 10 × 1.1","!11 mm",
+  "g:Longer λ → wider fringes","S:Red light spreads the pattern out more than blue."]],
+ chk:{q:"In a YDSE with 500 nm light, the 10th bright fringe is 10 mm from the centre. With 600 nm light, it will be at (in mm)",o:null,a:12,why:"y ∝ λ: 10 × 600/500 = 12 mm."}},
+
+{id:"656445415",key:"6564451419",paper:"2025-01-23_S2",qn:40,unit:"Optics",tp:"Prism",
+ q:"The refractive index of the material of a glass prism is √3. The angle of minimum deviation is equal to the angle of the prism. What is the angle of the prism?",
+ terms:[["angle of minimum deviation is equal to the angle of the prism","δmin = A."],["refractive index","μ = sin((A + δ)/2) / sin(A/2)."]],
+ o:["50°","58°","60°","48°"],a:2,why:"With δ = A: μ = sin A / sin(A/2) = 2 cos(A/2) = √3. cos(A/2) = √3/2, so A = 60°.",
+ miss:{0:["μ = 2 cos(A/2) = √3 gives","A/2 = 30°, A = 60°."],1:["cos(A/2) = √3/2 exactly,","so A = 60°."],3:["2 cos(A/2) = √3 → A/2 = 30°.","A = 60°."]},
+ les:[[
+  "S:Put delta equal to A in the prism formula.",
+  "#Prism formula","μ = sin((A + δ)/2) / sin(A/2)","δ = A:","μ = sin A / sin(A/2)",
+  "S:Use sin A equals 2 sin of half A times cos of half A.",">","#Simplify","μ = 2 cos(A/2) = √3","cos(A/2) = √3/2","A/2 = 30°","!A = 60°","?",
+  "S:Answer: 60 degrees."],[
+  "S:Check: with A = 60 and mu = root 3, find the minimum deviation.",
+  "#Check","sin((60 + δ)/2) = √3 × sin 30°","= √3/2","(60 + δ)/2 = 60°",
+  "S:So delta is 60 degrees, equal to A.",">","#So","δ = 60° = A ✓","!A = 60°",
+  "g:δ = A ⇒ μ = 2cos(A/2)","S:Memorise this: when δmin equals A, mu equals 2 cos of half A."]],
+ chk:{q:"A prism has refractive index √2 and its angle of minimum deviation equals its prism angle. Find the prism angle in degrees.",o:null,a:90,why:"2 cos(A/2) = √2, cos(A/2) = 1/√2, A/2 = 45°, A = 90°."}},
+
+{id:"656445416",key:"6564451422",paper:"2025-01-23_S2",qn:41,unit:"Optics",tp:"Interference",
+ q:"The width of one of the two slits in Young's double slit experiment is d while that of the other slit is xd. If the ratio of the maximum to the minimum intensity in the interference pattern on the screen is 9 : 4 then what is the value of x? (Assume that the field strength varies according to the slit width.)",
+ terms:[["field strength varies according to the slit width","Here the amplitude (not intensity) is proportional to width: 1 : x."],["ratio of the maximum to the minimum intensity","((x + 1)/(x − 1))²."]],
+ o:["4","5","3","2"],a:1,why:"Amplitudes 1 : x. ((x + 1)/(x − 1))² = 9/4, so (x + 1)/(x − 1) = 3/2 and x = 5.",
+ miss:{0:["Square root first: (x+1)/(x−1) = 3/2.","Then 2x + 2 = 3x − 3, x = 5."],2:["(3 + 1)/(3 − 1) = 2, not 3/2.","x = 5 gives 6/4 = 3/2."],3:["(2 + 1)/(2 − 1) = 3, not 3/2.","Solve: x = 5."]},
+ les:[[
+  "S:This question says the field, the amplitude, follows slit width. So amplitudes are 1 and x.",
+  "#Amplitudes 1 : x","Imax ∝ (x + 1)²","Imin ∝ (x − 1)²","ratio = 9/4",
+  "S:Take the square root of both sides.",">","#Solve","(x + 1)/(x − 1) = 3/2","2x + 2 = 3x − 3","!x = 5","?",
+  "S:Answer: 5."],[
+  "S:Check: amplitudes 1 and 5.",
+  "#Check x = 5","Imax ∝ 6² = 36","Imin ∝ 4² = 16","36 : 16 = 9 : 4 ✓",
+  "S:Careful: other questions say intensity follows width. Read which one.",">","#Read carefully","Field ∝ width: a = 1 : x","Intensity ∝ width: a = 1 : √x","!x = 5",
+  "S:The wording decides whether you take a square root of the width ratio."]],
+ chk:{q:"In a YDSE the field amplitude is proportional to slit width. One slit has width d, the other xd. If Imax : Imin = 4 : 1, then x is",o:["3","2","4","9"],a:0,why:"((x + 1)/(x − 1))² = 4, so (x + 1)/(x − 1) = 2 and x = 3."}},
+
+{id:"656445417",key:"6564451427",paper:"2025-01-23_S2",qn:42,unit:"Optics",tp:"Mirrors",
+ q:"A concave mirror of focal length f in air is dipped in a liquid of refractive index μ. Its focal length in the liquid will be:",
+ terms:[["concave mirror","Works by reflection only: f = R/2."],["dipped in a liquid","Reflection doesn't depend on the medium."]],
+ o:["f/μ","μf","f","f/(μ − 1)"],a:2,why:"A mirror's focal length is R/2, set by its shape alone. Reflection doesn't involve the medium, so f stays the same.",
+ miss:{0:["That's a lens idea. Mirrors reflect:","f = R/2, whatever the medium."],1:["Reflection ignores the medium.","f = R/2 stays the same."],3:["(μ − 1) is for lenses.","A mirror keeps f = R/2."]},
+ les:[[
+  "S:Mirrors and lenses behave differently in liquids.",
+  "#Mirror","f = R/2","Only shape matters","b:Law of reflection: i = r",
+  "S:The angle of reflection equals the angle of incidence in any medium.",">","#In a liquid","i = r still","Same R, same f","!f stays f","?",
+  "S:Answer: f."],[
+  "S:Contrast with a lens, which depends on refraction.",
+  "#Lens in liquid","1/f ∝ (μ_lens/μ_liquid − 1)","b:f changes","#Mirror in liquid","f = R/2","b:f doesn't change",
+  "S:That's the whole trick.",">","#Rule","Reflection: medium-free","Refraction: medium-dependent","!f",
+  "S:Whenever a question dips a mirror in liquid, the focal length stays put."]],
+ chk:{q:"A glass convex lens (μ = 1.5) of focal length f in air is dipped in water (μ = 4/3). Its focal length becomes",o:["4f","f","3f/4","f/4"],a:0,why:"f_w/f_a = 0.5/(1.125 − 1) = 4. A lens changes in water; a mirror would not."}}
 ];

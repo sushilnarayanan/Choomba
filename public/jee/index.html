@@ -197,7 +197,7 @@ body.focus .nav,body.focus .tabs{display:none}body.focus{padding-bottom:0}
 .ask input{flex:1;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #e3e3e0;background:#fff;color:#1f2430}
 .ask button{border-radius:12px;border:0;background:#1f2430;color:#fff;padding:0 16px;min-height:44px;font-weight:600}
 </style>
-<footer class="wrap ft"><p class="note">Free beta. Kinematics uses 12 real JEE Main 2025 questions, each checked against NTA's final answer key. More chapters are being added. Topic counts come from 248 Physics questions in 11 JEE Main 2025 papers, checked against NTA's final keys. <a href="privacy.html">Privacy</a></p></footer>
+<footer class="wrap ft"><p class="note">Free beta. Questions are real JEE Main 2025 papers, each checked against NTA's final answer key. More chapters are being added. Topic counts come from 248 Physics questions in 11 JEE Main 2025 papers, checked against NTA's final keys. <a href="privacy.html">Privacy</a></p></footer>
 <nav class="tabs" id="tabs"></nav>
 
 <div class="wbo" id="wbo" role="dialog" aria-modal="true" aria-labelledby="wtitle">
@@ -235,7 +235,11 @@ const Q=PQ;
 const KIN=Q.map((q,i)=>i).filter(i=>Q[i].unit==='Kinematics');
 const MOCK=[0,2,5,6,8,9];
 const TOP=[...new Set(KIN.map(i=>Q[i].tp))].map(n=>({n,qs:KIN.filter(i=>Q[i].tp===n)})).map(t=>({...t,c:t.qs.length}));
-const CH=[['Optics', 33], ['Electrostatics', 24], ['Properties of solids and liquids', 23], ['Rotational motion', 18], ['Units and measurements', 15], ['Atoms and nuclei', 14], ['Magnetism', 14], ['Thermodynamics', 13], ['Kinematics', 12], ['Oscillations and waves', 11], ['Electronic devices', 10], ['Current electricity', 10], ['Work, energy, power', 9], ['Dual nature', 7], ['EMI and AC', 7], ['Kinetic theory', 7], ['EM waves', 7], ['Laws of motion', 6], ['Gravitation', 6], ['Experimental skills', 2]];
+const CH=[['Optics',33],['Electrostatics',24],['Properties of Solids and Liquids',23],['Rotational Motion',18],['Units and Measurements',15],['Atoms and Nuclei',14],['Magnetic Effects of Current and Magnetism',14],['Thermodynamics',13],['Kinematics',12],['Oscillations and Waves',11],['Electronic Devices',10],['Current Electricity',10],['Work, Energy and Power',9],['Dual Nature of Matter and Radiation',7],['Electromagnetic Induction and AC',7],['Kinetic Theory of Gases',7],['Electromagnetic Waves',7],['Laws of Motion',6],['Gravitation',6],['Experimental Skills',2]];
+const SHORT={'Properties of Solids and Liquids':'Solids and liquids','Magnetic Effects of Current and Magnetism':'Magnetism','Work, Energy and Power':'Work, energy, power','Dual Nature of Matter and Radiation':'Dual nature','Electromagnetic Induction and AC':'EMI and AC','Kinetic Theory of Gases':'Kinetic theory','Electromagnetic Waves':'EM waves'};
+const nm=u=>SHORT[u]||u;
+const inUnit=u=>Q.map((q,i)=>i).filter(i=>Q[i].unit===u);
+const topicsOf=u=>{const ix=inUnit(u);return [...new Set(ix.map(i=>Q[i].tp))].map(n=>({n,qs:ix.filter(i=>Q[i].tp===n)}))};
 const PYQ_N=248,PYQ_PAPERS=11;
 
 /* ---------- board lessons ---------- */
@@ -481,16 +485,16 @@ function homeV(){
   `<div class="g g4">${WAYS.map(w=>`<button class="way" data-way="${w.k}">${w.i}<b>${w.t}</b><span>${w.s}</span></button>`).join('')}</div>
   <div class="split"><div class="card soft"><h3>How it teaches</h3><p>Hover any underlined word in a question to see what it means there. Get a question wrong and a whiteboard opens: a pen writes the explanation line by line, aimed at the mistake you made. Say <b>Got it</b> and you get a similar question to prove it. Say <b>Explain differently</b> and it teaches it another way.</p></div><div class="prev">${PREV}<em>A real lesson from this prototype</em></div></div>`}
   <div class="card"><div class="ph"><div><h3>What JEE Main 2025 asked most in Physics</h3><p class="note">${PYQ_N} questions from ${PYQ_PAPERS} real NTA papers, every answer checked against NTA's final key.</p></div></div>
-  ${CH.slice(0,8).map(([n,c])=>`<div class="li"><div style="flex:1"><b>${n}</b><div class="freq"><i style="width:${c/CH[0][1]*100}%"></i><small>${c} questions · ${Math.round(c/PYQ_N*100)}%</small></div></div>${n==='Kinematics'?`<button class="btn ghost" data-prac="${KIN.join(',')}" data-lab="Kinematics">Practise</button>`:`<small class="note">Lessons soon</small>`}</div>`).join('')}</div>${WAIT}`;
+  ${CH.slice(0,8).map(([n,c])=>`<div class="li"><div style="flex:1"><b>${nm(n)}</b><div class="freq"><i style="width:${c/CH[0][1]*100}%"></i><small>${c} questions · ${Math.round(c/PYQ_N*100)}%</small></div></div>${inUnit(n).length?`<button class="btn ghost" data-prac="${inUnit(n).join(',')}" data-lab="${nm(n)}">Practise</button>`:`<small class="note">Lessons soon</small>`}</div>`).join('')}</div>${WAIT}`;
 }
 function learnV(){
   const mx=CH[0][1],cnt=(CH.find(c=>c[0]===S.chap)||[,0])[1];
   return `<div class="ph"><div><h1>Learn</h1><p>Chapters ranked by how often JEE Main asks them</p></div></div>
   <div class="subj"><button class="on">Physics</button><button disabled>Chemistry · soon</button><button disabled>Maths · soon</button></div>
   <div class="split">
-   <div class="card"><h3>Chapters</h3><div>${CH.map(([n,c])=>`<button class="ch ${S.chap===n?'on':''}" data-ch="${n}"><span>${n}</span><i style="width:${c/mx*100}%"></i><b>${c}</b></button>`).join('')}</div><p class="note">Questions per chapter in ${PYQ_N} Physics questions from ${PYQ_PAPERS} JEE Main 2025 papers, checked against NTA's final keys.</p></div>
-   <div class="card"><h3>${S.chap}</h3><p class="note">${cnt} of ${PYQ_N} questions in 2025 papers</p>
-    ${S.chap==='Kinematics'?TOP.map(t=>{const m=t.qs.filter(i=>saved.mast.includes(i)).length;return `<div class="li"><div><b><span class="dotm ${m===t.qs.length?'on':''}"></span>${t.n}</b><small>${m}/${t.qs.length} mastered</small></div><button class="btn ghost" data-prac="${t.qs.join(',')}" data-lab="${t.n}">Practise</button></div>`}).join('')+`<button class="btn" data-prac="${KIN.join(',')}" data-lab="Kinematics">Practise all of Kinematics</button>`:'<p>Lessons for this chapter arrive with the PYQ database. Kinematics is ready to try.</p><div><button class="btn ghost" data-ch="Kinematics">Open Kinematics</button></div>'}
+   <div class="card"><h3>Chapters</h3><div>${CH.map(([n,c])=>`<button class="ch ${S.chap===n?'on':''}" data-ch="${n}"><span>${nm(n)}</span><i style="width:${c/mx*100}%"></i><b>${c}</b></button>`).join('')}</div><p class="note">Questions per chapter in ${PYQ_N} Physics questions from ${PYQ_PAPERS} JEE Main 2025 papers, checked against NTA's final keys.</p></div>
+   <div class="card"><h3>${nm(S.chap)}</h3><p class="note">${cnt} of ${PYQ_N} questions in 2025 papers</p>
+    ${inUnit(S.chap).length?topicsOf(S.chap).map(t=>{const m=t.qs.filter(i=>saved.mast.includes(Q[i].id)).length;return `<div class="li"><div><b><span class="dotm ${m===t.qs.length?'on':''}"></span>${t.n}</b><small>${t.qs.length} question${t.qs.length>1?'s':''} · ${m} mastered</small></div><button class="btn ghost" data-prac="${t.qs.join(',')}" data-lab="${t.n}">Practise</button></div>`}).join('')+`<button class="btn" data-prac="${inUnit(S.chap).join(',')}" data-lab="${nm(S.chap)}">Practise all of ${nm(S.chap)}</button>`:'<p>Lessons for this chapter are being written. Chapters with lessons: '+CH.filter(([n])=>inUnit(n).length).map(([n])=>nm(n)).join(', ')+'.</p>'}
    </div>
   </div>`;
 }
@@ -545,7 +549,7 @@ function practiceV(){
     ${answered?'':`<div class="row"><button class="btn" id="chkb" ${PR.pick===null||PR.pick===''?'disabled':''}>Check answer</button>${chk?'':'<button class="link" id="teach">I don’t know, teach me</button>'}</div>`}
     ${fb}
    </section>
-   <aside class="card soft"><h3>How this works</h3><p>Answer first. If it goes wrong, the board opens and teaches exactly that mistake. When you say Got it, you get a new version to prove it.</p><p class="note">Mastered so far: ${saved.mast.filter(i=>i<Q.length).length} of ${Q.length} real questions.</p></aside>
+   <aside class="card soft"><h3>How this works</h3><p>Answer first. If it goes wrong, the board opens and teaches exactly that mistake. When you say Got it, you get a new version to prove it.</p><p class="note">Mastered so far: ${Q.filter(x=>saved.mast.includes(x.id)).length} of ${Q.length} real questions.</p></aside>
   </div>`;
 }
 function missFor(q,pick,chk){
@@ -562,7 +566,7 @@ function bindPractice(){
   const cb=$('chkb');if(cb)cb.onclick=()=>{
     const ok=c.o?PR.pick===c.a:Math.abs(parseFloat(PR.pick)-c.a)<1e-6;track(chk?'check_answered':'question_answered',{q:PR.set[PR.i],correct:ok});if(chk&&ok)track('check_passed',{q:PR.set[PR.i]});
     if(!chk){if(ok){PR.ph='right';render()}else{PR.ph='wrong';render();PR.taught++;const m=missFor(q,PR.pick,false);timers.push(setTimeout(()=>openBoard(q.L,0,m,toCheck),RM?0:700))}}
-    else{if(ok){PR.ph='mastered';PR.mast++;if(!saved.mast.includes(PR.set[PR.i])){saved.mast.push(PR.set[PR.i]);persist()}}else PR.ph='notyet';render()}
+    else{if(ok){PR.ph='mastered';PR.mast++;if(!saved.mast.includes(q.id)){saved.mast.push(q.id);persist()}}else PR.ph='notyet';render()}
   };
   const t=$('teach');if(t)t.onclick=()=>{PR.taught++;openBoard(q.L,0,PR.ph==='wrong'?missFor(q,PR.pick,false):null,PR.ph==='right'?null:toCheck)};
   const t2=$('teach2');if(t2)t2.onclick=()=>{PR.taught++;PR.vi=(PR.vi+1)%2;openBoard(q.L,PR.vi,missFor(q,PR.pick,true),toCheck)};
