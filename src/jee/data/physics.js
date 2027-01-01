@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={w3:[375,155],t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -2688,5 +2688,181 @@ const PQ=[
   "#Sign","T₂ > T₁","ln(T₂/T₁) > 0","b:entropy rises ✓",
   "S:Cooling would give a negative answer.",">","#So","!m ln(T₂/T₁)",
   "g:Constant T: ΔS = Q/T","S:If temperature were constant, like melting, it would just be Q over T."]],
- chk:{q:"1 kg of water (c = 4200 J/kg K) is heated reversibly from 300 K to 600 K. Its change in entropy is",o:["4200 ln 2 J/K","4200 J/K","0","1.26 × 10⁶ J/K"],a:0,why:"ΔS = mc ln(T₂/T₁) = 4200 ln 2 J/K."}}
+ chk:{q:"1 kg of water (c = 4200 J/kg K) is heated reversibly from 300 K to 600 K. Its change in entropy is",o:["4200 ln 2 J/K","4200 J/K","0","1.26 × 10⁶ J/K"],a:0,why:"ΔS = mc ln(T₂/T₁) = 4200 ln 2 J/K."}},
+
+{id:"603421259",key:"603421886",paper:"2025-04-02_S2",qn:34,unit:"Oscillations and Waves",tp:"Wave equation",note:"Option 1 was partly damaged in NTA's PDF and was restored. The answer (option 4) is unaffected.",
+ q:"A sinusoidal wave of wavelength 7.5 cm travels a distance of 1.2 cm along the x-direction in 0.3 sec. The crest P is at x = 0 at t = 0 sec and maximum displacement of the wave is 2 cm. Which equation correctly represents this wave?",
+ terms:[["wavelength 7.5 cm","k = 2π/λ ≈ 0.83 per cm."],["travels a distance of 1.2 cm along the x-direction in 0.3 sec","Speed v = 4 cm/s, so ω = kv ≈ 3.35 rad/s."],["The crest P is at x = 0 at t = 0","Start at maximum: use cosine."]],
+ o:["y = 2cos(0.15x − 0.5t) cm","y = 2cos(3.35x − 0.83t) cm","y = 2sin(0.83x − 3.5t) cm","y = 2cos(0.83x − 3.35t) cm"],a:3,why:"k = 2π/7.5 ≈ 0.83 cm⁻¹. v = 1.2/0.3 = 4 cm/s, ω = kv ≈ 3.35 s⁻¹. Crest at x = 0, t = 0 means cosine. y = 2cos(0.83x − 3.35t).",
+ miss:{0:["k = 2π/λ = 2π/7.5 ≈ 0.83,","ω = kv = 3.35."],1:["k and ω are swapped.","k = 0.83, ω = 3.35."],2:["A crest at x = 0, t = 0 needs","cos (sin gives 0 there)."]},
+ les:[[
+  "S:A travelling wave is y = A cos(kx − ωt) when there's a crest at the origin at time zero.",
+  "#Wave number","k = 2π/λ = 6.28/7.5","b:≈ 0.83 per cm",
+  "S:Speed from distance and time, then omega.","v = 1.2/0.3 = 4 cm/s",">","#Angular frequency","ω = kv = 0.83 × 4","≈ 3.35 rad/s","Crest at origin → cos","!y = 2cos(0.83x − 3.35t)","?",
+  "S:Answer: y equals 2 cos(0.83x minus 3.35t)."],[
+  "S:Check the speed from the answer: omega over k.",
+  "#Check","ω/k = 3.35/0.83","≈ 4 cm/s ✓",
+  "S:Minus sign between kx and omega t means travelling in +x.",">","#Direction","kx − ωt → +x","kx + ωt → −x","!2cos(0.83x − 3.35t)",
+  "g:v = ω/k","S:Speed is omega over k. Use it to test any wave equation."]],
+ chk:{q:"A wave has k = 1 cm⁻¹ (λ = 2π cm), speed 3 cm/s in +x and amplitude 4 cm, with a crest at x = 0 at t = 0. Its equation is",o:["y = 4cos(x − 3t) cm","y = 4cos(3x − t) cm","y = 4sin(x − 3t) cm","y = 4cos(x + 3t) cm"],a:0,why:"ω = kv = 3. Crest at origin → cos; +x → minus sign."}},
+
+{id:"603421933",key:"6034213177",paper:"2025-04-02_S1",qn:33,unit:"Oscillations and Waves",tp:"Superposition of SHM",
+ q:"A particle is subjected to two simple harmonic motions as: x₁ = √7 sin 5t cm and x₂ = 2√7 sin(5t + π/3) cm where x is displacement and t is time in seconds. The maximum acceleration of the particle is x × 10⁻² m s⁻². The value of x is:",
+ terms:[["two simple harmonic motions","Same ω: add like vectors at angle π/3."],["maximum acceleration","a_max = ω²A."]],
+ o:["25√7","5√7","125","175"],a:3,why:"A² = 7 + 28 + 2(√7)(2√7)cos 60° = 35 + 14 = 49, so A = 7 cm. a_max = ω²A = 25 × 7 = 175 cm/s² = 175 × 10⁻² m/s².",
+ miss:{0:["Combine amplitudes first:","A = √49 = 7 cm. 25 × 7 = 175."],1:["a_max = ω²A, not ωA.","ω² = 25, A = 7 → 175."],2:["A = 7 cm (with the cos 60° term).","25 × 7 = 175."]},
+ les:[[
+  "S:Two SHMs of the same frequency add into one SHM. Combine amplitudes like vectors.",
+  "#Resultant amplitude","A² = A₁² + A₂² + 2A₁A₂ cos φ","= 7 + 28 + 2(√7)(2√7)(½)","= 35 + 14 = 49 → A = 7 cm",
+  "S:Maximum acceleration is omega squared times amplitude.",">","#a_max","ω = 5 rad/s","a_max = 25 × 7 = 175 cm/s²","= 175 × 10⁻² m/s²","!x = 175","?",
+  "S:Answer: 175."],[
+  "S:Think of rotating arrows, phasors.",
+  "#Phasors","√7 at 0°","2√7 at 60°","resultant: 7",
+  "S:Same omega, so the combination is still simple harmonic.",">","#Then","a = −ω²x","max at x = A","!175 × 10⁻²",
+  "g:cm/s² → 10⁻² m/s²","S:Notice the answer is already in the units the question wants."]],
+ chk:{q:"x₁ = 3 sin 2t cm and x₂ = 4 sin(2t + π/2) cm act on a particle. Its maximum acceleration is x × 10⁻² m/s². Find x.",o:["20","28","14","10"],a:0,why:"A = √(9 + 16) = 5 cm. a_max = 4 × 5 = 20 cm/s²."}},
+
+{id:"347577561",key:"3475771914",paper:"2025-04-03_S1",qn:36,unit:"Oscillations and Waves",tp:"Spring–block SHM",fig:"w3",
+ q:"Two blocks of masses m and M, (M > m), are placed on a frictionless table as shown in figure. A massless spring with spring constant k is attached with the lower block. If the system is slightly displaced and released, then (μ = coefficient of friction between the two blocks) A. The time period of small oscillation of the two blocks is T = 2π√((m + M)/k) B. The acceleration of the blocks is a = −kx/(M + m) (x = displacement of the blocks from the mean position) C. The magnitude of the frictional force on the upper block is mμ|x|/(M + m) D. The maximum amplitude of the upper block, if it does not slip, is μ(M + m)g/k E. Maximum frictional force can be μ(M + m)g. Choose the correct answer from the options given below:",
+ terms:[["frictionless table","Only the spring acts on the pair horizontally."],["if it does not slip","Both blocks move together, so friction gives m its acceleration."]],
+ o:["A, B, C Only","B, C, D Only","C, D, E Only","A, B, D Only"],a:3,why:"Together: a = −kx/(M + m) (B), T = 2π√((M + m)/k) (A). Friction on m = m|a| = mk|x|/(M + m), not mμ|x|/(M + m) (C false). No slip needs mkA/(M + m) ≤ μmg → A ≤ μ(M + m)g/k (D). Max friction is μmg (E false).",
+ miss:{0:["C is wrong: friction = m × a","= mk|x|/(M+m), with k, not μ."],1:["C has μ where k belongs.","A is true: both masses oscillate."],2:["C and E are false.","Max friction is μmg, not μ(M+m)g."]},
+ les:[[
+  "S:If the top block doesn't slip, both move as one mass M plus m on the spring.",
+  "#Together","a = −kx/(M + m) (B ✓)","T = 2π√((M + m)/k) (A ✓)",
+  "S:Friction is the only force on the top block. It must give it that acceleration.",">","#Friction on m","f = m|a| = mk|x|/(M + m)","r:C has μ instead of k ✗","Max f = μmg → E ✗","A ≤ μ(M+m)g/k (D ✓)","!A, B, D","?",
+  "S:Answer: A, B and D only."],[
+  "S:Find the slipping limit. Friction is largest at the ends, where acceleration is biggest.",
+  "#Slip limit","f_max at x = A","mkA/(M + m) ≤ μmg","A ≤ μ(M + m)g/k",
+  "S:The top block's mass cancels.",">","#So","D is true","!A, B, D",
+  "g:Friction supplies m·a, capped at μmg","S:Static friction is whatever is needed, up to mu m g."]],
+ chk:{q:"In the same setup with m = 1 kg, M = 3 kg, k = 100 N/m, μ = 0.5 and g = 10 m/s², the largest amplitude without slipping is",o:["0.2 m","0.05 m","0.4 m","0.1 m"],a:0,why:"A = μ(M + m)g/k = 0.5 × 4 × 10/100 = 0.2 m."}},
+
+{id:"347577110",key:"347577377",paper:"2025-04-03_S2",qn:35,unit:"Oscillations and Waves",tp:"Sound in pipes",note:"Option 4 was damaged in NTA's PDF and was restored as 370 m/s. The answer (option 1) is unaffected.",
+ q:"In the resonance experiment, two air columns (closed at one end) of 100 cm and 120 cm long, give 15 beats per second when each one is sounding in the respective fundamental modes. The velocity of sound in the air column is:",
+ terms:[["closed at one end","Fundamental f = v/4L."],["15 beats per second","The two frequencies differ by 15 Hz."]],
+ o:["360 m/s","340 m/s","335 m/s","370 m/s"],a:0,why:"f₁ − f₂ = v/4(1/1.0 − 1/1.2) = v/4 × 1/6 = v/24 = 15, so v = 360 m/s.",
+ miss:{1:["v/4 × (1/1 − 1/1.2) = v/24 = 15.","v = 360 m/s."],2:["1/1.0 − 1/1.2 = 1/6.","v/24 = 15 → 360 m/s."],3:["Solve v/24 = 15:","v = 360 m/s."]},
+ les:[[
+  "S:A pipe closed at one end has fundamental frequency v over 4L.",
+  "#Two pipes","f₁ = v/(4 × 1.0)","f₂ = v/(4 × 1.2)",
+  "S:The beat frequency is their difference.",">","#Beats","f₁ − f₂ = (v/4)(1 − 1/1.2)","= (v/4)(1/6) = v/24","v/24 = 15","!v = 360 m/s","?",
+  "S:Answer: 360 metres per second."],[
+  "S:Check with the answer: 360 over 4 is 90 hertz for the 1 metre pipe.",
+  "#Check","f₁ = 360/4 = 90 Hz","f₂ = 360/4.8 = 75 Hz","90 − 75 = 15 ✓",
+  "S:Longer pipe, lower note.",">","#So","!360 m/s",
+  "g:Closed: v/4L · Open: v/2L","S:Closed pipes give v over 4L; open pipes v over 2L."]],
+ chk:{q:"Two closed pipes of lengths 80 cm and 100 cm give 20 beats per second in their fundamental modes. The speed of sound is",o:["320 m/s","340 m/s","360 m/s","300 m/s"],a:0,why:"(v/4)(1/0.8 − 1) = v/16 = 20, so v = 320 m/s."}},
+
+{id:"603421784",key:"6034212669",paper:"2025-04-04_S2",qn:34,unit:"Oscillations and Waves",tp:"Wave equation",
+ q:"Displacement of a wave is expressed as x(t) = 5cos(628t + π/2) m. The wavelength of the wave when its velocity is 300 m/s is: (π = 3.14)",
+ terms:[["628t","ω = 628 rad/s, so f = 628/2π = 100 Hz."],["velocity is 300 m/s","λ = v/f."]],
+ o:["0.5 m","3 m","5 m","0.33 m"],a:1,why:"f = 628/(2 × 3.14) = 100 Hz. λ = v/f = 300/100 = 3 m.",
+ miss:{0:["f = ω/2π = 100 Hz.","λ = 300/100 = 3 m."],2:["5 m is the amplitude.","λ = v/f = 3 m."],3:["Flipped: λ = v/f = 300/100","= 3 m."]},
+ les:[[
+  "S:Get the frequency from omega, then wavelength from speed.",
+  "#Frequency","ω = 628 rad/s","f = ω/2π = 628/6.28","b:= 100 Hz",
+  "S:Wavelength is speed over frequency.",">","#Wavelength","λ = v/f = 300/100","!λ = 3 m","?",
+  "S:Answer: 3 metres."],[
+  "S:The amplitude 5 and phase pi over 2 are distractors.",
+  "#Ignore","Amplitude 5 m","Phase π/2","b:don't affect λ",
+  "S:Only omega and the speed matter.",">","#So","λ = 2πv/ω","= 6.28 × 300/628 = 3","!3 m",
+  "g:λ = 2πv/ω","S:One line: lambda equals 2 pi v over omega."]],
+ chk:{q:"A wave has x(t) = 2cos(314t) m and travels at 50 m/s (π = 3.14). Its wavelength is",o:["1 m","2 m","0.5 m","6.28 m"],a:0,why:"f = 314/6.28 = 50 Hz, λ = 50/50 = 1 m."}},
+
+{id:"347577176",key:"347577597",paper:"2025-04-04_S1",qn:26,unit:"Oscillations and Waves",tp:"Sound in pipes",
+ q:"In an experiment with a closed organ pipe, it is filled with water by (1/5)th of its volume. The frequency of the fundamental note will change by",
+ terms:[["closed organ pipe","f = v/4L."],["filled with water by (1/5)th","The air column shrinks to 4L/5."]],
+ o:["20%","25%","−20%","−25%"],a:1,why:"Air column becomes 4L/5. f ∝ 1/L, so f becomes 5/4 of the original: a 25% increase.",
+ miss:{0:["f ∝ 1/L: L × 4/5 gives","f × 5/4, +25%, not +20%."],2:["Shorter column, higher note:","the change is positive, +25%."],3:["Frequency rises, not falls:","+25%."]},
+ les:[[
+  "S:Water takes up part of the pipe. Only the air column sings.",
+  "#Air column","L → L − L/5 = 4L/5",
+  "S:Frequency goes as one over length.",">","#Frequency","f = v/4L","f' = v/(4 × 4L/5) = (5/4)f","change = +25%","!+25%","?",
+  "S:Answer: 25 percent increase."],[
+  "S:Watch the percentage trap: 20% shorter doesn't mean 20% higher.",
+  "#Numbers","L = 100 → 80 cm","f ∝ 1/L: 1/80 vs 1/100","ratio = 100/80 = 1.25",
+  "S:That's a 25 percent rise.",">","#So","!+25%",
+  "g:Inverse change ≠ same %","S:For inverse relations, percentages don't mirror."]],
+ chk:{q:"A closed pipe is half filled with water. The fundamental frequency of its air column changes by",o:["+100%","+50%","−50%","+200%"],a:0,why:"L halves, so f doubles: +100%."}},
+
+{id:"3475772119",key:"3475777458",paper:"2025-04-07_S1",qn:34,unit:"Oscillations and Waves",tp:"Beats",
+ q:"Two harmonic waves moving in the same direction superimpose to form a wave x = a cos(1.5t) cos(50.5t) where t is in seconds. Find the period with which they beat. (close to nearest integer)",
+ terms:[["cos(1.5t) cos(50.5t)","The slow factor is the envelope; the fast one is the carrier."],["period with which they beat","The loudness repeats twice per envelope cycle."]],
+ o:["2 s","4 s","6 s","1 s"],a:0,why:"The two waves have ω = 52 and 49 rad/s. Beat angular frequency = 3 rad/s. Beat period = 2π/3 ≈ 2.1 s ≈ 2 s.",
+ miss:{1:["Loudness peaks twice per envelope","cycle: beat period = 2π/3 ≈ 2 s."],2:["Beat ω = 52 − 49 = 3 rad/s.","T = 2π/3 ≈ 2 s."],3:["2π/3 ≈ 2.09 s, nearest 2 s.","Not 1 s."]},
+ les:[[
+  "S:Turn the product back into a sum of two waves.",
+  "#cos A cos B","= ½[cos(A + B) + cos(A − B)]","ω₁ = 50.5 + 1.5 = 52","ω₂ = 50.5 − 1.5 = 49",
+  "S:Beats come from the difference in angular frequency.",">","#Beat period","ω_beat = 52 − 49 = 3 rad/s","T = 2π/3 ≈ 2.09 s","!≈ 2 s","?",
+  "S:Answer: about 2 seconds."],[
+  "S:Why not the envelope's own period, 2 pi over 1.5?",
+  "#Envelope","cos(1.5t) period ≈ 4.2 s","Loudness ∝ cos²","b:repeats every 2.1 s",
+  "S:Loudness depends on the square, so it repeats twice as often.",">","#So","beat period ≈ 2 s","!2 s",
+  "g:f_beat = f₁ − f₂","S:Beat frequency is the difference of the two frequencies."]],
+ chk:{q:"A wave x = a cos(πt) cos(50t) is formed by two superposed waves. The beat period is",o:["1 s","2 s","0.5 s","4 s"],a:0,why:"ω₁ − ω₂ = 2π rad/s, so T_beat = 2π/2π = 1 s."}},
+
+{id:"6034212243",key:"6034217843",paper:"2025-04-07_S2",qn:35,unit:"Oscillations and Waves",tp:"Wave equation",
+ q:"The equation of a wave travelling on a string is y = sin[20πx + 10πt], where x and t are distance and time in SI units. The minimum distance between two points having the same oscillating speed is:",
+ terms:[["20πx","k = 20π, so λ = 2π/k = 0.1 m."],["same oscillating speed","Points half a wavelength apart always move with equal speed."]],
+ o:["2.5 cm","5.0 cm","10 cm","20 cm"],a:1,why:"λ = 2π/20π = 0.1 m = 10 cm. Points λ/2 apart move in opposite directions with equal speed at every instant: 5 cm.",
+ miss:{0:["λ/4 apart: one at rest when","the other is fastest. Use λ/2."],2:["10 cm is a full λ: same speed,","but λ/2 = 5 cm is closer."],3:["λ = 2π/k = 0.1 m = 10 cm.","Half of it: 5 cm."]},
+ les:[[
+  "S:Find the wavelength from k.",
+  "#Wavelength","k = 20π","λ = 2π/k = 0.1 m = 10 cm",
+  "S:Points half a wavelength apart are always exactly opposite: same speed, opposite direction.",">","#Same speed always","Δx = λ/2","v₁ = −v₂","|v₁| = |v₂|","!5 cm","?",
+  "S:Answer: 5 centimetres."],[
+  "S:Check: a quarter wavelength apart doesn't work.",
+  "#λ/4 apart","phase differs by 90°","one at rest, other fastest","r:not equal",
+  "S:Half a wavelength is the smallest gap that works at all times.",">","#So","λ/2 = 5 cm","!5 cm",
+  "g:λ/2 apart: opposite phase","S:Points in opposite phase share speed and differ in direction."]],
+ chk:{q:"For the wave y = sin(10πx + 20πt) (SI), the minimum distance between two points that always have the same oscillating speed is",o:["10 cm","20 cm","5 cm","40 cm"],a:0,why:"λ = 2π/10π = 0.2 m. λ/2 = 10 cm."}},
+
+{id:"3475772521",key:"3475778864",paper:"2025-04-08_S2",qn:34,unit:"Oscillations and Waves",tp:"Waves on strings",note:"Option 3 was an unreadable image in NTA's PDF; 1/2 is a restored distractor. The answer (option 2) is unaffected.",
+ q:"Two strings with circular cross section and made of same material, are stretched to have same amount of tension. A transverse wave is then made to pass through both the strings. The velocity of the wave in the first string having the radius of cross section R is v₁, and that in the other string having radius of cross section R/2 is v₂. Then v₂/v₁ =",
+ terms:[["same material","Same density: mass per length μ ∝ r²."],["same amount of tension","v = √(T/μ)."]],
+ o:["4","2","1/2","√2"],a:1,why:"v = √(T/μ) and μ ∝ r². So v ∝ 1/r. Half the radius gives twice the speed: v₂/v₁ = 2.",
+ miss:{0:["v ∝ 1/r, not 1/r².","Half radius → 2× speed."],2:["Thinner string is lighter,","so waves go faster: 2."],3:["μ ∝ r², so v ∝ 1/r.","Ratio = 2."]},
+ les:[[
+  "S:Wave speed on a string is root of tension over mass per length.",
+  "#v = √(T/μ)","μ = ρ × πr²","b:μ ∝ r²",
+  "S:So speed goes as one over r.",">","#Ratio","v ∝ 1/r","r₂ = R/2","v₂/v₁ = 2","!2","?",
+  "S:Answer: 2."],[
+  "S:A guitar's thin strings carry faster waves at the same tension. That's why they sound higher.",
+  "#Thin vs thick","thinner → lighter per metre","→ faster waves","→ higher notes",
+  "S:Numbers: a quarter of the mass per metre, root of 4 gives 2.",">","#So","μ₂ = μ₁/4","v₂ = 2v₁","!2",
+  "g:v ∝ 1/√μ ∝ 1/r","S:Mass per length goes as r squared; speed goes as one over r."]],
+ chk:{q:"Two strings of the same material and tension have radii r and 3r. The ratio of wave speeds, thick : thin, is",o:["1/3","3","1/9","√3"],a:0,why:"v ∝ 1/r, so the thick string carries waves at 1/3 the speed."}},
+
+{id:"3475772527",key:"3475778887",paper:"2025-04-08_S2",qn:40,unit:"Oscillations and Waves",tp:"Superposition of waves",note:"Option 2 was an unreadable image in NTA's PDF; [2√3, π/3] is a restored distractor. The answer (option 1) is unaffected.",
+ q:"The amplitude and phase of a wave that is formed by the superposition of two harmonic travelling waves, y₁(x, t) = 4 sin(kx − ωt) and y₂(x, t) = 2 sin(kx − ωt + 2π/3), are: (Take the angular frequency of initial waves same as ω)",
+ terms:[["superposition","Add as phasors: amplitudes 4 and 2 at 120°."],["phase","tan δ = A₂ sin φ / (A₁ + A₂ cos φ)."]],
+ o:["[2√3, π/6]","[2√3, π/3]","[√3, π/6]","[6, 2π/3]"],a:0,why:"A² = 16 + 4 + 2(4)(2)cos 120° = 12, A = 2√3. tan δ = 2 sin 120°/(4 + 2 cos 120°) = √3/3, δ = π/6.",
+ miss:{1:["tan δ = √3/3 = 1/√3,","so δ = π/6, not π/3."],2:["A² = 16 + 4 − 8 = 12.","A = 2√3, not √3."],3:["6 adds them in phase. At 120°:","A = 2√3."]},
+ les:[[
+  "S:Same k and omega, so add amplitudes like arrows at 120 degrees.",
+  "#Amplitude","A² = 4² + 2² + 2(4)(2)cos 120°","= 16 + 4 − 8 = 12","b:A = 2√3",
+  "S:The phase is the angle of the resultant arrow.",">","#Phase","tan δ = 2 sin 120° / (4 + 2 cos 120°)","= √3 / 3","!δ = π/6","?",
+  "S:Answer: 2 root 3, and pi over 6."],[
+  "S:Draw it: a 4 arrow along the x-axis, a 2 arrow at 120 degrees.",
+  "#Components","x: 4 + 2cos 120° = 3","y: 2 sin 120° = √3","resultant: √(9 + 3) = √12",
+  "S:Angle: tan inverse of root 3 over 3.",">","#So","A = 2√3, δ = 30°","!(2√3, π/6)",
+  "g:Resolve into x and y","S:Components make any phasor sum easy."]],
+ chk:{q:"y₁ = 3 sin(kx − ωt) and y₂ = 4 sin(kx − ωt + π/2) superpose. The resultant amplitude and phase are",o:["5, tan⁻¹(4/3)","7, π/2","5, tan⁻¹(3/4)","1, π/2"],a:0,why:"A = √(9 + 16) = 5. tan δ = 4/3."}},
+
+{id:"7364751533",key:"7364755216",paper:"2025-01-28_S1",qn:33,unit:"Oscillations and Waves",tp:"Speed of sound",note:"The first line of this question was damaged in NTA's PDF.",
+ q:"Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Assertion A: A sound wave has higher speed in solids than gases. Reason R: Gases have higher value of Bulk modulus than solids. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["higher speed in solids","v = √(E/ρ): solids are far stiffer."],["Bulk modulus","Resistance to compression: much larger for solids."]],
+ o:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"],a:2,why:"Sound is faster in solids (A true). It's because solids have a much larger elastic modulus, not gases (R false).",
+ miss:{0:["R is false: solids have the","larger modulus, not gases."],1:["R is false, so it can't be","a correct statement at all."],3:["A is true: ~5000 m/s in steel,","~340 m/s in air."]},
+ les:[[
+  "S:Sound speed depends on stiffness over density.",
+  "#v = √(E/ρ)","Solids: E huge","Gases: E tiny","b:A true",
+  "S:The reason has it backwards.",">","#Reason","Gases are easy to squeeze","small bulk modulus","r:R false","!A true, R false","?",
+  "S:Answer: A is true but R is false."],[
+  "S:Numbers show how big the difference is.",
+  "#Speeds","Air: ~340 m/s","Water: ~1500 m/s","Steel: ~5000 m/s",
+  "S:Solids are denser too, but their stiffness wins by far.",">","#So","stiffness wins","!A true, R false",
+  "S:Put your ear on a railway track: you hear the train sooner through the steel."]],
+ chk:{q:"The speed of sound in a medium is v = √(E/ρ), where E is",o:["an elastic modulus of the medium","its viscosity","its surface tension","its specific heat"],a:0,why:"E is the relevant elastic modulus (bulk modulus for fluids, Young's modulus for rods)."}}
 ];
