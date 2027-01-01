@@ -195,7 +195,7 @@ body.focus .nav,body.focus .tabs{display:none}body.focus{padding-bottom:0}
 .ask input{flex:1;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1px solid #e3e3e0;background:#fff;color:#1f2430}
 .ask button{border-radius:12px;border:0;background:#1f2430;color:#fff;padding:0 16px;min-height:44px;font-weight:600}
 </style>
-<footer class="wrap ft"><p class="note">Free beta. The 6 questions here are written in JEE Main style, and every number on the boards is checked by script. Questions from real NTA papers, checked against NTA's final answer keys, are being added chapter by chapter. Topic counts shown are samples until that data is in. <a href="privacy.html">Privacy</a></p></footer>
+<footer class="wrap ft"><p class="note">Free beta. The 6 questions here are written in JEE Main style, and every number on the boards is checked by script. Questions from real NTA papers, checked against NTA's final answer keys, are being added chapter by chapter. Topic counts come from 248 Physics questions in 11 JEE Main 2025 papers, checked against NTA's final keys. <a href="privacy.html">Privacy</a></p></footer>
 <nav class="tabs" id="tabs"></nav>
 
 <div class="wbo" id="wbo" role="dialog" aria-modal="true" aria-labelledby="wtitle">
@@ -259,7 +259,8 @@ const Q=[
   L:'up',chk:{q:'A ball is thrown straight up at 30 m/s. Find its maximum height in metres. (g = 10 m/s²)',o:null,a:45,why:'H = 900 ÷ 20 = 45 m.'}}
 ];
 const TOP=[{n:'Projectile motion',c:11,qs:[0,1]},{n:'Vertical motion under gravity',c:11,qs:[5]},{n:'Motion graphs',c:9,qs:[4]},{n:'Relative motion: river and boat',c:7,qs:[2,3]}];
-const CH=[['Modern physics',44],['Current electricity',40],['Kinematics',38],['Magnetism',38],['Electrostatics',36],['Rotational motion',34],['Ray optics',34],['Work, energy, power',30],['EMI and AC',28],['Laws of motion',26],['Thermodynamics',26],['Semiconductors',24],['Gravitation',22],['Wave optics',18]];
+const CH=[['Optics', 33], ['Electrostatics', 24], ['Properties of solids and liquids', 23], ['Rotational motion', 18], ['Units and measurements', 15], ['Atoms and nuclei', 14], ['Magnetism', 14], ['Thermodynamics', 13], ['Kinematics', 12], ['Oscillations and waves', 11], ['Electronic devices', 10], ['Current electricity', 10], ['Work, energy, power', 9], ['Dual nature', 7], ['EMI and AC', 7], ['Kinetic theory', 7], ['EM waves', 7], ['Laws of motion', 6], ['Gravitation', 6], ['Experimental skills', 2]];
+const PYQ_N=248,PYQ_PAPERS=11;
 
 /* ---------- board lessons ---------- */
 const say=s=>({t:'say',s}),H=(c,x,y,s)=>({t:'h',c,x,y,s}),W=(c,x,y,s,i='k',z)=>({t:'w',c,x,y,s,i,z}),D=(c,d,i='k',sw=3,ar=false)=>({t:'d',c,d,i,sw,ar}),
@@ -498,17 +499,17 @@ function homeV(){
   ${plan?`<div class="split"><div class="card soft"><span class="pill">Your plan</span><h2>${plan.t}</h2><p>${plan.s}</p><div class="row"><button class="btn" data-way="${plan.k}">Continue</button><button class="link" id="reset">Change plan</button></div></div><div class="prev">${PREV}<em>Get one wrong and the board opens</em></div></div>`:
   `<div class="g g4">${WAYS.map(w=>`<button class="way" data-way="${w.k}">${w.i}<b>${w.t}</b><span>${w.s}</span></button>`).join('')}</div>
   <div class="split"><div class="card soft"><h3>How it teaches</h3><p>Hover any underlined word in a question to see what it means there. Get a question wrong and a whiteboard opens: a pen writes the explanation line by line, aimed at the mistake you made. Say <b>Got it</b> and you get a similar question to prove it. Say <b>Explain differently</b> and it teaches it another way.</p></div><div class="prev">${PREV}<em>A real lesson from this prototype</em></div></div>`}
-  <div class="card"><div class="ph"><div><h3>What JEE Main asks most in Kinematics</h3><p class="note">Questions per topic, 2019–2026. Sample counts.</p></div></div>
-  ${TOP.map(t=>`<div class="li"><div style="flex:1"><b>${t.n}</b><div class="freq"><i style="width:${t.c/11*100}%"></i><small>${t.c} times</small></div></div><button class="btn ghost" data-prac="${t.qs.join(',')}" data-lab="${t.n}">Practise</button></div>`).join('')}</div>${WAIT}`;
+  <div class="card"><div class="ph"><div><h3>What JEE Main 2025 asked most in Physics</h3><p class="note">${PYQ_N} questions from ${PYQ_PAPERS} real NTA papers, every answer checked against NTA's final key.</p></div></div>
+  ${CH.slice(0,8).map(([n,c])=>`<div class="li"><div style="flex:1"><b>${n}</b><div class="freq"><i style="width:${c/CH[0][1]*100}%"></i><small>${c} questions · ${Math.round(c/PYQ_N*100)}%</small></div></div>${n==='Kinematics'?`<button class="btn ghost" data-prac="0,1,2,3,4,5" data-lab="Kinematics">Practise</button>`:`<small class="note">Lessons soon</small>`}</div>`).join('')}</div>${WAIT}`;
 }
 function learnV(){
   const mx=CH[0][1],cnt=(CH.find(c=>c[0]===S.chap)||[,0])[1];
   return `<div class="ph"><div><h1>Learn</h1><p>Chapters ranked by how often JEE Main asks them</p></div></div>
   <div class="subj"><button class="on">Physics</button><button disabled>Chemistry · soon</button><button disabled>Maths · soon</button></div>
   <div class="split">
-   <div class="card"><h3>Chapters</h3><div>${CH.map(([n,c])=>`<button class="ch ${S.chap===n?'on':''}" data-ch="${n}"><span>${n}</span><i style="width:${c/mx*100}%"></i><b>${c}</b></button>`).join('')}</div><p class="note">Questions per chapter, 2019–2026. Sample counts until the PYQ database is built.</p></div>
-   <div class="card"><h3>${S.chap}</h3><p class="note">${cnt} questions in past papers</p>
-    ${S.chap==='Kinematics'?TOP.map(t=>{const m=t.qs.filter(i=>saved.mast.includes(i)).length;return `<div class="li"><div><b><span class="dotm ${m===t.qs.length?'on':''}"></span>${t.n}</b><small>Asked ${t.c} times · ${m}/${t.qs.length} mastered</small></div><button class="btn ghost" data-prac="${t.qs.join(',')}" data-lab="${t.n}">Practise</button></div>`}).join('')+'<button class="btn" data-prac="0,1,2,3,4,5" data-lab="Kinematics">Practise all of Kinematics</button>':'<p>Lessons for this chapter arrive with the PYQ database. Kinematics is ready to try.</p><div><button class="btn ghost" data-ch="Kinematics">Open Kinematics</button></div>'}
+   <div class="card"><h3>Chapters</h3><div>${CH.map(([n,c])=>`<button class="ch ${S.chap===n?'on':''}" data-ch="${n}"><span>${n}</span><i style="width:${c/mx*100}%"></i><b>${c}</b></button>`).join('')}</div><p class="note">Questions per chapter in ${PYQ_N} Physics questions from ${PYQ_PAPERS} JEE Main 2025 papers, checked against NTA's final keys.</p></div>
+   <div class="card"><h3>${S.chap}</h3><p class="note">${cnt} of ${PYQ_N} questions in 2025 papers</p>
+    ${S.chap==='Kinematics'?TOP.map(t=>{const m=t.qs.filter(i=>saved.mast.includes(i)).length;return `<div class="li"><div><b><span class="dotm ${m===t.qs.length?'on':''}"></span>${t.n}</b><small>${m}/${t.qs.length} mastered</small></div><button class="btn ghost" data-prac="${t.qs.join(',')}" data-lab="${t.n}">Practise</button></div>`}).join('')+'<button class="btn" data-prac="0,1,2,3,4,5" data-lab="Kinematics">Practise all of Kinematics</button>':'<p>Lessons for this chapter arrive with the PYQ database. Kinematics is ready to try.</p><div><button class="btn ghost" data-ch="Kinematics">Open Kinematics</button></div>'}
    </div>
   </div>`;
 }
