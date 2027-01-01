@@ -1,7 +1,7 @@
 /* Samjho · JEE Main 2025 Chemistry, real NTA questions.
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Same lesson step format as physics.js. Figure names start with "ch". */
-const CFIGS={ch9_75:[910,210],ch9_73:[460,280],ch9_64:[775,225],ch8_68:[316,118],ch8_63:[290,165],ch8_68d:[196,160],ch8_68c:[176,176],ch8_68b:[138,135],ch8_68a:[145,160],ch8_65d:[131,102],ch8_65c:[121,112],ch8_65b:[165,112],ch8_65a:[153,110],ch7_66:[660,185],ch6_75:[460,183],ch6_66:[470,540],ch6_65:[245,195],ch6_52:[745,285],ch6_68d:[206,183],ch6_68c:[152,139],ch6_68b:[168,69],ch6_68a:[225,136],ch6_57d:[467,222],ch6_57c:[470,208],ch6_57b:[462,220],ch6_57a:[470,228],ch5_70:[280,259],ch5_69:[585,218],ch5_65:[268,260],ch5_63:[695,753],ch5_56:[595,234],ch5_55:[415,320],ch5_65d:[257,268],ch5_65c:[307,214],ch5_65b:[319,224],ch5_65a:[300,230],ch4_71:[430,280],ch4_67:[575,173],ch4_66:[216,150],ch4_55:[425,313],ch4_67d:[386,256],ch4_67c:[369,253],ch4_67b:[398,196],ch4_67a:[364,196],ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
+const CFIGS={ch10_67:[845,245],ch10_68d:[311,223],ch10_68c:[311,169],ch10_68b:[350,172],ch10_68a:[478,179],ch10_57d:[268,231],ch10_57c:[233,231],ch10_57b:[262,233],ch10_57a:[260,210],ch9_75:[910,210],ch9_73:[460,280],ch9_64:[775,225],ch8_68:[316,118],ch8_63:[290,165],ch8_68d:[196,160],ch8_68c:[176,176],ch8_68b:[138,135],ch8_68a:[145,160],ch8_65d:[131,102],ch8_65c:[121,112],ch8_65b:[165,112],ch8_65a:[153,110],ch7_66:[660,185],ch6_75:[460,183],ch6_66:[470,540],ch6_65:[245,195],ch6_52:[745,285],ch6_68d:[206,183],ch6_68c:[152,139],ch6_68b:[168,69],ch6_68a:[225,136],ch6_57d:[467,222],ch6_57c:[470,208],ch6_57b:[462,220],ch6_57a:[470,228],ch5_70:[280,259],ch5_69:[585,218],ch5_65:[268,260],ch5_63:[695,753],ch5_56:[595,234],ch5_55:[415,320],ch5_65d:[257,268],ch5_65c:[307,214],ch5_65b:[319,224],ch5_65a:[300,230],ch4_71:[430,280],ch4_67:[575,173],ch4_66:[216,150],ch4_55:[425,313],ch4_67d:[386,256],ch4_67c:[369,253],ch4_67b:[398,196],ch4_67a:[364,196],ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
 const CQ=[
 
 {id:"603421276",key:"603421936",paper:"2025-04-02_S2",qn:51,unit:"Solutions",tp:"Molarity and temperature",
@@ -3426,5 +3426,325 @@ const CQ=[
   "#Net","add C (CO₂)","lose C (Hofmann, as CO₂)","b:Ph–Cl → Ph–NH₂",
   "S:A roundabout way to replace Cl with NH2.",">","#So","!93",
   "g:Hofmann: RCONH₂ → RNH₂","S:One carbon shorter."]],
- chk:{q:"Hofmann bromamide reaction of acetamide gives",o:["methylamine","ethylamine","acetic acid","acetonitrile"],a:0,why:"The amine has one carbon fewer than the amide."}}
+ chk:{q:"Hofmann bromamide reaction of acetamide gives",o:["methylamine","ethylamine","acetic acid","acetonitrile"],a:0,why:"The amine has one carbon fewer than the amide."}},
+
+{id:"656445427",key:"6564451452",paper:"2025-01-23_S2",qn:52,unit:"Chemical Thermodynamics",tp:"Spontaneity",
+ q:"The effect of temperature on spontaneity of reactions are represented as: (A) ΔH +, ΔS −, any T, non spontaneous (B) ΔH +, ΔS +, low T, spontaneous (C) ΔH −, ΔS −, low T, non spontaneous (D) ΔH −, ΔS +, any T, spontaneous. The incorrect combinations are:",
+ terms:[["spontaneity","ΔG = ΔH − TΔS < 0."]],
+ o:["(B) and (D) only","(A) and (C) only","(B) and (C) only","(A) and (D) only"],a:2,why:"B: ΔH +, ΔS + is spontaneous only at high T, not low T (incorrect). C: ΔH −, ΔS − is spontaneous at low T, not non-spontaneous (incorrect). A and D are correct.",
+ miss:{0:["D is correct: ΔH −, ΔS + is","always spontaneous."],1:["A is correct: ΔH +, ΔS − is","never spontaneous."],3:["A and D are both correct;","B and C are wrong."]},
+ les:[[
+  "S:Use ΔG = ΔH − TΔS for each sign pattern.",
+  "#Always / never","ΔH −, ΔS +: always ✓ (D)","ΔH +, ΔS −: never ✓ (A)",
+  "S:The two temperature-dependent cases.",">","#Depends on T","ΔH +, ΔS +: high T only","r:B says low T ✗","ΔH −, ΔS −: low T only","r:C says non-spont ✗","!(B) and (C)","?",
+  "S:Answer: B and C only."],[
+  "S:When signs agree, temperature decides which term wins.",
+  "#Rule","ΔS + helps at high T","ΔS − hurts at high T","b:TΔS grows with T",
+  "S:Melting ice is ΔH plus, ΔS plus: spontaneous only above 0 degrees.",">","#So","!C",
+  "g:ΔG = ΔH − TΔS","S:Four sign cases."]],
+ chk:{q:"Melting of ice (ΔH > 0, ΔS > 0) is spontaneous",o:["above 273 K","below 273 K","at all temperatures","never"],a:0,why:"TΔS outweighs ΔH only at high T."}},
+
+{id:"656445428",key:"6564451457",paper:"2025-01-23_S2",qn:53,unit:"Redox Reactions and Electrochemistry",tp:"Gibbs energy of cells",
+ q:"Standard electrode potentials for a few half cells are mentioned below: E°(Cu²⁺/Cu) = 0.34 V, E°(Zn²⁺/Zn) = −0.76 V, E°(Ag⁺/Ag) = 0.80 V, E°(Mg²⁺/Mg) = −2.37 V. Which one of the following cells gives the most negative value of ΔG°?",
+ terms:[["most negative value of ΔG°","ΔG° = −nFE°: largest positive nE°."]],
+ o:["Ag|Ag⁺ (1M)||Mg²⁺(1M)|Mg","Zn|Zn²⁺ (1M)||Mg²⁺(1M)|Mg","Cu|Cu²⁺ (1M)||Ag⁺(1M)|Ag","Zn|Zn²⁺ (1M)||Ag⁺(1M)|Ag"],a:3,why:"E° = E°(right) − E°(left). Zn|Ag: 0.80 − (−0.76) = 1.56 V (n = 2). Cu|Ag: 0.46 V. The Mg cells as written have negative E° (positive ΔG°). So Zn|Ag gives the most negative ΔG°.",
+ miss:{0:["E° = −2.37 − 0.80 < 0:","ΔG° positive."],1:["E° = −2.37 + 0.76 < 0:","non-spontaneous as written."],2:["E° = 0.46 V, smaller than","Zn|Ag's 1.56 V."]},
+ les:[[
+  "S:Cell emf: right (cathode) minus left (anode).",
+  "#E° values","Ag|Mg: −3.17 V","Zn|Mg: −1.61 V","Cu|Ag: +0.46 V","Zn|Ag: +1.56 V",
+  "S:ΔG° = −nFE°: biggest positive E° gives the most negative ΔG°.",">","#Pick","n = 2 for all","largest E°: Zn|Ag","!Option D","?",
+  "S:Answer: D."],[
+  "S:The Mg cells would be excellent if written the other way round.",
+  "#Direction matters","as written: negative E°","reversed: large positive",
+  "S:Read the cell notation carefully: anode on the left.",">","#So","!D",
+  "g:ΔG° = −nFE°","S:Positive E° → spontaneous."]],
+ chk:{q:"A cell has E° = 1.10 V and n = 2. ΔG° is about (F = 96500 C/mol)",o:["−212 kJ/mol","+212 kJ/mol","−106 kJ/mol","−424 kJ/mol"],a:0,why:"−2 × 96500 × 1.10 ≈ −212 kJ."}},
+
+{id:"656445429",key:"6564451459",paper:"2025-01-23_S2",qn:54,unit:"Solutions",tp:"Relative lowering of vapour pressure",
+ q:"When a non-volatile solute is added to the solvent, the vapour pressure of the solvent decreases by 10 mm of Hg. The mole fraction of the solute in the solution is 0.2. What would be the mole fraction of the solvent if decrease in vapour pressure is 20 mm of Hg?",
+ terms:[["decreases by 10 mm of Hg","Δp = p° × x_solute."]],
+ o:["0.8","0.6","0.4","0.2"],a:1,why:"Δp ∝ x_solute. 10 mm ↔ 0.2, so 20 mm ↔ 0.4. Solvent mole fraction = 1 − 0.4 = 0.6.",
+ miss:{0:["0.8 is the solvent fraction for","the 10 mm case. Now it's 0.6."],2:["0.4 is the solute fraction;","solvent = 0.6."],3:["Double the lowering doubles the","solute fraction: solute 0.4."]},
+ les:[[
+  "S:Raoult's law: the lowering is proportional to the solute's mole fraction.",
+  "#Proportion","Δp = p° x_solute","10 mm ↔ 0.2","20 mm ↔ 0.4",
+  "S:The question asks for the solvent.",">","#Solvent","1 − 0.4","!0.6","?",
+  "S:Answer: 0.6."],[
+  "S:From the first case, p° is 10/0.2 = 50 mm.",
+  "#Check","p° = 50 mm","20/50 = 0.4 solute","b:solvent 0.6",
+  "S:Read which mole fraction they want.",">","#So","!0.6",
+  "g:Δp/p° = x_solute","S:Relative lowering."]],
+ chk:{q:"A solvent's vapour pressure of 100 mm drops to 95 mm with a non-volatile solute. The solute mole fraction is",o:["0.05","0.95","0.5","5"],a:0,why:"5/100 = 0.05."}},
+
+{id:"656445431",key:"6564451467",paper:"2025-01-23_S2",qn:56,unit:"Equilibrium",tp:"Degree of dissociation",
+ q:"Consider the reaction X₂Y(g) ⇌ X₂(g) + ½Y₂(g). The equation representing correct relationship between the degree of dissociation (x) of X₂Y(g) with its equilibrium constant Kp is ______. Assume x to be very very small.",
+ terms:[["x to be very very small","Total moles ≈ 1, so partial pressures ≈ mole fraction × p."]],
+ o:["x = ∛(Kp/p)","x = ∛(2Kp²/p)","x = ∛(Kp/2p)","x = ∛(2Kp/p)"],a:1,why:"Moles: X₂Y 1 − x ≈ 1, X₂ x, Y₂ x/2, total ≈ 1. Kp = (xp)(xp/2)^½/p = x^(3/2)(p/2)^½. So x³ = 2Kp²/p.",
+ miss:{0:["Square Kp: x³ = 2Kp²/p."],2:["Solving Kp = x^1.5 √(p/2) gives","x³ = 2Kp²/p."],3:["Kp must be squared when you","cube both sides."]},
+ les:[[
+  "S:Partial pressures with x small.",
+  "#Pressures","X₂Y ≈ p","X₂ = xp","Y₂ = xp/2",
+  "S:Write Kp and solve for x.",">","#Solve","Kp = xp·√(xp/2)/p","= x^1.5 √(p/2)","square: Kp² = x³ p/2","!x = ∛(2Kp²/p)","?",
+  "S:Answer: B."],[
+  "S:Squaring first removes the awkward half-power.",
+  "#Trick","Kp² = x³ (p/2)","b:then cube root",
+  "S:Same method as the water dissociation question.",">","#So","!B",
+  "g:Square to clear √","S:Then isolate x³."]],
+ chk:{q:"For A ⇌ 2B with small α at pressure p, Kp ≈",o:["4α²p","α²p","2αp","α/p"],a:0,why:"p(B) = 2αp, p(A) ≈ p: Kp = 4α²p."}},
+
+{id:"656445432",key:"6564451473",paper:"2025-01-23_S2",qn:57,unit:"Chemical Kinetics",tp:"Zero-order reactions",
+ q:"Which of the following graphs most appropriately represents a zero order reaction?",
+ terms:[["zero order","Rate is constant; concentration falls linearly."]],
+ o:["Rate falling linearly with time","Concentration constant with time","Rate falling exponentially with time","Concentration falling linearly with time"],oi:["ch10_57a","ch10_57b","ch10_57c","ch10_57d"],a:3,why:"Zero order: rate = k, constant. So [A] = [A]₀ − kt: a straight line falling with time (graph D). A falling rate describes higher orders.",
+ miss:{0:["Zero-order rate is constant,","not falling."],1:["Concentration does fall;","it's the rate that's constant."],2:["Exponential fall is first order,","not zero."]},
+ les:[[
+  "S:Zero order: the rate doesn't depend on concentration.",
+  "#Rate","rate = k","constant in time","b:flat rate line",
+  "S:Then concentration drops by the same amount each second.",">","#Concentration","[A] = [A]₀ − kt","straight line down","!Graph D","?",
+  "S:Answer: D."],[
+  "S:Examples: reactions on a saturated catalyst surface.",
+  "#Example","surface fully covered","more gas doesn't help","b:zero order",
+  "S:Don't mix up rate graphs and concentration graphs.",">","#So","!D",
+  "g:Zero order: [A] linear in t","S:First order: ln[A] linear."]],
+ chk:{q:"For a first-order reaction, which plot is a straight line?",o:["ln[A] vs t","[A] vs t","1/[A] vs t","rate vs t"],a:0,why:"ln[A] = ln[A]₀ − kt."}},
+
+{id:"656445433",key:"6564451475",paper:"2025-01-23_S2",qn:58,unit:"Equilibrium",tp:"Ionic product of water",
+ q:"pH of water is 7 at 25°C. If water is heated to 80°C, it's pH will:",
+ terms:[["heated to 80°C","Water's ionisation is endothermic: Kw increases."]],
+ o:["Increase","Decrease","Remains the same","H⁺ concentration increases, OH⁻ concentration decreases"],a:1,why:"Ionisation of water is endothermic, so Kw rises with temperature. [H⁺] = √Kw increases, so pH drops below 7 — but the water is still neutral ([H⁺] = [OH⁻]).",
+ miss:{0:["More ionisation at high T means","more H⁺: pH decreases."],2:["Kw changes with T, so the","pH of pure water changes."],3:["[H⁺] and [OH⁻] rise together:","water stays neutral."]},
+ les:[[
+  "S:Water ionises: H2O ⇌ H+ + OH−, and this absorbs heat.",
+  "#Le Chatelier","endothermic","heat → more ions","Kw increases",
+  "S:In pure water, H+ equals OH−.",">","#pH","[H⁺] = √Kw ↑","pH < 7 (about 6.3 at 80 °C)","still neutral","!Decrease","?",
+  "S:Answer: decreases."],[
+  "S:Neutral means equal H+ and OH−, not pH 7. pH 7 is neutral only at 25 °C.",
+  "#Neutral","[H⁺] = [OH⁻]","pH 7 only at 25 °C","b:neutral pH shifts with T",
+  "S:Hot pure water isn't acidic, even at pH 6.3.",">","#So","!B",
+  "g:Kw = 10⁻¹⁴ only at 25 °C","S:It grows with temperature."]],
+ chk:{q:"At 80 °C, pure water is",o:["neutral","acidic","basic","depends on pressure"],a:0,why:"[H⁺] still equals [OH⁻]."}},
+
+{id:"656445436",key:"6564451488",paper:"2025-01-23_S2",qn:61,unit:"d- and f-Block Elements",tp:"Chromate and dichromate",
+ q:"Consider the following reactions: K₂Cr₂O₇ → (KOH, −H₂O) [A] → (H₂SO₄, −H₂O) [B] + K₂SO₄. The products [A] and [B], respectively are:",
+ terms:[["KOH","Base converts dichromate into chromate."]],
+ o:["K₂CrO₄ and Cr₂O₃","K₂CrO₄ and CrO","K₂CrO₄ and K₂Cr₂O₇","K₂Cr(OH)₆ and Cr₂O₃"],a:2,why:"Cr₂O₇²⁻ + 2OH⁻ → 2CrO₄²⁻ + H₂O (A = K₂CrO₄, yellow). Acid reverses it: 2CrO₄²⁻ + 2H⁺ → Cr₂O₇²⁻ + H₂O (B = K₂Cr₂O₇, orange). No redox happens: Cr stays +6.",
+ miss:{0:["No reduction occurs: Cr stays +6.","B is dichromate."],1:["CrO would need reduction;","this is just acid–base."],3:["KOH gives chromate, not a","Cr(III) hydroxo complex."]},
+ les:[[
+  "S:Chromate and dichromate interconvert with pH.",
+  "#Base","Cr₂O₇²⁻ + 2OH⁻","→ 2CrO₄²⁻ + H₂O","A = K₂CrO₄ (yellow)",
+  "S:Acid takes it back.",">","#Acid","2CrO₄²⁻ + 2H⁺","→ Cr₂O₇²⁻ + H₂O","B = K₂Cr₂O₇ (orange)","!K₂CrO₄, K₂Cr₂O₇","?",
+  "S:Answer: C."],[
+  "S:Oxidation state check: both have Cr plus 6.",
+  "#No redox","CrO₄²⁻: +6","Cr₂O₇²⁻: +6","b:acid–base equilibrium",
+  "S:Colour flips between yellow and orange.",">","#So","!C",
+  "g:Base → yellow chromate","S:Acid → orange dichromate."]],
+ chk:{q:"The oxidation state of Cr in K₂Cr₂O₇ is",o:["+6","+3","+7","+4"],a:0,why:"2 + 2x − 14 = 0 → x = 6."}},
+
+{id:"656445437",key:"6564451491",paper:"2025-01-23_S2",qn:62,unit:"d- and f-Block Elements",tp:"Alloys",
+ q:"Match List - I with List - II. List-I: (A) Bronze (B) Brass (C) UK silver coin (D) Stainless steel. List-II: (I) Cu, Ni (II) Fe, Cr, Ni, C (III) Cu, Zn (IV) Cu, Sn. Choose the correct answer from the options given below:",
+ terms:[["Bronze","Copper + tin."],["Brass","Copper + zinc."]],
+ o:["(A)-(III), (B)-(IV), (C)-(II), (D)-(I)","(A)-(IV), (B)-(III), (C)-(I), (D)-(II)","(A)-(III), (B)-(I), (C)-(IV), (D)-(II)","(A)-(IV), (B)-(II), (C)-(III), (D)-(I)"],a:1,why:"Bronze: Cu + Sn. Brass: Cu + Zn. UK 'silver' coins: cupronickel (Cu + Ni). Stainless steel: Fe with Cr, Ni and C.",
+ miss:{0:["Bronze is Cu + Sn (IV);","brass is Cu + Zn (III)."],2:["Brass is Cu + Zn (III),","not Cu + Ni."],3:["Stainless steel is Fe, Cr, Ni, C","(II)."]},
+ les:[[
+  "S:Memorise the common alloys.",
+  "#Copper alloys","bronze: Cu + Sn","brass: Cu + Zn","cupronickel coins: Cu + Ni",
+  "S:And steel.",">","#Steel","stainless: Fe + Cr + Ni + C","!A-IV, B-III, C-I, D-II","?",
+  "S:Answer: B."],[
+  "S:Memory: bronze has tin (both short words); brass has zinc.",
+  "#Memory","bRonze ~ tin (Sn)","bRass ~ zinc",
+  "S:Chromium makes steel stainless by forming a protective oxide layer.",">","#So","!B",
+  "g:Cr → stainless","S:Passive oxide film."]],
+ chk:{q:"The main alloying element making steel stainless is",o:["Cr","Cu","Zn","Sn"],a:0,why:"Chromium forms a protective oxide film."}},
+
+{id:"656445438",key:"6564451494",paper:"2025-01-23_S2",qn:63,unit:"Co-ordination Compounds",tp:"d-electron count",
+ q:"Identify the coordination complexes in which the central metal ion has d⁴ configuration. (A) [FeO₄]²⁻ (B) [Mn(CN)₆]³⁻ (C) [Fe(CN)₆]³⁻ (D) Cr₂(O–CO–Me)₄(H₂O)₂ (E) [NiF₆]²⁻. Choose the correct answer from the options given below:",
+ terms:[["d⁴ configuration","Metal's d electrons after its oxidation state is removed."]],
+ o:["(B) and (D) only","(A), (B) and (E) only","(C) and (E) only","(B), (C) and (D) only"],a:0,why:"A: Fe(VI) d². B: Mn(III) d⁴ ✓. C: Fe(III) d⁵. D: chromium(II) acetate, Cr(II) d⁴ ✓. E: Ni(IV) d⁶.",
+ miss:{1:["FeO₄²⁻ is Fe(VI), d²;","NiF₆²⁻ is Ni(IV), d⁶."],2:["Fe³⁺ is d⁵ and Ni⁴⁺ is d⁶."],3:["[Fe(CN)₆]³⁻ is Fe³⁺, d⁵."]},
+ les:[[
+  "S:Find each metal's oxidation state, then subtract from its group electrons.",
+  "#d counts","Fe(VI): 8 − 6 = d²","Mn(III): 7 − 3 = d⁴ ✓","Fe(III): d⁵",
+  "S:Two more.",">","#d counts","Cr(II) acetate: 6 − 2 = d⁴ ✓","Ni(IV): 10 − 4 = d⁶","!(B) and (D)","?",
+  "S:Answer: B and D only."],[
+  "S:Shortcut: d count equals group number minus oxidation state.",
+  "#Shortcut","d = group − ox. state","b:for 3d metals",
+  "S:Chromium(II) acetate is a dimer with a Cr–Cr quadruple bond.",">","#So","!A",
+  "g:d = group − charge","S:Fast and reliable."]],
+ chk:{q:"What is the d-electron count of Co in [Co(NH₃)₆]³⁺?",o:null,a:6,why:"Group 9 − 3 = d⁶."}},
+
+{id:"656445439",key:"6564451501",paper:"2025-01-23_S2",qn:64,unit:"Principles Related to Practical Chemistry",tp:"Test for lead",
+ q:"Identify A, B and C in the given below reaction sequence: A → (HNO₃) Pb(NO₃)₂ → (H₂SO₄) B → ((1) Ammonium acetate (2) Acetic acid (3) K₂CrO₄) C (Yellow ppt)",
+ terms:[["Ammonium acetate","Dissolves PbSO₄ by forming soluble lead acetate."],["Yellow ppt","PbCrO₄."]],
+ o:["PbCl₂, PbSO₄, PbCrO₄","PbCl₂, Pb(SO₄)₂, PbCrO₄","PbS, PbSO₄, Pb(CH₃COO)₂","PbS, PbSO₄, PbCrO₄"],a:3,why:"In salt analysis, Pb²⁺ precipitates as black PbS in group II; it dissolves in HNO₃ to give Pb(NO₃)₂. H₂SO₄ gives white PbSO₄ (B), which dissolves in ammonium acetate and gives yellow PbCrO₄ (C) with K₂CrO₄.",
+ miss:{0:["In group II, lead is taken as","PbS, dissolved by HNO₃."],1:["Pb(SO₄)₂ doesn't form;","B is PbSO₄."],2:["Lead acetate is soluble; the","yellow precipitate is PbCrO₄."]},
+ les:[[
+  "S:This is the group II confirmatory test for lead.",
+  "#Steps","A: PbS (black)","HNO₃ → Pb(NO₃)₂","H₂SO₄ → PbSO₄ (B, white)",
+  "S:Dissolve and confirm.",">","#Confirm","CH₃COONH₄ dissolves PbSO₄","K₂CrO₄ → PbCrO₄","yellow (C)","!PbS, PbSO₄, PbCrO₄","?",
+  "S:Answer: D."],[
+  "S:Lead chromate is the yellow pigment 'chrome yellow'.",
+  "#Colours","PbS: black","PbSO₄: white","PbCrO₄: yellow",
+  "S:Each colour confirms the step.",">","#So","!D",
+  "g:Ammonium acetate dissolves PbSO₄","S:Key step."]],
+ chk:{q:"Pb²⁺ with KI gives a precipitate that is",o:["yellow","white","black","blue"],a:0,why:"PbI₂ is yellow."}},
+
+{id:"656445440",key:"6564451502",paper:"2025-01-23_S2",qn:65,unit:"Organic Compounds Containing Oxygen",tp:"Hydration of carbonyls",
+ q:"Given below are two statements: Consider the following reaction: R–CO–R + H₂O ⇌ (K) R₂C(OH)₂. Statement (I): In the case of formaldehyde (HCHO), K is about 2280, due to small substituents, hydration is faster. Statement (II): In the case of trichloro acetaldehyde (Cl₃C–CHO), K is about 2000 due to −I effect of −Cl. In the light of the above statements, choose the correct answer from the options given below:",
+ terms:[["−I effect of −Cl","Pulls electrons from C=O, making it more electrophilic and the hydrate more stable."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are false","Statement I is true but Statement II is false","Statement I is false but Statement II is true"],a:0,why:"Formaldehyde's tiny H substituents give little crowding and no electron donation: hydration is highly favoured (K ≈ 2280). In chloral, three Cl atoms pull electrons by −I, stabilising the hydrate (chloral hydrate, K ≈ 2000). Both true.",
+ miss:{1:["Both are standard data and","explanations."],2:["II is true: −I of Cl favours","the hydrate (chloral hydrate)."],3:["I is true: small H groups","make HCHO hydrate readily."]},
+ les:[[
+  "S:Hydration turns C=O into C(OH)2. What favours it?",
+  "#Favours hydration","small groups (less crowding)","electron-withdrawing groups","b:more δ+ on carbon",
+  "S:Check both examples.",">","#Examples","HCHO: tiny H → K 2280 ✓","Cl₃CCHO: −I → K 2000 ✓","acetone: K ≈ 0.001","!Both true","?",
+  "S:Answer: A."],[
+  "S:Chloral hydrate is a stable solid you can bottle, unusual for a gem-diol.",
+  "#Chloral hydrate","Cl₃C–CH(OH)₂","stable, crystalline",
+  "S:Alkyl groups donate electrons and crowd the carbon, so ketones barely hydrate.",">","#So","!A",
+  "g:EWG and small size → hydrate","S:EDG and bulk → carbonyl."]],
+ chk:{q:"Which has the largest hydration constant?",o:["Formaldehyde","Acetaldehyde","Acetone","Benzophenone"],a:0,why:"Smallest groups, no electron donation."}},
+
+{id:"656445442",key:"6564451513",paper:"2025-01-23_S2",qn:67,unit:"Organic Compounds Containing Halogens",tp:"SN1 reactivity",fig:"ch10_67",
+ q:"The ascending order of relative rate of solvolysis of following compounds is: (A) 1-bromo-1,4-dimethylcyclohexane (tertiary) (B) 1-bromo-4-methyltetralin (secondary benzylic) (C) bromodiphenylmethane (D) 2-bromo-3-methylbutane (secondary)",
+ terms:[["solvolysis","SN1: rate depends on carbocation stability."]],
+ o:["(D) < (B) < (A) < (C)","(C) < (B) < (A) < (D)","(C) < (D) < (B) < (A)","(D) < (A) < (B) < (C)"],a:3,why:"Solvolysis goes through carbocations. D: secondary alkyl (least stable). A: tertiary alkyl. B: benzylic (one ring). C: benzhydryl (two rings, most stable). D < A < B < C.",
+ miss:{0:["Benzylic (B) beats tertiary alkyl","(A): resonance wins."],1:["Reversed: C is fastest","(two phenyls)."],2:["C, with two phenyls, is the","fastest, not the slowest."]},
+ les:[[
+  "S:SN1 speed follows carbocation stability.",
+  "#Cations","F:ch10_67","D: 2° alkyl","A: 3° alkyl","B: benzylic","C: diphenylmethyl",
+  "S:Resonance beats hyperconjugation.",">","#Order","2° < 3° < benzylic < dibenzylic","!D < A < B < C","?",
+  "S:Answer: D."],[
+  "S:Each phenyl ring spreads the positive charge over three more carbons.",
+  "#Resonance","1 Ph: 4 structures","2 Ph: 7 structures","b:more stable",
+  "S:Ascending means slowest first.",">","#So","!D",
+  "g:SN1: cation stability","S:SN2: less hindrance."]],
+ chk:{q:"Which undergoes SN1 fastest?",o:["(CH₃)₃CBr","CH₃CH₂Br","CH₃Br","(CH₃)₂CHBr"],a:0,why:"Tertiary carbocation is most stable."}},
+
+{id:"656445443",key:"6564451517",paper:"2025-01-23_S2",qn:68,unit:"Organic Compounds Containing Oxygen",tp:"Phenol",
+ q:"Identify the products [A] and [B], respectively in the following reaction: Chlorobenzene → ((i) NaOH, 623 K, 300 atm (ii) H⁺) [A] → (Na₂Cr₂O₇, H₂SO₄) [B]",
+ terms:[["NaOH, 623 K, 300 atm","Dow process: chlorobenzene → phenol."],["Na₂Cr₂O₇, H₂SO₄","Oxidises phenol to p-benzoquinone."]],
+ o:["Benzene, phenol","Phenol, sodium phenoxide","Benzene, cyclohexadienone","Phenol, p-benzoquinone"],oi:["ch10_68a","ch10_68b","ch10_68c","ch10_68d"],a:3,why:"Hot concentrated NaOH under pressure replaces Cl by OH; acidification gives phenol (A). Chromic acid oxidises phenol to p-benzoquinone (B).",
+ miss:{0:["NaOH replaces Cl with OH:","A is phenol, not benzene."],1:["Dichromate oxidises phenol;","it doesn't just make the salt."],2:["A is phenol, and oxidation","gives p-benzoquinone."]},
+ les:[[
+  "S:Step one: the Dow process.",
+  "#A","C₆H₅Cl + NaOH (623 K, 300 atm)","→ C₆H₅ONa","H⁺ → C₆H₅OH",
+  "S:Step two: oxidation.",">","#B","phenol + Na₂Cr₂O₇/H₂SO₄","→ p-benzoquinone","O=C₆H₄=O","!Phenol, p-benzoquinone","?",
+  "S:Answer: D."],[
+  "S:Harsh conditions are needed because aryl halides resist substitution.",
+  "#Why harsh","C–Cl partial double bond","b:hard to break",
+  "S:Phenols oxidise easily, which is why old phenol turns pink.",">","#So","!D",
+  "g:Phenol + chromic acid → quinone","S:Classic oxidation."]],
+ chk:{q:"Phenol on oxidation with chromic acid gives",o:["p-benzoquinone","benzoic acid","cyclohexanol","benzene"],a:0,why:"Chromic acid oxidises phenol to the quinone."}},
+
+{id:"656445444",key:"6564451518",paper:"2025-01-23_S2",qn:69,unit:"Organic Compounds Containing Oxygen",tp:"Boiling points",
+ q:"Given below are two statements: Statement (I): The boiling points of alcohols and phenols increase with increase in the number of C-atoms. Statement (II): The boiling points of alcohols and phenols are higher in comparison to other class of compounds such as ethers, haloalkanes. In the light of the above statements, choose the correct answer from the options given below:",
+ terms:[["boiling points","Alcohols and phenols H-bond with each other."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are false","Statement I is true but Statement II is false","Statement I is false but Statement II is true"],a:0,why:"More carbons → more van der Waals attraction → higher bp (I true). Intermolecular H-bonding gives alcohols and phenols higher bp than ethers and haloalkanes of similar mass (II true).",
+ miss:{1:["Both are NCERT statements.","Both true."],2:["II is true: H-bonding raises","bp above ethers."],3:["I is true: larger molecules,","stronger dispersion forces."]},
+ les:[[
+  "S:Two separate reasons for high boiling points.",
+  "#Statement I","more C → bigger molecule","stronger van der Waals","b:bp rises ✓",
+  "S:Compare with ethers of similar size.",">","#Statement II","O–H···O hydrogen bonds","ethers: no O–H","b:alcohols higher ✓","!Both true","?",
+  "S:Answer: A."],[
+  "S:Example: ethanol boils at 78 °C, dimethyl ether at −24 °C, same formula.",
+  "#Example","C₂H₅OH: 78 °C","CH₃OCH₃: −24 °C","b:H-bond effect",
+  "S:Same mass, very different boiling points.",">","#So","!A",
+  "g:H-bonding raises bp","S:Strongly."]],
+ chk:{q:"Which has the highest boiling point?",o:["Butan-1-ol","Diethyl ether","Butane","1-Chloropropane"],a:0,why:"Butanol forms hydrogen bonds."}},
+
+{id:"656445445",key:"6564451523",paper:"2025-01-23_S2",qn:70,unit:"Biomolecules",tp:"Protein structure",
+ q:"The α-Helix and β-Pleated sheet structures of protein are associated with its:",
+ terms:[["α-Helix","Chain coiled by H-bonds between C=O and N–H."]],
+ o:["primary structure","secondary structure","tertiary structure","quaternary structure"],a:1,why:"Secondary structure is the local folding of the chain held by hydrogen bonds between backbone C=O and N–H: α-helices and β-pleated sheets.",
+ miss:{0:["Primary structure is just the","amino acid sequence."],2:["Tertiary is the overall 3D fold","of the whole chain."],3:["Quaternary is how several","chains fit together."]},
+ les:[[
+  "S:Four levels of protein structure.",
+  "#Levels","1°: sequence","2°: α-helix, β-sheet","3°: overall fold","4°: several chains",
+  "S:Helix and sheet come from backbone H-bonds.",">","#2°","C=O ··· H–N","local shapes","!Secondary","?",
+  "S:Answer: secondary structure."],[
+  "S:Haemoglobin shows all four levels, with four chains.",
+  "#Example","haemoglobin","4 chains → 4° structure",
+  "S:Keratin in hair is mostly alpha-helix; silk is beta-sheet.",">","#So","!B",
+  "g:Helix/sheet = 2°","S:Backbone H-bonding."]],
+ chk:{q:"Which level of protein structure is held by peptide bonds alone?",o:["Primary","Secondary","Tertiary","Quaternary"],a:0,why:"The sequence is joined by peptide bonds."}},
+
+{id:"656445446",key:"153",paper:"2025-01-23_S2",qn:71,unit:"Some Basic Concepts in Chemistry",tp:"Limiting reagent",
+ q:"When 81.0 g of aluminium is allowed to react with 128.0 g of oxygen gas, the mass of aluminium oxide produced in grams is ______. (Nearest integer) Given: Molar mass of Al is 27.0 g mol⁻¹, Molar mass of O is 16.0 g mol⁻¹",
+ terms:[["128.0 g of oxygen gas","4 mol O₂."]],
+ o:null,a:153,why:"4Al + 3O₂ → 2Al₂O₃. Al = 3 mol needs 2.25 mol O₂ (4 available): Al limits. Al₂O₃ = 1.5 mol × 102 = 153 g.",
+ miss:{n:["Al (3 mol) limits: 1.5 mol Al₂O₃.","× 102 g/mol = 153 g."]},
+ les:[[
+  "S:Balanced equation and moles.",
+  "#Moles","4Al + 3O₂ → 2Al₂O₃","Al: 81/27 = 3","O₂: 128/32 = 4",
+  "S:3 mol Al needs only 2.25 mol O2: aluminium runs out.",">","#Product","Al₂O₃ = 3/2 = 1.5 mol","M = 54 + 48 = 102","1.5 × 102","!153 g","?",
+  "S:Answer: 153."],[
+  "S:Check the oxygen side: 4 mol O2 could make 8/3 mol oxide, more than aluminium allows.",
+  "#Check","from O₂: 2.67 mol","from Al: 1.5 mol","b:smaller wins",
+  "S:The smaller yield is the real one.",">","#So","!153",
+  "g:Compute product from each reactant","S:Take the smaller."]],
+ chk:{q:"54 g Al (2 mol) burns in excess O₂. Mass of Al₂O₃ formed is",o:null,a:102,why:"2 mol Al → 1 mol Al₂O₃ = 102 g."}},
+
+{id:"656445447",key:"200",paper:"2025-01-23_S2",qn:72,unit:"Chemical Thermodynamics",tp:"Born–Haber cycle",
+ q:"The bond dissociation enthalpy of X₂ ΔH°bond calculated from the given data is ______ kJ mol⁻¹. (Nearest integer) M⁺X⁻(s) → M⁺(g) + X⁻(g) ΔH°lattice = 800 kJ mol⁻¹; M(s) → M(g) ΔH°sub = 100 kJ mol⁻¹; M(g) → M⁺(g) + e⁻(g) ΔH°i = 500 kJ mol⁻¹; X(g) + e⁻(g) → X⁻(g) ΔH°eg = −300 kJ mol⁻¹; M(s) + ½X₂(g) → M⁺X⁻(s) ΔH°f = −400 kJ mol⁻¹ [Given: M⁺X⁻ is a pure ionic compound and X forms a diatomic molecule X₂ in gaseous state]",
+ terms:[["ΔH°lattice = 800","Breaking the lattice; forming it releases −800."]],
+ o:null,a:200,why:"ΔH_f = ΔH_sub + IE + ½D + ΔH_eg − ΔH_lattice. −400 = 100 + 500 + ½D − 300 − 800 → ½D = 100 → D = 200 kJ/mol.",
+ miss:{n:["−400 = 100 + 500 + ½D − 300 − 800.","½D = 100 → D = 200."]},
+ les:[[
+  "S:Build the Born–Haber cycle step by step.",
+  "#Steps","sublime M: +100","ionise M: +500","½ X₂ → X: +½D","X + e⁻: −300","form lattice: −800",
+  "S:Their sum equals the formation enthalpy.",">","#Solve","−400 = −500 + ½D","½D = 100","!D = 200","?",
+  "S:Answer: 200."],[
+  "S:Sign trap: lattice enthalpy given for breaking, so forming is minus 800.",
+  "#Signs","given: solid → ions, +800","cycle uses ions → solid","b:−800",
+  "S:And only half a mole of X2 is broken.",">","#So","!200",
+  "g:Hess: path independent","S:Sum of steps = ΔH_f."]],
+ chk:{q:"In a Born–Haber cycle, the electron gain enthalpy of chlorine is usually",o:["negative (exothermic)","positive","zero","undefined"],a:0,why:"Chlorine releases energy when it gains an electron."}},
+
+{id:"656445448",key:"100",paper:"2025-01-23_S2",qn:73,unit:"Purification and Characterisation of Organic Compounds",tp:"Molar mass from analysis",
+ q:"0.01 mole of an organic compound (X) containing 10% hydrogen, on complete combustion produced 0.9 g H₂O. Molar mass of (X) is ______ g mol⁻¹.",
+ terms:[["0.9 g H₂O","0.05 mol water = 0.1 mol H atoms."]],
+ o:null,a:100,why:"H₂O = 0.9/18 = 0.05 mol → H = 0.1 mol = 0.1 g. So 0.01 mol X has 0.1 g H, i.e. 10 g H per mole. If H is 10%, M = 10/0.10 = 100 g/mol.",
+ miss:{n:["H = 0.1 g in 0.01 mol → 10 g/mol of H.","10% of M = 10 → M = 100."]},
+ les:[[
+  "S:Hydrogen from the water.",
+  "#Hydrogen","0.9/18 = 0.05 mol H₂O","→ 0.1 mol H = 0.1 g",
+  "S:Per mole of X.",">","#Molar mass","0.1 g / 0.01 mol = 10 g H per mol","10 g = 10% of M","!M = 100","?",
+  "S:Answer: 100."],[
+  "S:X has 10 hydrogen atoms per molecule.",
+  "#Atoms","0.1 mol H / 0.01 mol X","= 10 H per molecule",
+  "S:And 10 grams is a tenth of the molar mass.",">","#So","!100",
+  "g:H per molecule from water","S:2 H per H₂O."]],
+ chk:{q:"0.1 mol of a hydrocarbon gives 0.3 mol H₂O on combustion. How many H atoms per molecule?",o:null,a:6,why:"0.6 mol H / 0.1 mol = 6."}},
+
+{id:"656445449",key:"27",paper:"2025-01-23_S2",qn:74,unit:"Hydrocarbons",tp:"Oxidative cleavage",
+ q:"A compound 'X' absorbs 2 moles of hydrogen and 'X' upon oxidation with KMnO₄|H⁺ gives CH₃–CO–CH₃, CH₃–CO–OH and CH₃–CO–CH₂CH₂–CO–OH. The total number of σ bonds present in the compound 'X' is ______.",
+ terms:[["absorbs 2 moles of hydrogen","Two C=C double bonds."],["KMnO₄|H⁺","Cleaves C=C: =CR₂ → ketone, =CHR → acid."]],
+ o:null,a:27,why:"Join the pieces at their C=O carbons: (CH₃)₂C=C(CH₃)–CH₂CH₂–CH=CH–CH₃, C₁₀H₁₈. σ bonds: 9 C–C + 18 C–H = 27.",
+ miss:{n:["X = (CH₃)₂C=C(CH₃)CH₂CH₂CH=CHCH₃.","9 C–C + 18 C–H = 27 σ bonds."]},
+ les:[[
+  "S:Each C=O carbon came from a C=C. Reconnect them.",
+  "#Pieces","(CH₃)₂C=O ← (CH₃)₂C=","CH₃COOH ← =CH–CH₃","CH₃CO–CH₂CH₂–COOH ← =C(CH₃)–CH₂CH₂–CH=",
+  "S:Assemble and count.",">","#X","(CH₃)₂C=C(CH₃)CH₂CH₂CH=CHCH₃","C₁₀H₁₈","9 C–C σ + 18 C–H","!27","?",
+  "S:Answer: 27."],[
+  "S:Each double bond has one sigma and one pi bond; only the sigma counts.",
+  "#Counting","10 C in a chain: 9 C–C","each H: one C–H","b:9 + 18",
+  "S:Check the formula: C10H18 has 2 degrees of unsaturation, matching 2 H2 absorbed.",">","#So","!27",
+  "g:Acyclic: σ = atoms − 1","S:28 atoms − 1 = 27."]],
+ chk:{q:"How many σ bonds are in propene (CH₂=CH–CH₃)?",o:null,a:8,why:"2 C–C σ + 6 C–H = 8."}},
+
+{id:"656445450",key:"4",paper:"2025-01-23_S2",qn:75,unit:"Organic Compounds Containing Nitrogen",tp:"Azo dyes",
+ q:"Consider the following sequence of reactions: 4-ethoxyaniline → ((i) NaNO₂, HCl, 0–5°C) (A) → ((i) phenol, NaOH (ii) HCl dil.) (B) (C₁₄H₁₄N₂O₂) → ((i) NaOH (ii) H₃CCH₂Br) (C) (C₁₆H₁₈N₂O₂). Total number of sp³ hybridised carbon atoms in the major product C formed is ______.",
+ terms:[["H₃CCH₂Br","Ethylates the phenoxide: another OEt group."]],
+ o:null,a:4,why:"A: 4-ethoxybenzenediazonium. B: couples with phenol para → 4-ethoxy-4′-hydroxyazobenzene. C: the OH is ethylated → 4,4′-diethoxyazobenzene. sp³ carbons: two OCH₂CH₃ groups = 4.",
+ miss:{n:["C = EtO–C₆H₄–N=N–C₆H₄–OEt.","Two ethyl groups → 4 sp³ carbons."]},
+ les:[[
+  "S:Diazotise, couple, then ethylate.",
+  "#Steps","A: EtO–C₆H₄–N₂⁺","B: EtO–C₆H₄–N=N–C₆H₄–OH","C: EtO–C₆H₄–N=N–C₆H₄–OEt",
+  "S:Count sp3 carbons.",">","#Count","ring carbons: sp² (12)","2 × CH₂ + 2 × CH₃","!4","?",
+  "S:Answer: 4."],[
+  "S:Check the formula change: B to C adds C2H4, matching one ethyl replacing H.",
+  "#Formula","C₁₄H₁₄N₂O₂ → C₁₆H₁₈N₂O₂","+ C₂H₄ ✓",
+  "S:Williamson ether synthesis on a phenoxide.",">","#So","!4",
+  "g:Only the ethyl carbons are sp³","S:Rings and N=N are sp²."]],
+ chk:{q:"Coupling of benzenediazonium chloride with phenol occurs mainly at the",o:["para position","ortho position","meta position","OH oxygen"],a:0,why:"Para is activated and least hindered."}}
 ];
