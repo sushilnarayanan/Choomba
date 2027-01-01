@@ -1,7 +1,7 @@
 /* Samjho · JEE Main 2025 Chemistry, real NTA questions.
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Same lesson step format as physics.js. Figure names start with "ch". */
-const CFIGS={ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
+const CFIGS={ch4_71:[430,280],ch4_67:[575,173],ch4_66:[216,150],ch4_55:[425,313],ch4_67d:[386,256],ch4_67c:[369,253],ch4_67b:[398,196],ch4_67a:[364,196],ch3_75:[155,225],ch3_67:[680,118],ch3_66:[615,114],ch3_70d:[156,207],ch3_70c:[166,207],ch3_70b:[156,207],ch3_70a:[168,226],ch3_69d:[481,164],ch3_69c:[452,133],ch3_69b:[384,131],ch3_69a:[376,168],ch3_66d:[415,150],ch3_66c:[455,153],ch3_66b:[390,136],ch3_66a:[373,127],ch3_65d:[125,139],ch3_65c:[97,144],ch3_65b:[132,146],ch3_65a:[135,155],ch25:[465,325],ch22:[520,307],ch15:[725,450],ch14d:[308,268],ch14c:[322,268],ch14b:[390,320],ch14a:[321,300],ch10:[785,153],ch8:[440,392],ch6d:[265,239],ch6c:[264,248],ch6b:[250,215],ch6a:[243,202],ch4d:[386,232],ch4c:[337,225],ch4b:[362,224],ch4a:[362,233],ch2:[288,205],ch1d:[209,220],ch1c:[212,223],ch1b:[224,201],ch1a:[229,201],};
 const CQ=[
 
 {id:"603421276",key:"603421936",paper:"2025-04-02_S2",qn:51,unit:"Solutions",tp:"Molarity and temperature",
@@ -1186,5 +1186,405 @@ const CQ=[
   "#Check","N mass = 0.42 × 28/86 = 0.137 g","0.137/28 × 22400 ≈ 109 mL","b:same",
   "S:Either way works.",">","#So","!109",
   "g:2 N atoms → 1 N₂","S:Don't double count."]],
- chk:{q:"At STP, 0.1 mol of N₂ occupies",o:["2240 mL","224 mL","22400 mL","1120 mL"],a:0,why:"0.1 × 22400 = 2240 mL."}}
+ chk:{q:"At STP, 0.1 mol of N₂ occupies",o:["2240 mL","224 mL","22400 mL","1120 mL"],a:0,why:"0.1 × 22400 = 2240 mL."}},
+
+{id:"347577126",key:"347577427",paper:"2025-04-03_S2",qn:51,unit:"Some Basic Concepts in Chemistry",tp:"Stoichiometry with gases",note:"Option C was unreadable in NTA's PDF; it is shown here as 23.57 g.",
+ q:"Mass of magnesium required to produce 220 mL of hydrogen gas at STP on reaction with excess of dil. HCl is. Given: Molar mass of Mg is 24 g mol⁻¹.",
+ terms:[["220 mL of hydrogen gas at STP","22400 mL per mole at STP."]],
+ o:["0.24 mg","236 mg","23.57 g","2.444 g"],a:1,why:"Mg + 2HCl → MgCl₂ + H₂: 1 mol Mg per mol H₂. H₂ = 220/22400 = 9.82 × 10⁻³ mol. Mg = 9.82 × 10⁻³ × 24 = 0.236 g = 236 mg.",
+ miss:{0:["0.236 g is 236 mg, not 0.24 mg.","Watch the unit."],2:["That's 100 times too big:","0.00982 × 24 = 0.236 g."],3:["Mg : H₂ is 1 : 1.","0.00982 × 24 = 0.236 g."]},
+ les:[[
+  "S:Moles of hydrogen from its volume at STP.",
+  "#H₂","n = 220/22400","= 9.82 × 10⁻³ mol",
+  "S:One magnesium gives one hydrogen molecule.",">","#Mg","Mg + 2HCl → MgCl₂ + H₂","n(Mg) = 9.82 × 10⁻³","m = × 24 = 0.236 g","!236 mg","?",
+  "S:Answer: 236 milligrams."],[
+  "S:Units trip people here: grams to milligrams is times 1000.",
+  "#Units","0.236 g","= 236 mg","b:not 0.24 mg",
+  "S:A quick estimate: 224 mL is a hundredth of a mole, so about 0.24 g.",">","#Estimate","224 mL ≈ 0.01 mol","0.01 × 24 = 0.24 g","!236 mg",
+  "g:22.4 L/mol at STP","S:224 mL is exactly 0.01 mol."]],
+ chk:{q:"How many moles of H₂ at STP occupy 448 mL?",o:["0.02","0.2","0.04","2"],a:0,why:"448/22400 = 0.02 mol."}},
+
+{id:"347577127",key:"347577430",paper:"2025-04-03_S2",qn:52,unit:"Atomic Structure",tp:"Quantum numbers",
+ q:"For electrons in '2s' and '2p' orbitals, the orbital angular momentum values, respectively are:",
+ terms:[["orbital angular momentum","√(l(l + 1)) h/2π, with l = 0 for s and 1 for p."]],
+ o:["0 and √2 h/2π","h/2π and √2 h/2π","√2 h/2π and 0","0 and √6 h/2π"],a:0,why:"Orbital angular momentum = √(l(l + 1)) h/2π. 2s: l = 0 → 0. 2p: l = 1 → √2 h/2π.",
+ miss:{1:["For s, l = 0, so the orbital","angular momentum is 0."],2:["Swapped: s gives 0,","p gives √2 h/2π."],3:["√6 is for d (l = 2).","p (l = 1) gives √2."]},
+ les:[[
+  "S:Orbital angular momentum depends only on l.",
+  "#Formula","L = √(l(l + 1)) · h/2π","s: l = 0","p: l = 1",
+  "S:Put in the values. n doesn't matter.",">","#Values","2s: √0 = 0","2p: √2 · h/2π","!0 and √2 h/2π","?",
+  "S:Answer: option A."],[
+  "S:Don't mix this with Bohr's n h over 2 pi, which uses n.",
+  "#Compare","Bohr: nh/2π (uses n)","QM: √(l(l+1)) h/2π (uses l)","b:l decides",
+  "S:d orbitals, l = 2, give root 6.",">","#So","!A",
+  "g:s 0, p √2, d √6, f √12","S:Handy list."]],
+ chk:{q:"The orbital angular momentum of a 3d electron is",o:["√6 h/2π","√2 h/2π","3h/2π","0"],a:0,why:"l = 2: √(2 × 3) = √6."}},
+
+{id:"347577128",key:"347577434",paper:"2025-04-03_S2",qn:53,unit:"Chemical Thermodynamics",tp:"Phase change",
+ q:"Given below are two statements: Statement I: When a system containing ice in equilibrium with water (liquid) is heated, heat is absorbed by the system and there is no change in the temperature of the system until whole ice gets melted. Statement II: At melting point of ice, there is absorption of heat in order to overcome intermolecular forces of attraction within the molecules of water in ice and kinetic energy of molecules is not increased at melting point. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["no change in the temperature","Latent heat goes into breaking the ice structure."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are false","Statement I is true but Statement II is false","Statement I is false but Statement II is true"],a:0,why:"While ice melts, the heat (latent heat of fusion) breaks hydrogen bonds instead of raising kinetic energy, so the temperature stays at 0 °C until all ice is gone. Both are true, and II explains I.",
+ miss:{1:["Both are textbook facts about","latent heat of fusion."],2:["II is true: heat overcomes","attractions, not raising KE."],3:["I is true: T stays at 0 °C","until the ice is gone."]},
+ les:[[
+  "S:Heat added to melting ice doesn't raise the temperature. Where does it go?",
+  "#Statement I","ice + water at 0 °C","heat in, T stays 0 °C","b:true",
+  "S:Temperature measures average kinetic energy.",">","#Statement II","heat breaks H-bonds","KE unchanged","b:true","!Both true","?",
+  "S:Answer: both statements true."],[
+  "S:The flat part of a heating curve is the phase change.",
+  "#Heating curve","slope: warming","flat: melting or boiling","b:latent heat",
+  "S:That's why ice keeps drinks at 0 degrees.",">","#So","!A",
+  "g:Flat = phase change","S:Energy goes into potential energy, not speed."]],
+ chk:{q:"During boiling of water at 1 atm, the temperature",o:["stays at 100 °C","keeps rising","falls","rises then falls"],a:0,why:"Heat goes into vaporisation (latent heat), not raising T."}},
+
+{id:"347577129",key:"347577438",paper:"2025-04-03_S2",qn:54,unit:"Some Basic Concepts in Chemistry",tp:"Molarity",
+ q:"10 mL of 2 M NaOH solution is added to 20 mL of 1 M HCl solution kept in a beaker. Now, 10 mL of this mixture is poured into a volumetric flask of 100 mL containing 2 moles of HCl and made the volume upto the mark with distilled water. The solution in this flask is:",
+ terms:[["10 mL of 2 M NaOH","20 mmol NaOH: exactly neutralises 20 mmol HCl."]],
+ o:["20 M HCl solution","10 M HCl solution","Neutral solution","0.2 M NaCl solution"],a:0,why:"NaOH 20 mmol + HCl 20 mmol → neutral NaCl, no leftover acid. The flask's acid is just the 2 mol HCl in 0.100 L: 2/0.1 = 20 M HCl.",
+ miss:{1:["2 mol in 0.1 L is 20 M,","not 10 M."],2:["The mixture is neutral, but the","flask has 2 mol HCl: 20 M."],3:["NaCl is tiny (~0.07 M);","the flask is mainly 20 M HCl."]},
+ les:[[
+  "S:First the beaker.",
+  "#Beaker","NaOH: 10 × 2 = 20 mmol","HCl: 20 × 1 = 20 mmol","b:exactly neutral",
+  "S:So the 10 mL added brings no acid or base. The flask holds 2 mol HCl.",">","#Flask","2 mol HCl","volume 100 mL = 0.1 L","M = 2/0.1","!20 M HCl","?",
+  "S:Answer: 20 molar HCl."],[
+  "S:A lot of numbers, but only the flask's HCl matters.",
+  "#Distractor","neutral NaCl adds no H⁺","b:ignore it",
+  "S:Molarity is moles over litres of solution.",">","#So","!20 M",
+  "g:mmol = mL × M","S:Fast way to count moles in titrations."]],
+ chk:{q:"0.5 mol of NaOH is dissolved to make 250 mL of solution. Its molarity is",o:["2 M","0.5 M","0.125 M","1 M"],a:0,why:"0.5/0.25 = 2 M."}},
+
+{id:"347577130",key:"347577443",paper:"2025-04-03_S2",qn:55,unit:"Redox Reactions and Electrochemistry",tp:"Conductometric titration",fig:"ch4_55",note:"The first line of this question was damaged in NTA's PDF and was restored (40 mL mixture, 0.1 M NaOH).",
+ q:"40 mL of a mixture of CH₃COOH and HCl (aqueous solution) is titrated against 0.1 M NaOH solution conductometrically. Which of the following statement is correct?",
+ terms:[["conductometrically","Follow conductance as base is added."],["CH₃COOH and HCl","The strong acid reacts first."]],
+ o:["CH₃COOH is neutralised first followed by neutralisation of HCl","The concentration of HCl in the original mixture is 0.005 M","The concentration of CH₃COOH in the original mixture is 0.005 M","Point 'C' indicates the complete neutralisation of HCl"],a:1,why:"A→B: fast H⁺ replaced by slow Na⁺, conductance drops: HCl neutralised first, ending at B (2.0 mL). HCl = 2.0 × 0.1/40 = 0.005 M. B→C: acetic acid (3.0 mL → 0.0075 M). C→D: excess NaOH.",
+ miss:{0:["HCl (strong) goes first:","the steep drop A→B."],2:["Acetic acid used 3.0 mL:","3 × 0.1/40 = 0.0075 M."],3:["HCl ends at B. C marks the end","of acetic acid."]},
+ les:[[
+  "S:Read the graph in three parts.",
+  "#Graph","F:ch4_55","A→B: H⁺ → Na⁺, drop: HCl","B→C: CH₃COONa forms, slow rise","C→D: excess OH⁻, steep rise",
+  "S:Calculate HCl from the first endpoint.",">","#HCl","2.0 mL × 0.1 M = 0.2 mmol","÷ 40 mL = 0.005 M","b:CH₃COOH: 3.0 mL → 0.0075 M","!B","?",
+  "S:Answer: B."],[
+  "S:Why does conductance drop first? H plus is the most conducting ion and gets replaced by slow Na plus.",
+  "#Ion speeds","H⁺ 350, OH⁻ 199","Na⁺ 50","b:swapping H⁺ for Na⁺ drops κ",
+  "S:Acetic acid is weakly ionised, so turning it into sodium acetate adds ions: slow rise.",">","#So","!B",
+  "g:Strong acid first","S:Then the weak acid, then excess base."]],
+ chk:{q:"In the conductometric titration of HCl with NaOH, conductance before the endpoint",o:["decreases","increases","stays constant","first rises then falls"],a:0,why:"Fast H⁺ ions are replaced by slower Na⁺."}},
+
+{id:"347577131",key:"347577448",paper:"2025-04-03_S2",qn:56,unit:"Redox Reactions and Electrochemistry",tp:"Fuel cells",
+ q:"The standard cell potential (E°cell) of a fuel cell based on the oxidation of methanol in air that has been used to power television relay station is measured as 1.21 V. The standard half cell reduction potential for O₂ (E°O₂/H₂O) is 1.229 V. Choose the correct statement:",
+ terms:[["oxidation of methanol","Methanol is oxidised at the anode; O₂ is reduced at the cathode."]],
+ o:["Oxygen is formed at the anode.","Reduction of methanol takes place at the cathode.","The standard half cell reduction potential for the reduction of CO₂ (E°CO₂/CH₃OH) is 19 mV","Reactants are fed at one go to each electrode."],a:2,why:"E°cell = E°cathode − E°anode: 1.21 = 1.229 − E°(CO₂/CH₃OH), so E°(CO₂/CH₃OH) = 0.019 V = 19 mV.",
+ miss:{0:["O₂ is consumed at the cathode,","not formed at the anode."],1:["Methanol is oxidised at","the anode."],3:["Fuel cells are fed continuously;","that's their whole point."]},
+ les:[[
+  "S:Cathode: oxygen is reduced. Anode: methanol is oxidised to CO2.",
+  "#Electrodes","cathode: O₂ → H₂O (1.229 V)","anode: CH₃OH → CO₂",
+  "S:Cell potential is cathode minus anode.",">","#Calculate","1.21 = 1.229 − E°(anode)","E°(CO₂/CH₃OH) = 0.019 V","!19 mV","?",
+  "S:Answer: C."],[
+  "S:A fuel cell runs as long as fuel and air keep flowing in.",
+  "#Fuel cell","continuous supply","no recharging","b:not 'one go'",
+  "S:Remember: oxidation at the anode, reduction at the cathode.",">","#So","!C",
+  "g:An Ox, Red Cat","S:A memory aid for electrodes."]],
+ chk:{q:"In a H₂–O₂ fuel cell, the reaction at the anode is",o:["oxidation of H₂","reduction of O₂","oxidation of O₂","reduction of H₂O"],a:0,why:"Hydrogen is oxidised at the anode."}},
+
+{id:"347577132",key:"347577451",paper:"2025-04-03_S2",qn:57,unit:"Chemical Kinetics",tp:"Arrhenius equation",note:"The first line of this question was damaged in NTA's PDF.",
+ q:"Consider the following statements related to temperature dependence of rate constants. Identify the correct statements. A. The Arrhenius equation holds true only for an elementary homogenous reaction. B. The unit of A is same as that of k in Arrhenius equation. C. At a given temperature, a low activation energy means a fast reaction. D. A and Ea as used in Arrhenius equation depend on temperature. E. When Ea >> RT, A and Ea become interdependent. Choose the correct answer from the options given below:",
+ terms:[["Arrhenius equation","k = A e^(−Ea/RT)."]],
+ o:["A and B Only","B and C Only","A, C and D Only","B, D and E Only"],a:1,why:"k = A e^(−Ea/RT): the exponential has no units, so A has k's units (B ✓). Smaller Ea → larger k (C ✓). It applies to complex reactions too (A ✗); A and Ea are taken as temperature independent (D ✗); they aren't interdependent (E ✗).",
+ miss:{0:["Arrhenius also works for","complex reactions: A is false."],2:["A and Ea are treated as","independent of T: D is false."],3:["D and E are false; only","B and C are correct."]},
+ les:[[
+  "S:Start from the equation.",
+  "#Arrhenius","k = A e^(−Ea/RT)","exponent has no units","b:A has units of k ✓",
+  "S:Check the rest.",">","#Others","low Ea → big k ✓","works for complex reactions too","A, Ea ≈ T-independent","!B and C only","?",
+  "S:Answer: B and C only."],[
+  "S:A is the collision frequency factor; Ea is the energy barrier.",
+  "#Meaning","A: how often they collide","e^(−Ea/RT): fraction with enough energy",
+  "S:A lower barrier means more molecules get over it.",">","#So","!B and C",
+  "g:ln k = ln A − Ea/RT","S:A straight-line plot of ln k against 1/T."]],
+ chk:{q:"In the Arrhenius plot of ln k against 1/T, the slope equals",o:["−Ea/R","Ea/R","ln A","−A/R"],a:0,why:"ln k = ln A − (Ea/R)(1/T)."}},
+
+{id:"347577133",key:"347577456",paper:"2025-04-03_S2",qn:58,unit:"Biomolecules",tp:"Hydrogen bonding",
+ q:"Given below are two statements: Statement I: Wet cotton clothes made of cellulose based carbohydrate takes comparatively longer time to get dried than wet nylon polymer based clothes. Statement II: Intermolecular hydrogen bonding with water molecule is more in nylon-based clothes than in the case of cotton clothes. In the light of above statements, choose the correct answer from the options given below",
+ terms:[["cellulose","Many –OH groups on every glucose unit: strong H-bonding with water."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are false","Statement I is true but Statement II is false","Statement I is false but Statement II is true"],a:2,why:"Cellulose has three OH groups per glucose unit, so it holds water by many hydrogen bonds and dries slowly (I true). Nylon has fewer H-bonding sites for water, so II is false.",
+ miss:{0:["Cotton, not nylon, H-bonds","more with water: II false."],1:["I is true: cotton holds water","longer."],3:["Reversed: cotton H-bonds more,","so I true, II false."]},
+ les:[[
+  "S:Which fibre grabs water more strongly?",
+  "#Cellulose","3 OH per glucose unit","many H-bonds with water","b:dries slowly: I true",
+  "S:Nylon has amide groups, but far fewer sites exposed to water.",">","#Nylon","fewer H-bonds with water","dries faster","r:II false","!I true, II false","?",
+  "S:Answer: C."],[
+  "S:Everyday check: towels are cotton because they absorb; sportswear is synthetic because it dries.",
+  "#Use","cotton towels: absorb","nylon/polyester: quick dry",
+  "S:Chemistry explains the choice of fabric.",">","#So","!C",
+  "g:More OH → more water held","S:Hydrogen bonding is the reason."]],
+ chk:{q:"Cellulose is a polymer of",o:["β-D-glucose","α-D-glucose","fructose","amino acids"],a:0,why:"β-1,4 linked glucose units."}},
+
+{id:"347577134",key:"347577459",paper:"2025-04-03_S2",qn:59,unit:"Classification of Elements and Periodicity in Properties",tp:"New elements",note:"The first line (Match List-I with List-II) was damaged in NTA's PDF.",
+ q:"Match List-I with List-II. List-I (Family): A. Pnictogen (group 15) B. Chalcogen C. Halogen D. Noble gas. List-II (Symbol of Element): I. Ts II. Og III. Lv IV. Mc. Choose the correct answer from the options given below:",
+ terms:[["Mc","Moscovium, Z = 115."],["Ts","Tennessine, Z = 117."]],
+ o:["A-IV, B-I, C-II, D-III","A-IV, B-III, C-I, D-II","A-II, B-III, C-IV, D-I","A-III, B-I, C-IV, D-II"],a:1,why:"Period 7: Mc (115) group 15, Lv (116) group 16, Ts (117) group 17, Og (118) group 18.",
+ miss:{0:["Ts (117) is a halogen,","Lv (116) a chalcogen."],2:["Og (118) is the noble gas,","Mc (115) the pnictogen."],3:["Mc is group 15, Lv group 16:","A-IV, B-III."]},
+ les:[[
+  "S:These are the last four elements of period 7, in order.",
+  "#Z = 115 to 118","Mc 115: group 15","Lv 116: group 16","Ts 117: group 17","Og 118: group 18",
+  "S:Match to families.",">","#Match","pnictogen → Mc","chalcogen → Lv","halogen → Ts","noble gas → Og","!A-IV, B-III, C-I, D-II","?",
+  "S:Answer: option B."],[
+  "S:Names: moscovium, livermorium, tennessine, oganesson.",
+  "#Names","Mc: Moscow","Lv: Livermore","Ts: Tennessee","Og: Oganessian",
+  "S:Group number's last digit matches Z's last digit for 113 to 118.",">","#So","!B",
+  "g:Z 113–118 ↔ groups 13–18","S:Easy pattern."]],
+ chk:{q:"Element 117, tennessine, belongs to group",o:["17","15","16","18"],a:0,why:"Z = 117 sits in group 17, the halogens."}},
+
+{id:"347577135",key:"347577463",paper:"2025-04-03_S2",qn:60,unit:"p-Block Elements",tp:"Group 13 trends",note:"The first line of this question was damaged in NTA's PDF and was restored; the four orders are labelled A to D.",
+ q:"The correct orders among the following are: A. Atomic radius: B < Al < Ga < In < Tl B. Electronegativity: Al < Ga < In < Tl < B C. Density: Tl < In < Ga < Al < B D. 1st Ionisation Energy: In < Al < Ga < Tl < B. Choose the correct answer from the options given below:",
+ terms:[["Atomic radius","Ga is smaller than Al (poor d shielding)."],["Density","Increases down the group."]],
+ o:["A and C Only","B and D Only","A and B Only","C and D Only"],a:1,why:"A wrong: Ga (135 pm) < Al (143 pm). B right (NCERT values: Al 1.5 < Ga 1.6 < In 1.7 < Tl 1.8 < B 2.0). C wrong: density rises down the group (reversed). D right: In 558 < Al 577 < Ga 579 < Tl 589 < B 801 kJ/mol.",
+ miss:{0:["Ga is smaller than Al, and density","rises down the group: A, C wrong."],2:["Atomic radius: Ga < Al,","so A is wrong."],3:["Density order is reversed:","B is lightest, Tl heaviest."]},
+ les:[[
+  "S:Group 13 is full of irregularities. Check each order.",
+  "#A and C","radius: Ga < Al ✗","density: B lightest,","Tl heaviest → C reversed ✗",
+  "S:Electronegativity and ionisation energy.",">","#B and D","EN: Al < Ga < In < Tl < B ✓","IE: In < Al < Ga < Tl < B ✓","!B and D only","?",
+  "S:Answer: B and D only."],[
+  "S:Poor shielding by d and f electrons makes Ga and Tl hold electrons more tightly.",
+  "#Effects","Ga: after 3d","Tl: after 4f and 5d","b:higher IE than expected",
+  "S:That's why Tl's IE beats In's and Al's.",">","#So","!B and D",
+  "g:Group 13 anomalies","S:Ga small radius, Tl high IE."]],
+ chk:{q:"Which group 13 element has the highest first ionisation energy?",o:["B","Al","Ga","Tl"],a:0,why:"Boron is smallest, with IE 801 kJ/mol."}},
+
+{id:"347577136",key:"347577468",paper:"2025-04-03_S2",qn:61,unit:"d- and f-Block Elements",tp:"Oxidation states",note:"The first line (Given below are two statements) was damaged in NTA's PDF.",
+ q:"Given below are two statements: Statement I: CrO₃ is a stronger oxidizing agent than MoO₃. Statement II: Cr(VI) is more stable than Mo(VI). In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["Cr(VI)","Higher oxidation states become more stable down a d-block group."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are false","Statement I is true but Statement II is false","Statement I is false but Statement II is true"],a:2,why:"In d-block groups, high oxidation states are more stable for heavier elements. Mo(VI) is stable; Cr(VI) is less stable, so CrO₃ is readily reduced: a strong oxidant. I true, II false.",
+ miss:{0:["Mo(VI) is more stable than Cr(VI),","so II is false."],1:["I is true: CrO₃ is the","stronger oxidant."],3:["Reversed: CrO₃ oxidises strongly","because Cr(VI) is less stable."]},
+ les:[[
+  "S:A strong oxidant is a compound that wants to be reduced.",
+  "#Stability","d-block: high states stable lower down","Mo(VI), W(VI) stable","Cr(VI) less stable",
+  "S:So which oxide grabs electrons more readily?",">","#Result","CrO₃ → Cr(III) easily","strong oxidant: I ✓","II reversed ✗","!I true, II false","?",
+  "S:Answer: C."],[
+  "S:This is the opposite of p-block groups, where the inert pair effect makes lower states stable down the group.",
+  "#Contrast","p-block: lower states stable ↓","d-block: higher states stable ↓","b:opposite trends",
+  "S:So PbO2 and CrO3 are both strong oxidants, for opposite reasons.",">","#So","!C",
+  "g:Cr(VI) oxidises, Mo(VI) rests","S:Dichromate is a lab oxidant."]],
+ chk:{q:"Down group 6 (Cr, Mo, W), the stability of the +6 oxidation state",o:["increases","decreases","stays the same","first increases then decreases"],a:0,why:"Higher states become more stable for heavier d-block elements."}},
+
+{id:"347577137",key:"347577470",paper:"2025-04-03_S2",qn:62,unit:"Co-ordination Compounds",tp:"Magnetic properties",
+ q:"Identify the diamagnetic octahedral complex ions from below; A. [Mn(CN)₆]³⁻ B. [Co(NH₃)₆]³⁺ C. [Fe(CN)₆]⁴⁻ D. [Co(H₂O)₃F₃]. Choose the correct answer from the options given below:",
+ terms:[["diamagnetic","All electrons paired."]],
+ o:["B and C Only","B and D Only","A and D Only","A and C Only"],a:0,why:"B: Co³⁺ d⁶ with NH₃, low spin t₂g⁶: diamagnetic. C: Fe²⁺ d⁶ with CN⁻, t₂g⁶: diamagnetic. A: Mn³⁺ d⁴ low spin t₂g⁴: 2 unpaired. D: Co³⁺ with weak F⁻/H₂O: high spin, 4 unpaired.",
+ miss:{1:["F⁻ and H₂O are weak: D is","high spin, paramagnetic."],2:["Mn³⁺ d⁴ has 2 unpaired even","when low spin."],3:["[Mn(CN)₆]³⁻ is d⁴: t₂g⁴,","2 unpaired."]},
+ les:[[
+  "S:Diamagnetic octahedral usually means low-spin d6: t2g full, eg empty.",
+  "#d counts","Mn³⁺: d⁴","Co³⁺: d⁶","Fe²⁺: d⁶",
+  "S:Check ligand strength.",">","#Spin","B: NH₃ + Co³⁺ → t₂g⁶ ✓","C: CN⁻ + Fe²⁺ → t₂g⁶ ✓","A: t₂g⁴ → 2 unpaired","D: weak field → 4 unpaired","!B and C","?",
+  "S:Answer: B and C only."],[
+  "S:Co three plus is special: even ammonia pairs it, because its charge is high.",
+  "#Co³⁺","high charge → big Δ","NH₃ enough for low spin","b:F⁻ still too weak",
+  "S:Fluoride complexes of Co3+ are the classic high-spin exception.",">","#So","!B and C",
+  "g:Low-spin d⁶ = diamagnetic","S:t₂g⁶, all paired."]],
+ chk:{q:"[CoF₆]³⁻ is",o:["paramagnetic with 4 unpaired electrons","diamagnetic","paramagnetic with 2 unpaired electrons","paramagnetic with 1 unpaired electron"],a:0,why:"F⁻ is weak field: high-spin d⁶, t₂g⁴e_g²."}},
+
+{id:"347577138",key:"347577474",paper:"2025-04-03_S2",qn:63,unit:"Principles Related to Practical Chemistry",tp:"Primary standards",note:"Option A was damaged in NTA's PDF and was restored as A, C and D Only.",
+ q:"Compounds that should not be used as primary standards in titrimetric analysis are: A. Na₂Cr₂O₇ B. Oxalic acid C. NaOH D. FeSO₄·6H₂O E. Sodium tetraborate. Choose the most appropriate answer from the options given below:",
+ terms:[["primary standards","Pure, stable, non-hygroscopic solids whose exact mass gives an exact concentration."]],
+ o:["A, C and D Only","C, D and E Only","B and D Only","D and E Only"],a:0,why:"Na₂Cr₂O₇ is hygroscopic (K₂Cr₂O₇ is the standard). NaOH absorbs water and CO₂. FeSO₄ is oxidised by air (Mohr's salt is used). Oxalic acid and borax are good primary standards.",
+ miss:{1:["Borax (E) is a standard for","acid titrations."],2:["Oxalic acid (B) is a","primary standard."],3:["Borax is fine; Na₂Cr₂O₇ and","NaOH are not."]},
+ les:[[
+  "S:A primary standard must weigh out exactly: pure, stable, and not absorbing water.",
+  "#Fail","Na₂Cr₂O₇: hygroscopic","NaOH: takes up H₂O, CO₂","FeSO₄: oxidised by air",
+  "S:The good ones.",">","#Pass","oxalic acid dihydrate","borax (Na₂B₄O₇·10H₂O)","!A, C and D","?",
+  "S:Answer: A, C and D only."],[
+  "S:Each failure has a standard replacement.",
+  "#Use instead","Na₂Cr₂O₇ → K₂Cr₂O₇","FeSO₄ → Mohr's salt","NaOH → standardise it",
+  "S:NaOH is a secondary standard: titrate it against oxalic acid first.",">","#So","!A",
+  "g:Hygroscopic = not primary","S:Weight must be trustworthy."]],
+ chk:{q:"Which is used as a primary standard for titrating KMnO₄?",o:["Oxalic acid","NaOH","HCl","FeSO₄·7H₂O"],a:0,why:"Oxalic acid is pure and stable; KMnO₄ oxidises it."}},
+
+{id:"347577139",key:"347577479",paper:"2025-04-03_S2",qn:64,unit:"Purification and Characterisation of Organic Compounds",tp:"Estimation of nitrogen",note:"Option C was unreadable in NTA's PDF; it is shown here as 20.95 %.",
+ q:"In Dumas' method for estimation of nitrogen 0.4 g of an organic compound gave 60 mL of nitrogen collected at 300 K temperature and 715 mm Hg pressure. The percentage composition of nitrogen in the compound is (Given: Aqueous tension at 300 K = 15 mm Hg)",
+ terms:[["Aqueous tension","Subtract it: dry N₂ pressure = 700 mm."]],
+ o:["17.46 %","15.71 %","20.95 %","7.85 %"],a:1,why:"V(STP) = 60 × (700/760) × (273/300) = 50.3 mL. Mass N₂ = 28 × 50.3/22400 = 0.0629 g. % = 0.0629/0.4 × 100 = 15.71%.",
+ miss:{0:["Use dry pressure 700 mm:","V(STP) 50.3 mL → 15.71%."],2:["Divide by 0.4 g with the STP","volume 50.3 mL: 15.71%."],3:["That's half. N₂ is 28 g/mol:","15.71%."]},
+ les:[[
+  "S:Dry gas, then STP volume.",
+  "#N₂ at STP","P = 715 − 15 = 700 mm","V = 60 × 700/760 × 273/300","≈ 50.3 mL",
+  "S:Mass and percent.",">","#Percent","m = 28 × 50.3/22400 = 0.0629 g","÷ 0.4 × 100","!15.71%","?",
+  "S:Answer: 15.71 percent."],[
+  "S:Compare the 2 April question: same gas, 0.5 g sample, 12.57 percent. Smaller sample, higher percent.",
+  "#Check","0.0629/0.5 = 12.57%","0.0629/0.4 = 15.71%","b:consistent",
+  "S:Same gas data gives a neat cross-check.",">","#So","!15.71%",
+  "g:%N = 28 V_STP × 100 / (22400 w)","S:Dumas formula."]],
+ chk:{q:"In Dumas' method, nitrogen is collected over",o:["KOH solution","water","mercury","conc. H₂SO₄"],a:0,why:"KOH absorbs the CO₂, leaving N₂."}},
+
+{id:"347577140",key:"347577485",paper:"2025-04-03_S2",qn:65,unit:"Some Basic Principles of Organic Chemistry",tp:"Hyperconjugation",
+ q:"Given below are two statements: Statement I: Hyperconjugation is not a permanent effect. Statement II: In general, greater the number of alkyl groups attached to a positively charged C-atom, greater is the hyperconjugation interaction and stabilization of the cation. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["Hyperconjugation","Delocalisation of C–H σ electrons into an adjacent empty p orbital or π bond."]],
+ o:["Both Statement I and Statement II are true","Both Statement I and Statement II are false","Statement I is true but Statement II is false","Statement I is false but Statement II is true"],a:3,why:"Hyperconjugation is a permanent effect (always present, like the inductive effect), so I is false. More alkyl groups → more C–H bonds to donate → more stable cation: II true.",
+ miss:{0:["Hyperconjugation is permanent,","so I is false."],1:["II is true: 3° > 2° > 1°","cation stability."],2:["Reversed: I false","(it's permanent), II true."]},
+ les:[[
+  "S:Permanent effects exist all the time; temporary ones appear only when a reagent attacks.",
+  "#Types","permanent: inductive, resonance,","hyperconjugation","temporary: electromeric","r:I false",
+  "S:More alkyl groups, more C–H bonds next to the positive carbon.",">","#Statement II","3° > 2° > 1° > CH₃⁺","more α-H → more stable","b:II true","!I false, II true","?",
+  "S:Answer: D."],[
+  "S:Hyperconjugation is also called no-bond resonance.",
+  "#Example","(CH₃)₃C⁺: 9 α-H","CH₃CH₂⁺: 3 α-H","b:9 beats 3",
+  "S:Count alpha hydrogens to compare.",">","#So","!D",
+  "g:Only the electromeric effect is temporary","S:Remember the odd one out."]],
+ chk:{q:"How many α-hydrogens take part in hyperconjugation in the tert-butyl cation?",o:["9","3","6","12"],a:0,why:"Three CH₃ groups, 3 H each."}},
+
+{id:"347577141",key:"347577489",paper:"2025-04-03_S2",qn:66,unit:"Some Basic Principles of Organic Chemistry",tp:"IUPAC naming",fig:"ch4_66",
+ q:"What is the correct IUPAC name of the compound shown (a benzoic acid with OH ortho, Br next to OH, and NO₂ para to OH)?",
+ terms:[["IUPAC name","COOH is the principal group (C1); substituents listed alphabetically."]],
+ o:["2-Hydroxy-3-bromo-5-nitrobenzoic acid","5-Nitro-3-bromo-2-hydroxybenzoic acid","3-Bromo-4-hydroxy-1-nitrobenzoic acid","3-Bromo-2-hydroxy-5-nitrobenzoic acid"],a:3,why:"COOH carbon is C1. Number towards OH: OH at 2, Br at 3, NO₂ at 5. Alphabetical order: bromo, hydroxy, nitro → 3-bromo-2-hydroxy-5-nitrobenzoic acid.",
+ miss:{0:["Locants are right but prefixes","must be alphabetical: bromo first."],1:["Alphabetical order:","bromo, hydroxy, nitro."],2:["C1 carries COOH in benzoic","acid, not NO₂."]},
+ les:[[
+  "S:Benzoic acid: the COOH carbon is C1.",
+  "#Numbering","F:ch4_66","C1: COOH","OH: C2","Br: C3, NO₂: C5",
+  "S:List substituents in alphabetical order.",">","#Name","b(romo) < h(ydroxy) < n(itro)","!3-Bromo-2-hydroxy-5-nitrobenzoic acid","?",
+  "S:Answer: D."],[
+  "S:Numbering the other way gives 2, 3, 5 versus 6, 5, 3: choose the lowest set.",
+  "#Lowest locants","{2, 3, 5} vs {3, 5, 6}","b:2, 3, 5 wins",
+  "S:Then alphabetise, ignoring the numbers.",">","#So","!D",
+  "g:Lowest locants, then alphabet","S:Two rules, in that order."]],
+ chk:{q:"The correct IUPAC name of o-chlorophenol (Cl next to OH on benzene) is",o:["2-chlorophenol","1-chloro-2-hydroxybenzene","6-chlorophenol","2-hydroxychlorobenzene"],a:0,why:"Phenol is the parent, OH at C1, Cl at 2."}},
+
+{id:"347577142",key:"347577493",paper:"2025-04-03_S2",qn:67,unit:"Hydrocarbons",tp:"Electrophilic substitution",fig:"ch4_67",
+ q:"In the following series of reactions identify the major products A & B respectively: Bromobenzene → (SO₃, H₂SO₄) A (major product) → (Br₂, Fe) B (major product)",
+ terms:[["SO₃, H₂SO₄","Sulphonation; Br directs ortho/para (para major)."],["Br₂, Fe","Bromination: goes ortho to Br and meta to SO₃H."]],
+ o:["A: 2-bromo; B: 2,6-dibromo","A: 2-bromo; B: 2,5-dibromo","A: 4-bromo; B: Br ortho to SO₃H","A: 4-bromo; B: 3,4-dibromo"],oi:["ch4_67a","ch4_67b","ch4_67c","ch4_67d"],a:3,why:"Br is an o/p director; bulky SO₃H goes para: A = 4-bromobenzenesulfonic acid. In A, Br directs ortho (to itself) and SO₃H directs meta — both point to the carbon next to Br: B = 3,4-dibromobenzenesulfonic acid.",
+ miss:{0:["Sulphonation goes para","(less crowded), not ortho."],1:["A is the para product,","4-bromobenzenesulfonic acid."],2:["SO₃H is a meta director;","the new Br goes next to Br."]},
+ les:[[
+  "S:Step 1: bromine directs ortho and para. Bulky sulphonic acid prefers para.",
+  "#A","F:ch4_67","Br: o/p director","para favoured","b:4-bromobenzenesulfonic acid",
+  "S:Step 2: two groups, and they agree.",">","#B","Br: ortho to itself","SO₃H: meta to itself","same carbon","!3,4-dibromo (option D)","?",
+  "S:Answer: D."],[
+  "S:When directing effects reinforce each other, the product is clean.",
+  "#Reinforcing","positions ortho to Br","= meta to SO₃H","b:both agree",
+  "S:SO3H deactivates the ring, but Br still steers.",">","#So","!D",
+  "g:Check both directors","S:Find the carbon they both like."]],
+ chk:{q:"Nitration of nitrobenzene mainly gives",o:["m-dinitrobenzene","o-dinitrobenzene","p-dinitrobenzene","trinitrobenzene"],a:0,why:"NO₂ is a meta director."}},
+
+{id:"347577143",key:"347577495",paper:"2025-04-03_S2",qn:68,unit:"Organic Compounds Containing Oxygen",tp:"Cannizzaro reaction",
+ q:"The major product (P) in the following reaction is: Ph–CO–CHO → (KOH, Δ) P (major product)",
+ terms:[["Ph–CO–CHO","Phenylglyoxal: an aldehyde with no α-H, next to a ketone."],["KOH","Strong base: intramolecular Cannizzaro."]],
+ o:["Ph–CH(OH)–CH₂OH","Ph–CH(OH)–COO⁻K⁺","Ph–CO–CH₂OH","Ph–CO–COO⁻K⁺"],a:1,why:"Intramolecular Cannizzaro: one carbonyl is oxidised to COO⁻ and the other reduced to CH–OH. Product: potassium mandelate, Ph–CH(OH)–COO⁻K⁺.",
+ miss:{0:["Both reduced? Cannizzaro needs one","oxidised (COO⁻), one reduced."],2:["Cannizzaro gives a carboxylate;","Ph–CO–CH₂OH has none."],3:["No reduction happened there;","one carbon must be reduced."]},
+ les:[[
+  "S:No alpha hydrogen, strong base: think Cannizzaro.",
+  "#Cannizzaro","one C=O → COO⁻ (oxidised)","other C=O → CH–OH (reduced)",
+  "S:Here both carbonyls are in the same molecule.",">","#Intramolecular","Ph–CO–CHO + OH⁻","→ Ph–CH(OH)–COO⁻","!Potassium mandelate","?",
+  "S:Answer: B."],[
+  "S:Hydroxide attacks the aldehyde, then a hydride shifts to the ketone carbon.",
+  "#Mechanism","OH⁻ adds to CHO","H⁻ shifts to C=O (Ph side)","b:acid + alcohol",
+  "S:The result is an alpha-hydroxy acid salt.",">","#So","!B",
+  "g:1,2-dicarbonyl + base → α-hydroxy acid","S:Benzil does the same: benzilic acid rearrangement."]],
+ chk:{q:"Formaldehyde with concentrated NaOH gives",o:["methanol and sodium formate","ethanol","acetic acid","methane"],a:0,why:"Cannizzaro: one HCHO is reduced, one is oxidised."}},
+
+{id:"347577144",key:"347577500",paper:"2025-04-03_S2",qn:69,unit:"Organic Compounds Containing Nitrogen",tp:"Synthesis of anilines",note:"The starting group in option B was damaged in NTA's PDF and is shown as nitrobenzene.",
+ q:"The sequence from the following that would result in giving predominantly 3, 4, 5-Tribromoaniline is:",
+ terms:[["3, 4, 5-Tribromoaniline","Three Br next to each other, meta and para to NH₂."]],
+ o:["Aniline + Br₂, water","Nitrobenzene → (i) Br₂, acetic acid (ii) Sn, HCl","4-Nitroaniline → (i) Br₂ (excess), acetic acid (ii) NaNO₂, HCl, CuBr (iii) Sn, HCl","Benzene → (i) Br₂, AlBr₃ (ii) NH₃"],a:2,why:"4-Nitroaniline: NH₂ puts Br at both ortho positions → 2,6-dibromo-4-nitroaniline. Diazotise and CuBr replace NH₂ with Br → 3,4,5-tribromonitrobenzene. Sn/HCl reduces NO₂ to NH₂ → 3,4,5-tribromoaniline.",
+ miss:{0:["Br₂ water gives 2,4,6-tribromo,","ortho/para to NH₂."],1:["Only one meta Br, not three.","NO₂ deactivates the ring."],3:["Aryl bromide + NH₃ doesn't","give aniline easily."]},
+ les:[[
+  "S:We want bromines meta and para to nitrogen. Trick: use a temporary NH2 to place them.",
+  "#Step 1","4-nitroaniline","NH₂ directs Br ortho (×2)","→ 2,6-dibromo-4-nitroaniline",
+  "S:Swap the NH2 for Br, then turn NO2 into the final NH2.",">","#Steps 2, 3","NaNO₂/HCl, CuBr: NH₂ → Br","3,4,5-tribromonitrobenzene","Sn/HCl: NO₂ → NH₂","!Option C","?",
+  "S:Answer: C."],[
+  "S:Sandmeyer lets an amino group be a temporary director.",
+  "#Strategy","use NH₂ to place groups","remove it via diazonium","b:blocking/directing group",
+  "S:The final amine comes from the nitro group, reduced at the end.",">","#So","!C",
+  "g:Direct with NH₂, then replace it","S:A standard trick for meta patterns."]],
+ chk:{q:"Aniline with bromine water gives",o:["2,4,6-tribromoaniline","3-bromoaniline","4-bromoaniline only","3,4,5-tribromoaniline"],a:0,why:"NH₂ strongly activates ortho and para positions."}},
+
+{id:"347577145",key:"347577504",paper:"2025-04-03_S2",qn:70,unit:"Biomolecules",tp:"Vitamins",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"Fat soluble vitamins are: A. Vitamin B₁ B. Vitamin C C. Vitamin E D. Vitamin B₁₂ E. Vitamin K. Choose the correct answer from the options given below:",
+ terms:[["Fat soluble","Vitamins A, D, E and K."]],
+ o:["A & B Only","B & C Only","C & E Only","C & D Only"],a:2,why:"Fat-soluble vitamins are A, D, E and K. B-group and C are water soluble. So E and K.",
+ miss:{0:["B₁ and C are water soluble.","Fat soluble: A, D, E, K."],1:["Vitamin C is water soluble.","E and K are fat soluble."],3:["B₁₂ is water soluble","(though stored in the liver)."]},
+ les:[[
+  "S:Memorise: A, D, E, K dissolve in fat.",
+  "#Fat soluble","A, D, E, K","stored in liver and fat",
+  "S:The rest dissolve in water.",">","#Water soluble","B group, C","excreted in urine","!C (vitamin E) and E (vitamin K)","?",
+  "S:Answer: C and E only."],[
+  "S:Mnemonic: 'DEAK' or 'KADE'.",
+  "#Mnemonic","KADE","b:fat soluble",
+  "S:Water-soluble vitamins must be eaten regularly, since the body doesn't store them (except B12).",">","#So","!C & E",
+  "g:A, D, E, K","S:Everything else is water soluble."]],
+ chk:{q:"Which vitamin is water soluble?",o:["Vitamin C","Vitamin A","Vitamin D","Vitamin K"],a:0,why:"C and the B-group are water soluble."}},
+
+{id:"347577146",key:"304",paper:"2025-04-03_S2",qn:71,unit:"Chemical Thermodynamics",tp:"Work in a cycle",fig:"ch4_71",
+ q:"A perfect gas (0.1 mol) having C̄ᵥ = 1.50R (independent of temperature) undergoes the above transformation from point 1 to point 4: 1 → 2 at 1000 cm³ (1 atm to 3 atm), 2 → 3 at 3 atm (1000 to 2000 cm³), 3 → 4 at 2000 cm³ (3 atm to 1 atm). If each step is reversible, the total work done (w) while going from point 1 to point 4 is (−) ______ J (nearest integer). [Given: R = 0.082 L atm K⁻¹ mol⁻¹]",
+ terms:[["each step is reversible","w = −∫P dV; only the volume-change step does work."]],
+ o:null,a:304,why:"1→2 and 3→4 are at constant volume: w = 0. 2→3 at 3 atm: w = −PΔV = −3 atm × 1 L = −3 L atm = −3 × 101.3 J ≈ −304 J.",
+ miss:{n:["Only 2→3 does work:","−3 atm × 1 L = −304 J."]},
+ les:[[
+  "S:Work needs a change in volume.",
+  "#Steps","F:ch4_71","1→2: V fixed, w = 0","3→4: V fixed, w = 0",
+  "S:Only the horizontal step matters.",">","#2→3","w = −P ΔV","= −3 atm × (2 − 1) L","= −3 L atm × 101.3","!≈ −304 J","?",
+  "S:Answer: 304."],[
+  "S:Work is the area under the P–V path.",
+  "#Area","rectangle under 2→3","3 atm × 1 L","b:vertical lines: zero area",
+  "S:Cv is a distractor here; it matters for ΔU, not w.",">","#So","!304",
+  "g:1 L atm = 101.3 J","S:Memorise this conversion."]],
+ chk:{q:"A gas expands from 2 L to 5 L against a constant 2 atm. The work done by the gas in L atm is",o:null,a:6,why:"P ΔV = 2 × 3 = 6 L atm (w = −6 L atm)."}},
+
+{id:"347577147",key:"2500",paper:"2025-04-03_S2",qn:72,unit:"Chemical Thermodynamics",tp:"Bomb calorimetry",
+ q:"A sample of n-octane (1.14 g) was completely burnt in excess of oxygen in a bomb calorimeter, whose heat capacity is 5 kJ K⁻¹. As a result of combustion reaction, the temperature of the calorimeter is increased by 5 K. The magnitude of the heat of combustion of octane at constant volume is ______ kJ mol⁻¹ (nearest integer).",
+ terms:[["bomb calorimeter","Constant volume: measures ΔU."],["n-octane","C₈H₁₈, M = 114."]],
+ o:null,a:2500,why:"q = CΔT = 5 × 5 = 25 kJ. Moles octane = 1.14/114 = 0.01. ΔU = 25/0.01 = 2500 kJ/mol.",
+ miss:{n:["q = 5 × 5 = 25 kJ for 0.01 mol.","25/0.01 = 2500 kJ/mol."]},
+ les:[[
+  "S:Heat released warms the calorimeter.",
+  "#Heat","q = C × ΔT","= 5 × 5 = 25 kJ",
+  "S:Per mole of octane.",">","#Per mole","C₈H₁₈: 96 + 18 = 114","1.14/114 = 0.01 mol","25/0.01","!2500 kJ/mol","?",
+  "S:Answer: 2500."],[
+  "S:Constant volume gives delta U. Delta H would need the gas mole change.",
+  "#ΔU vs ΔH","bomb: constant V → ΔU","ΔH = ΔU + Δn_g RT",
+  "S:Here they asked for constant volume, so 2500 is it.",">","#So","!2500",
+  "g:Bomb → ΔU","S:Coffee-cup (constant P) → ΔH."]],
+ chk:{q:"A bomb calorimeter (C = 10 kJ/K) rises 2 K when 0.02 mol of a fuel burns. The heat of combustion in kJ/mol is",o:null,a:1000,why:"q = 20 kJ; 20/0.02 = 1000 kJ/mol."}},
+
+{id:"347577148",key:"4",paper:"2025-04-03_S2",qn:73,unit:"d- and f-Block Elements",tp:"Enthalpy of atomisation",
+ q:"Among Sc, Mn, Co and Cu, identify the element with highest enthalpy of atomisation. The spin only magnetic moment value of that element in its +2 oxidation state is ______ BM (in nearest integer).",
+ terms:[["enthalpy of atomisation","Higher with more unpaired d electrons in metallic bonding."]],
+ o:null,a:4,why:"ΔH_atom (kJ/mol): Co 425 > Cu 339 > Sc 326 > Mn 281. Co²⁺ is d⁷ (high spin): 3 unpaired → √15 = 3.87 ≈ 4 BM.",
+ miss:{n:["Co has the highest ΔH_atom.","Co²⁺ d⁷: 3 unpaired → 3.87 ≈ 4."]},
+ les:[[
+  "S:Compare enthalpies of atomisation.",
+  "#ΔH_atom","Co: 425","Cu: 339, Sc: 326","Mn: 281 (low: stable d⁵)",
+  "S:Co two plus.",">","#Moment","Co²⁺: 3d⁷","3 unpaired","√(3 × 5) = 3.87","!≈ 4","?",
+  "S:Answer: 4."],[
+  "S:Manganese is low because its half-filled d5 holds electrons to itself rather than sharing them in metallic bonds.",
+  "#Mn anomaly","3d⁵4s²: stable","weak metallic bonding","b:low ΔH_atom",
+  "S:Metals in the middle of the series generally bond most strongly.",">","#So","!4",
+  "g:μ = √(n(n+2))","S:n = 3 → 3.87."]],
+ chk:{q:"Among the 3d series, which has the lowest enthalpy of atomisation?",o:["Zn","Fe","V","Cr"],a:0,why:"Zn's full d¹⁰ shell gives weak metallic bonding."}},
+
+{id:"347577149",key:"3",paper:"2025-04-03_S2",qn:74,unit:"Organic Compounds Containing Nitrogen",tp:"Stoichiometry",
+ q:"X g of nitrobenzene on nitration gave 4.2 g of m-dinitrobenzene. X = ______ g. (nearest integer) [Given: molar mass (in g mol⁻¹) C: 12, H: 1, O: 16, N: 14]",
+ terms:[["nitration","C₆H₅NO₂ → C₆H₄(NO₂)₂, 1 : 1."]],
+ o:null,a:3,why:"M(C₆H₄(NO₂)₂) = 168; 4.2/168 = 0.025 mol. Nitrobenzene (M = 123): 0.025 × 123 = 3.08 ≈ 3 g.",
+ miss:{n:["4.2/168 = 0.025 mol;","× 123 = 3.08 ≈ 3 g."]},
+ les:[[
+  "S:One nitrobenzene gives one dinitrobenzene.",
+  "#Moles","C₆H₄N₂O₄: 72 + 4 + 28 + 64 = 168","4.2/168 = 0.025 mol",
+  "S:Convert back to nitrobenzene's mass.",">","#Mass","C₆H₅NO₂: 72 + 5 + 14 + 32 = 123","0.025 × 123 = 3.08 g","!3","?",
+  "S:Answer: 3."],[
+  "S:Nitro is a meta director, so the second nitro group goes meta.",
+  "#Chemistry","NO₂: meta director","b:m-dinitrobenzene",
+  "S:100 percent yield is assumed.",">","#So","!3",
+  "g:Moles in = moles out (1:1)","S:Then just convert masses."]],
+ chk:{q:"How many grams of benzene (M = 78) are needed to make 0.1 mol of nitrobenzene (100% yield)?",o:null,a:7.8,why:"0.1 × 78 = 7.8 g."}},
+
+{id:"347577150",key:"8",paper:"2025-04-03_S2",qn:75,unit:"Hydrocarbons",tp:"Isomerism",
+ q:"The total number of structural isomers possible for the substituted benzene derivatives with the molecular formula C₉H₁₂ is ______.",
+ terms:[["C₉H₁₂","Benzene ring plus 3 extra carbons."]],
+ o:null,a:8,why:"3 carbons on the ring: one group (propyl, isopropyl) = 2; ethyl + methyl (o, m, p) = 3; three methyls (1,2,3-, 1,2,4-, 1,3,5-) = 3. Total 8.",
+ miss:{n:["C₃ chain: 2; ethyl + methyl: 3;","trimethyl: 3. Total 8."]},
+ les:[[
+  "S:Split the three extra carbons among substituents.",
+  "#One group","propylbenzene","isopropylbenzene (cumene)","= 2",
+  "S:Two or three groups.",">","#More groups","ethyl + methyl: o, m, p = 3","3 methyls: 1,2,3 / 1,2,4 / 1,3,5 = 3","2 + 3 + 3","!8","?",
+  "S:Answer: 8."],[
+  "S:Systematic splitting avoids missing any: 3, 2 plus 1, 1 plus 1 plus 1.",
+  "#Partitions","3 → 2 isomers","2 + 1 → 3 isomers","1 + 1 + 1 → 3 isomers",
+  "S:Trimethylbenzenes are hemimellitene, pseudocumene and mesitylene.",">","#So","!8",
+  "g:Partition the carbons","S:Then count positions."]],
+ chk:{q:"How many aromatic isomers have the formula C₈H₁₀?",o:null,a:4,why:"Ethylbenzene + o-, m-, p-xylene = 4."}}
 ];
