@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={p8:[368,268],p2:[542,142],c7d:[325,250],c7c:[325,177],c7b:[325,157],c7a:[325,178],c10:[485,160],c8:[310,270],c3:[333,230],d10:[400,303],d9:[742,206],d8:[417,317],d7:[492,175],d6:[377,194],d4:[507,92],d3d:[462,103],d3c:[462,108],d3b:[462,100],d3a:[462,108],d1:[455,188],w3:[375,155],t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={a12:[370,283],p8:[368,268],p2:[542,142],c7d:[325,250],c7c:[325,177],c7b:[325,157],c7a:[325,178],c10:[485,160],c8:[310,270],c3:[333,230],d10:[400,303],d9:[742,206],d8:[417,317],d7:[492,175],d6:[377,194],d4:[507,92],d3d:[462,103],d3c:[462,108],d3b:[462,100],d3a:[462,108],d1:[455,188],w3:[375,155],t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -3312,5 +3312,325 @@ const PQ=[
   "#Path","Sideways steps: F ⊥ step → 0","Radial steps: depend only on r","b:total depends on endpoints",
   "S:That reason is different from R.",">","#So","!Both true, R not the reason",
   "S:Ask: does R actually answer 'why A'? Here it doesn't."]],
- chk:{q:"Gravitational force is called conservative because",o:["the work it does depends only on the start and end points","it always does positive work","it is always attractive","it acts at a distance"],a:0,why:"Path independence of work is the definition of a conservative force."}}
+ chk:{q:"Gravitational force is called conservative because",o:["the work it does depends only on the start and end points","it always does positive work","it is always attractive","it acts at a distance"],a:0,why:"Path independence of work is the definition of a conservative force."}},
+
+{id:"603421258",key:"603421879",paper:"2025-04-02_S2",qn:33,unit:"Dual Nature of Matter and Radiation",tp:"de Broglie wavelength",
+ q:"An electron with mass 'm' with an initial velocity (t = 0) v = v₀ î (v₀ > 0) enters a magnetic field B = B₀ ĵ. If the initial de-Broglie wavelength at t = 0 is λ₀ then its value after time 't' would be:",
+ terms:[["magnetic field","The force qv × B is always perpendicular to v: it turns, never speeds up."],["de-Broglie wavelength","λ = h/(mv): depends only on speed."]],
+ o:["λ₀","λ₀√(1 + e²B₀²t²/m²)","λ₀/√(1 − e²B₀²t²/m²)","λ₀/√(1 + e²B₀²t²/m²)"],a:0,why:"A magnetic force is perpendicular to velocity, so it does no work. Speed stays v₀, so λ = h/(mv₀) = λ₀.",
+ miss:{1:["A magnetic force never changes speed,","so λ = h/mv stays λ₀."],2:["No work is done by B.","Speed and λ stay the same."],3:["That would need an electric field.","B only turns it: λ = λ₀."]},
+ les:[[
+  "S:de Broglie wavelength depends only on speed. So ask: does the field change the speed?",
+  "#Magnetic force","F = q v × B","F ⊥ v always","b:no work done",
+  "S:No work means no change in kinetic energy.",">","#So","speed stays v₀","λ = h/(mv₀)","!λ = λ₀","?",
+  "S:Answer: lambda nought."],[
+  "S:The electron moves in a circle at constant speed.",
+  "#Circular motion","direction changes","speed constant","b:momentum size constant",
+  "S:λ uses the size of momentum, not its direction.",">","#So","|p| fixed → λ fixed","!λ₀",
+  "g:B turns, E speeds up","S:Only an electric field can change the de Broglie wavelength here."]],
+ chk:{q:"A proton moves in a circle in a uniform magnetic field. Its de Broglie wavelength",o:["stays constant","increases steadily","decreases steadily","oscillates"],a:0,why:"The magnetic force does no work, so speed and λ = h/mv stay constant."}},
+
+{id:"603421944",key:"6034213218",paper:"2025-04-02_S1",qn:44,unit:"Dual Nature of Matter and Radiation",tp:"Photoelectric effect",
+ q:"A monochromatic light is incident on a metallic plate having work function φ. An electron, emitted normally to the plate from a point A with maximum kinetic energy, enters a constant magnetic field, perpendicular to the initial velocity of electron. The electron passes through a curve and hits back the plate at a point B. The distance between A and B is: (Given: The magnitude of charge of an electron is e and mass is m, h is Planck's constant and c is velocity of light. Take the magnetic field exists throughout the path of electron)",
+ terms:[["maximum kinetic energy","K = hc/λ − φ."],["hits back the plate at a point B","It completes a semicircle: AB = 2r."]],
+ o:["√(8m(hc/λ − φ))/eB","√(2m(hc/λ − φ))/eB","√(m(hc/λ − φ))/eB","2√(m(hc/λ − φ))/eB"],a:0,why:"K = hc/λ − φ, p = √(2mK). r = p/eB. AB = 2r = 2√(2mK)/eB = √(8mK)/eB.",
+ miss:{1:["That's the radius. AB is a","diameter: 2r = √(8mK)/eB."],2:["p = √(2mK), and AB = 2r:","√(8mK)/eB."],3:["2√(mK) misses the 2 in p:","AB = 2√(2mK)/eB = √(8mK)/eB."]},
+ les:[[
+  "S:First the electron's energy, then its circle in the field.",
+  "#Energy","K = hc/λ − φ","p = √(2mK)",
+  "S:It goes round a half circle and lands back on the plate.",">","#Circle","r = p/(eB)","AB = 2r = 2√(2mK)/(eB)","= √(8mK)/(eB)","!√(8m(hc/λ − φ))/eB","?",
+  "S:Answer: root of 8m times (hc over lambda minus phi), over eB."],[
+  "S:Why a half circle? It leaves perpendicular to the plate and the field keeps turning it.",
+  "#Geometry","Leaves ⊥ plate","Turns 180°","b:lands 2r away",
+  "S:The diameter is the distance between A and B.",">","#So","!√(8mK)/eB",
+  "g:2√(2mK) = √(8mK)","S:Moving the 2 inside the root makes it 8."]],
+ chk:{q:"An electron of kinetic energy K moves perpendicular to a magnetic field B. The radius of its path is",o:["√(2mK)/eB","√(mK)/eB","2√(2mK)/eB","√(8mK)/eB"],a:0,why:"r = p/eB with p = √(2mK)."}},
+
+{id:"347577568",key:"3475771942",paper:"2025-04-03_S1",qn:43,unit:"Dual Nature of Matter and Radiation",tp:"Photoelectric effect",
+ q:"The work function of a metal is 3 eV. The color of the visible light that is required to cause emission of photoelectrons is",
+ terms:[["work function of a metal is 3 eV","Photon energy must be at least 3 eV."]],
+ o:["Yellow","Green","Red","Blue"],a:3,why:"Threshold λ = 1242/3 ≈ 414 nm, at the violet–blue end. Only blue (short wavelength, high energy) among the options can emit electrons.",
+ miss:{0:["Yellow ~580 nm ≈ 2.1 eV < 3 eV.","Need λ ≤ 414 nm: blue."],1:["Green ~530 nm ≈ 2.3 eV < 3 eV.","Blue is the only one close."],2:["Red has the least energy,","~1.8 eV. It can't reach 3 eV."]},
+ les:[[
+  "S:A photon must carry at least the work function.",
+  "#Threshold","E = hc/λ ≥ 3 eV","λ ≤ 1242/3 nm","b:λ ≤ 414 nm",
+  "S:That's the short, high-energy end of the visible spectrum.",">","#Colours","Red ~700 nm: 1.8 eV","Green ~530 nm: 2.3 eV","Blue/violet ~410 nm: 3 eV","!Blue","?",
+  "S:Answer: blue."],[
+  "S:Remember: energy goes up as wavelength goes down.",
+  "#Energy order","Red < orange < yellow","< green < blue < violet","b:blue is highest here",
+  "S:Bright red light won't work, however intense. Only frequency matters.",">","#Key idea","Intensity ≠ energy per photon","!Blue",
+  "g:E(eV) = 1242/λ(nm)","S:Use 1242 over wavelength in nanometres for quick photon energies."]],
+ chk:{q:"A metal has work function 2.5 eV (threshold about 497 nm). Which light cannot eject photoelectrons from it?",o:["Red","Blue","Violet","Ultraviolet"],a:0,why:"Red (~700 nm) carries only about 1.8 eV per photon."}},
+
+{id:"6034212251",key:"6034217877",paper:"2025-04-07_S2",qn:43,unit:"Dual Nature of Matter and Radiation",tp:"Photoelectric effect",
+ q:"A photoemissive substance is illuminated with a radiation of wavelength λᵢ so that it releases electrons with de-Broglie wavelength λₑ. The longest wavelength of radiation that can emit photoelectron is λₒ. Expression for de-Broglie wavelength is given by: (m: mass of the electron, h: Planck's constant and c: speed of light)",
+ terms:[["longest wavelength of radiation that can emit photoelectron","Threshold: work function = hc/λₒ."],["de-Broglie wavelength","λₑ = h/p with p = √(2mK)."]],
+ o:["λₑ = √(hλᵢ/2mc)","λₑ = √(hλₒ/2mc)","λₑ = h/√(2mc(1/λᵢ − 1/λₒ))","λₑ = √(h/(2mc(1/λᵢ − 1/λₒ)))"],a:3,why:"K = hc/λᵢ − hc/λₒ = hc(1/λᵢ − 1/λₒ). λₑ = h/√(2mK) = h/√(2mhc(1/λᵢ − 1/λₒ)) = √(h/(2mc(1/λᵢ − 1/λₒ))).",
+ miss:{0:["Subtract the work function hc/λₒ.","λₑ depends on (1/λᵢ − 1/λₒ)."],1:["λₒ sets the work function;","use K = hc(1/λᵢ − 1/λₒ)."],2:["You lost an h inside the root:","h/√(2mhc…) = √(h/(2mc…))."]},
+ les:[[
+  "S:Find the electron's kinetic energy, then its momentum.",
+  "#Kinetic energy","K = hc/λᵢ − hc/λₒ","= hc(1/λᵢ − 1/λₒ)",
+  "S:de Broglie: lambda equals h over root 2mK.",">","#λₑ","λₑ = h/√(2m·hc(1/λᵢ − 1/λₒ))","One h cancels inside","!√(h/(2mc(1/λᵢ − 1/λₒ)))","?",
+  "S:Answer: option D."],[
+  "S:Check units: h over m c has units of length.",
+  "#Units","h/(mc): metres","× 1/(1/λ) = × metres","√(m²) = m ✓",
+  "S:Option C fails the units check.",">","#So","!Option D",
+  "g:Units weed out options","S:A quick units check often kills two options at once."]],
+ chk:{q:"Light of exactly the threshold wavelength λₒ falls on a metal. The kinetic energy of the emitted electrons is",o:["zero","hc/λₒ","infinite","hc/2λₒ"],a:0,why:"At threshold all the photon's energy goes into the work function."}},
+
+{id:"3475772537",key:"2",paper:"2025-04-08_S2",qn:50,unit:"Dual Nature of Matter and Radiation",tp:"de Broglie wavelength",
+ q:"An electron is released from rest near an infinite non-conducting sheet of uniform charge density '−σ'. The rate of change of de-Broglie wave length associated with the electron varies inversely as nth power of time. The numerical value of n is ______.",
+ terms:[["infinite non-conducting sheet","Uniform field σ/2ε₀: constant force on the electron."],["rate of change of de-Broglie wave length","dλ/dt."]],
+ o:null,a:2,why:"Constant field → constant acceleration a, so v = at. λ = h/(mat) ∝ 1/t. dλ/dt ∝ −1/t², so n = 2.",
+ miss:{n:["λ ∝ 1/t, so dλ/dt ∝ 1/t².","n = 2."]},
+ les:[[
+  "S:An infinite sheet makes a uniform field. So the electron accelerates steadily.",
+  "#Motion","a = eσ/(2ε₀m), constant","v = at (from rest)",
+  "S:Now the wavelength.",">","#Wavelength","λ = h/(mv) = h/(mat)","λ ∝ 1/t","dλ/dt ∝ −1/t²","!n = 2","?",
+  "S:Answer: 2."],[
+  "S:Check with numbers: at t and 2t.",
+  "#Numbers","λ(t) = k/t","dλ/dt = −k/t²","b:slope shrinks as 1/t²",
+  "S:So the wavelength changes quickly at first, then slowly.",">","#So","!n = 2",
+  "g:d(1/t)/dt = −1/t²","S:Differentiating one over t gives one over t squared."]],
+ chk:{q:"An electron accelerates uniformly from rest. Compared with its de Broglie wavelength at time t, its wavelength at time 2t is",o:["half","double","the same","a quarter"],a:0,why:"λ ∝ 1/v ∝ 1/t, so doubling t halves λ."}},
+
+{id:"7364751543",key:"7364755255",paper:"2025-01-28_S1",qn:43,unit:"Dual Nature of Matter and Radiation",tp:"de Broglie wavelength",
+ q:"A proton of mass 'm_p' has same energy as that of a photon of wavelength 'λ'. If the proton is moving at non-relativistic speed, then ratio of its de Broglie wavelength to the wavelength of photon is.",
+ terms:[["same energy as that of a photon","E = hc/λ."],["non-relativistic speed","p = √(2m_pE)."]],
+ o:["(1/c)√(E/m_p)","(1/c)√(E/2m_p)","(1/2c)√(E/m_p)","(1/c)√(2E/m_p)"],a:1,why:"Photon: λ = hc/E. Proton: λ_p = h/√(2m_pE). Ratio = (h/√(2m_pE)) × (E/hc) = (1/c)√(E/2m_p).",
+ miss:{0:["p = √(2m_pE): keep the 2.","Ratio = (1/c)√(E/2m_p)."],2:["(1/2c)√(E/m_p) has the 2 outside.","It's (1/c)√(E/2m_p)."],3:["The 2 goes in the denominator:","(1/c)√(E/2m_p)."]},
+ les:[[
+  "S:Write both wavelengths in terms of E.",
+  "#Photon","λ = hc/E","#Proton","λ_p = h/p = h/√(2m_pE)",
+  "S:Divide.",">","#Ratio","λ_p/λ = h/√(2m_pE) × E/(hc)","= √E/(c√(2m_p))","!(1/c)√(E/2m_p)","?",
+  "S:Answer: 1 over c, times root of E over 2 m_p."],[
+  "S:Check size: proton kinetic energy is tiny compared with its rest energy.",
+  "#Meaning","ratio = v/(2c)","since p = m_pv, E = ½m_pv²","b:small for slow protons",
+  "S:So the proton's wavelength is much shorter than the photon's.",">","#So","!(1/c)√(E/2m_p)",
+  "g:λ_particle = h/√(2mE)","S:Memorise h over root 2mE for slow particles."]],
+ chk:{q:"The de Broglie wavelength of a non-relativistic particle of mass m and kinetic energy E is",o:["h/√(2mE)","h/(2mE)","hc/E","h√(2mE)"],a:0,why:"p = √(2mE), λ = h/p."}},
+
+{id:"656445418",key:"6564451430",paper:"2025-01-23_S2",qn:43,unit:"Dual Nature of Matter and Radiation",tp:"Photoelectric effect",
+ q:"In photoelectric effect an em-wave is incident on a metal surface and electrons are ejected from the surface. If the work function of the metal is 2.14 eV and stopping potential is 2V, what is the wavelength of the em-wave? (Given hc = 1242 eVnm where h is the Planck's constant and c is the speed of light in vaccum.)",
+ terms:[["stopping potential is 2V","Maximum kinetic energy = 2 eV."],["hc = 1242 eVnm","λ(nm) = 1242/E(eV)."]],
+ o:["200 nm","300 nm","400 nm","600 nm"],a:1,why:"E = φ + eV₀ = 2.14 + 2 = 4.14 eV. λ = 1242/4.14 = 300 nm.",
+ miss:{0:["E = 2.14 + 2 = 4.14 eV.","λ = 1242/4.14 = 300 nm."],2:["Add both: photon energy 4.14 eV,","λ = 300 nm."],3:["Use the total energy 4.14 eV,","not 2 eV: λ = 300 nm."]},
+ les:[[
+  "S:Einstein's equation: photon energy equals work function plus kinetic energy.",
+  "#Energy","E = φ + eV₀","= 2.14 + 2 = 4.14 eV",
+  "S:Turn energy into wavelength.",">","#Wavelength","λ = 1242/4.14 nm","!λ = 300 nm","?",
+  "S:Answer: 300 nanometres."],[
+  "S:Stopping potential measures the fastest electron's energy in eV directly.",
+  "#Stopping potential","eV₀ = K_max","2 V → 2 eV",
+  "S:300 nanometres is ultraviolet.",">","#So","!300 nm",
+  "g:λ(nm) = 1242/E(eV)","S:This shortcut saves a lot of arithmetic."]],
+ chk:{q:"A metal has work function 2.0 eV. Light gives a stopping potential of 1.105 V (hc = 1242 eV nm). The wavelength of the light is",o:["400 nm","300 nm","200 nm","600 nm"],a:0,why:"E = 3.105 eV, λ = 1242/3.105 = 400 nm."}},
+
+{id:"603421268",key:"603421921",paper:"2025-04-02_S2",qn:43,unit:"Electromagnetic Induction and AC",tp:"Magnetic energy",
+ q:"A solenoid having area A and length 'l' is filled with a material having relative permeability 2. The magnetic energy stored in the solenoid is:",
+ terms:[["relative permeability 2","μ = 2μ₀."],["magnetic energy stored","Energy density B²/(2μ) × volume Al."]],
+ o:["B²Al/(2μ₀)","B²Al/μ₀","B²Al/(4μ₀)","B²Al"],a:2,why:"Energy density u = B²/(2μ) = B²/(2 × 2μ₀) = B²/(4μ₀). Volume Al. U = B²Al/(4μ₀).",
+ miss:{0:["That's for air. With μ = 2μ₀:","u = B²/(4μ₀)."],1:["u = B²/(2μ) with μ = 2μ₀","gives B²/(4μ₀)."],3:["Energy density needs ÷ 2μ:","B²Al/(4μ₀)."]},
+ les:[[
+  "S:Magnetic energy per volume is B squared over 2 mu.",
+  "#Energy density","u = B²/(2μ)","μ = μᵣμ₀ = 2μ₀","u = B²/(4μ₀)",
+  "S:Multiply by the volume.",">","#Energy","Volume = A l","U = B²Al/(4μ₀)","!B²Al/(4μ₀)","?",
+  "S:Answer: B squared A l over 4 mu nought."],[
+  "S:For the same B, a magnetic core stores less energy.",
+  "#Compare","Air: B²Al/(2μ₀)","μᵣ = 2: half that","b:B²Al/(4μ₀)",
+  "S:For the same current, though, the core makes B larger.",">","#So","Read what's fixed: B or I","!B²Al/(4μ₀)",
+  "g:u = B²/2μ","S:Always use the material's mu, not mu nought."]],
+ chk:{q:"An air-core solenoid of area A and length l has field B inside. Its stored magnetic energy is",o:["B²Al/(2μ₀)","B²Al/μ₀","B²Al/(4μ₀)","B²Al"],a:0,why:"u = B²/(2μ₀), times volume Al."}},
+
+{id:"347577112",key:"347577387",paper:"2025-04-03_S2",qn:37,unit:"Electromagnetic Induction and AC",tp:"AC circuits",
+ q:"An electric bulb rated as 100W-220V is connected to an ac source of rms voltage 220V. The peak value of current through the bulb is:",
+ terms:[["rms voltage 220V","Ratings use rms values."],["peak value of current","I₀ = √2 × I_rms."]],
+ o:["0.45 A","0.32 A","0.64 A","2.2 A"],a:2,why:"I_rms = P/V = 100/220 ≈ 0.455 A. Peak = √2 × 0.455 ≈ 0.64 A.",
+ miss:{0:["0.45 A is the rms current.","Peak = √2 × 0.45 ≈ 0.64 A."],1:["Multiply by √2 for peak:","0.455 × 1.414 ≈ 0.64 A."],3:["I = P/V = 100/220 ≈ 0.45 A rms,","peak 0.64 A."]},
+ les:[[
+  "S:Bulb ratings are rms values. Find the rms current first.",
+  "#rms current","I_rms = P/V_rms","= 100/220","≈ 0.455 A",
+  "S:Peak is root 2 times rms.",">","#Peak","I₀ = √2 × 0.455","≈ 0.64 A","!0.64 A","?",
+  "S:Answer: 0.64 amps."],[
+  "S:Why root 2? Power averages over the sine wave.",
+  "#rms","average of sin² = ½","I_rms = I₀/√2","b:I₀ = √2 I_rms",
+  "S:Mains 220 volts rms peaks at about 311 volts.",">","#So","!0.64 A",
+  "g:peak = √2 × rms","S:Ratings and meters show rms; peaks are root 2 bigger."]],
+ chk:{q:"A 60 W, 240 V bulb runs on 240 V rms mains. The peak current through it is about",o:["0.354 A","0.25 A","0.5 A","0.177 A"],a:0,why:"I_rms = 0.25 A, peak = 0.25 × √2 ≈ 0.354 A."}},
+
+{id:"603421798",key:"1",paper:"2025-04-04_S2",qn:48,unit:"Electromagnetic Induction and AC",tp:"AC circuits",
+ q:"An inductor of self inductance 1 H is connected in series with a resistor of 100π ohm and an ac supply of 100π volt, 50 Hz. Maximum current flowing in the circuit is ______ A.",
+ terms:[["self inductance 1 H","X_L = 2πfL = 100π Ω at 50 Hz."],["ac supply of 100π volt","Taken as rms."]],
+ o:null,a:1,why:"X_L = 2π × 50 × 1 = 100π Ω. Z = √((100π)² + (100π)²) = 100π√2. I_rms = 1/√2 A, so I_max = 1 A.",
+ miss:{n:["X_L = 100π, Z = 100π√2.","I_rms = 1/√2, I_max = 1 A."]},
+ les:[[
+  "S:First the inductor's reactance.",
+  "#Reactance","X_L = 2πfL","= 2π × 50 × 1 = 100π Ω",
+  "S:Resistance and reactance combine at right angles.",">","#Current","Z = √(R² + X_L²) = 100π√2","I_rms = 100π / 100π√2 = 1/√2","I_max = √2 × I_rms","!1 A","?",
+  "S:Answer: 1."],[
+  "S:Equal R and X_L mean a 45 degree phase angle.",
+  "#Phase","tan φ = X_L/R = 1","φ = 45°","Z = R√2",
+  "S:The numbers were chosen so pi cancels.",">","#So","!I_max = 1 A",
+  "g:Z = √(R² + X²)","S:Never add R and X_L directly."]],
+ chk:{q:"A 0.5 H inductor and a 50π Ω resistor are in series with a 100π V rms, 50 Hz supply. The maximum current in amperes is",o:null,a:2,why:"X_L = 50π, Z = 50π√2, I_rms = √2, I_max = 2 A."}},
+
+{id:"3475772120",key:"3475777463",paper:"2025-04-07_S1",qn:35,unit:"Electromagnetic Induction and AC",tp:"AC circuits",
+ q:"An ac current is represented as i = 5√2 + 10cos(650πt + π/6) Amp. The r.m.s value of the current is",
+ terms:[["5√2","A steady (DC) part."],["10cos(650πt + π/6)","An AC part with amplitude 10 A, rms 10/√2."]],
+ o:["5√2 Amp","10 Amp","50 Amp","100 Amp"],a:1,why:"I_rms² = (DC)² + (AC rms)² = (5√2)² + (10/√2)² = 50 + 50 = 100. I_rms = 10 A.",
+ miss:{0:["That's only the DC part.","Add the AC: √(50 + 50) = 10 A."],2:["50 is I_rms². Take the root:","10 A."],3:["100 is I_rms² of 10²… take √:","√(50 + 50) = 10 A."]},
+ les:[[
+  "S:A DC part and an AC part. Their squares add in the average.",
+  "#Parts","DC: 5√2 A","AC rms: 10/√2 = 5√2 A",
+  "S:The cross term averages to zero over a cycle.",">","#rms","I² = (5√2)² + (5√2)²","= 50 + 50 = 100","!I_rms = 10 A","?",
+  "S:Answer: 10 amps."],[
+  "S:Why not just add 5√2 and 10? The AC part averages differently.",
+  "#Mean of square","(a + b cos ωt)²","= a² + 2ab cos ωt + b² cos²ωt","avg = a² + b²/2",
+  "S:So rms squared is a squared plus b squared over 2.",">","#So","50 + 100/2 = 100","!10 A",
+  "g:I_rms² = I_dc² + I₀²/2","S:Use this whenever DC and AC are mixed."]],
+ chk:{q:"A current is i = 3 + 4√2 sin ωt A. Its rms value is",o:["5 A","7 A","4√2 A","3 A"],a:0,why:"I_rms² = 9 + (4√2)²/2 = 9 + 16 = 25, so 5 A."}},
+
+{id:"3475772134",key:"5",paper:"2025-04-07_S1",qn:49,unit:"Electromagnetic Induction and AC",tp:"AC circuits",fig:"a12",note:"The first line of this question was damaged in NTA's PDF. It gives R = 100 kΩ and C = 100 pF.",
+ q:"For the circuit shown in figure, R = 100 kΩ and C = 100 pF and the phase difference between V_in and (V_B − V_A) is 90°. The input signal frequency is 10^x rad/sec, where 'x' is ______.",
+ terms:[["phase difference between V_in and (V_B − V_A) is 90°","Happens when ωRC = 1."],["R = 100 kΩ and C = 100 pF","RC = 10⁵ × 10⁻¹⁰ = 10⁻⁵ s."]],
+ o:null,a:5,why:"V_B − V_A = V_in(jωRC − 1)/(jωRC + 1): same size, phase π − 2 tan⁻¹(ωRC). For 90°, ωRC = 1, so ω = 1/RC = 10⁵ rad/s. x = 5.",
+ miss:{n:["90° needs ωRC = 1.","ω = 1/(10⁵ × 10⁻¹⁰) = 10⁵, x = 5."]},
+ les:[[
+  "S:Each branch is a voltage divider. Their difference has a fixed size but a phase that depends on omega R C.",
+  "#Dividers","F:a12","V_A = V_in/(1 + jωRC)","V_B = V_in jωRC/(1 + jωRC)",
+  "S:The difference swings phase from 180 to 0 as frequency rises.",">","#90° condition","phase = π − 2tan⁻¹(ωRC)","90° → ωRC = 1","ω = 1/RC = 10⁵ rad/s","!x = 5","?",
+  "S:Answer: 5."],[
+  "S:This is a phase-shift bridge. Its output size never changes, only its phase.",
+  "#Property","|V_B − V_A| = |V_in|","phase set by ωRC","b:90° at ω = 1/RC",
+  "S:RC is 10 to the minus 5 seconds here.",">","#So","ω = 10⁵","!x = 5",
+  "g:Corner frequency ω = 1/RC","S:One over RC shows up in every RC circuit."]],
+ chk:{q:"The same circuit uses R = 10 kΩ and C = 10 nF. The phase difference is 90° at 10^x rad/s. Find x.",o:null,a:4,why:"ω = 1/RC = 1/(10⁴ × 10⁻⁸) = 10⁴ rad/s."}},
+
+{id:"6034212256",key:"1",paper:"2025-04-07_S2",qn:48,unit:"Electromagnetic Induction and AC",tp:"AC circuits",
+ q:"An inductor of reactance 100 Ω, a capacitor of reactance 50 Ω, and a resistor of resistance 50 Ω are connected in series with an AC source of 10 V, 50 Hz. Average power dissipated by the circuit is ______ W.",
+ terms:[["connected in series","Z = √(R² + (X_L − X_C)²)."],["Average power","Only the resistor dissipates: P = I²R."]],
+ o:null,a:1,why:"Z = √(50² + 50²) = 50√2 Ω. I = 10/50√2 = 1/(5√2) A. P = I²R = (1/50) × 50 = 1 W.",
+ miss:{n:["Z = √(50² + (100 − 50)²) = 50√2.","P = I²R = (1/50) × 50 = 1 W."]},
+ les:[[
+  "S:Reactances partly cancel. Then find the impedance.",
+  "#Impedance","X_L − X_C = 100 − 50 = 50 Ω","Z = √(50² + 50²) = 50√2 Ω",
+  "S:Only the resistor uses power on average.",">","#Power","I = 10/(50√2)","I² = 100/5000 = 1/50","P = I²R = 50/50","!1 W","?",
+  "S:Answer: 1 watt."],[
+  "S:Or use the power factor.",
+  "#Power factor","cos φ = R/Z = 1/√2","P = V I cos φ","= 10 × (1/(5√2)) × (1/√2)",
+  "S:Same answer.",">","#So","= 10/10 = 1 W","!1 W",
+  "g:L and C store, R dissipates","S:Inductors and capacitors trade energy back and forth; only resistors turn it into heat."]],
+ chk:{q:"X_L = 80 Ω, X_C = 20 Ω and R = 80 Ω are in series with a 100 V AC source. Find the average power in watts.",o:null,a:80,why:"Z = √(80² + 60²) = 100 Ω, I = 1 A, P = 1² × 80 = 80 W."}},
+
+{id:"656445424",key:"2",paper:"2025-01-23_S2",qn:49,unit:"Electromagnetic Induction and AC",tp:"Resonance",
+ q:"In a series LCR circuit, a resistor of 300 Ω, a capacitor of 25 nF and an inductor of 100 mH are used. For maximum current in the circuit, the angular frequency of the ac source is ______ × 10⁴ radians s⁻¹.",
+ terms:[["maximum current","Resonance: X_L = X_C."],["angular frequency","ω₀ = 1/√(LC)."]],
+ o:null,a:2,why:"ω₀ = 1/√(LC) = 1/√(0.1 × 25 × 10⁻⁹) = 1/√(2.5 × 10⁻⁹) = 1/(5 × 10⁻⁵) = 2 × 10⁴ rad/s.",
+ miss:{n:["ω₀ = 1/√(LC) = 1/(5 × 10⁻⁵)","= 2 × 10⁴ rad/s."]},
+ les:[[
+  "S:Current is largest at resonance, where inductor and capacitor cancel.",
+  "#Resonance","X_L = X_C","ω₀ = 1/√(LC)",
+  "S:Put in L and C in SI units.",">","#Numbers","LC = 0.1 × 25 × 10⁻⁹ = 2.5 × 10⁻⁹","√(LC) = 5 × 10⁻⁵","ω₀ = 2 × 10⁴ rad/s","!2","?",
+  "S:Answer: 2."],[
+  "S:The resistor doesn't change the resonant frequency. It only limits the peak current.",
+  "#R's role","ω₀ set by L and C","R sets I_max = V/R","b:300 Ω is a distractor",
+  "S:At resonance, the circuit behaves like a plain resistor.",">","#So","!ω₀ = 2 × 10⁴",
+  "g:√(2.5 × 10⁻⁹) = 5 × 10⁻⁵","S:Rewrite 2.5 times 10 to the minus 9 as 25 times 10 to the minus 10."]],
+ chk:{q:"A series LCR circuit has L = 0.4 H and C = 10 μF. Its resonant angular frequency is x × 10² rad/s. Find x.",o:null,a:5,why:"ω₀ = 1/√(4 × 10⁻⁶) = 500 rad/s."}},
+
+{id:"603421275",key:"12",paper:"2025-04-02_S2",qn:50,unit:"Kinetic Theory of Gases",tp:"Internal energy",
+ q:"The internal energy of air in 4 m × 4 m × 3 m sized room at 1 atmospheric pressure will be ______ × 10⁶ J. (Consider air as diatomic molecule)",
+ terms:[["diatomic molecule","5 degrees of freedom: U = (5/2)nRT = (5/2)PV."],["1 atmospheric pressure","P ≈ 10⁵ Pa."]],
+ o:null,a:12,why:"U = (5/2)PV = 2.5 × 10⁵ × 48 = 1.2 × 10⁷ J = 12 × 10⁶ J.",
+ miss:{n:["U = (5/2)PV = 2.5 × 10⁵ × 48","= 12 × 10⁶ J."]},
+ les:[[
+  "S:Internal energy of an ideal gas: f over 2 times n R T, which equals f over 2 times P V.",
+  "#Diatomic","f = 5","U = (5/2)PV",
+  "S:Volume of the room.",">","#Numbers","V = 4 × 4 × 3 = 48 m³","U = 2.5 × 10⁵ × 48","= 1.2 × 10⁷ J","!12 × 10⁶ J","?",
+  "S:Answer: 12."],[
+  "S:Surprise: temperature isn't needed. P V already equals n R T.",
+  "#No T needed","nRT = PV","U = (f/2)PV","b:only P and V",
+  "S:Heating the room at fixed pressure lets air escape, so U stays the same.",">","#So","!12",
+  "g:U = (f/2)PV","S:A neat result: room air's energy depends only on pressure and volume."]],
+ chk:{q:"A monoatomic gas fills 2 m³ at 1 atm (10⁵ Pa). Its internal energy is x × 10⁵ J. Find x.",o:null,a:3,why:"U = (3/2)PV = 1.5 × 10⁵ × 2 = 3 × 10⁵ J."}},
+
+{id:"603421948",key:"3",paper:"2025-04-02_S1",qn:48,unit:"Kinetic Theory of Gases",tp:"Degrees of freedom",
+ q:"γ_A is the specific heat ratio of monoatomic gas A having 3 translational degrees of freedom. γ_B is the specific heat ratio of polyatomic gas B having 3 translational, 3 rotational degrees of freedom and 1 vibrational mode. If γ_A/γ_B = (1 + 1/n), then the value of n is ______.",
+ terms:[["1 vibrational mode","Counts as 2 degrees of freedom (kinetic + potential)."],["specific heat ratio","γ = 1 + 2/f."]],
+ o:null,a:3,why:"A: f = 3, γ = 5/3. B: f = 3 + 3 + 2 = 8, γ = 1 + 2/8 = 5/4. Ratio = (5/3)/(5/4) = 4/3 = 1 + 1/3. n = 3.",
+ miss:{n:["Vibration counts twice: f = 8,","γ_B = 5/4. Ratio 4/3 → n = 3."]},
+ les:[[
+  "S:Gamma is 1 plus 2 over f. Count f carefully.",
+  "#Gas A","f = 3","γ_A = 1 + 2/3 = 5/3",
+  "S:A vibrational mode stores kinetic and potential energy: 2 degrees of freedom.",">","#Gas B","f = 3 + 3 + 2 = 8","γ_B = 1 + 2/8 = 5/4","γ_A/γ_B = 4/3","!n = 3","?",
+  "S:Answer: 3."],[
+  "S:Common slip: counting the vibration as 1 gives f = 7.",
+  "#If f = 7","γ_B = 9/7","ratio = 35/27 ≠ 1 + 1/n","b:no whole n",
+  "S:With f = 8 it comes out clean.",">","#So","!n = 3",
+  "g:Vibration = 2 DOF","S:Each vibrational mode adds kT, not ½kT."]],
+ chk:{q:"γ₁ is for a rigid diatomic gas and γ₂ for a rigid non-linear triatomic gas. If γ₁/γ₂ = 1 + 1/n, find n.",o:null,a:20,why:"γ₁ = 7/5, γ₂ = 4/3. Ratio = 21/20 = 1 + 1/20."}},
+
+{id:"347577109",key:"347577376",paper:"2025-04-03_S2",qn:34,unit:"Kinetic Theory of Gases",tp:"Gas laws",
+ q:"Pressure of an ideal gas, contained in a closed vessel, is increased by 0.4% when heated by 1°C. Its initial temperature must be:",
+ terms:[["closed vessel","Volume fixed: P ∝ T."],["increased by 0.4% when heated by 1°C","ΔT/T = 0.004."]],
+ o:["250°C","2500 K","25°C","250 K"],a:3,why:"At constant volume, ΔP/P = ΔT/T. 0.004 = 1/T, so T = 250 K.",
+ miss:{0:["The gas law gives kelvin:","T = 1/0.004 = 250 K."],1:["0.4% = 0.004, so T = 250 K,","not 2500 K."],2:["T = 1/0.004 = 250 K","(about −23 °C)."]},
+ les:[[
+  "S:Fixed volume: pressure is proportional to absolute temperature.",
+  "#P ∝ T","ΔP/P = ΔT/T","0.004 = 1/T",
+  "S:Solve. The answer comes out in kelvin.",">","#Temperature","T = 1/0.004","!T = 250 K","?",
+  "S:Answer: 250 kelvin."],[
+  "S:Percent to decimal: 0.4 percent is 0.004.",
+  "#Units","0.4% = 0.004","ΔT = 1 K (same as 1 °C step)","b:T in kelvin",
+  "S:250 K is about minus 23 degrees Celsius.",">","#So","!250 K",
+  "g:Gas laws use kelvin","S:Any ratio in a gas law needs absolute temperature."]],
+ chk:{q:"The pressure of a gas in a sealed vessel rises by 0.5% when heated by 1 °C. Its initial temperature is",o:["200 K","200 °C","500 K","50 K"],a:0,why:"1/T = 0.005, T = 200 K."}},
+
+{id:"603421795",key:"6034212712",paper:"2025-04-04_S2",qn:45,unit:"Kinetic Theory of Gases",tp:"Gas laws",
+ q:"There are two vessels filled with an ideal gas where volume of one is double the volume of other. The large vessel contains the gas at 8 kPa at 1000 K while the smaller vessel contains the gas at 7 kPa at 500 K. If the vessels are connected to each other by a thin tube allowing the gas to flow and the temperature of both vessels is maintained at 600 K, at steady state the pressure in the vessels will be (in kPa).",
+ terms:[["connected to each other by a thin tube","Total moles stay the same; pressures equalise."],["maintained at 600 K","Both at the same temperature at the end."]],
+ o:["6","4.4","18","24"],a:0,why:"n ∝ PV/T. Large: 8 × 2V/1000 = 0.016V. Small: 7 × V/500 = 0.014V. Total 0.030V. Final: P × 3V/600 = 0.030V, so P = 6 kPa.",
+ miss:{1:["Count moles: n ∝ PV/T.","0.016 + 0.014 = 0.030 → P = 6 kPa."],2:["Use the final temperature 600 K","and total volume 3V: P = 6 kPa."],3:["Divide by the total volume 3V:","P = 0.030 × 600/3 = 6 kPa."]},
+ les:[[
+  "S:Moles are conserved. Count them using n proportional to P V over T.",
+  "#Moles before","Large: 8 × 2V/1000 = 0.016V","Small: 7 × V/500 = 0.014V","Total: 0.030V",
+  "S:After: same moles, total volume 3V, at 600 K.",">","#Moles after","P × 3V/600 = 0.030V","P = 0.030 × 200","!P = 6 kPa","?",
+  "S:Answer: 6 kilopascals."],[
+  "S:R cancels throughout, so just track P V over T.",
+  "#Shortcut","Σ(PV/T) before = Σ(PV/T) after","16/1000 + 7/500 = 3P/600","0.030 = P/200",
+  "S:Solve for P.",">","#So","!6 kPa",
+  "g:n = PV/RT, add the n's","S:When gases mix, add the moles, not the pressures."]],
+ chk:{q:"Two equal vessels hold gas at 4 kPa, 400 K and at 2 kPa, 200 K. They are connected and both kept at 300 K. The final pressure is",o:["3 kPa","6 kPa","4.5 kPa","2 kPa"],a:0,why:"Σ PV/T = 4/400 + 2/200 = 0.02 (per V). 2P/300 = 0.02, P = 3 kPa."}},
+
+{id:"3475772118",key:"3475777455",paper:"2025-04-07_S1",qn:33,unit:"Kinetic Theory of Gases",tp:"Degrees of freedom",note:"The first line (Match List-I with List-II) was damaged in NTA's PDF.",
+ q:"Match List-I with List-II. A. Triatomic rigid gas, B. Diatomic non-rigid gas, C. Monoatomic gas, D. Diatomic rigid gas. I. Cp/Cv = 5/3, II. Cp/Cv = 7/5, III. Cp/Cv = 4/3, IV. Cp/Cv = 9/7. Choose the correct answer from the options given below:",
+ terms:[["Triatomic rigid gas","Non-linear: 3 translational + 3 rotational = 6."],["Diatomic non-rigid gas","5 + 2 for one vibration = 7."]],
+ o:["A-III, B-II, C-IV, D-I","A-III, B-IV, C-I, D-II","A-II, B-IV, C-I, D-III","A-IV, B-II, C-III, D-I"],a:1,why:"γ = 1 + 2/f. Triatomic rigid f = 6 → 4/3 (III). Diatomic non-rigid f = 7 → 9/7 (IV). Monoatomic f = 3 → 5/3 (I). Diatomic rigid f = 5 → 7/5 (II).",
+ miss:{0:["Non-rigid diatomic has f = 7:","γ = 9/7 (IV), not 7/5."],2:["Triatomic rigid f = 6 → 4/3 (III).","Diatomic rigid f = 5 → 7/5 (II)."],3:["Monoatomic γ = 5/3 (I).","Triatomic rigid 4/3 (III)."]},
+ les:[[
+  "S:Gamma is 1 plus 2 over f. Count the degrees of freedom.",
+  "#Degrees of freedom","Monoatomic: 3 → 5/3 (I)","Diatomic rigid: 5 → 7/5 (II)","Triatomic rigid: 6 → 4/3 (III)",
+  "S:Non-rigid diatomic adds a vibration: two more.",">","#Non-rigid","5 + 2 = 7","γ = 1 + 2/7 = 9/7 (IV)","!A-III, B-IV, C-I, D-II","?",
+  "S:Answer: A three, B four, C one, D two."],[
+  "S:Pattern: more degrees of freedom, gamma closer to 1.",
+  "#Trend","f = 3: 1.67","f = 5: 1.40","f = 6: 1.33","f = 7: 1.29",
+  "S:Match from largest gamma to smallest.",">","#So","!A-III, B-IV, C-I, D-II",
+  "g:γ = 1 + 2/f","S:One formula handles every gas."]],
+ chk:{q:"The number of degrees of freedom of a rigid diatomic molecule is",o:["5","3","6","7"],a:0,why:"3 translational + 2 rotational = 5."}},
+
+{id:"6034212241",key:"6034217834",paper:"2025-04-07_S2",qn:33,unit:"Kinetic Theory of Gases",tp:"Kinetic energy of molecules",
+ q:"The helium and argon are put in the flask at the same room temperature (300 K). The ratio of average kinetic energies (per molecule) of helium and argon is: (Give: Molar mass of helium = 4 g/mol, Molar mass of argon = 40 g/mol)",
+ terms:[["same room temperature","Average translational KE per molecule = (3/2)kT."],["Molar mass","Affects speed, not average energy."]],
+ o:["1 : 1","1 : 10","10 : 1","1 : √10"],a:0,why:"Average translational KE per molecule is (3/2)kT, which depends only on temperature. Same T → ratio 1 : 1.",
+ miss:{1:["Mass affects speed, not energy.","Both have (3/2)kT: 1 : 1."],2:["KE per molecule = (3/2)kT only.","Same T → 1 : 1."],3:["√10 is the ratio of rms speeds.","Energies are 1 : 1."]},
+ les:[[
+  "S:Temperature measures average kinetic energy per molecule.",
+  "#KE per molecule","KE = (3/2) kT","Same T → same KE","!1 : 1",
+  "S:Mass decides how fast they move to carry that energy.",">","#Speeds","v_rms = √(3kT/m)","He is 10× lighter","v_He : v_Ar = √10 : 1","?",
+  "S:Answer: 1 to 1."],[
+  "S:Lighter molecules move faster, heavier ones slower, same energy.",
+  "#Balance","½mv² same","m × 10 → v² ÷ 10","b:v ÷ √10",
+  "S:That's equipartition at work.",">","#So","!1 : 1",
+  "g:Energy ↔ T, speed ↔ √(T/m)","S:Don't mix up energy ratios with speed ratios."]],
+ chk:{q:"Helium and argon are at the same temperature. The ratio of their rms speeds, He : Ar, is",o:["√10 : 1","1 : 1","10 : 1","1 : √10"],a:0,why:"v_rms ∝ 1/√M, so √(40/4) = √10."}}
 ];
