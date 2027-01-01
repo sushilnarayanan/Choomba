@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={t12:[460,325],t8:[380,295],t5:[370,320],m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -2480,5 +2480,213 @@ const PQ=[
   "#Currents","Meter: 0.02 A","Shunt: 2.98 A","b:shunt is tiny",
   "S:Ratio of resistances is the inverse ratio of currents.",">","#Ratio","S/G = 0.02/2.98 = 1/149","S = 30/149 Ω","!X = 149",
   "g:Ammeter: small shunt in parallel","S:An ammeter needs a small parallel shunt; a voltmeter needs a big series resistor."]],
- chk:{q:"A galvanometer of resistance 50 Ω gives full-scale deflection at 10 mA. To measure up to 1 A, the shunt needed is 50/X Ω. X is",o:["99","100","49","101"],a:0,why:"S = 0.01 × 50/0.99 = 50/99 Ω."}}
+ chk:{q:"A galvanometer of resistance 50 Ω gives full-scale deflection at 10 mA. To measure up to 1 A, the shunt needed is 50/X Ω. X is",o:["99","100","49","101"],a:0,why:"S = 0.01 × 50/0.99 = 50/99 Ω."}},
+
+{id:"603421257",key:"603421875",paper:"2025-04-02_S2",qn:32,unit:"Thermodynamics",tp:"Adiabatic process",note:"Option 1 (the answer) was partly damaged in NTA's PDF and was restored as (B), (E) only.",
+ q:"Identify the characteristics of an adiabatic process in a monoatomic gas. (A) Internal energy is constant. (B) Work done in the process is equal to the change in internal energy. (C) The product of temperature and volume is a constant. (D) The product of pressure and volume is a constant. (E) The work done to change the temperature from T₁ to T₂ is proportional to (T₂ − T₁). Choose the correct answer from the options given below:",
+ terms:[["adiabatic process","No heat exchanged: Q = 0."],["monoatomic gas","γ = 5/3, so TV^(2/3) is constant, not TV."]],
+ o:["(B), (E) only","(A), (C), (D) only","(B), (D) only","(A), (C), (E) only"],a:0,why:"Q = 0, so the work equals the change in internal energy in size (B) and W = nC_vΔT ∝ (T₂ − T₁) (E). U changes (A false). TV^(γ−1) and PV^γ are constant, not TV or PV (C, D false).",
+ miss:{1:["Adiabatic changes T, so U changes.","PV is constant only if isothermal."],2:["PV = constant is isothermal.","Adiabatic: PV^γ = constant."],3:["U is not constant, and it's","TV^(γ−1), not TV, that's fixed."]},
+ les:[[
+  "S:Adiabatic means no heat in or out. So all the work goes into or out of internal energy.",
+  "#Q = 0","ΔU = −W","b:B true","W = nC_v(T₁ − T₂) ∝ ΔT","b:E true",
+  "S:Now the false ones.",">","#False","A: T changes → U changes","C: it's TV^(2/3), not TV","D: it's PV^γ, not PV","!(B), (E)","?",
+  "S:Answer: B and E only."],[
+  "S:Compare with isothermal, where people mix things up.",
+  "#Isothermal vs adiabatic","Isothermal: PV = const, ΔU = 0","Adiabatic: PV^γ = const, Q = 0",
+  "S:D and A describe isothermal, not adiabatic.",">","#So","B, E for adiabatic","!(B), (E) only",
+  "g:Adiabatic: Q = 0, W = −ΔU","S:No heat means work and internal energy trade directly."]],
+ chk:{q:"In an adiabatic process on an ideal gas, which quantity stays constant?",o:["PV^γ","PV","TV","P/T"],a:0,why:"For a reversible adiabatic process, PV^γ is constant."}},
+
+{id:"603421931",key:"6034213168",paper:"2025-04-02_S1",qn:31,unit:"Thermodynamics",tp:"Adiabatic process",
+ q:"In an adiabatic process, which of the following statements is true?",
+ terms:[["adiabatic process","No heat exchange: Q = 0 while temperature changes."]],
+ o:["Work done by the gas equals the increase in internal energy","The internal energy of the gas decreases as the temperature increases","The molar heat capacity is zero","The molar heat capacity is infinite"],a:2,why:"Molar heat capacity C = Q/(nΔT). In an adiabatic process Q = 0 while ΔT ≠ 0, so C = 0.",
+ miss:{0:["Work done by the gas equals the","decrease in U, not the increase."],1:["U of an ideal gas rises with T,","never falls."],3:["Infinite is isothermal: Q with","ΔT = 0. Adiabatic: Q = 0 → C = 0."]},
+ les:[[
+  "S:Heat capacity is heat supplied divided by temperature change.",
+  "#C = Q / (nΔT)","Adiabatic: Q = 0","ΔT ≠ 0","b:C = 0",
+  "S:Check the other options.",">","#Others","A: W by gas = −ΔU (decrease)","B: U rises with T","D: infinite is isothermal","!Molar heat capacity = 0","?",
+  "S:Answer: the molar heat capacity is zero."],[
+  "S:Heat capacity depends on the process. Four special cases.",
+  "#Process → C","Isochoric: C_v","Isobaric: C_p","Isothermal: ∞","Adiabatic: 0",
+  "S:Zero and infinity come from dividing by, or into, zero.",">","#So","Adiabatic: Q = 0","!C = 0",
+  "S:Remember: no heat means zero heat capacity for that process."]],
+ chk:{q:"The molar heat capacity of an ideal gas in an isothermal process is",o:["infinite","zero","C_v","C_p"],a:0,why:"Heat is exchanged but ΔT = 0, so C = Q/(nΔT) is infinite."}},
+
+{id:"347577558",key:"3475771899",paper:"2025-04-03_S1",qn:33,unit:"Thermodynamics",tp:"First law",
+ q:"During the melting of a slab of ice at 273 K at atmospheric pressure:",
+ terms:[["melting of a slab of ice","Ice turns into water, which takes up less volume."],["at atmospheric pressure","The atmosphere pushes in as the volume shrinks."]],
+ o:["Positive work is done on the ice-water system by the atmosphere.","Positive work is done by the ice-water system on the atmosphere.","Internal energy of ice-water system remains unchanged.","Internal energy of the ice-water system decreases."],a:0,why:"Water is denser than ice, so volume decreases on melting. The atmosphere pushes in and does positive work on the system. Heat is absorbed, so internal energy increases.",
+ miss:{1:["Melting ice shrinks in volume,","so the atmosphere does the work."],2:["Latent heat is absorbed:","internal energy increases."],3:["Heat goes in to melt the ice:","internal energy rises, not falls."]},
+ les:[[
+  "S:Ice is less dense than water. Melting makes the volume smaller.",
+  "#Volume","ice → water","V decreases","b:atmosphere pushes in",
+  "S:When the surroundings push in, they do positive work on the system.",">","#Energy","Work by atmosphere > 0","Latent heat absorbed","U increases","!Atmosphere does positive work on system","?",
+  "S:Answer: positive work is done on the system by the atmosphere."],[
+  "S:Think of why ice floats: it takes up more room than the water it becomes.",
+  "#Ice floats","ρ_ice < ρ_water","melting: V shrinks ~9%","W_on = P|ΔV| > 0",
+  "S:And the heat absorbed breaks bonds, raising internal energy.",">","#First law","ΔU = Q + W_on","both positive","!positive work on system",
+  "g:Water is odd: shrinks on melting","S:Most substances expand on melting. Water is the exception."]],
+ chk:{q:"When water freezes at 0 °C at atmospheric pressure, the work done by the atmosphere on the water–ice system is",o:["negative: the system pushes the atmosphere back","positive","zero","infinite"],a:0,why:"Freezing expands the volume, so the system pushes back against the atmosphere."}},
+
+{id:"347577559",key:"3475771904",paper:"2025-04-03_S1",qn:34,unit:"Thermodynamics",tp:"Adiabatic process",
+ q:"A gas is kept in a container having walls which are thermally non-conducting. Initially the gas has a volume of 800 cm³ and temperature 27°C. The change in temperature when the gas is adiabatically compressed to 200 cm³ is: (Take γ = 1.5; γ is the ratio of specific heats at constant pressure and at constant volume)",
+ terms:[["adiabatically compressed","TV^(γ−1) is constant."],["change in temperature","T₂ − T₁, not T₂ itself."]],
+ o:["600 K","300 K","327 K","522 K"],a:1,why:"TV^(γ−1) = const: 300 × 800^0.5 = T₂ × 200^0.5, so T₂ = 300 × 2 = 600 K. Change = 600 − 300 = 300 K.",
+ miss:{0:["600 K is the final temperature.","The change is 600 − 300 = 300 K."],2:["Use kelvin: T₁ = 300 K.","T₂ = 600 K, change = 300 K."],3:["√(800/200) = 2, so T doubles:","600 K. Change = 300 K."]},
+ les:[[
+  "S:For an adiabatic change, T times V to the gamma minus 1 stays fixed.",
+  "#TV^(γ−1) = const","γ − 1 = 0.5","T₂ = T₁ (V₁/V₂)^0.5","= 300 × (800/200)^0.5",
+  "S:The volume ratio is 4. Its square root is 2.",">","#Result","T₂ = 300 × 2 = 600 K","ΔT = 600 − 300","!ΔT = 300 K","?",
+  "S:Answer: 300 kelvin."],[
+  "S:Always convert to kelvin first. 27 °C is 300 K.",
+  "#Kelvin","27 + 273 = 300 K","b:ratios need kelvin",
+  "S:And read the question: it asks for the change.",">","#Change","600 − 300 = 300 K","!300 K",
+  "g:Compression heats the gas","S:Squeezing a gas with no heat escape always warms it."]],
+ chk:{q:"A gas (γ = 1.5) at 300 K is compressed adiabatically from 900 cm³ to 100 cm³. The rise in temperature is",o:["600 K","900 K","300 K","1200 K"],a:0,why:"T₂ = 300 × (9)^0.5 = 900 K. Rise = 600 K."}},
+
+{id:"347577560",key:"3475771908",paper:"2025-04-03_S1",qn:35,unit:"Thermodynamics",tp:"First law",fig:"t5",note:"NTA's key (option 2) writes the spring's energy as (k/4)(L₁⁴ − L₀⁴).",
+ q:"A piston of mass M is hung from a massless spring whose restoring force law goes as F = −kx³, where k is the spring constant of appropriate dimension. The piston separates the vertical chamber into two parts, where the bottom part is filled with 'n' moles of an ideal gas. An external work is done on the gas isothermally (at a constant temperature T) with the help of a heating filament (with negligible volume) mounted in lower part of the chamber, so that the piston goes up from a height L₀ to L₁, the total energy delivered by the filament is: (Assume spring to be in its natural length before heating)",
+ terms:[["isothermally","Internal energy doesn't change: all the heat becomes work done by the gas."],["F = −kx³","Spring energy ∫kx³ dx = kx⁴/4."]],
+ o:["nRT ln(L₁²/L₀²) + (Mg/2)(L₁ − L₀) + (k/4)(L₁⁴ − L₀⁴)","nRT ln(L₁/L₀) + Mg(L₁ − L₀) + (k/4)(L₁⁴ − L₀⁴)","3nRT ln(L₁/L₀) + 2Mg(L₁ − L₀) + (k/3)(L₁³ − L₀³)","nRT ln(L₁/L₀) + Mg(L₁ − L₀) + (3k/4)(L₁⁴ − L₀⁴)"],a:1,why:"Isothermal, so heat = work by gas. The gas does work nRT ln(V₁/V₀) = nRT ln(L₁/L₀) on itself expanding, lifts the piston Mg(L₁ − L₀) and stores spring energy ∫kx³dx = k/4 × (…)⁴. NTA's key is option 2.",
+ miss:{0:["Volume ∝ height, so ln(L₁/L₀),","and lifting the piston is Mg(L₁ − L₀)."],2:["Spring energy: ∫kx³dx = kx⁴/4,","not k/3 and x³."],3:["∫kx³dx gives k/4, not 3k/4.","Option 2 is NTA's answer."]},
+ les:[[
+  "S:At constant temperature the gas's internal energy doesn't change. So all the filament's energy becomes work.",
+  "#Energy from filament","Q = W (isothermal)","Gas expansion: nRT ln(V₁/V₀)","V ∝ L → nRT ln(L₁/L₀)",
+  "S:That work goes into lifting the piston and compressing the spring.",">","#Where it goes","Piston: Mg(L₁ − L₀)","Spring: ∫kx³dx = kx⁴/4","!nRT ln(L₁/L₀) + Mg(L₁−L₀) + (k/4)(L₁⁴−L₀⁴)","?",
+  "S:Answer: option B, as in NTA's key."],[
+  "S:Check each term's form.",
+  "#Spot the wrong terms","ln(L₁²/L₀²): doubles the log ✗","Mg/2: piston rises full height ✗","k/3 with cubes: wrong integral ✗",
+  "S:Integrating k x cubed gives k x to the fourth over 4.",">","#So","only option 2 fits","!Option 2",
+  "g:∫xⁿ dx = xⁿ⁺¹/(n+1)","S:For a force going as x cubed, energy goes as x to the fourth over 4."]],
+ chk:{q:"n moles of an ideal gas expand isothermally at temperature T from volume V to 2V. The work done by the gas is",o:["nRT ln 2","nRT","2nRT","zero"],a:0,why:"W = nRT ln(V₂/V₁) = nRT ln 2."}},
+
+{id:"347577108",key:"347577369",paper:"2025-04-03_S2",qn:33,unit:"Thermodynamics",tp:"Cyclic process",
+ q:"An ideal gas exists in a state with pressure P₀, volume V₀. It is isothermally expanded to 4 times of its initial volume (V₀), then isobarically compressed to its original volume. Finally the system is heated isochorically to bring it to its initial state. The amount of heat exchanged in this process is",
+ terms:[["isothermally expanded to 4 times","W = P₀V₀ ln 4 = 2 ln 2 · P₀V₀; pressure falls to P₀/4."],["heat exchanged in this process","For a full cycle, net heat = net work."]],
+ o:["P₀V₀(2 ln 2 − 0.75)","P₀V₀(ln 2 − 0.75)","P₀V₀(2 ln 2 − 0.25)","P₀V₀(ln 2 − 0.25)"],a:0,why:"Isothermal: W = P₀V₀ ln 4 = 2 ln 2 P₀V₀. Isobaric at P₀/4 from 4V₀ to V₀: W = −(P₀/4)(3V₀) = −0.75P₀V₀. Isochoric: 0. Net Q = P₀V₀(2 ln 2 − 0.75).",
+ miss:{1:["ln 4 = 2 ln 2, not ln 2.","Net = P₀V₀(2 ln 2 − 0.75)."],2:["Isobaric work: (P₀/4) × 3V₀","= 0.75 P₀V₀, not 0.25."],3:["Use ln 4 = 2 ln 2 and","(P₀/4)(3V₀) = 0.75 P₀V₀."]},
+ les:[[
+  "S:Round a full cycle, internal energy returns to its start. So net heat equals net work.",
+  "#Step 1: isothermal","V₀ → 4V₀ at T₀","W₁ = P₀V₀ ln 4 = 2 ln 2 P₀V₀","P falls to P₀/4",
+  "S:Step 2 compresses at that low pressure.",">","#Steps 2 and 3","W₂ = −(P₀/4)(4V₀ − V₀)","= −0.75 P₀V₀","W₃ = 0 (isochoric)","!Q = P₀V₀(2 ln 2 − 0.75)","?",
+  "S:Answer: P₀V₀ times (2 ln 2 minus 0.75)."],[
+  "S:Check the sign: 2 ln 2 is about 1.39, bigger than 0.75.",
+  "#Numbers","2 ln 2 ≈ 1.386","− 0.75","≈ 0.636 P₀V₀ > 0",
+  "S:Positive net work: the cycle runs clockwise on a P-V graph, like an engine.",">","#So","net heat absorbed","!P₀V₀(2 ln 2 − 0.75)",
+  "g:Cycle: Q_net = W_net","S:For any cycle, just add the works."]],
+ chk:{q:"A gas at (P₀, V₀) expands isothermally to 2V₀, is compressed isobarically back to V₀, and heated isochorically to the start. The net heat exchanged is",o:["P₀V₀(ln 2 − 0.5)","P₀V₀(ln 2 − 0.25)","P₀V₀(2 ln 2 − 0.5)","P₀V₀(ln 2 − 0.75)"],a:0,why:"W = P₀V₀ ln 2 − (P₀/2)(V₀) = P₀V₀(ln 2 − 0.5)."}},
+
+{id:"603421783",key:"6034212667",paper:"2025-04-04_S2",qn:33,unit:"Thermodynamics",tp:"First law",
+ q:"Match List - I with List - II. List - I: (A) Isobaric (B) Isochoric (C) Adiabatic (D) Isothermal. List - II: (I) ΔQ = ΔW (II) ΔQ = ΔU (III) ΔQ = zero (IV) ΔQ = ΔU + PΔV. ΔQ = Heat supplied, ΔW = Work done by the system, ΔU = Change in internal energy, P = Pressure of the system, ΔV = Change in volume of the system. Choose the correct answer from the options given below:",
+ terms:[["Isochoric","Volume fixed: no work."],["Isothermal","Temperature fixed: ΔU = 0 for an ideal gas."]],
+ o:["(A)-(IV), (B)-(III), (C)-(II), (D)-(I)","(A)-(IV), (B)-(I), (C)-(III), (D)-(II)","(A)-(II), (B)-(IV), (C)-(III), (D)-(I)","(A)-(IV), (B)-(II), (C)-(III), (D)-(I)"],a:3,why:"First law ΔQ = ΔU + ΔW. Isobaric: ΔW = PΔV (IV). Isochoric: ΔW = 0 (II). Adiabatic: ΔQ = 0 (III). Isothermal: ΔU = 0 (I).",
+ miss:{0:["Isochoric has ΔQ = ΔU (II).","Adiabatic is ΔQ = 0 (III)."],1:["Isochoric: no work, ΔQ = ΔU (II).","Isothermal: ΔQ = ΔW (I)."],2:["Isobaric has PΔV work (IV).","Isochoric is ΔQ = ΔU (II)."]},
+ les:[[
+  "S:Start from the first law and knock out one term for each process.",
+  "#ΔQ = ΔU + ΔW","Isobaric: ΔW = PΔV → (IV)","Isochoric: ΔW = 0 → (II)",
+  "S:The other two.",">","#Adiabatic, isothermal","Adiabatic: ΔQ = 0 → (III)","Isothermal: ΔU = 0 → (I)","!A-IV, B-II, C-III, D-I","?",
+  "S:Answer: A four, B two, C three, D one."],[
+  "S:Each name tells you what's fixed.",
+  "#What's fixed","iso-bar: pressure","iso-chore: volume → no work","iso-therm: temperature → no ΔU","adiabatic: no heat",
+  "S:The fixed thing decides which term vanishes.",">","#So","!A-IV, B-II, C-III, D-I",
+  "S:Learn the roots: bar, chore, therm."]],
+ chk:{q:"In an isothermal expansion of an ideal gas, the change in internal energy is",o:["zero","equal to the heat supplied","equal to the work done","negative"],a:0,why:"U of an ideal gas depends only on T, which stays fixed."}},
+
+{id:"3475772133",key:"314",paper:"2025-04-07_S1",qn:48,unit:"Thermodynamics",tp:"Cyclic process",fig:"t8",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"An ideal gas has undergone through the cyclic process as shown in the figure. Work done by the gas in the entire cycle is ______ × 10⁻¹ J. (Take π = 3.14)",
+ terms:[["cyclic process","Work = area enclosed by the loop."],["(Take π = 3.14)","The loop is a circle (in these units)."]],
+ o:null,a:314,why:"Area = π × (100 kPa) × (100 cm³) = 3.14 × 10⁵ × 10⁻⁴ = 31.4 J = 314 × 10⁻¹ J.",
+ miss:{n:["Area = π × 100 kPa × 100 cm³","= 31.4 J = 314 × 10⁻¹ J."]},
+ les:[[
+  "S:Work in a cycle is the area enclosed on the pressure-volume graph.",
+  "#Read the loop","F:t8","P: 300 to 500 kPa → half-width 100 kPa","V: 150 to 350 cm³ → half-height 100 cm³",
+  "S:A circle of these radii, area pi times the two radii.",">","#Area","π × 10⁵ Pa × 10⁻⁴ m³","= 3.14 × 10 = 31.4 J","!314 × 10⁻¹ J","?",
+  "S:Answer: 314."],[
+  "S:It's really an ellipse in SI units. Area is pi a b.",
+  "#Ellipse area","a = 10⁵ Pa","b = 10⁻⁴ m³","πab = 31.4 J",
+  "S:Units: pascal times cubic metre is a joule.",">","#So","31.4 J","!314 × 10⁻¹",
+  "g:cm³ → m³: × 10⁻⁶","S:Convert volume carefully: 100 cubic centimetres is 10 to the minus 4 cubic metres."]],
+ chk:{q:"A cycle on a P-V graph is an ellipse with semi-axes 100 kPa (pressure) and 50 cm³ (volume). The work per cycle is x × 10⁻¹ J. Find x (π = 3.14).",o:null,a:157,why:"πab = 3.14 × 10⁵ × 5 × 10⁻⁵ = 15.7 J = 157 × 10⁻¹ J."}},
+
+{id:"6034212242",key:"6034217841",paper:"2025-04-07_S2",qn:34,unit:"Thermodynamics",tp:"First law",
+ q:"Match List - I with List - II. List - I: (A) Isothermal (B) Adiabatic (C) Isobaric (D) Isochoric. List - II: (I) ΔW (work done) = 0 (II) ΔQ (supplied heat) = 0 (III) ΔU (change in internal energy) ≠ 0 (IV) ΔU = 0. Choose the correct answer from the options given below:",
+ terms:[["Isobaric","Pressure fixed, temperature changes: ΔU ≠ 0."],["Isochoric","Volume fixed: no work."]],
+ o:["(A)-(III), (B)-(II), (C)-(I), (D)-(IV)","(A)-(IV), (B)-(I), (C)-(III), (D)-(II)","(A)-(II), (B)-(IV), (C)-(I), (D)-(III)","(A)-(IV), (B)-(II), (C)-(III), (D)-(I)"],a:3,why:"Isothermal ΔU = 0 (IV). Adiabatic ΔQ = 0 (II). Isobaric: T changes so ΔU ≠ 0 (III). Isochoric ΔW = 0 (I).",
+ miss:{0:["Isothermal: T fixed → ΔU = 0 (IV).","Isochoric: ΔW = 0 (I)."],1:["Adiabatic is ΔQ = 0 (II),","not ΔW = 0."],2:["Isothermal is ΔU = 0 (IV).","Adiabatic is ΔQ = 0 (II)."]},
+ les:[[
+  "S:For each process, ask what is fixed.",
+  "#Fixed quantity","Isothermal: T → ΔU = 0 (IV)","Adiabatic: no heat → ΔQ = 0 (II)","Isochoric: V → ΔW = 0 (I)",
+  "S:Isobaric changes temperature, so internal energy changes.",">","#Isobaric","P fixed, V and T change","ΔU ≠ 0 (III)","!A-IV, B-II, C-III, D-I","?",
+  "S:Answer: A four, B two, C three, D one."],[
+  "S:A quick table to keep in your head.",
+  "#Zero terms","isothermal: ΔU","adiabatic: Q","isochoric: W","isobaric: none",
+  "S:Isobaric is the only one where nothing is zero.",">","#So","!A-IV, B-II, C-III, D-I",
+  "S:That's what makes isobaric the odd one out."]],
+ chk:{q:"In which process is no work done by an ideal gas?",o:["isochoric","isobaric","isothermal","adiabatic"],a:0,why:"Volume doesn't change, so W = PΔV = 0."}},
+
+{id:"3475772520",key:"3475778859",paper:"2025-04-08_S2",qn:33,unit:"Thermodynamics",tp:"Adiabatic process",note:"The last line of this question (γ is the ratio of specific heats) was damaged in NTA's PDF.",
+ q:"A monoatomic gas having γ = 5/3 is stored in a thermally insulated container and the gas is suddenly compressed to (1/8)th of its initial volume. The ratio of final pressure and initial pressure is: (γ is the ratio of specific heats of the gas at constant pressure and at constant volume)",
+ terms:[["thermally insulated","No heat exchange: adiabatic."],["suddenly compressed","Too fast for heat to flow: PV^γ = constant."]],
+ o:["32","16","40","28"],a:0,why:"PV^γ = constant: P₂/P₁ = (V₁/V₂)^γ = 8^(5/3) = 2⁵ = 32.",
+ miss:{1:["8^(5/3) = (8^(1/3))⁵ = 2⁵ = 32,","not 2⁴."],2:["8^(5/3) = 32 exactly.","Take the cube root first, then ⁵."],3:["8^(5/3): cube root of 8 is 2,","2⁵ = 32."]},
+ les:[[
+  "S:Sudden compression in an insulated box is adiabatic.",
+  "#PV^γ = const","P₂/P₁ = (V₁/V₂)^γ","= 8^(5/3)",
+  "S:Cube root first, then the fifth power.",">","#Compute","8^(1/3) = 2","2⁵ = 32","!32","?",
+  "S:Answer: 32."],[
+  "S:Compare with a slow, isothermal squeeze.",
+  "#Isothermal","P₂/P₁ = 8","#Adiabatic","P₂/P₁ = 32","b:bigger: gas also heats up",
+  "S:The heating adds extra pressure.",">","#So","!32",
+  "g:Fractional powers: root, then power","S:For 8 to the 5 thirds, the cube root of 8 is easy."]],
+ chk:{q:"A diatomic gas (γ = 7/5) is suddenly compressed to 1/32 of its volume. The ratio of final to initial pressure is",o:null,a:128,why:"32^(7/5) = (32^(1/5))⁷ = 2⁷ = 128."}},
+
+{id:"7364751532",key:"7364755213",paper:"2025-01-28_S1",qn:32,unit:"Thermodynamics",tp:"Heat engines",
+ q:"A Carnot engine (E) is working between two temperatures 473K and 273K. In a new system two engines - engine E₁ works between 473K to 373K and engine E₂ works between 373K to 273K. If η₁₂, η₁ and η₂ are the efficiencies of the engines E, E₁ and E₂, respectively, then",
+ terms:[["Carnot engine","η = 1 − T_cold/T_hot."],["η₁₂, η₁ and η₂","Efficiencies of the full engine and the two stages."]],
+ o:["η₁₂ = η₁ + η₂","η₁₂ ≥ η₁ + η₂","η₁₂ = η₁η₂","η₁₂ < η₁ + η₂"],a:3,why:"η₁₂ = 200/473 ≈ 0.423. η₁ = 100/473 ≈ 0.211, η₂ = 100/373 ≈ 0.268. Sum ≈ 0.479 > 0.423, so η₁₂ < η₁ + η₂.",
+ miss:{0:["Efficiencies don't simply add:","0.423 vs 0.211 + 0.268 = 0.479."],1:["η₁ + η₂ ≈ 0.479 is bigger than","η₁₂ ≈ 0.423."],2:["η₁η₂ ≈ 0.057, far too small.","It's η₁₂ < η₁ + η₂."]},
+ les:[[
+  "S:Work out each Carnot efficiency.",
+  "#Efficiencies","η₁₂ = 1 − 273/473 = 0.423","η₁ = 1 − 373/473 = 0.211","η₂ = 1 − 273/373 = 0.268",
+  "S:Compare the sum with the single engine.",">","#Compare","η₁ + η₂ = 0.479","0.423 < 0.479","!η₁₂ < η₁ + η₂","?",
+  "S:Answer: eta 12 is less than eta 1 plus eta 2."],[
+  "S:Why? The second engine only gets the heat the first one rejects.",
+  "#Exact relation","1 − η₁₂ = (1 − η₁)(1 − η₂)","η₁₂ = η₁ + η₂ − η₁η₂","b:less than the sum",
+  "S:The product term makes up the difference.",">","#Check","0.479 − 0.211 × 0.268","= 0.479 − 0.057 = 0.423 ✓","!η₁₂ < η₁ + η₂",
+  "S:Engines in series multiply their rejections, not add their efficiencies."]],
+ chk:{q:"A Carnot engine works between 400 K and 300 K. Its efficiency is",o:["25%","75%","33%","50%"],a:0,why:"η = 1 − 300/400 = 0.25."}},
+
+{id:"656445408",key:"6564451392",paper:"2025-01-23_S2",qn:33,unit:"Thermodynamics",tp:"Work in a process",fig:"t12",
+ q:"Using the given P-V diagram, the work done by an ideal gas along the path ABCD is:",
+ terms:[["path ABCD","A → B at P₀, B → C at constant volume, C → D at 2P₀."],["work done by an ideal gas","Area under each segment, negative when volume decreases."]],
+ o:["4 P₀V₀","−4 P₀V₀","3 P₀V₀","−3 P₀V₀"],a:3,why:"A → B: P₀ × (3V₀ − 2V₀) = P₀V₀. B → C: 0. C → D: 2P₀ × (V₀ − 3V₀) = −4P₀V₀. Total −3P₀V₀.",
+ miss:{0:["C → D compresses: that work is","negative, −4P₀V₀. Total −3P₀V₀."],1:["Don't forget A → B:","+P₀V₀. Total −3P₀V₀."],2:["The big step C → D is","compression: negative."]},
+ les:[[
+  "S:Work is pressure times change in volume for each straight step.",
+  "#Step by step","F:t12","A → B: P₀(3V₀ − 2V₀) = +P₀V₀","B → C: volume fixed → 0","C → D: 2P₀(V₀ − 3V₀) = −4P₀V₀",
+  "S:Add them up.",">","#Total","P₀V₀ + 0 − 4P₀V₀","!−3 P₀V₀","?",
+  "S:Answer: minus 3 P₀ V₀."],[
+  "S:Sign rule: volume growing means positive work by the gas.",
+  "#Signs","V increases → W > 0","V decreases → W < 0","V fixed → W = 0",
+  "S:The compression at high pressure outweighs the small expansion.",">","#So","!−3 P₀V₀",
+  "g:Work = signed area under P-V","S:Read the arrows before computing any area."]],
+ chk:{q:"On the same diagram, the work done by the gas along C → D alone is",o:["−4 P₀V₀","4 P₀V₀","−2 P₀V₀","2 P₀V₀"],a:0,why:"2P₀ × (V₀ − 3V₀) = −4P₀V₀."}},
+
+{id:"656445409",key:"6564451393",paper:"2025-01-23_S2",qn:34,unit:"Thermodynamics",tp:"Entropy",
+ q:"Water of mass m gram is slowly heated to increase the temperature from T₁ to T₂. The change in entropy of the water, given specific heat of water is 1 J kg⁻¹ K⁻¹, is:",
+ terms:[["slowly heated","Reversible: dS = dQ/T."],["change in entropy","ΔS = ∫mc dT/T = mc ln(T₂/T₁)."]],
+ o:["m ln(T₂/T₁)","m ln(T₁/T₂)","m(T₂ − T₁)","zero"],a:0,why:"ΔS = ∫mc dT/T = mc ln(T₂/T₁). With c = 1 this is m ln(T₂/T₁) (NTA ignores the gram/kilogram mismatch).",
+ miss:{1:["Heating raises entropy:","ΔS = m ln(T₂/T₁) > 0."],2:["That's heat, not entropy.","Divide by T as you go: ln."],3:["Heat flows in, so entropy rises.","ΔS = m ln(T₂/T₁)."]},
+ les:[[
+  "S:Entropy change is heat divided by temperature, added up bit by bit.",
+  "#dS = dQ/T","dQ = mc dT","dS = mc dT/T",
+  "S:Integrate from T₁ to T₂.",">","#Integrate","ΔS = mc ln(T₂/T₁)","c = 1","!m ln(T₂/T₁)","?",
+  "S:Answer: m ln of T₂ over T₁."],[
+  "S:Sign check: heating should increase entropy.",
+  "#Sign","T₂ > T₁","ln(T₂/T₁) > 0","b:entropy rises ✓",
+  "S:Cooling would give a negative answer.",">","#So","!m ln(T₂/T₁)",
+  "g:Constant T: ΔS = Q/T","S:If temperature were constant, like melting, it would just be Q over T."]],
+ chk:{q:"1 kg of water (c = 4200 J/kg K) is heated reversibly from 300 K to 600 K. Its change in entropy is",o:["4200 ln 2 J/K","4200 J/K","0","1.26 × 10⁶ J/K"],a:0,why:"ΔS = mc ln(T₂/T₁) = 4200 ln 2 J/K."}}
 ];
