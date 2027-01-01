@@ -2,7 +2,7 @@
    Each answer is checked against NTA's final answer key (question IDs in `id`).
    Lesson steps (les): "S:" caption, "#" heading, "!" boxed result, "b:"/"r:"/"g:" ink,
    "?" the student's own slip, ">" next column, "F:name" a figure. Plain text is black ink. */
-const FIGS={n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
+const FIGS={m9d:[235,205],m9c:[235,216],m9b:[235,222],m9a:[235,222],m13:[425,298],m11:[320,130],m5:[375,167],n8d:[265,195],n8c:[280,205],n8b:[265,190],n8a:[265,193],r15:[280,269],r12:[310,405],r11:[255,408],r10:[260,270],r6:[372,180],r4:[400,332],r3:[230,273],r2:[170,230],e24:[412,337],e21:[440,150],e19:[280,297],e12:[250,230],e11:[240,257],e10:[210,160],e7:[420,495],e4:[300,360],e2:[350,260],o28:[515,190],o24:[520,360],o6:[390,180],o5:[340,200],k1:[220,155],k4a:[248,218],k4b:[248,218],k4c:[248,218],k4d:[248,218],k5:[390,860],k8:[665,240]};
 const PQ=[
 {id:"603421255",key:"603421868",paper:"2025-04-02_S2",qn:30,src:"2 Apr 2025 · Shift 2",unit:"Kinematics",tp:"Distance and displacement",
  q:"A sportsman runs around a circular track of radius r such that he traverses the path ABAB. The distance travelled and displacement, respectively, are",fig:"k1",
@@ -2255,5 +2255,230 @@ const PQ=[
   "#Saturation","Each nucleon bonds only","to its nearest neighbours","b:so BE per nucleon is constant",
   "S:If the force were long range, every nucleon would pull on every other, and BE per nucleon would keep rising.",">","#So","short range → flat curve","!A true, R false",
   "S:Short range is the reason for A, not long range."]],
- chk:{q:"The nuclear force is",o:["short range and nearly charge independent","long range like gravity","only between protons","the same as the electrostatic force"],a:0,why:"It acts over about a femtometre and acts equally between p–p, n–n and n–p."}}
+ chk:{q:"The nuclear force is",o:["short range and nearly charge independent","long range like gravity","only between protons","the same as the electrostatic force"],a:0,why:"It acts over about a femtometre and acts equally between p–p, n–n and n–p."}},
+
+{id:"603421270",key:"603421927",paper:"2025-04-02_S2",qn:45,unit:"Magnetic Effects of Current and Magnetism",tp:"Galvanometer",
+ q:"In a moving coil galvanometer, two moving coils M₁ and M₂ have the following particulars: R₁ = 5 Ω, N₁ = 15, A₁ = 3.6 × 10⁻³ m², B₁ = 0.25 T; R₂ = 7 Ω, N₂ = 21, A₂ = 1.8 × 10⁻³ m², B₂ = 0.50 T. Assuming that torsional constant of the springs are same for both coils, what will be the ratio of voltage sensitivity of M₁ and M₂?",
+ terms:[["voltage sensitivity","Deflection per volt: NBA/(kR)."],["torsional constant of the springs are same","k cancels in the ratio."]],
+ o:["1 : 1","1 : 2","1 : 3","1 : 4"],a:0,why:"NBA/R: M₁ = 15 × 0.25 × 3.6 × 10⁻³/5 = 2.7 × 10⁻³. M₂ = 21 × 0.5 × 1.8 × 10⁻³/7 = 2.7 × 10⁻³. Ratio 1 : 1.",
+ miss:{1:["Voltage sensitivity divides by R.","Both come to 2.7 × 10⁻³: 1 : 1."],2:["Include R: 0.0135/5 and","0.0189/7 are equal. 1 : 1."],3:["NBA/R is the same for both:","2.7 × 10⁻³. Ratio 1 : 1."]},
+ les:[[
+  "S:Current sensitivity is N B A over k. Voltage sensitivity also divides by the coil's resistance.",
+  "#Voltage sensitivity","S_V = NBA / (kR)","k is the same, so compare NBA/R",
+  "S:Work out each coil.",">","#Numbers","M₁: 15 × 0.25 × 3.6e-3 / 5 = 2.7e-3","M₂: 21 × 0.5 × 1.8e-3 / 7 = 2.7e-3","!1 : 1","?",
+  "S:Answer: 1 to 1."],[
+  "S:Notice the current sensitivities differ but the resistances make up for it.",
+  "#Current sensitivity NBA","M₁: 0.0135","M₂: 0.0189","b:ratio 5 : 7",
+  "S:Divide by resistances 5 and 7.",">","#Voltage sensitivity","0.0135/5 = 0.0189/7","!1 : 1",
+  "g:S_V = S_I / R","S:Voltage sensitivity is current sensitivity divided by resistance."]],
+ chk:{q:"For the same two coils, the ratio of current sensitivity M₁ : M₂ is",o:["5 : 7","1 : 1","7 : 5","1 : 2"],a:0,why:"NBA: 0.0135 : 0.0189 = 5 : 7."}},
+
+{id:"603421936",key:"6034213188",paper:"2025-04-02_S1",qn:36,unit:"Magnetic Effects of Current and Magnetism",tp:"Magnetic materials",
+ q:"The relationship between the magnetic susceptibility (χ) and the magnetic permeability (μ) is given by: (μ₀ is the permeability of free space and μᵣ is relative permeability)",
+ terms:[["magnetic susceptibility (χ)","How strongly a material magnetises: M = χH."],["relative permeability","μᵣ = μ/μ₀ = 1 + χ."]],
+ o:["χ = μᵣ + 1","χ = 1 − μ/μ₀","χ = μ/μ₀ − 1","χ = μᵣ/μ₀ + 1"],a:2,why:"μ = μ₀(1 + χ), so μᵣ = μ/μ₀ = 1 + χ and χ = μ/μ₀ − 1.",
+ miss:{0:["μᵣ = 1 + χ, so χ = μᵣ − 1,","not μᵣ + 1."],1:["Sign flipped: χ = μ/μ₀ − 1.","Paramagnets have χ > 0."],3:["μᵣ is already μ/μ₀. Don't divide","again: χ = μᵣ − 1."]},
+ les:[[
+  "S:Start from B equals mu nought times H plus M.",
+  "#B = μ₀(H + M)","M = χH","B = μ₀(1 + χ)H","b:μ = μ₀(1 + χ)",
+  "S:Divide by mu nought.",">","#So","μ/μ₀ = μᵣ = 1 + χ","!χ = μ/μ₀ − 1","?",
+  "S:Answer: chi equals mu over mu nought, minus 1."],[
+  "S:Check with vacuum: no material, no magnetisation.",
+  "#Vacuum","μ = μ₀","χ = 1 − 1 = 0 ✓",
+  "S:And iron: mu r in the thousands, so chi is huge.",">","#Types","Diamagnetic: χ < 0","Paramagnetic: small χ > 0","Ferromagnetic: χ ≫ 1","!χ = μᵣ − 1",
+  "S:Remember mu r equals 1 plus chi."]],
+ chk:{q:"A material has magnetic susceptibility 0.5. Its relative permeability is",o:["1.5","0.5","2","1"],a:0,why:"μᵣ = 1 + χ = 1.5."}},
+
+{id:"603421938",key:"6034213197",paper:"2025-04-02_S1",qn:38,unit:"Magnetic Effects of Current and Magnetism",tp:"Biot–Savart law",
+ q:"Let B₁ be the magnitude of magnetic field at center of a circular coil of radius R carrying current I. Let B₂ be the magnitude of magnetic field at an axial distance 'x' from the center. For x : R = 3 : 4, B₂/B₁ is:",
+ terms:[["center of a circular coil","B₁ = μ₀I/2R."],["axial distance 'x'","B₂ = μ₀IR²/[2(R² + x²)^(3/2)]."]],
+ o:["25 : 16","16 : 25","4 : 5","64 : 125"],a:3,why:"B₂/B₁ = R³/(R² + x²)^(3/2). With R = 4, x = 3: 64/5³ = 64/125.",
+ miss:{0:["Upside down, and missing a power.","B₂/B₁ = (R/√(R²+x²))³ = (4/5)³."],1:["Cube, don't square:","(4/5)³ = 64/125."],2:["Take the cube: (4/5)³","= 64/125."]},
+ les:[[
+  "S:Divide the axial formula by the centre formula.",
+  "#Ratio","B₂/B₁ = R³ / (R² + x²)^(3/2)","= [R/√(R² + x²)]³",
+  "S:A 3, 4, 5 triangle: R = 4, x = 3, hypotenuse 5.",">","#Numbers","R/√(R² + x²) = 4/5","(4/5)³","!64 : 125","?",
+  "S:Answer: 64 to 125."],[
+  "S:Think of the distance to the rim, the hypotenuse.",
+  "#Geometry","hypotenuse = 5","cos θ = R/hyp = 4/5","B₂/B₁ = cos³θ",
+  "S:Cos cubed: one cos for the distance squared, one for the direction.",">","#So","(0.8)³ = 0.512","!64 : 125",
+  "g:Axial field ∝ cos³θ","S:A neat way to remember the axial formula."]],
+ chk:{q:"For a circular coil of radius R, the ratio of the field on its axis at distance x = R to the field at its centre is",o:["1/(2√2)","1/2","1/√2","1/4"],a:0,why:"(R/√(2R²))³ = (1/√2)³ = 1/(2√2)."}},
+
+{id:"347577572",key:"48",paper:"2025-04-03_S1",qn:47,unit:"Magnetic Effects of Current and Magnetism",tp:"Force on a current",
+ q:"A 4.0 cm long straight wire carrying a current of 8A is placed perpendicular to a uniform magnetic field of strength 0.15 T. The magnetic force on the wire is ______ mN.",
+ terms:[["perpendicular to a uniform magnetic field","sin 90° = 1: F = BIL."]],
+ o:null,a:48,why:"F = BIL = 0.15 × 8 × 0.04 = 0.048 N = 48 mN.",
+ miss:{n:["F = BIL = 0.15 × 8 × 0.04","= 0.048 N = 48 mN."]},
+ les:[[
+  "S:Force on a wire across a field: B I L.",
+  "#F = BIL sin θ","θ = 90°, sin = 1","L = 4 cm = 0.04 m",
+  "S:Multiply.",">","#Force","0.15 × 8 × 0.04","= 0.048 N","!48 mN","?",
+  "S:Answer: 48."],[
+  "S:Units trip people up: centimetres to metres, newtons to millinewtons.",
+  "#Units","4 cm → 0.04 m","0.048 N → 48 mN",
+  "S:Direction comes from Fleming's left-hand rule.",">","#Direction","F ⊥ both I and B","!48 mN",
+  "g:Parallel to B → no force","S:If the wire ran along the field, there'd be no force at all."]],
+ chk:{q:"A 5 cm wire carrying 10 A lies perpendicular to a 0.2 T field. The force on it in mN is",o:null,a:100,why:"F = 0.2 × 10 × 0.05 = 0.1 N = 100 mN."}},
+
+{id:"347577573",key:"1",paper:"2025-04-03_S1",qn:48,unit:"Magnetic Effects of Current and Magnetism",tp:"Biot–Savart law",fig:"m5",
+ q:"A loop ABCDA, carrying current I = 12 A, is placed in a plane, consists of two semi-circular segments of radius R₁ = 6π m and R₂ = 4π m. The magnitude of the resultant magnetic field at center O is k × 10⁻⁷ T. The value of k is ______. (Given μ₀ = 4π × 10⁻⁷ T m A⁻¹)",
+ terms:[["two semi-circular segments","Each gives μ₀I/4R at the centre."],["ABCDA","The straight parts lie on lines through O, so they add nothing. The two arcs carry current in opposite senses."]],
+ o:null,a:1,why:"Straight parts give zero at O. Arcs circulate in opposite senses: B = (μ₀I/4)(1/R₂ − 1/R₁) = 12π × 10⁻⁷ × (1/4π − 1/6π) = 12π × 10⁻⁷/12π = 1 × 10⁻⁷ T.",
+ miss:{n:["Arcs go opposite ways: subtract.","(μ₀I/4)(1/R₂ − 1/R₁) = 10⁻⁷ T."]},
+ les:[[
+  "S:Straight wires pointing at O give no field there. Only the arcs count.",
+  "#Semicircle field","B = μ₀I / 4R","F:m5",
+  "S:Follow the current: it goes round the two arcs in opposite senses.","Inner and outer: opposite","b:subtract",">",
+  "#Net field","B = (μ₀I/4)(1/R₂ − 1/R₁)","= 12π × 10⁻⁷ × (1/4π − 1/6π)","= 12π×10⁻⁷ × 1/(12π)","!k = 1","?",
+  "S:Answer: 1."],[
+  "S:Numbers: mu nought I over 4 is 4 pi times 10 to the minus 7, times 3.",
+  "#μ₀I/4","= 4π × 10⁻⁷ × 12 / 4","= 12π × 10⁻⁷",
+  "S:And the radii give one over 12 pi.",">","#Radii","1/4π − 1/6π = (3 − 2)/12π","= 1/12π","B = 12π × 10⁻⁷ / 12π","!10⁻⁷ T",
+  "g:Opposite circulation → subtract","S:Same sense adds; opposite senses subtract."]],
+ chk:{q:"A semicircular wire of radius 2π m carries 4 A. The field at its centre is k × 10⁻⁷ T (μ₀ = 4π × 10⁻⁷). Find k.",o:null,a:2,why:"B = μ₀I/4R = 4π × 10⁻⁷ × 4 / (8π) = 2 × 10⁻⁷ T."}},
+
+{id:"347577111",key:"347577382",paper:"2025-04-03_S2",qn:36,unit:"Magnetic Effects of Current and Magnetism",tp:"Magnetic dipole",
+ q:"A magnetic dipole experiences a torque of 80√3 N m when placed in uniform magnetic field in such a way that dipole moment makes angle of 60° with magnetic field. The potential energy of the dipole is:",
+ terms:[["torque of 80√3 N m","τ = mB sin θ."],["potential energy","U = −mB cos θ."]],
+ o:["80 J","−80 J","−40√3 J","−60 J"],a:1,why:"mB sin 60° = 80√3, so mB = 160. U = −mB cos 60° = −80 J.",
+ miss:{0:["U = −mB cos θ has a minus sign:","−80 J."],2:["mB = 80√3/sin 60° = 160.","U = −160 × ½ = −80 J."],3:["cos 60° = ½: U = −160 × ½","= −80 J."]},
+ les:[[
+  "S:Torque uses sine, energy uses cosine. Get m B from the torque.",
+  "#From torque","τ = mB sin 60°","80√3 = mB × √3/2","b:mB = 160",
+  "S:Now the energy.",">","#Energy","U = −mB cos 60°","= −160 × ½","!U = −80 J","?",
+  "S:Answer: minus 80 joules."],[
+  "S:A quick link between them: U equals minus tau over tan theta.",
+  "#Shortcut","U/τ = −cos θ / sin θ","U = −τ / tan θ","= −80√3 / √3",
+  "S:Same answer.",">","#So","!−80 J",
+  "g:θ = 0: U = −mB (most stable)","S:Energy is lowest when the dipole lines up with the field."]],
+ chk:{q:"A magnetic dipole at 30° to a uniform field feels a torque of 40 N m. Its potential energy is",o:["−40√3 J","−40 J","40√3 J","−80 J"],a:0,why:"mB = 40/sin 30° = 80. U = −80 cos 30° = −40√3 J."}},
+
+{id:"347577115",key:"347577399",paper:"2025-04-03_S2",qn:40,unit:"Magnetic Effects of Current and Magnetism",tp:"Motion in a magnetic field",note:"The first line of this question was damaged in NTA's PDF. NTA's key reads 'smaller curvature' as smaller radius of curvature.",
+ q:"Given below are two statements: one is labelled as Assertion A and the other is labelled as Reason R. Assertion A: If Oxygen ion (O⁻²) and Hydrogen ion (H⁺) enter normal to the magnetic field with equal momentum, then the path of O⁻² ion has a smaller curvature than that of H⁺. Reason R: A proton with same linear momentum as an electron will form a path of smaller radius of curvature on entering a uniform magnetic field perpendicularly. In the light of the above statements, choose the correct answer from the options given below",
+ terms:[["equal momentum","Radius r = p/(qB): with the same p, only charge matters."],["smaller curvature","NTA means smaller radius of curvature here."]],
+ o:["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is NOT the correct explanation of A","A is true but R is false","A is false but R is true"],a:2,why:"r = p/qB. O²⁻ has twice the charge, so its radius is half that of H⁺ (A true, reading 'curvature' as radius). A proton and electron have the same |q|, so equal momentum gives equal radius (R false).",
+ miss:{0:["R is false: proton and electron","have equal |q|, so equal radii."],1:["R is false: same p, same |q|","→ same radius."],3:["A is true: O²⁻ has 2e,","so r = p/2eB is smaller."]},
+ les:[[
+  "S:With equal momentum, radius depends only on charge: r = p over q B.",
+  "#Assertion","O²⁻: charge 2e","H⁺: charge e","r(O²⁻) = ½ r(H⁺)","b:smaller radius: A true",
+  "S:Mass doesn't matter here, only charge.",">","#Reason","proton: +e, electron: −e","same |q|, same p","same radius","r:R false","!A true, R false","?",
+  "S:Answer: A is true but R is false."],[
+  "S:Watch the trap: heavier particles don't bend less if momentum is fixed.",
+  "#r = p/(qB)","p fixed","r ∝ 1/q","b:mass drops out",
+  "S:Only if speeds were equal would mass matter.",">","#Equal speed instead?","r = mv/qB ∝ m/q","then mass matters","!A true, R false",
+  "g:Same p → compare q only","S:Read whether the question fixes momentum, speed or energy."]],
+ chk:{q:"An alpha particle and a proton enter a uniform magnetic field perpendicularly with equal momentum. The ratio of radii r_α : r_p is",o:["1 : 2","2 : 1","1 : 1","4 : 1"],a:0,why:"r = p/qB. Alpha has charge 2e, so its radius is half."}},
+
+{id:"603421799",key:"0",paper:"2025-04-04_S2",qn:49,unit:"Magnetic Effects of Current and Magnetism",tp:"Motion in a magnetic field",note:"The period works out to 0.01 s. NTA's key records the integer answer as 0.",
+ q:"A particle of charge 1.6 μC and mass 16 μg is present in a strong magnetic field of 6.28 T. The particle is then fired perpendicular to magnetic field. The time required for the particle to return to original location for the first time is ______ s. (π = 3.14)",
+ terms:[["fired perpendicular to magnetic field","It moves in a full circle."],["return to original location","After one full period T = 2πm/(qB)."]],
+ o:null,a:0,why:"T = 2πm/(qB) = 6.28 × 16 × 10⁻⁹ / (1.6 × 10⁻⁶ × 6.28) = 0.01 s. As a whole number, NTA's key gives 0.",
+ miss:{n:["T = 2πm/qB = 0.01 s.","Rounded to a whole number: 0."]},
+ les:[[
+  "S:A charge moving across a field goes round a circle. One lap takes T equals 2 pi m over q B.",
+  "#Period","T = 2πm / (qB)","m = 16 μg = 1.6 × 10⁻⁸ kg","q = 1.6 × 10⁻⁶ C",
+  "S:2 pi and 6.28 cancel.",">","#Numbers","T = 1.6e-8 / 1.6e-6","= 0.01 s","!≈ 0 (as an integer)","?",
+  "S:The period is 0.01 seconds, which NTA recorded as 0."],[
+  "S:The period doesn't depend on speed. Faster particles make bigger circles in the same time.",
+  "#Speed-free","r = mv/qB grows with v","2πr/v = 2πm/qB: no v","b:cyclotron idea",
+  "S:So the answer is fixed by m, q and B alone.",">","#So","T = 0.01 s","!0.01 s",
+  "g:μg = 10⁻⁹ kg","S:Microgram is 10 to the minus 9 kilograms."]],
+ chk:{q:"A particle of charge 2 μC and mass 4 μg moves perpendicular to a 3.14 T field. Its period of revolution in milliseconds is",o:null,a:4,why:"T = 2πm/qB = 2 × 3.14 × 4 × 10⁻⁹/(2 × 10⁻⁶ × 3.14) = 4 × 10⁻³ s = 4 ms."}},
+
+{id:"3475772122",key:"3475777470",paper:"2025-04-07_S1",qn:37,unit:"Magnetic Effects of Current and Magnetism",tp:"Motion in a magnetic field",
+ q:"A particle of charge q, mass m and kinetic energy E enters in magnetic field perpendicular to its velocity and undergoes a circular arc of radius (r). Which of the following curves represents the variation of r with E?",
+ terms:[["kinetic energy E","p = √(2mE)."],["circular arc of radius (r)","r = p/(qB)."]],
+ o:["Graph A","Graph B","Graph C","Graph D"],oi:["m9a","m9b","m9c","m9d"],a:0,why:"r = √(2mE)/(qB) ∝ √E. A square-root curve rises steeply at first, then flattens: graph A.",
+ miss:{1:["That curve bends up, like E².","r ∝ √E bends down."],2:["r grows with E, not falls.","r ∝ √E."],3:["A straight line is r ∝ E.","It's r ∝ √E, a curve."]},
+ les:[[
+  "S:Write the radius in terms of kinetic energy.",
+  "#Radius","r = mv/(qB) = p/(qB)","p = √(2mE)","r = √(2mE)/(qB)","b:r ∝ √E",
+  "S:A square-root curve starts steep and flattens out.",">","#Shape","√E: rises, bends down","passes through origin","!Graph A","?",
+  "S:Answer: graph A."],[
+  "S:Check with numbers: four times the energy only doubles the radius.",
+  "#Numbers","E → 4E","r → 2r","E → 9E: r → 3r",
+  "S:Growth slows down. That's a curve bending towards the E axis.",">","#So","!Graph A",
+  "g:√x graphs bend down","S:Square roots always flatten out."]],
+ chk:{q:"A charged particle moves in a circle in a magnetic field. Its kinetic energy is made four times larger. The radius",o:["doubles","becomes four times","halves","stays the same"],a:0,why:"r ∝ √E, so √4 = 2."}},
+
+{id:"3475772124",key:"3475777479",paper:"2025-04-07_S1",qn:39,unit:"Magnetic Effects of Current and Magnetism",tp:"Magnetic materials",note:"The first line of this question was damaged in NTA's PDF and was restored.",
+ q:"The percentage increase in magnetic field (B) when space within a current carrying solenoid is filled with magnesium (magnetic susceptibility χ_Mg = 1.2 × 10⁻⁵) is:",
+ terms:[["filled with magnesium","B = μ₀(1 + χ)nI instead of μ₀nI."],["magnetic susceptibility","Fractional increase in B."]],
+ o:["(5/3) × 10⁻⁵ %","(6/5) × 10⁻³ %","(5/6) × 10⁻⁵ %","(5/6) × 10⁻⁴ %"],a:1,why:"ΔB/B = χ = 1.2 × 10⁻⁵. As a percentage: 1.2 × 10⁻³ % = (6/5) × 10⁻³ %.",
+ miss:{0:["ΔB/B = χ = 1.2 × 10⁻⁵.","× 100 → 1.2 × 10⁻³ %."],2:["Multiply by 100 for percent:","1.2 × 10⁻³ % = (6/5) × 10⁻³ %."],3:["χ = 1.2e-5 → 1.2e-3 %.","That's (6/5) × 10⁻³ %."]},
+ les:[[
+  "S:Filling with a material multiplies B by 1 plus chi.",
+  "#New field","B' = μ₀(1 + χ)nI","ΔB/B = χ","= 1.2 × 10⁻⁵",
+  "S:Turn into a percentage.",">","#Percent","× 100","= 1.2 × 10⁻³ %","!(6/5) × 10⁻³ %","?",
+  "S:Answer: 6 fifths times 10 to the minus 3 percent."],[
+  "S:Magnesium is paramagnetic: a tiny positive chi.",
+  "#Size","χ ~ 10⁻⁵","increase ~ 0.001%","b:barely noticeable",
+  "S:Iron would be thousands of times more.",">","#So","1.2 × 10⁻³ %","!(6/5) × 10⁻³ %",
+  "g:fraction × 100 = percent","S:The only step is remembering to multiply by 100."]],
+ chk:{q:"A solenoid's core is filled with a material of susceptibility 2 × 10⁻⁴. The percentage increase in its magnetic field is",o:["0.02%","0.2%","2 × 10⁻⁴ %","2%"],a:0,why:"ΔB/B = 2 × 10⁻⁴ = 0.02%."}},
+
+{id:"3475772125",key:"3475777484",paper:"2025-04-07_S1",qn:40,unit:"Magnetic Effects of Current and Magnetism",tp:"Motion in a magnetic field",fig:"m11",
+ q:"Uniform magnetic fields of different strengths (B₁ and B₂), both normal to the plane of the paper exist as shown in the figure. A charged particle of mass m and charge q, at the interface at an instant, moves into the region 2 with velocity v and returns to the interface. It continues to move into region 1 and finally reaches the interface. What is the displacement of the particle during this movement along the interface? (Consider the velocity of the particle to be normal to the magnetic field and B₂ > B₁)",
+ terms:[["returns to the interface","After a semicircle of radius r₂ = mv/qB₂, shifted by 2r₂."],["B₂ > B₁","So r₂ < r₁."]],
+ o:["(mv/qB₁)(1 − B₂/B₁) × 2","(mv/qB₁)(1 − B₁/B₂)","(mv/qB₁)(1 − B₁/B₂) × 2","(mv/qB₁)(1 − B₂/B₁)"],a:2,why:"Each semicircle shifts the particle by its diameter, in opposite directions along the interface. Net = 2r₁ − 2r₂ = 2(mv/qB₁)(1 − B₁/B₂).",
+ miss:{0:["r₂/r₁ = B₁/B₂, not B₂/B₁.","Net = 2r₁(1 − B₁/B₂)."],1:["Each semicircle moves it a full","diameter: factor 2."],3:["Ratio flipped and factor 2 missing.","2(mv/qB₁)(1 − B₁/B₂)."]},
+ les:[[
+  "S:In each region the particle makes a half circle. It lands one diameter along the interface.",
+  "#Half circles","F:m11","Region 2: r₂ = mv/qB₂","Region 1: r₁ = mv/qB₁",
+  "S:Same charge, same field direction, so both half circles turn the same way. Their shifts point opposite ways.",">","#Net shift","2r₁ − 2r₂","= 2(mv/qB₁)(1 − r₂/r₁)","r₂/r₁ = B₁/B₂","!(mv/qB₁)(1 − B₁/B₂) × 2","?",
+  "S:Answer: 2 m v over q B₁, times 1 minus B₁ over B₂."],[
+  "S:Check a special case: equal fields.",
+  "#B₁ = B₂","r₁ = r₂","net shift = 0","b:back to start",
+  "S:The answer gives zero when B₁ equals B₂. Good sign.",">","#Check","1 − B₁/B₂ = 0 ✓","!2(mv/qB₁)(1 − B₁/B₂)",
+  "g:Test limits to pick options","S:Plugging in an easy case often eliminates wrong options."]],
+ chk:{q:"In the same setup, if B₁ = B₂ = B, the net displacement along the interface after the two half circles is",o:["0","2mv/qB","4mv/qB","mv/qB"],a:0,why:"Both diameters are equal and point opposite ways along the interface."}},
+
+{id:"6034212244",key:"6034217846",paper:"2025-04-07_S2",qn:36,unit:"Magnetic Effects of Current and Magnetism",tp:"Magnetic materials",
+ q:"Given below are two statements: one is labelled as Assertion (A) and the other is labelled as Reason (R). Assertion (A): Magnetic monopoles do not exist. Reason (R): Magnetic field lines are continuous and form closed loops. In the light of the above statements, choose the most appropriate answer from the options given below:",
+ terms:[["Magnetic monopoles","An isolated north or south pole."],["form closed loops","No start or end points, so no net flux out of any closed surface."]],
+ o:["Both (A) and (R) are correct and (R) is the correct explanation of (A)","Both (A) and (R) are correct but (R) is not the correct explanation of (A)","(A) is correct but (R) is not correct","(A) is not correct but (R) is correct"],a:0,why:"Field lines form closed loops, so they never start or end on a 'pole charge'. That is the same as saying no monopoles exist (Gauss's law for magnetism). NTA's key takes R as the explanation.",
+ miss:{1:["NTA treats R as the explanation:","closed loops ⇔ no monopoles."],2:["R is correct: B lines form","closed loops."],3:["A is correct: no monopole","has ever been found."]},
+ les:[[
+  "S:Electric field lines start and end on charges. Magnetic ones don't start or end anywhere.",
+  "#Field lines","E lines: from + to −","B lines: closed loops","b:no start, no end",
+  "S:Something that starts a line would be a monopole.",">","#So","No line ends → no monopole","∮B·dA = 0","!R explains A","?",
+  "S:Answer: both correct, and R explains A."],[
+  "S:Break a bar magnet: you get two smaller magnets, each with both poles.",
+  "#Break a magnet","N|S → N|S + N|S","Never a lone N","b:poles come in pairs",
+  "S:That's what closed loops mean in practice.",">","#Gauss for magnetism","net flux out = 0","!R explains A",
+  "S:Zero magnetic flux through any closed surface is the maths of 'no monopoles'."]],
+ chk:{q:"Gauss's law for magnetism says that the net magnetic flux through any closed surface is",o:["zero","μ₀ times the enclosed current","equal to the pole strength inside","infinite"],a:0,why:"Magnetic field lines form closed loops, so as many enter as leave."}},
+
+{id:"3475772526",key:"3475778883",paper:"2025-04-08_S2",qn:39,unit:"Magnetic Effects of Current and Magnetism",tp:"Biot–Savart law",fig:"m13",note:"Option 1 (the answer) was an unreadable image in NTA's PDF. It is restored as √2μ₀I/(3πa), which is the correct value and matches NTA's key.",
+ q:"Figure shows a current carrying square loop ABCD of edge length is 'a' lying in a plane. If the resistance of the ABC part is r and that of ADC part is 2r, then the magnitude of the resultant magnetic field at centre of the square loop is",
+ terms:[["resistance of the ABC part is r","Current divides inversely: i₁ = 2I/3 through ABC, i₂ = I/3 through ADC."],["centre of the square loop","Each side is a/2 away."]],
+ o:["√2μ₀I/(3πa)","3πμ₀I/(√2a)","μ₀I/(2πa)","2μ₀I/(3πa)"],a:0,why:"i₁ = 2I/3, i₂ = I/3. Each side gives μ₀i√2/(2πa) at the centre. ABC and ADC fields oppose: B = 2 × √2μ₀(i₁ − i₂)/(2πa) = √2μ₀I/(3πa).",
+ miss:{1:["Check units: that grows with π.","B = √2μ₀(I/3)/(πa)."],2:["Subtract the two paths: i₁ − i₂","= I/3. B = √2μ₀I/(3πa)."],3:["Each side has a factor √2","(two 45° ends). B = √2μ₀I/(3πa)."]},
+ les:[[
+  "S:The current splits between two paths. More current takes the easier one.",
+  "#Split","ABC: r → i₁ = 2I/3","ADC: 2r → i₂ = I/3",
+  "S:One side of a square, at the centre: mu nought i over 4 pi times a over 2, times 2 sin 45.",">","#Per side","B = μ₀i/(4π·a/2) × √2","= √2μ₀i/(2πa)","Paths oppose at centre","B = 2 × √2μ₀(i₁ − i₂)/(2πa)","!√2μ₀I/(3πa)","?",
+  "S:Answer: root 2 mu nought I over 3 pi a."],[
+  "S:If the two paths had equal resistance, the fields would cancel completely.",
+  "#Equal split","i₁ = i₂","B = 0 at centre",
+  "S:Only the extra current on the easier path makes a field.",">","#Extra","i₁ − i₂ = I/3","acts on 2 sides","!√2μ₀I/(3πa)",
+  "g:Net = difference of the two paths","S:Symmetric paths cancel; unequal ones leave the difference."]],
+ chk:{q:"In the same square loop, if ABC and ADC had equal resistance, the magnetic field at the centre would be",o:["0","√2μ₀I/(πa)","μ₀I/(πa)","2μ₀I/(πa)"],a:0,why:"Equal currents in the two halves give equal and opposite fields at the centre."}},
+
+{id:"656445412",key:"6564451405",paper:"2025-01-23_S2",qn:37,unit:"Magnetic Effects of Current and Magnetism",tp:"Galvanometer",
+ q:"A galvanometer having a coil of resistance 30 Ω need 20 mA of current for full-scale deflection. If a maximum current of 3 A is to be measured using this galvanometer, the resistance of the shunt to be added to the galvanometer should be 30/X Ω, where X is",
+ terms:[["shunt","A small resistor in parallel that carries the extra current."],["full-scale deflection","Galvanometer current I_g = 20 mA."]],
+ o:["149","298","447","596"],a:0,why:"Same voltage across both: I_g G = (I − I_g)S. S = 0.02 × 30/2.98 = 30/149 Ω. X = 149.",
+ miss:{1:["Shunt current = 3 − 0.02 = 2.98 A.","S = 0.6/2.98 = 30/149."],2:["S = I_g G/(I − I_g)","= 0.6/2.98 = 30/149."],3:["Use 2.98 A through the shunt:","S = 30/149."]},
+ les:[[
+  "S:The galvanometer and shunt are in parallel, so they share the same voltage.",
+  "#Parallel","I_g G = (I − I_g) S","0.02 × 30 = 2.98 × S",
+  "S:Solve for S.",">","#Shunt","S = 0.6 / 2.98","= 60/298 = 30/149 Ω","!X = 149","?",
+  "S:Answer: 149."],[
+  "S:Most current goes through the shunt. Only 20 milliamps through the meter.",
+  "#Currents","Meter: 0.02 A","Shunt: 2.98 A","b:shunt is tiny",
+  "S:Ratio of resistances is the inverse ratio of currents.",">","#Ratio","S/G = 0.02/2.98 = 1/149","S = 30/149 Ω","!X = 149",
+  "g:Ammeter: small shunt in parallel","S:An ammeter needs a small parallel shunt; a voltmeter needs a big series resistor."]],
+ chk:{q:"A galvanometer of resistance 50 Ω gives full-scale deflection at 10 mA. To measure up to 1 A, the shunt needed is 50/X Ω. X is",o:["99","100","49","101"],a:0,why:"S = 0.01 × 50/0.99 = 50/99 Ω."}}
 ];
