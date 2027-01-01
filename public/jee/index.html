@@ -217,6 +217,7 @@ body.focus .nav,body.focus .tabs{display:none}body.focus{padding-bottom:0}
 <script src="flow.js"></script>
 <script src="data/physics.js"></script>
 <script src="data/chemistry.js"></script>
+<script src="data/maths.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -232,8 +233,8 @@ let timers=[],M=null,PR=null;
 const clearT=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
 
 /* ---------- questions ---------- */
-const Q=[...PQ.map(q=>({...q,sub:"Physics"})),...CQ.map(q=>({...q,sub:"Chemistry"}))];
-const AF={...FIGS,...CFIGS};
+const Q=[...PQ.map(q=>({...q,sub:"Physics"})),...CQ.map(q=>({...q,sub:"Chemistry"})),...MQ.map(q=>({...q,sub:"Maths"}))];
+const AF={...FIGS,...CFIGS,...MFIGS};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 Q.forEach(q=>{if(!q.src&&q.paper){const m=q.paper.match(/(\d{4})-(\d\d)-(\d\d)_S(\d)/);if(m)q.src=`${+m[3]} ${MON[m[2]-1]} ${m[1]} · Shift ${m[4]}`}});
 const KIN=Q.map((q,i)=>i).filter(i=>Q[i].unit==='Kinematics');
