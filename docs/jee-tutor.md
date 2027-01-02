@@ -40,4 +40,4 @@ Modes: `lesson`, `again` (explain differently), `doubt` (typed mid-lesson, also 
 4. If it still fails, nothing is shown: the student gets "We couldn't confirm a correct lesson" (`error: unverified`).
 5. A check question whose answer key the examiner doesn't confirm is dropped.
 
-The API streams NDJSON (`application/x-ndjson`): `{t:"stage",s}` for solve / review / rejected / fix / check, `{t:"think",stage,x}` for the rough working so far, then `{t:"done",...}`. The board shows the stages, a timer and the rough working while it waits.
+The API streams NDJSON (`application/x-ndjson`): `{t:"ping"}` every few seconds to keep the connection open, then one `{t:"done",...}`. It sends no stages or model working, so the student never sees the review or a rejected draft. While it waits, the board shows friendly steps that tick by time ("Reading your question", "Picking out the concepts and formulas it needs", ...), and after 50 s a "tough one" note.

@@ -121,15 +121,14 @@ export async function onRequestPost({ request, env }) {
 async function pipeline(env, mode, lang, q, image, ctx, send) {
   const model = modelOf(env);
   const withImg = text => image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: image } }] : text;
-  const think = stage => { let last = 0, buf = ''; return x => { buf += x; const n = Date.now(); if (n - last > 250) { last = n; send({ t: 'think', stage, x: buf.slice(-400) }); } }; };
+  // Only a bare keep-alive goes to the browser while we work: the learner never sees
+  // the model's working, the review, or whether a draft was rejected.
+  let lastPing = 0; const think = () => () => { const n = Date.now(); if (n - lastPing > 5000) { lastPing = n; send({ t: 'ping' }); } };
   let feedback = '';
   for (let attempt = 1; attempt <= 2; attempt++) {
-    send({ t: 'stage', s: attempt === 1 ? 'solve' : 'fix' });
     const prompt = userPrompt(mode, q, ctx) + (feedback ? `\n\nAn examiner rejected your previous lesson for these reasons. Fix them; be careful:\n${feedback}` : '');
     const lesson = clean(await askStream(env, model, [{ role: 'system', content: system(lang) }, { role: 'user', content: withImg(prompt) }], attempt === 1 ? 0.4 : 0.2, think('solve')), mode);
     if (!lesson) { feedback = '- The reply was not valid JSON in the required format.'; continue; }
-
-    send({ t: 'stage', s: 'review' });
     const lessonText = [`Title: ${lesson.title}`, `Final answer: ${lesson.answer || '(none)'}`, 'Board lines:', ...lesson.steps.filter(x => x !== '>' && x !== '?'),
       ...(lesson.slip ? [`Shown as the student's slip: ${lesson.slip.lines.join(' ')}`] : []),
       lesson.check ? `Check question: ${lesson.check.q}\nOptions: ${lesson.check.o.map((o, i) => `${i}) ${o}`).join(' | ')}\nTutor's key: ${lesson.check.a}` : 'Check question: (none)'].join('\n');
@@ -141,10 +140,8 @@ async function pipeline(env, mode, lang, q, image, ctx, send) {
     const disagree = lesson.answer && v.agrees === false && !(typeof v.final === 'string' && same(lesson.answer, v.final));
     if (errors.length || disagree) {
       feedback = [...errors.map(e => '- ' + e), ...(disagree ? [`- The examiner's answer is ${txt(v.final, 60)}, not ${lesson.answer}.`] : [])].join('\n');
-      send({ t: 'stage', s: 'rejected', n: errors.length + (disagree ? 1 : 0) });
       continue;
     }
-    send({ t: 'stage', s: 'check' });
     if (lesson.check && !(Number.isInteger(+v.check) && +v.check === lesson.check.a)) lesson.check = null; // never test on an unconfirmed key
     return { ok: true, lesson, verified: true };
   }
