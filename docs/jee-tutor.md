@@ -11,7 +11,7 @@ Set these for **Production** and **Preview**:
 | Name | Type | Value |
 |---|---|---|
 | `OA_KEY` | Secret | your OpenAdapter API key |
-| `OA_BASE_URL` | Text | OpenAdapter's OpenAI-compatible base URL, including `/v1` (`OA_ENDPOINT` also works) |
+| `OA_BASE_URL` | Text | OpenAdapter base URL, e.g. `https://api.openadapter.in` (`/v1` is added if missing; `OA_Base_URL` and `OA_ENDPOINT` also work) |
 | `OA_MODEL` | Text | optional: overrides the default model `DeepSeek-V4-Flash-Vision` (used for text and photos) |
 | `FREE_PER_DAY` | Text | free questions per person per day (default 15) |
 | `TUTOR_SALT` | Secret | any long random string (hashes visitor IPs) |
@@ -31,3 +31,13 @@ Without it the app works, but there is no daily cap.
 4. Each lesson costs 2 model calls; "Explain differently", doubts and re-teaching cost 1–2 more.
 
 Modes: `lesson`, `again` (explain differently), `doubt` (typed mid-lesson, also works on the real JEE questions), `reteach` (after a wrong check answer: finds the slip, shows it in red, gives a new check).
+
+## How an answer is checked before the student sees it
+
+1. The tutor solves the question and writes the board lesson.
+2. A separate examiner call solves it again on its own, checks every line, and solves the check question.
+3. If the examiner finds a mistake or a different answer, the lesson is rewritten once with its notes and checked again.
+4. If it still fails, nothing is shown: the student gets "We couldn't confirm a correct lesson" (`error: unverified`).
+5. A check question whose answer key the examiner doesn't confirm is dropped.
+
+The API streams NDJSON (`application/x-ndjson`): `{t:"stage",s}` for solve / review / rejected / fix / check, `{t:"think",stage,x}` for the rough working so far, then `{t:"done",...}`. The board shows the stages, a timer and the rough working while it waits.
