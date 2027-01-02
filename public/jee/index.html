@@ -140,6 +140,7 @@ body.focus .nav,body.focus .tabs{display:none}body.focus{padding-bottom:0}
 @media(max-width:880px){.exam{grid-template-columns:minmax(0,1fr)}.exam aside{order:-1;position:static!important}.pals{max-height:118px}.exam .timer{font-size:28px}}
 .exam aside{position:sticky;top:84px}
 .timer{font-family:"Space Grotesk";font-size:40px;font-weight:700}
+.dchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 10px}.dchips button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:6px 14px;font:inherit;font-size:15px;cursor:pointer}.dchips button:hover{border-color:var(--ink)}
 .steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:20px}.stepn{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:8px}
 .card.next{border:2px solid var(--ink)}.card.next h2{margin:10px 0 6px}.card.next h2 small{font-size:15px;color:var(--mut);font-weight:500;margin-left:6px}.card.next .pill{display:inline-block;width:auto;justify-self:start;align-self:start}.card.next{display:block}.card.next h2{margin:12px 0 8px}.card.next p{margin:0 0 16px}
 .mbar{margin:12px 0}.mbar div{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}.mbar i{display:block;height:8px;border-radius:99px;background:var(--card);overflow:hidden}.mbar em{display:block;height:100%;background:var(--ok);border-radius:99px}
@@ -268,7 +269,7 @@ body.focus .nav,body.focus .tabs{display:none}body.focus{padding-bottom:0}
   <div class="wbot">
     <div class="wend" id="wend"><p>Did that make sense?</p>
       <div class="row"><button class="btn okb" id="wgot">Got it, test me</button><button class="btn ghost" id="wmore">Explain differently</button></div>
-      <form class="ask" id="wask"><input id="wq" placeholder="Or type your doubt…" autocomplete="off" aria-label="Type your doubt"><button type="submit">Ask</button></form></div>
+      <div class="dchips" id="dchips"><button type="button" data-dq="ex"></button><button type="button" data-dq="simple"></button><button type="button" data-dq="why"></button></div><form class="ask" id="wask"><input id="wq" placeholder="Or type your doubt…" autocomplete="off" aria-label="Type your doubt"><button type="submit">Ask</button></form></div>
     <div class="wrow"><button id="wvoice" aria-label="Read aloud" title="Read aloud"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg></button>
       <div id="wcap" aria-live="polite"></div>
       <div class="wctl"><button id="wspd" aria-label="Speed">1×</button><button id="wplay" aria-label="Pause"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button><button id="wredo" aria-label="Replay"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></button></div></div>
@@ -732,6 +733,7 @@ const TR={
   sense:'Did that make sense?',got:'Got it, test me',got2:'Got it',more:'Explain differently',doubt:'Or type your doubt…',ask:'Ask',back:'Back to the lesson',clear:'Cleared up?',retry:'Try again',close:'Close',
   th1:'Reading your question',th2:'Picking out the concepts and formulas it needs',th3:'Working it out step by step',th4:'Going over every step again',th5:'Getting the board ready',thlong:'A tough one. Taking a little longer to get it exactly right.',
   tl:(n,t)=>`${n} of ${t} free AI questions left in your trial`,prou:'Pro: ask as many questions as you like',e_fair:'You’ve asked a lot today. Take a break and come back tomorrow.',
+  dq_ex:'Give an example',dq_simple:'Explain simpler',dq_why:'Why this step?',
   w1:'Working it out',w2:'Finding another way to explain it',w3:'Looking at your doubt',w4:'Finding your exact slip',think:'Thinking…',e_unv:'We couldn’t confirm a correct lesson for this question, so we won’t show one. Try adding more detail or rephrasing it.',
   warn:'We couldn’t double-check this answer with a second solve. Cross-check it before relying on it.',photo:'Photo added. Add a line about what you want to know, or just press ',
   e_limit:'You’ve used today’s free questions. Come back tomorrow, or practise real JEE questions in the meantime.',e_off:'The live tutor isn’t switched on yet. Try the real JEE questions under Practise.',e_net:'Couldn’t reach the tutor. Check your connection and try again.',e_bad:'The tutor couldn’t build that lesson. Try rephrasing the question.'},
@@ -743,6 +745,7 @@ const TR={
   sense:'समझ में आया?',got:'समझ गया, टेस्ट लें',got2:'समझ गया',more:'दूसरे तरीके से समझाइए',doubt:'या अपना डाउट लिखें…',ask:'पूछें',back:'पाठ पर वापस',clear:'अब साफ़ हुआ?',retry:'फिर कोशिश करें',close:'बंद करें',
   th1:'आपका सवाल पढ़ रहे हैं',th2:'ज़रूरी कॉन्सेप्ट और फ़ॉर्मूले चुन रहे हैं',th3:'स्टेप-बाय-स्टेप हल कर रहे हैं',th4:'हर स्टेप दोबारा देख रहे हैं',th5:'बोर्ड तैयार कर रहे हैं',thlong:'सवाल थोड़ा कठिन है। बिल्कुल सही करने में थोड़ा समय लग रहा है।',
   tl:(n,t)=>`ट्रायल में ${t} में से ${n} मुफ़्त AI सवाल बाकी`,prou:'Pro: जितने चाहें सवाल पूछें',e_fair:'आज आपने बहुत सवाल पूछ लिए। थोड़ा आराम करें और कल फिर आएँ।',
+  dq_ex:'उदाहरण दीजिए',dq_simple:'और आसान करके',dq_why:'यह स्टेप क्यों?',
   w1:'हल कर रहे हैं',w2:'समझाने का दूसरा तरीका ढूँढ रहे हैं',w3:'आपका डाउट देख रहे हैं',w4:'आपकी गलती ढूँढ रहे हैं',think:'सोच रहे हैं…',e_unv:'इस सवाल के लिए सही पाठ की पुष्टि नहीं हो सकी, इसलिए हम इसे नहीं दिखाएँगे। सवाल में और जानकारी जोड़ें या दूसरे शब्दों में लिखें।',
   warn:'दूसरे हल से इस उत्तर की पुष्टि नहीं हो सकी। भरोसा करने से पहले इसे जाँच लें।',photo:'फ़ोटो जुड़ गई। आप क्या जानना चाहते हैं एक लाइन में लिखें, या सीधे दबाएँ: ',
   e_limit:'आज के मुफ़्त सवाल खत्म हो गए। कल आइए, तब तक असली JEE सवाल हल करें।',e_off:'लाइव ट्यूटर अभी चालू नहीं है। Practise में असली JEE सवाल आज़माएँ।',e_net:'ट्यूटर तक नहीं पहुँच सके। कनेक्शन जाँचकर फिर कोशिश करें।',e_bad:'ट्यूटर यह पाठ नहीं बना सका। सवाल दूसरे शब्दों में लिखें।'},
@@ -754,11 +757,12 @@ const TR={
   sense:'புரிந்ததா?',got:'புரிந்தது, சோதி',got2:'புரிந்தது',more:'வேறு விதமாக விளக்கு',doubt:'அல்லது உங்கள் சந்தேகத்தை எழுதுங்கள்…',ask:'கேள்',back:'பாடத்துக்குத் திரும்பு',clear:'தெளிவானதா?',retry:'மீண்டும் முயல்',close:'மூடு',
   th1:'உங்கள் கேள்வியைப் படிக்கிறது',th2:'தேவையான கருத்துகளையும் சூத்திரங்களையும் தேர்ந்தெடுக்கிறது',th3:'படிப்படியாகத் தீர்க்கிறது',th4:'ஒவ்வொரு படியையும் மீண்டும் சரிபார்க்கிறது',th5:'பலகையைத் தயார் செய்கிறது',thlong:'கொஞ்சம் கடினமான கேள்வி. சரியாகச் செய்ய சிறிது நேரம் ஆகிறது.',
   tl:(n,t)=>`சோதனைக் காலத்தில் ${t} இல் ${n} இலவச AI கேள்விகள் மீதம்`,prou:'Pro: எத்தனை கேள்விகள் வேண்டுமானாலும் கேளுங்கள்',e_fair:'இன்று நிறைய கேள்விகள் கேட்டுவிட்டீர்கள். ஓய்வெடுத்து நாளை வாருங்கள்.',
+  dq_ex:'ஒரு உதாரணம்',dq_simple:'இன்னும் எளிதாக',dq_why:'இந்த படி ஏன்?',
   w1:'தீர்த்துக்கொண்டிருக்கிறது',w2:'விளக்க வேறு வழி தேடுகிறது',w3:'உங்கள் சந்தேகத்தைப் பார்க்கிறது',w4:'உங்கள் தவறைத் தேடுகிறது',think:'யோசிக்கிறது…',e_unv:'இந்தக் கேள்விக்கு சரியான பாடத்தை உறுதிசெய்ய முடியவில்லை, எனவே காட்ட மாட்டோம். கூடுதல் விவரம் சேர்த்து அல்லது வேறு விதமாக எழுதுங்கள்.',
   warn:'இரண்டாவது தீர்வால் இந்த விடையை உறுதிப்படுத்த முடியவில்லை. நம்புவதற்கு முன் சரிபாருங்கள்.',photo:'படம் சேர்க்கப்பட்டது. என்ன தெரிய வேண்டும் என்று ஒரு வரி எழுதுங்கள், அல்லது அழுத்துங்கள்: ',
   e_limit:'இன்றைய இலவசக் கேள்விகள் முடிந்தன. நாளை வாருங்கள்; அதுவரை உண்மையான JEE கேள்விகளைப் பயிற்சி செய்யுங்கள்.',e_off:'நேரடி ஆசிரியர் இன்னும் இயக்கப்படவில்லை. Practise-ல் உண்மையான JEE கேள்விகளை முயலுங்கள்.',e_net:'ஆசிரியரை அடைய முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',e_bad:'இந்தப் பாடத்தை உருவாக்க முடியவில்லை. கேள்வியை வேறு விதமாக எழுதுங்கள்.'}};
 const tr=k=>(TR[AI.lang]||TR.en)[k]??TR.en[k];
-function boardLabels(){$('wend').querySelector('p').textContent=tr('sense');$('wgot').textContent=tr('got');$('wmore').textContent=tr('more');$('wq').placeholder=tr('doubt');$('wask').querySelector('button').textContent=tr('ask')}
+function boardLabels(){document.querySelectorAll('[data-dq]').forEach(b=>b.textContent=tr('dq_'+b.dataset.dq));$('wend').querySelector('p').textContent=tr('sense');$('wgot').textContent=tr('got');$('wmore').textContent=tr('more');$('wq').placeholder=tr('doubt');$('wask').querySelector('button').textContent=tr('ask')}
 
 const LN={en:{l:'English',ph:'Ask any JEE question, or paste one. e.g. Why is the range maximum at 45°?',go:'Teach me',ex:['Why is the range of a projectile maximum at 45°?','Explain hybridisation of SF₄','How do I find the area between y = x² and y = x?','Why does a capacitor block DC?']},
  hi:{l:'हिन्दी',ph:'कोई भी JEE सवाल पूछें। जैसे: 45° पर प्रक्षेप्य की परास अधिकतम क्यों होती है?',go:'समझाइए',ex:['45° पर परास अधिकतम क्यों होती है?','SF₄ का संकरण समझाइए','y = x² और y = x के बीच का क्षेत्रफल कैसे निकालें?','संधारित्र DC को क्यों रोकता है?']},
@@ -847,7 +851,9 @@ $('wmore').onclick=async()=>{
   showAI(j,key,null,onGot);
 };
 const boardOf=k=>{const m=/^q(\d+)$/.exec(k||'');const st=m?((Q[+m[1]].les||[])[WB.vi||0]||(Q[+m[1]].les||[])[0]||[]):(AI.les&&AI.les.steps)||[];return st.filter(x=>typeof x==='string'&&x!=='>'&&x!=='?').join('\n').replace(/<[^>]+>/g,'').slice(0,2500)};
+const DQ={ex:'Explain this with a simple example',simple:'Explain this more simply',why:'Why does this formula or step work?'};
 const keyOf=k=>{const m=/^q(\d+)$/.exec(k||'');if(m){const q=Q[+m[1]];const t=q.o?q.o[q.a]:String(q.a);return String(t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,200)}return AI.les&&AI.les.answer?String(AI.les.answer).slice(0,200):''};
+document.querySelectorAll('[data-dq]').forEach(b=>b.onclick=()=>{$('wq').value=DQ[b.dataset.dq];$('wask').requestSubmit()});
 $('wask').onsubmit=async e=>{e.preventDefault();const v=$('wq').value.trim();if(!v)return;$('wq').value='';
   const key=WB.key,Lk=LES[key];if(!Lk)return;const onGot=WB.onGot,vi=WB.vi;
   const qi=/^q\d+$/.test(key)?+key.slice(1):null;

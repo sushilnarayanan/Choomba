@@ -71,7 +71,7 @@ ${SCHEMA}`;
 function userPrompt(mode, q, ctx) {
   const Q = q ? `Student's question:\n${q}` : 'The question is in the photo.';
   if (mode === 'again') return `${Q}\n\nThe student watched a lesson titled "${ctx.title || ''}" and asked you to explain it differently. Use a different approach or analogy, not the same steps.`;
-  if (mode === 'doubt') return `${Q}\n\nWhile watching the lesson "${ctx.title || ''}" the student asked: "${ctx.doubt || ''}". Teach only that doubt, briefly, in 4 to 10 steps. Set "answer" to empty.`;
+  if (mode === 'doubt') return `${Q}\n\nWhile watching the lesson "${ctx.title || ''}" the student asked: "${ctx.doubt || ''}". Teach only that doubt, briefly, in 4 to 10 steps. If they ask for an example, use one new, simple example with easy numbers, put "#Example" before it, work it out fully, then link it back to the original problem in one line. Set "answer" to empty.`;
   if (mode === 'reteach') {
     const c = ctx.check || {};
     return `${Q}\n\nThe student then got this check question wrong:\n${c.q || ''}\nOptions: ${(c.o || []).map((o, i) => `${i}) ${o}`).join(' | ')}\nCorrect: ${c.a}. The student chose: ${ctx.chosen}.\n` +
@@ -177,7 +177,7 @@ async function pipeline(env, mode, lang, q, image, ctx, send) {
     const t2 = Date.now();
     let v = null;
     try {
-      v = await askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n--- LESSON ---\n${lessonText}\n--- END ---\n\n${ref ? CHECK(ref, src) : REVIEW}`) }], 0, ping, ref ? 4000 : 8000, { effort: E.check, cap: 75000, info: (ms['c' + attempt] = {}) });
+      v = await askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n--- LESSON ---\n${lessonText}\n--- END ---\n\n${ref ? CHECK(ref, src, mode) : REVIEW}`) }], 0, ping, ref ? 4000 : 8000, { effort: E.check, cap: 75000, info: (ms['c' + attempt] = {}) });
     } catch { v = null; }
     ms['check' + attempt] = Date.now() - t2;
     if (!v) { feedback = ''; if (attempt === 2) break; continue; }
@@ -200,10 +200,10 @@ async function pipeline(env, mode, lang, q, image, ctx, send) {
 }
 
 const SOLVE = `Solve this JEE problem yourself, carefully. Reply with one JSON object only: {"final": "<the final answer in a few characters: option text, number with unit, or expression>"}`;
-const CHECK = (ref, src) => `You are a strict JEE examiner. A tutor wrote the lesson below for a student. Nothing reaches the student unless you pass it.
-The correct final answer to the problem${src === 'official' ? ' (confirmed)' : ' (from an independent solve)'} is: ${ref}
+const CHECK = (ref, src, mode) => `You are a strict JEE examiner. A tutor wrote the ${mode === 'doubt' ? 'answer to a student\'s doubt' : 'lesson'} below. Nothing reaches the student unless you pass it.
+The correct final answer to the original problem${src === 'official' ? ' (confirmed)' : ' (from an independent solve)'} is: ${ref}
 You do not need to re-solve the whole problem. Instead:
-1. Check every line of the lesson for mathematical, scientific, factual or logical errors, including wrong formulas, arithmetic, units, signs and misleading statements, and anything that contradicts the correct answer. Ignore style and language.
+1. Check every line for mathematical, scientific, factual or logical errors, including wrong formulas, arithmetic, units, signs and misleading statements, and anything that contradicts the correct answer to the original problem. Ignore style and language.${mode === 'doubt' ? '\n   A doubt answer may work a separate example with its own numbers: check that example on its own terms. Its result is not an error just because it differs from the original problem\'s answer.' : ''}
 2. "agrees": true if the lesson's final answer says the same as the correct answer in any form, false if it differs, null if the lesson has no single final answer.
 3. Solve the check question yourself and give the index of the correct option.
 Reply with one JSON object only: {"final": "<the correct answer>", "agrees": true | false | null, "errors": ["<one short line per real error; empty if none>"], "check": <index 0-3, or null if there is no check question>}`;
