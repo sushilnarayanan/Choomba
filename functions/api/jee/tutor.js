@@ -79,9 +79,12 @@ function userPrompt(mode, q, ctx) {
   return Q;
 }
 
-const VERIFY = `Solve the problem yourself, independently and carefully. Then answer the check question.
-Only after that, compare your final answer with the proposed answer below: "agrees" is true if they say the same thing in any form (same value, equivalent expression, same conclusion), false if they differ, null if the problem has no single answer.
-Reply with one JSON object only: {"final": "<your final answer in a few characters>", "check": <index 0-3 of the correct option>, "agrees": true | false | null}`;
+const REVIEW = `You are a strict JEE examiner. A tutor wrote the lesson below for a student. Nothing reaches the student unless you pass it.
+1. Solve the problem yourself, independently and carefully, before reading the lesson's working.
+2. Check every line of the lesson for mathematical, scientific, factual or logical errors, including wrong formulas, arithmetic, units, signs and misleading statements. Ignore style and language.
+3. Compare the lesson's final answer with yours: "agrees" is true if they say the same thing in any form, false if they differ, null if there is no single answer.
+4. Solve the check question yourself and give the index of the correct option.
+Reply with one JSON object only: {"final": "<your answer in a few characters>", "agrees": true | false | null, "errors": ["<one short line per real error; empty if none>"], "check": <index 0-3, or null if there is no check question>}`;
 
 // GET tells the page whether the tutor is switched on, so it can fall back to practice if not.
 export async function onRequestGet({ env }) {
@@ -92,58 +95,60 @@ export async function onRequestPost({ request, env }) {
   if (!ready(env)) return json({ ok: false, error: 'not_configured' }, 503);
   let body;
   try { body = await request.json(); } catch { return json({ ok: false, error: 'bad_json' }, 400); }
-  const mode = ['lesson', 'again', 'reteach', 'doubt', 'verify'].includes(body.mode) ? body.mode : 'lesson';
+  const mode = ['lesson', 'again', 'reteach', 'doubt'].includes(body.mode) ? body.mode : 'lesson';
   const lang = LANGS[body.lang] ? body.lang : 'en';
   const q = String(body.q || '').slice(0, 2000).trim();
   const image = typeof body.image === 'string' && /^data:image\/(png|jpe?g|webp);base64,/.test(body.image) && body.image.length < 4.5e6 ? body.image : null;
   const ctx = body.ctx && typeof body.ctx === 'object' ? body.ctx : {};
   if (!q && !image) return json({ ok: false, error: 'empty' }, 400);
-  const model = modelOf(env);
-
-  // Second, independent solve. The page asks for it while the lesson is already playing, so the student
-  // doesn't wait for it. Only lessons this server produced can be verified (signed token, 20 minutes).
-  if (mode === 'verify') {
-    const L = { answer: txt(ctx.answer, 60), check: ctx.check || null };
-    if (!(await validToken(env, ctx.ts, L, ctx.token))) return json({ ok: false, error: 'bad_token' }, 403);
-    let verified = null, checkOk = !!L.check;
-    try {
-      const vq = `${q ? 'Problem:\n' + q : 'The problem is in the photo.'}\n\nCheck question:\n${L.check ? L.check.q + '\nOptions: ' + L.check.o.map((o, i) => `${i}) ${o}`).join(' | ') : '(none)'}\n\n${VERIFY}\n\nProposed answer: ${L.answer || '(none)'}`;
-      const vc = image ? [{ type: 'text', text: vq }, { type: 'image_url', image_url: { url: image } }] : vq;
-      const v = await ask(env, model, [{ role: 'user', content: vc }], 0);
-      if (L.answer && v) {
-        if (v.agrees === true || v.agrees === false) verified = v.agrees || (typeof v.final === 'string' && v.final.trim() ? same(L.answer, v.final) : false);
-        else if (typeof v.final === 'string' && v.final.trim()) verified = same(L.answer, v.final) || null;
-      }
-      if (L.check && v && Number.isInteger(+v.check)) checkOk = +v.check === L.check.a;
-      else if (L.check) checkOk = false; // couldn't confirm the key: don't test on it
-    } catch { checkOk = false; }
-    return json({ ok: true, verified, checkOk });
-  }
-
   const left = await useOne(request, env);
   if (left < 0) return json({ ok: false, error: 'limit', limit: cap(env) }, 429);
-  const content = image ? [{ type: 'text', text: userPrompt(mode, q, ctx) }, { type: 'image_url', image_url: { url: image } }] : userPrompt(mode, q, ctx);
-  let lesson;
-  try {
-    lesson = clean(await ask(env, model, [{ role: 'system', content: system(lang) }, { role: 'user', content }], 0.4), mode);
-  } catch (e) {
-    return json({ ok: false, error: 'model', detail: String(e.message || e).slice(0, 200) }, 502);
-  }
-  if (!lesson) return json({ ok: false, error: 'bad_lesson' }, 502);
-  const needsCheck = mode !== 'doubt' && !!(lesson.answer || lesson.check);
-  const ts = Date.now();
-  return json({ ok: true, lesson, verified: null, left, verify: needsCheck ? { ts, token: await sign(env, ts, lesson) } : null });
+
+  // Stream progress as NDJSON so the student watches the tutor work, then the reviewed lesson.
+  const { readable, writable } = new TransformStream();
+  const w = writable.getWriter(), enc = new TextEncoder();
+  const send = o => w.write(enc.encode(JSON.stringify(o) + '\n')).catch(() => {});
+  (async () => {
+    try { await send({ t: 'done', ...(await pipeline(env, mode, lang, q, image, ctx, send)), left }); }
+    catch (e) { await send({ t: 'error', error: 'model', detail: String(e.message || e).slice(0, 200) }); }
+    finally { w.close().catch(() => {}); }
+  })();
+  return new Response(readable, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no' } });
 }
 
-async function sign(env, ts, L) {
-  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode('v1:' + (env.TUTOR_SALT || env.OA_KEY)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const msg = `${ts}|${L.answer || ''}|${JSON.stringify(L.check || null)}`;
-  return [...new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg)))].map(b => b.toString(16).padStart(2, '0')).join('');
-}
-async function validToken(env, ts, L, token) {
-  ts = +ts;
-  if (!ts || Date.now() - ts > 20 * 60e3 || typeof token !== 'string') return false;
-  return (await sign(env, ts, L)) === token;
+// Write the lesson, have an independent examiner review it, fix it once if needed.
+// A lesson the examiner still doesn't pass is never shown.
+async function pipeline(env, mode, lang, q, image, ctx, send) {
+  const model = modelOf(env);
+  const withImg = text => image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: image } }] : text;
+  const think = stage => { let last = 0, buf = ''; return x => { buf += x; const n = Date.now(); if (n - last > 250) { last = n; send({ t: 'think', stage, x: buf.slice(-400) }); } }; };
+  let feedback = '';
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    send({ t: 'stage', s: attempt === 1 ? 'solve' : 'fix' });
+    const prompt = userPrompt(mode, q, ctx) + (feedback ? `\n\nAn examiner rejected your previous lesson for these reasons. Fix them; be careful:\n${feedback}` : '');
+    const lesson = clean(await askStream(env, model, [{ role: 'system', content: system(lang) }, { role: 'user', content: withImg(prompt) }], attempt === 1 ? 0.4 : 0.2, think('solve')), mode);
+    if (!lesson) { feedback = '- The reply was not valid JSON in the required format.'; continue; }
+
+    send({ t: 'stage', s: 'review' });
+    const lessonText = [`Title: ${lesson.title}`, `Final answer: ${lesson.answer || '(none)'}`, 'Board lines:', ...lesson.steps.filter(x => x !== '>' && x !== '?'),
+      ...(lesson.slip ? [`Shown as the student's slip: ${lesson.slip.lines.join(' ')}`] : []),
+      lesson.check ? `Check question: ${lesson.check.q}\nOptions: ${lesson.check.o.map((o, i) => `${i}) ${o}`).join(' | ')}\nTutor's key: ${lesson.check.a}` : 'Check question: (none)'].join('\n');
+    const task = mode === 'doubt' ? `Problem:\n${q || '(in the photo)'}\n\nThe student's doubt: ${ctx.doubt || ''}` : `Problem:\n${q || '(in the photo)'}`;
+    let v = null;
+    try { v = await askStream(env, model, [{ role: 'user', content: withImg(`${task}\n\n--- LESSON ---\n${lessonText}\n--- END ---\n\n${REVIEW}`) }], 0, think('review')); } catch { v = null; }
+    if (!v) { feedback = ''; if (attempt === 2) return { ok: false, error: 'unverified' }; continue; }
+    const errors = Array.isArray(v.errors) ? v.errors.map(e => txt(e, 200)).filter(Boolean).slice(0, 5) : [];
+    const disagree = lesson.answer && v.agrees === false && !(typeof v.final === 'string' && same(lesson.answer, v.final));
+    if (errors.length || disagree) {
+      feedback = [...errors.map(e => '- ' + e), ...(disagree ? [`- The examiner's answer is ${txt(v.final, 60)}, not ${lesson.answer}.`] : [])].join('\n');
+      send({ t: 'stage', s: 'rejected', n: errors.length + (disagree ? 1 : 0) });
+      continue;
+    }
+    send({ t: 'stage', s: 'check' });
+    if (lesson.check && !(Number.isInteger(+v.check) && +v.check === lesson.check.a)) lesson.check = null; // never test on an unconfirmed key
+    return { ok: true, lesson, verified: true };
+  }
+  return { ok: false, error: 'unverified' };
 }
 
 const cap = env => Math.max(1, parseInt(env.FREE_PER_DAY || '15', 10) || 15);
@@ -158,24 +163,43 @@ async function useOne(request, env) {
   return cap(env) - (r ? r.n : 1);
 }
 
-async function ask(env, model, messages, temperature) {
+async function askStream(env, model, messages, temperature, onThink) {
   const url = base(env).replace(/\/+$/, '') + '/chat/completions';
-  const call = async withFormat => {
-    const ac = new AbortController(), t = setTimeout(() => ac.abort(), 90000);
-    try {
-      return await fetch(url, {
-        method: 'POST', signal: ac.signal,
-        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.OA_KEY },
-        body: JSON.stringify({ model, messages, temperature, max_tokens: 8000, ...(withFormat ? { response_format: { type: 'json_object' } } : {}) }),
-      });
-    } finally { clearTimeout(t); }
-  };
-  let r = await call(true);
-  if (r.status === 400) r = await call(false); // some models reject response_format
-  if (!r.ok) throw new Error('upstream ' + r.status + ' ' + (await r.text()).slice(0, 120));
-  const data = await r.json();
-  const msg = data?.choices?.[0]?.message || {};
-  return parseJSON(msg.content || msg.reasoning_content || '');
+  const ac = new AbortController();
+  let idle; const poke = () => { clearTimeout(idle); idle = setTimeout(() => ac.abort(), 60000); };
+  const call = withFormat => fetch(url, {
+    method: 'POST', signal: ac.signal,
+    headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.OA_KEY },
+    body: JSON.stringify({ model, messages, temperature, max_tokens: 8000, stream: true, ...(withFormat ? { response_format: { type: 'json_object' } } : {}) }),
+  });
+  poke();
+  try {
+    let r = await call(true);
+    if (r.status === 400) r = await call(false); // some models reject response_format
+    if (!r.ok) throw new Error('upstream ' + r.status + ' ' + (await r.text()).slice(0, 120));
+    if (!(r.headers.get('content-type') || '').includes('event-stream')) { // provider ignored stream:true
+      const msg = (await r.json())?.choices?.[0]?.message || {};
+      return parseJSON(msg.content || msg.reasoning_content || '');
+    }
+    const rd = r.body.getReader(), dec = new TextDecoder();
+    let buf = '', content = '', reasoning = '';
+    for (;;) {
+      const { value, done } = await rd.read(); if (done) break; poke();
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (!line.startsWith('data:')) continue;
+        const d = line.slice(5).trim(); if (d === '[DONE]') continue;
+        let j; try { j = JSON.parse(d); } catch { continue; }
+        const delta = j?.choices?.[0]?.delta || {};
+        const th = delta.reasoning_content || delta.reasoning || '';
+        if (th) { reasoning += th; onThink && onThink(th); }
+        if (delta.content) content += delta.content;
+      }
+    }
+    return parseJSON(content || reasoning);
+  } finally { clearTimeout(idle); }
 }
 
 function parseJSON(s) {
