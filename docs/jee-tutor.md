@@ -11,13 +11,12 @@ Set these for **Production** and **Preview**:
 | Name | Type | Value |
 |---|---|---|
 | `OA_KEY` | Secret | your OpenAdapter API key |
-| `OA_BASE_URL` | Text | OpenAdapter's OpenAI-compatible base URL, including `/v1` |
-| `OA_MODEL` | Text | model id for text questions (a strong reasoning model) |
-| `OA_VISION_MODEL` | Text | model id that accepts images (for photo questions) |
+| `OA_BASE_URL` | Text | OpenAdapter's OpenAI-compatible base URL, including `/v1` (`OA_ENDPOINT` also works) |
+| `OA_MODEL` | Text | optional: overrides the default model `DeepSeek-V4-Flash-Vision` (used for text and photos) |
 | `FREE_PER_DAY` | Text | free questions per person per day (default 15) |
 | `TUTOR_SALT` | Secret | any long random string (hashes visitor IPs) |
 
-Without `OA_KEY`, `OA_BASE_URL` and `OA_MODEL` the tutor answers "not switched on yet".
+Without `OA_KEY` and `OA_BASE_URL` the tutor answers "not switched on yet".
 
 ## 2. Database (for the daily free limit)
 

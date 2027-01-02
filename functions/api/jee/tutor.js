@@ -5,12 +5,19 @@
 //
 // Settings (Pages project > Settings > Variables and secrets):
 //   OA_KEY          secret, the OpenAdapter API key (required)
-//   OA_BASE_URL     OpenAI-compatible base URL incl. /v1 (required)
-//   OA_MODEL        model id for text questions (required)
-//   OA_VISION_MODEL model id for photo questions (optional; falls back to OA_MODEL)
+//   OA_BASE_URL     optional override of OA_URL below
+//   OA_MODEL        optional override of OA_AUTO below (OpenAdapter picks a text or vision model itself)
 //   FREE_PER_DAY    free questions per person per day (optional, default 15)
 //   TUTOR_SALT      any random string, used to hash visitor IPs (optional)
 // Binding: D1 database as JEE_DB with the tutor_usage table (docs/jee-schema.sql). Without it the cap is off.
+
+// OpenAdapter's OpenAI-compatible endpoint and its auto-routing model name. Only OA_KEY has to be set in Cloudflare.
+// DeepSeek-V4-Flash-Vision: the strongest reasoning score in OpenAdapter's list that also reads photos, so one model does both.
+const OA_URL = '';
+const OA_AUTO = 'DeepSeek-V4-Flash-Vision';
+const base = env => env.OA_BASE_URL || env.OA_ENDPOINT || env.OA_URL || OA_URL;
+const modelOf = env => env.OA_MODEL || OA_AUTO;
+const ready = env => !!(env.OA_KEY && base(env) && modelOf(env));
 
 const LANGS = {
   en: { name: 'English', rule: 'Write everything in simple Indian English.' },
@@ -73,11 +80,11 @@ Reply with one JSON object only: {"final": "<final answer in a few characters, o
 
 // GET tells the page whether the tutor is switched on, so it can fall back to practice if not.
 export async function onRequestGet({ env }) {
-  return json({ ok: true, on: !!(env.OA_KEY && env.OA_BASE_URL && env.OA_MODEL) });
+  return json({ ok: true, on: ready(env) });
 }
 
 export async function onRequestPost({ request, env }) {
-  if (!env.OA_KEY || !env.OA_BASE_URL || !env.OA_MODEL) return json({ ok: false, error: 'not_configured' }, 503);
+  if (!ready(env)) return json({ ok: false, error: 'not_configured' }, 503);
   let body;
   try { body = await request.json(); } catch { return json({ ok: false, error: 'bad_json' }, 400); }
   const mode = ['lesson', 'again', 'reteach', 'doubt'].includes(body.mode) ? body.mode : 'lesson';
@@ -90,7 +97,7 @@ export async function onRequestPost({ request, env }) {
   const left = await useOne(request, env);
   if (left < 0) return json({ ok: false, error: 'limit', limit: cap(env) }, 429);
 
-  const model = image ? (env.OA_VISION_MODEL || env.OA_MODEL) : env.OA_MODEL;
+  const model = modelOf(env);
   const content = image ? [{ type: 'text', text: userPrompt(mode, q, ctx) }, { type: 'image_url', image_url: { url: image } }] : userPrompt(mode, q, ctx);
 
   let lesson;
@@ -129,14 +136,14 @@ async function useOne(request, env) {
 }
 
 async function ask(env, model, messages, temperature) {
-  const url = env.OA_BASE_URL.replace(/\/+$/, '') + '/chat/completions';
+  const url = base(env).replace(/\/+$/, '') + '/chat/completions';
   const call = async withFormat => {
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), 90000);
     try {
       return await fetch(url, {
         method: 'POST', signal: ac.signal,
         headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.OA_KEY },
-        body: JSON.stringify({ model, messages, temperature, max_tokens: 3000, ...(withFormat ? { response_format: { type: 'json_object' } } : {}) }),
+        body: JSON.stringify({ model, messages, temperature, max_tokens: 8000, ...(withFormat ? { response_format: { type: 'json_object' } } : {}) }),
       });
     } finally { clearTimeout(t); }
   };
@@ -144,7 +151,8 @@ async function ask(env, model, messages, temperature) {
   if (r.status === 400) r = await call(false); // some models reject response_format
   if (!r.ok) throw new Error('upstream ' + r.status + ' ' + (await r.text()).slice(0, 120));
   const data = await r.json();
-  return parseJSON(data?.choices?.[0]?.message?.content || '');
+  const msg = data?.choices?.[0]?.message || {};
+  return parseJSON(msg.content || msg.reasoning_content || '');
 }
 
 function parseJSON(s) {
