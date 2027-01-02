@@ -92,19 +92,37 @@ export async function onRequestPost({ request, env }) {
   if (!ready(env)) return json({ ok: false, error: 'not_configured' }, 503);
   let body;
   try { body = await request.json(); } catch { return json({ ok: false, error: 'bad_json' }, 400); }
-  const mode = ['lesson', 'again', 'reteach', 'doubt'].includes(body.mode) ? body.mode : 'lesson';
+  const mode = ['lesson', 'again', 'reteach', 'doubt', 'verify'].includes(body.mode) ? body.mode : 'lesson';
   const lang = LANGS[body.lang] ? body.lang : 'en';
   const q = String(body.q || '').slice(0, 2000).trim();
   const image = typeof body.image === 'string' && /^data:image\/(png|jpe?g|webp);base64,/.test(body.image) && body.image.length < 4.5e6 ? body.image : null;
   const ctx = body.ctx && typeof body.ctx === 'object' ? body.ctx : {};
   if (!q && !image) return json({ ok: false, error: 'empty' }, 400);
+  const model = modelOf(env);
+
+  // Second, independent solve. The page asks for it while the lesson is already playing, so the student
+  // doesn't wait for it. Only lessons this server produced can be verified (signed token, 20 minutes).
+  if (mode === 'verify') {
+    const L = { answer: txt(ctx.answer, 60), check: ctx.check || null };
+    if (!(await validToken(env, ctx.ts, L, ctx.token))) return json({ ok: false, error: 'bad_token' }, 403);
+    let verified = null, checkOk = !!L.check;
+    try {
+      const vq = `${q ? 'Problem:\n' + q : 'The problem is in the photo.'}\n\nCheck question:\n${L.check ? L.check.q + '\nOptions: ' + L.check.o.map((o, i) => `${i}) ${o}`).join(' | ') : '(none)'}\n\n${VERIFY}\n\nProposed answer: ${L.answer || '(none)'}`;
+      const vc = image ? [{ type: 'text', text: vq }, { type: 'image_url', image_url: { url: image } }] : vq;
+      const v = await ask(env, model, [{ role: 'user', content: vc }], 0);
+      if (L.answer && v) {
+        if (v.agrees === true || v.agrees === false) verified = v.agrees || (typeof v.final === 'string' && v.final.trim() ? same(L.answer, v.final) : false);
+        else if (typeof v.final === 'string' && v.final.trim()) verified = same(L.answer, v.final) || null;
+      }
+      if (L.check && v && Number.isInteger(+v.check)) checkOk = +v.check === L.check.a;
+      else if (L.check) checkOk = false; // couldn't confirm the key: don't test on it
+    } catch { checkOk = false; }
+    return json({ ok: true, verified, checkOk });
+  }
 
   const left = await useOne(request, env);
   if (left < 0) return json({ ok: false, error: 'limit', limit: cap(env) }, 429);
-
-  const model = modelOf(env);
   const content = image ? [{ type: 'text', text: userPrompt(mode, q, ctx) }, { type: 'image_url', image_url: { url: image } }] : userPrompt(mode, q, ctx);
-
   let lesson;
   try {
     lesson = clean(await ask(env, model, [{ role: 'system', content: system(lang) }, { role: 'user', content }], 0.4), mode);
@@ -112,23 +130,20 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'model', detail: String(e.message || e).slice(0, 200) }, 502);
   }
   if (!lesson) return json({ ok: false, error: 'bad_lesson' }, 502);
+  const needsCheck = mode !== 'doubt' && !!(lesson.answer || lesson.check);
+  const ts = Date.now();
+  return json({ ok: true, lesson, verified: null, left, verify: needsCheck ? { ts, token: await sign(env, ts, lesson) } : null });
+}
 
-  // Independent second solve: confirms the lesson's final answer and the check question's key.
-  let verified = null, checkOk = !!lesson.check;
-  if (mode !== 'doubt' && (lesson.answer || lesson.check)) {
-    try {
-      const vq = `${q ? 'Problem:\n' + q : 'The problem is in the photo.'}\n\nCheck question:\n${lesson.check ? lesson.check.q + '\nOptions: ' + lesson.check.o.map((o, i) => `${i}) ${o}`).join(' | ') : '(none)'}\n\n${VERIFY}\n\nProposed answer: ${lesson.answer || '(none)'}`;
-      const vc = image ? [{ type: 'text', text: vq }, { type: 'image_url', image_url: { url: image } }] : vq;
-      const v = await ask(env, model, [{ role: 'user', content: vc }], 0);
-      if (lesson.answer && v) {
-        if (v.agrees === true || v.agrees === false) verified = v.agrees || (typeof v.final === 'string' && v.final.trim() ? same(lesson.answer, v.final) : false);
-        else if (typeof v.final === 'string' && v.final.trim()) verified = same(lesson.answer, v.final) || null;
-      }
-      if (lesson.check && v && Number.isInteger(+v.check)) checkOk = +v.check === lesson.check.a;
-    } catch { /* leave as unverified */ }
-  }
-  if (lesson.check && !checkOk) lesson.check = null; // never test a student on a key we couldn't confirm
-  return json({ ok: true, lesson, verified, left });
+async function sign(env, ts, L) {
+  const k = await crypto.subtle.importKey('raw', new TextEncoder().encode('v1:' + (env.TUTOR_SALT || env.OA_KEY)), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const msg = `${ts}|${L.answer || ''}|${JSON.stringify(L.check || null)}`;
+  return [...new Uint8Array(await crypto.subtle.sign('HMAC', k, new TextEncoder().encode(msg)))].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+async function validToken(env, ts, L, token) {
+  ts = +ts;
+  if (!ts || Date.now() - ts > 20 * 60e3 || typeof token !== 'string') return false;
+  return (await sign(env, ts, L)) === token;
 }
 
 const cap = env => Math.max(1, parseInt(env.FREE_PER_DAY || '15', 10) || 15);
