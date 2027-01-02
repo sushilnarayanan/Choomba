@@ -10,7 +10,8 @@
     "run_worker_first": ["/api/*"]
   },
   // Keep the variables set in the Cloudflare dashboard (OA_BASE_URL, OA_MODEL, ...) when this deploys.
-  "keep_vars": true
-  // D1 for the tutor's daily free limit and the waitlist: create the database, then add
-  // "d1_databases": [{ "binding": "JEE_DB", "database_name": "samjho", "database_id": "<id>" }]
+  "keep_vars": true,
+  // D1 for the free trial, Pro passes and usage limits. No database_id: Wrangler creates the
+  // database on the first deploy and keeps it linked (Cloudflare "automatic provisioning").
+  "d1_databases": [{ "binding": "JEE_DB", "database_name": "samjho" }]
 }

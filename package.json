@@ -1,0 +1,9 @@
+{
+  "name": "choomba-site",
+  "private": true,
+  "description": "choomba.site: static tools plus the Samjho JEE API. Wrangler is pinned so Cloudflare's build can create the D1 database on deploy.",
+  "devDependencies": {
+    "wrangler": "^4.45.0"
+  },
+  "type": "module"
+}

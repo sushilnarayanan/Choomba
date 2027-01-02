@@ -1,3 +1,4 @@
+import { proOn, charge } from './_pro.js';
 // POST /api/jee/tutor — the live AI whiteboard tutor.
 // Body: { mode: 'lesson'|'again'|'reteach'|'doubt', q: string, image?: dataURL, lang?: 'en'|'hi'|'ta',
 //         ctx?: { title, answer, check, chosen, doubt } }
@@ -101,16 +102,29 @@ export async function onRequestPost({ request, env }) {
   const image = typeof body.image === 'string' && /^data:image\/(png|jpe?g|webp);base64,/.test(body.image) && body.image.length < 4.5e6 ? body.image : null;
   const ctx = body.ctx && typeof body.ctx === 'object' ? body.ctx : {};
   if (!q && !image) return json({ ok: false, error: 'empty' }, 400);
-  const left = await useOne(request, env);
-  if (left < 0) return json({ ok: false, error: 'limit', limit: cap(env) }, 429);
+  // Pro on: trial or paid key decides. Pro off (not configured): the old free daily cap per IP.
+  let left, undo = null, who = null;
+  if (proOn(env)) {
+    const c = await charge(env, request, body.dev, body.key, mode);
+    if (!c.ok) return json({ ok: false, error: c.error, who: c.who }, c.status);
+    undo = c.undo; who = c.who; left = who.st === 'trial' ? who.aiLeft : null;
+  } else {
+    left = await useOne(request, env);
+    if (left < 0) return json({ ok: false, error: 'limit', limit: cap(env) }, 429);
+  }
 
   // Stream progress as NDJSON so the student watches the tutor work, then the reviewed lesson.
   const { readable, writable } = new TransformStream();
   const w = writable.getWriter(), enc = new TextEncoder();
   const send = o => w.write(enc.encode(JSON.stringify(o) + '\n')).catch(() => {});
   (async () => {
-    try { await send({ t: 'done', ...(await pipeline(env, mode, lang, q, image, ctx, send)), left }); }
-    catch (e) { await send({ t: 'error', error: 'model', detail: String(e.message || e).slice(0, 200) }); }
+    try {
+      const r = await pipeline(env, mode, lang, q, image, ctx, send);
+      // A lesson we couldn't confirm doesn't use up the student's question.
+      if (!r.ok && undo) { await undo().catch(() => {}); if (who && who.st === 'trial') left = who.aiLeft + 1; }
+      await send({ t: 'done', ...r, left });
+    }
+    catch (e) { if (undo) await undo().catch(() => {}); await send({ t: 'error', error: 'model', detail: String(e.message || e).slice(0, 200) }); }
     finally { w.close().catch(() => {}); }
   })();
   return new Response(readable, { headers: { 'content-type': 'application/x-ndjson; charset=utf-8', 'cache-control': 'no-store', 'x-accel-buffering': 'no' } });
@@ -155,6 +169,7 @@ async function useOne(request, env) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode((env.TUTOR_SALT || 'samjho') + ip));
   const who = [...new Uint8Array(buf)].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
   const day = new Date().toISOString().slice(0, 10);
+  await env.JEE_DB.prepare('CREATE TABLE IF NOT EXISTS tutor_usage (day TEXT NOT NULL, who TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, who))').run();
   const r = await env.JEE_DB.prepare('INSERT INTO tutor_usage (day, who, n) VALUES (?1, ?2, 1) ON CONFLICT(day, who) DO UPDATE SET n = n + 1 RETURNING n')
     .bind(day, who).first();
   return cap(env) - (r ? r.n : 1);

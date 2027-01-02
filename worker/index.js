@@ -2,8 +2,9 @@
 // Only /api/* reaches this code (see run_worker_first in wrangler.jsonc); other requests go straight to the assets.
 import * as tutor from '../functions/api/jee/tutor.js';
 import * as waitlist from '../functions/api/jee/waitlist.js';
+import * as pro from '../functions/api/jee/pro.js';
 
-const ROUTES = { '/api/jee/tutor': tutor, '/api/jee/waitlist': waitlist };
+const ROUTES = { '/api/jee/tutor': tutor, '/api/jee/waitlist': waitlist, '/api/jee/pro': pro };
 
 export default {
   async fetch(request, env, ctx) {

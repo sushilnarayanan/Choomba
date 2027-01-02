@@ -6,7 +6,7 @@
 <title>Samjho · AI whiteboard tutor for JEE Main</title>
 <meta name="description" content="Ask any JEE Physics, Chemistry or Maths question, in English, Hindi or Tamil. A whiteboard tutor works it out line by line, then checks you got it. Plus 744 real JEE Main 2025 questions.">
 <meta property="og:title" content="Samjho · AI whiteboard tutor for JEE Main">
-<meta property="og:description" content="Get a question wrong and a whiteboard tutor explains your exact mistake. Free beta.">
+<meta property="og:description" content="Get a question wrong and a whiteboard tutor explains your exact mistake. Try it free for 2 days.">
 <meta property="og:url" content="https://jee.choomba.site/">
 <link rel="canonical" href="https://jee.choomba.site/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232d5bff%27/%3E%3Cpath d=%27M7 22 C11 8, 19 8, 25 21%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273.5%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
@@ -137,9 +137,15 @@ body.focus .nav,body.focus .tabs{display:none}body.focus{padding-bottom:0}
 .chk{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--blue);background:var(--tint);border-radius:99px;padding:5px 12px;width:fit-content}
 /* exam */
 .exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;align-items:start}
-@media(max-width:880px){.exam{grid-template-columns:minmax(0,1fr)}.exam aside{order:-1}}
+@media(max-width:880px){.exam{grid-template-columns:minmax(0,1fr)}.exam aside{order:-1;position:static!important}.pals{max-height:118px}.exam .timer{font-size:28px}}
 .exam aside{position:sticky;top:84px}
 .timer{font-family:"Space Grotesk";font-size:40px;font-weight:700}
+.pals{display:grid;gap:6px;max-height:48vh;overflow:auto;padding-right:2px}.palh{font-size:12px;font-weight:600;color:var(--mut);margin-top:6px;text-transform:uppercase;letter-spacing:.04em}
+.pgo{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:6px 6px 6px 14px;font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:10px;cursor:pointer}.pgo b{background:var(--blue);color:#fff;border-radius:999px;padding:5px 12px;font-weight:600}
+.ppro{background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 7px;font-weight:700;font-size:12px;margin-right:4px}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:16px}.plan{display:grid;gap:10px;align-content:start}.plan.best{border:2px solid var(--blue)}.plan .pill{justify-self:start}.plan .price{font-size:44px;font-weight:700;letter-spacing:-.02em;line-height:1}.plan .btn{justify-self:start;text-decoration:none}
+.feat{margin:0;padding-left:20px;display:grid;gap:8px}.keyf{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 8px}.keyf input{flex:1 1 220px;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:16px ui-monospace,Menlo,monospace;background:var(--bg);color:var(--ink)}.kerr{color:var(--bad);margin:0 0 8px;font-weight:500}
+@media(max-width:640px){.cd{font-size:13px}.pgo{min-height:36px;font-size:13px}}
 .pal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .pn{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;font-weight:600}
 .pn.ans{background:var(--ok);border-color:var(--ok);color:#fff}
@@ -246,7 +252,7 @@ body.focus .nav,body.focus .tabs{display:none}body.focus{padding-bottom:0}
 .fb{border-radius:14px;padding:14px 16px;font-weight:500}
 .fb.ok{background:color-mix(in srgb,var(--ok) 12%,var(--bg))}.fb.bad{background:color-mix(in srgb,var(--bad) 10%,var(--bg))}
 </style>
-<footer class="wrap ft"><p class="note">Free beta. Practice questions are from real JEE Main 2025 papers, each checked against NTA's final answer key. Live tutor lessons are written by AI and double-checked by a second solve, but can still contain mistakes: use Report an error if you spot one. <a href="privacy.html">Privacy</a></p></footer>
+<footer class="wrap ft"><p class="note">Practice questions are from real JEE Main 2025 papers, each checked against NTA's final answer key. Live tutor lessons are written by AI and checked by a second solve before you see them, but can still contain mistakes: use Report an error if you spot one. <a href="privacy.html">Privacy</a></p></footer>
 <nav class="tabs" id="tabs"></nav>
 
 <div class="wbo" id="wbo" role="dialog" aria-modal="true" aria-labelledby="wtitle">
@@ -289,7 +295,6 @@ const AF={...FIGS,...CFIGS,...MFIGS};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 Q.forEach(q=>{if(!q.src&&q.paper){const m=q.paper.match(/(\d{4})-(\d\d)-(\d\d)_S(\d)/);if(m)q.src=`${+m[3]} ${MON[m[2]-1]} ${m[1]} · Shift ${m[4]}`}});
 const KIN=Q.map((q,i)=>i).filter(i=>Q[i].unit==='Kinematics');
-const MOCK=[0,2,5,6,8,9];
 const TOP=[...new Set(KIN.map(i=>Q[i].tp))].map(n=>({n,qs:KIN.filter(i=>Q[i].tp===n)})).map(t=>({...t,c:t.qs.length}));
 const CH=[['Optics',33],['Electrostatics',24],['Properties of Solids and Liquids',23],['Rotational Motion',18],['Units and Measurements',15],['Atoms and Nuclei',14],['Magnetic Effects of Current and Magnetism',14],['Thermodynamics',13],['Kinematics',12],['Oscillations and Waves',11],['Electronic Devices',10],['Current Electricity',10],['Work, Energy and Power',9],['Dual Nature of Matter and Radiation',7],['Electromagnetic Induction and AC',7],['Kinetic Theory of Gases',7],['Electromagnetic Waves',7],['Laws of Motion',6],['Gravitation',6],['Experimental Skills',2]];
 const SHORT={'Properties of Solids and Liquids':'Solids and liquids','Magnetic Effects of Current and Magnetism':'Magnetism','Work, Energy and Power':'Work, energy, power','Dual Nature of Matter and Radiation':'Dual nature','Electromagnetic Induction and AC':'EMI and AC','Kinetic Theory of Gases':'Kinetic theory','Electromagnetic Waves':'EM waves'};
@@ -509,7 +514,7 @@ $('wmore').onclick=()=>{track('board_explain_differently',{lesson:WB.key,variant
 $('wask').onsubmit=e=>{e.preventDefault();const v=$('wq').value.trim();if(!v)return;$('wq').value='';cap('In the live app I’d answer “'+v.slice(0,60)+'” right here on the board. For now, try Explain differently.')};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('wbo').classList.contains('open'))closeBoard()});
 
-window.SJ={Q,KIN,MOCK,get g(){return [gL,gR]},get PR(){return PR}};
+window.SJ={Q,KIN,get M(){return M},get g(){return [gL,gR]},get PR(){return PR}};
 /* ---------- beta: anonymous events + waitlist ---------- */
 function track(n,p){try{if(window.posthog)posthog.capture('jee_'+n,p||{})}catch(e){}}
 $('wrep').onclick=()=>{track('report_error',{lesson:WB.key,variant:WB.vi,caption:$('wcap').textContent.slice(0,140)});$('wrep').textContent='Thanks, flagged';setTimeout(()=>{$('wrep').textContent='Report an error'},2500)};
@@ -529,7 +534,7 @@ const withTerms=q=>{let h=q.q;(q.terms||[]).forEach(([w,d])=>{h=h.replace(w,`<sp
 /* ---------- views ---------- */
 const TABS=[['ask','Ask'],['home','Practise'],['learn','Learn'],['tests','Tests'],['strat','Strategy']];
 const WAYS=[
- {k:'weak',t:'Find my weak spots',s:'Take a 10-minute mini mock. I’ll teach whatever you miss.',i:'<svg viewBox="0 0 44 44"><circle cx="20" cy="20" r="12" fill="none" stroke="#2456e8" stroke-width="3"/><path d="M29 29 L38 38" stroke="#2456e8" stroke-width="3.5" stroke-linecap="round"/></svg>'},
+ {k:'weak',t:'Find my weak spots',s:'Take a 15-minute quick mock. I’ll teach whatever you miss.',i:'<svg viewBox="0 0 44 44"><circle cx="20" cy="20" r="12" fill="none" stroke="#2456e8" stroke-width="3"/><path d="M29 29 L38 38" stroke="#2456e8" stroke-width="3.5" stroke-linecap="round"/></svg>'},
  {k:'repeat',t:'Revise what repeats',s:'Practise the concepts JEE Main asks most often.',i:'<svg viewBox="0 0 44 44"><path d="M8 34 V22 M18 34 V12 M28 34 V18 M38 34 V8" stroke="#e0443a" stroke-width="4" stroke-linecap="round"/></svg>'},
  {k:'topic',t:'Learn topic by topic',s:'Pick a chapter and work through its questions.',i:'<svg viewBox="0 0 44 44"><path d="M8 10 h12 a4 4 0 0 1 4 4 v22 a3 3 0 0 0 -3 -3 H8z M36 10 h-12 v26 a3 3 0 0 1 3 -3 h9z" fill="none" stroke="#138a5a" stroke-width="3" stroke-linejoin="round"/></svg>'},
  {k:'papers',t:'Solve past papers',s:'Full JEE Main papers, shift by shift.',i:'<svg viewBox="0 0 44 44"><rect x="10" y="6" width="24" height="32" rx="3" fill="none" stroke="#1f2430" stroke-width="3"/><path d="M16 16 h12 M16 23 h12 M16 30 h7" stroke="#1f2430" stroke-width="3" stroke-linecap="round"/></svg>'}];
@@ -560,13 +565,14 @@ function learnV(){
   </div>`;
 }
 function testsV(){
-  const soon=t=>`<div class="li"><span>${t}</span><span class="pill grey">Soon</span></div>`;
-  return `<div class="ph"><div><h1>Tests</h1><p>Exam-style practice with +4 / −1 scoring. Every miss links to a board lesson.</p></div></div>
-  <div class="g g2">
-   <div class="card" style="background:var(--ink);color:var(--bg);border-color:var(--ink)"><h3>Physics mini mock</h3><p>6 questions · 10 minutes · MCQ and numerical · exam-style palette</p><div><button class="btn" data-go="mock">Start now</button></div></div>
-   <div class="card"><h3>Full mocks</h3>${soon('Full mock · 75 questions · 3 hours')}${soon('Physics sectional · 25 questions · 60 min')}</div>
-   <div class="card"><h3>Past papers</h3>${[2026,2025,2024,2023].map(y=>soon('JEE Main '+y+' · all shifts')).join('')}</div>
-   <div class="card soft"><h3>Chapter tests</h3><p>Use Learn → a chapter → Practise. You get board lessons as you go.</p><div><button class="btn ghost" data-tab="learn">Open Learn</button></div></div>
+  const m=openMock();
+  return `<div class="ph"><div><h1>Tests</h1><p>Exam-style, +4 / −1, built from ${Q.length} real JEE Main 2025 questions. Every miss links to a board lesson.</p></div></div>
+  ${m?`<div class="card" style="border-color:var(--ink)"><div class="ph"><div><h3>Resume ${esc(m.title)}</h3><p class="note">${fmt((m.end-Date.now())/1000)} left on the clock · ${m.ans.filter(x=>x!==null&&x!=='').length} of ${m.set.length} answered</p></div><button class="btn" id="mres">Resume</button></div></div>`:''}
+  <div class="g g2" style="align-items:start">
+   <div class="card" style="background:var(--ink);color:var(--bg);border-color:var(--ink)"><h3>Full mock</h3><p>75 questions · 3 hours · 20 MCQ + 5 numerical per subject. A new mix every time, favouring questions you haven’t seen.</p><div><button class="btn" data-mk="full">Start full mock</button></div></div>
+   <div class="card"><h3>Subject sectionals</h3><p class="note">25 questions · 60 minutes</p>${SUBS.map(x=>`<div class="li"><span>${x}</span><button class="btn ghost" data-mk="sec" data-arg="${x}">Start</button></div>`).join('')}</div>
+   <div class="card"><h3>Real 2025 papers</h3><p class="note">A complete shift, exactly as set, in 3 hours</p>${FULLP.map(p=>`<div class="li"><span>${paperName(p)}</span><button class="btn ghost" data-mk="paper" data-arg="${p}">Start</button></div>`).join('')}</div>
+   <div class="card soft"><h3>Quick mock</h3><p>9 questions · 15 minutes · all three subjects. Good for a daily check.</p><div><button class="btn ghost" data-mk="quick">Start quick mock</button></div></div>
   </div>`;
 }
 function stratV(){
@@ -589,7 +595,7 @@ function startPractice(set,label,checkFirst){PR={set,i:0,pick:null,ph:checkFirst
 function practiceV(){
   if(PR.ph==='done')return `<div class="ph"><div><h1>Set complete</h1><p>${PR.label}</p></div></div>
    <div class="big"><div><div class="num">${PR.mast}/${PR.set.length}</div>mastered</div><div><div class="num">${PR.taught}</div>board lessons</div><div><div class="num">${daysLeft()}</div>days left</div></div>
-   <div class="row"><button class="btn" data-tab="learn">Pick another topic</button><button class="btn ghost" data-go="mock">Take the mini mock</button></div>`;
+   <div class="row"><button class="btn" data-tab="learn">Pick another topic</button><button class="btn ghost" data-go="mock">Take a quick mock</button></div>`;
   const q=Q[PR.set[PR.i]],chk=PR.ph==='check'||PR.ph==='mastered'||PR.ph==='notyet',c=chk?q.chk:q,answered=['right','wrong','mastered','notyet'].includes(PR.ph);
   let opts;
   if(c.o)opts=`<div class="opts">${c.o.map((o,k)=>{let cl='';if(answered){if(k===c.a||(c.alt||[]).includes(k))cl='ok';else if(k===PR.pick)cl='bad'}else if(k===PR.pick)cl='sel';return `<button class="opt ${cl}" data-op="${k}" ${answered?'disabled':''}><em>${'ABCD'[k]}</em>${optHTML(c,k)}</button>`}).join('')}</div>`;
@@ -636,45 +642,72 @@ function bindPractice(){
 }
 function toCheck(){if(!PR)return;PR.ph='check';PR.pick=null;S.view='practice';render();scrollTo(0,0)}
 
-/* mock */
-function startMock(){M={i:0,ans:Array(6).fill(null),mark:Array(6).fill(false),secs:Array(6).fill(0),left:600,qs:performance.now(),confirm:false};S.view='mock';scrollTo(0,0);render()}
-const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+/* mock tests: fresh mixes from the real 2025 questions, subject sectionals, and complete 2025 shift papers */
+const SUBS=['Physics','Chemistry','Maths'];
+const FULLP=(()=>{const c={};Q.forEach(q=>{c[q.paper]=(c[q.paper]||0)+1});return Object.keys(c).filter(p=>c[p]===75).sort()})();
+const paperName=p=>{const [d,sh]=p.split('_'),t=new Date(d+'T12:00:00');return `${t.getDate()} ${t.toLocaleString('en-IN',{month:'short'})} 2025 · Shift ${sh.slice(1)}`};
+const MK={quick:{t:'Quick mock',per:[2,1],dur:15*60},full:{t:'Full mock',per:[20,5],dur:180*60},sec:{t:'sectional',per:[20,5],dur:60*60}};
+const okAns=(q,a)=>q.o?(a===q.a||(q.alt||[]).includes(a)):[q.a,...(q.alt||[])].some(v=>Math.abs(parseFloat(a)-v)<1e-6);
+function draw(sub,nm,nn){
+  const seen=new Set(saved.seen||[]),ix=Q.map((q,i)=>i).filter(i=>Q[i].sub===sub);
+  const pick=(l,n)=>l.map(i=>[seen.has(Q[i].id)?1:0,Math.random(),i]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).slice(0,n).map(x=>x[2]);
+  return [...pick(ix.filter(i=>Q[i].o),nm),...pick(ix.filter(i=>!Q[i].o),nn)];
+}
+function startMock(kind='quick',arg){
+  let set,title,dur;
+  if(kind==='paper'){set=SUBS.flatMap(sub=>{const l=Q.map((q,i)=>i).filter(i=>Q[i].paper===arg&&Q[i].sub===sub).sort((x,y)=>Q[x].qn-Q[y].qn);return [...l.filter(i=>Q[i].o),...l.filter(i=>!Q[i].o)]});title='JEE Main '+paperName(arg);dur=180*60}
+  else{const m=MK[kind],subs=kind==='sec'?[arg]:SUBS;set=subs.flatMap(sub=>draw(sub,...m.per));title=kind==='sec'?arg+' sectional':m.t;dur=m.dur}
+  const n=set.length;M={kind,arg,title,set,i:0,ans:Array(n).fill(null),mark:Array(n).fill(false),secs:Array(n).fill(0),end:Date.now()+dur*1000,dur,qs:performance.now(),confirm:false,exit:false};
+  saveMock();S.view='mock';scrollTo(0,0);render();track('mock_started',{kind,n});
+}
+function saveMock(){try{localStorage.setItem('samjho-mock',JSON.stringify({...M,qs:0}))}catch(e){}}
+function dropMock(){try{localStorage.removeItem('samjho-mock')}catch(e){}}
+function openMock(){try{const m=JSON.parse(localStorage.getItem('samjho-mock')||'null');return m&&m.end>Date.now()+5000&&Array.isArray(m.set)&&m.set.every(i=>Q[i])?m:null}catch(e){return null}}
+function resumeMock(){const m=openMock();if(!m)return;M={...m,qs:performance.now(),confirm:false,exit:false};S.view='mock';scrollTo(0,0);render()}
+const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
+const mleft=()=>(M.end-Date.now())/1000;
 function mockV(){
-  const q=Q[MOCK[M.i]],a=M.ans[M.i];
-  return `<div class="ph"><div><h1>Physics mini mock</h1><p>Question ${M.i+1} of 6 · ${q.tp} · ${q.o?'MCQ':'Numerical'} · +4 / −1</p></div><button class="btn ghost" id="mx">Exit</button></div>
+  const q=Q[M.set[M.i]],a=M.ans[M.i],n=M.set.length,multi=new Set(M.set.map(i=>Q[i].sub)).size>1;
+  const pal=SUBS.map(sub=>{const ks=M.set.map((qi,k)=>Q[qi].sub===sub?k:-1).filter(k=>k>=0);return ks.length?`${multi?`<div class="palh">${sub}</div>`:''}<div class="pal">${ks.map(k=>`<button class="pn ${k===M.i?'cur':''} ${M.ans[k]!==null&&M.ans[k]!==''?'ans':''} ${M.mark[k]?'mk':''}" data-pn="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join('')}</div>`:''}).join('');
+  return `<div class="ph"><div><h1>${esc(M.title)}</h1><p>Question ${M.i+1} of ${n} · ${q.sub} · ${q.o?'MCQ':'Numerical'} · +4 / −1</p></div><button class="btn ghost" id="mx">${M.exit?'Tap again to leave':'Exit'}</button></div>
   <div class="exam"><section class="qcard"><p class="qt">${q.q}</p>${figHTML(q)}
     ${q.o?`<div class="opts">${q.o.map((o,k)=>`<button class="opt ${a===k?'sel':''}" data-mo="${k}"><em>${'ABCD'[k]}</em>${optHTML(q,k)}</button>`).join('')}</div>`:`<label class="num-in">Your answer<input id="mi" inputmode="decimal" autocomplete="off" value="${a??''}" placeholder="Type a number"></label>`}
-    <div class="row"><button class="btn ghost" id="mclr">Clear</button><button class="btn ghost" id="mmk">${M.mark[M.i]?'Unmark':'Mark for review'}</button><span style="flex:1"></span><button class="btn ghost" id="mpv">Previous</button><button class="btn" id="mnx">${M.i<5?'Save & next':'Save'}</button></div></section>
-   <aside class="card"><div class="note">Time left</div><div class="timer" id="mt">${fmt(M.left)}</div>
-    <div class="pal">${MOCK.map((_,k)=>`<button class="pn ${k===M.i?'cur':''} ${M.ans[k]!==null&&M.ans[k]!==''?'ans':''} ${M.mark[k]?'mk':''}" data-pn="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join('')}</div>
+    <div class="row"><button class="btn ghost" id="mclr">Clear</button><button class="btn ghost" id="mmk">${M.mark[M.i]?'Unmark':'Mark for review'}</button><span style="flex:1"></span><button class="btn ghost" id="mpv">Previous</button><button class="btn" id="mnx">${M.i<n-1?'Save & next':'Save'}</button></div></section>
+   <aside class="card"><div class="note">Time left</div><div class="timer" id="mt">${fmt(mleft())}</div>
+    <div class="pals">${pal}</div>
     <div class="leg"><span><i style="background:var(--ok)"></i>Answered</span><span><i style="background:#a855f7"></i>Marked</span><span><i style="border:1.5px solid var(--line)"></i>Not answered</span></div>
     <button class="btn full" style="background:var(--bad);width:100%" id="msb">${M.confirm?'Tap again to submit':'Submit test'}</button></aside></div>`;
 }
-function goQ(k){const n=performance.now();M.secs[M.i]+=(n-M.qs)/1000;M.qs=n;M.i=Math.max(0,Math.min(5,k));M.confirm=false;render()}
+function goQ(k){const t=performance.now();M.secs[M.i]+=(t-M.qs)/1000;M.qs=t;M.i=Math.max(0,Math.min(M.set.length-1,k));M.confirm=false;M.exit=false;saveMock();render()}
 function bindMock(){
-  timers.push(setInterval(()=>{M.left--;const t=$('mt');if(t)t.textContent=fmt(M.left);if(M.left<=0)submit()},1000));
+  timers.push(setInterval(()=>{const t=$('mt');if(t)t.textContent=fmt(mleft());if(mleft()<=0)submit()},1000));
   view.querySelectorAll('[data-pn]').forEach(b=>b.onclick=()=>goQ(+b.dataset.pn));
-  view.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{M.ans[M.i]=+b.dataset.mo;M.confirm=false;render()});
-  const mi=$('mi');if(mi)mi.oninput=()=>{M.ans[M.i]=mi.value.trim()};
-  $('mclr').onclick=()=>{M.ans[M.i]=null;render()};$('mmk').onclick=()=>{M.mark[M.i]=!M.mark[M.i];render()};
+  view.querySelectorAll('[data-mo]').forEach(b=>b.onclick=()=>{M.ans[M.i]=+b.dataset.mo;M.confirm=false;saveMock();render()});
+  const mi=$('mi');if(mi)mi.oninput=()=>{M.ans[M.i]=mi.value.trim();saveMock()};
+  $('mclr').onclick=()=>{M.ans[M.i]=null;saveMock();render()};$('mmk').onclick=()=>{M.mark[M.i]=!M.mark[M.i];saveMock();render()};
   $('mpv').onclick=()=>goQ(M.i-1);$('mnx').onclick=()=>goQ(M.i+1);
   $('msb').onclick=()=>{if(M.confirm)submit();else{M.confirm=true;$('msb').textContent='Tap again to submit'}};
-  $('mx').onclick=()=>{S.view=null;render()};
+  $('mx').onclick=()=>{if(M.exit){S.view=null;render()}else{M.exit=true;$('mx').textContent='Tap again to leave'}};
 }
 function submit(){
+  if(S.view!=='mock')return;
   M.secs[M.i]+=(performance.now()-M.qs)/1000;
-  const rows=MOCK.map((qi,k)=>{const q=Q[qi],a=M.ans[k];let st='skip';if(a!==null&&a!==''){const ok=q.o?(a===q.a||(q.alt||[]).includes(a)):[q.a,...(q.alt||[])].some(v=>Math.abs(parseFloat(a)-v)<1e-6);st=ok?'ok':'bad'}return{st,a,secs:Math.round(M.secs[k])}});
-  S.res={rows,sc:rows.reduce((s,r)=>s+(r.st==='ok'?4:r.st==='bad'?-1:0),0),neg:rows.filter(r=>r.st==='bad').length};
-  S.view='result';scrollTo(0,0);render();track('mock_submitted',{score:S.res.sc,neg:S.res.neg});
+  const rows=M.set.map((qi,k)=>{const q=Q[qi],a=M.ans[k];let st='skip';if(a!==null&&a!=='')st=okAns(q,a)?'ok':'bad';return{st,a,secs:Math.round(M.secs[k]),sub:q.sub}});
+  S.res={title:M.title,kind:M.kind,set:M.set.slice(),rows,sc:rows.reduce((s,r)=>s+(r.st==='ok'?4:r.st==='bad'?-1:0),0),neg:rows.filter(r=>r.st==='bad').length};
+  const ids=M.set.map(i=>Q[i].id);saved.seen=[...new Set([...(saved.seen||[]).filter(x=>!ids.includes(x)),...ids])].slice(-3000);persist();dropMock();
+  S.view='result';scrollTo(0,0);render();track('mock_submitted',{kind:M.kind,n:rows.length,score:S.res.sc,neg:S.res.neg});
 }
 function resultV(){
-  const R=S.res,ok=R.rows.filter(r=>r.st==='ok').length,mx=Math.max(...R.rows.map(r=>r.secs),1),L={ok:'Correct',bad:'Wrong',skip:'Skipped'};
-  return `<div class="ph"><div><h1>Mini mock result</h1><p>Scored with +4 / −1. Tap a lesson to learn what you missed.</p></div><button class="btn ghost" data-tab="tests">Back to tests</button></div>
-  <div class="big"><div><div class="num">${R.sc}/24</div>score</div><div><div class="num">${ok}/6</div>correct</div><div><div class="num">−${R.neg}</div>lost to negatives</div></div>
+  const R=S.res,n=R.rows.length,ok=R.rows.filter(r=>r.st==='ok').length,L={ok:'Correct',bad:'Wrong',skip:'Skipped'};
+  const bySub=SUBS.map(sub=>{const r=R.rows.filter(x=>x.sub===sub);return r.length?{sub,n:r.length,sc:r.reduce((s,x)=>s+(x.st==='ok'?4:x.st==='bad'?-1:0),0),ok:r.filter(x=>x.st==='ok').length,neg:r.filter(x=>x.st==='bad').length,skip:r.filter(x=>x.st==='skip').length}:null}).filter(Boolean);
+  const miss=R.rows.map((r,k)=>[r,k]).filter(([r])=>r.st!=='ok'),mx=Math.max(...R.rows.map(r=>r.secs),1);
+  return `<div class="ph"><div><h1>${esc(R.title||'Mock')} result</h1><p>Scored with +4 / −1. Tap a lesson to learn what you missed.</p></div><button class="btn ghost" data-tab="tests">Back to tests</button></div>
+  <div class="big"><div><div class="num">${R.sc}/${n*4}</div>score</div><div><div class="num">${ok}/${n}</div>correct</div><div><div class="num">−${R.neg}</div>lost to negatives</div></div>
+  ${bySub.length>1?`<div class="card"><h3>By subject</h3>${bySub.map(b=>`<div class="li"><div><b>${b.sub} · ${b.sc}/${b.n*4}</b><small>${b.ok} correct · ${b.neg} wrong · ${b.skip} skipped</small></div></div>`).join('')}</div>`:''}
   <div class="split">
-   <div class="card"><h3>Review</h3>${MOCK.map(qi=>Q[qi]).map((q,k)=>`<div class="li"><div><b>Q${k+1} · ${L[R.rows[k].st]}</b><small>${q.tp}${R.rows[k].st==='ok'?' · '+q.why:''}</small></div>${R.rows[k].st!=='ok'?`<button class="btn ghost" data-learn="${k}">Learn on the board</button>`:''}</div>`).join('')}</div>
-   <div class="g"><div class="card"><h3>Time per question</h3>${R.rows.map((r,k)=>`<div class="tb"><span>Q${k+1}</span><i class="${r.st}" style="width:${Math.max(4,r.secs/mx*100)}%"></i><b>${r.secs}s</b></div>`).join('')}</div>
-   <div class="card soft"><p>At this accuracy across all 25 Physics questions, you’d score about ${Math.max(0,Math.round(R.sc/24*100))}/100. A rough estimate from only 6 questions.</p></div></div>
+   <div class="card"><h3>${miss.length?`Learn what you missed (${miss.length})`:'You got every question right'}</h3>${miss.map(([r,k])=>{const q=Q[R.set[k]];return `<div class="li"><div><b>Q${k+1} · ${L[r.st]}</b><small>${q.sub} · ${q.tp}</small></div><button class="btn ghost" data-learn="${k}">Learn on the board</button></div>`}).join('')}</div>
+   <div class="g">${n<=25?`<div class="card"><h3>Time per question</h3>${R.rows.map((r,k)=>`<div class="tb"><span>Q${k+1}</span><i class="${r.st}" style="width:${Math.max(4,r.secs/mx*100)}%"></i><b>${r.secs}s</b></div>`).join('')}</div>`:`<div class="card"><h3>Time</h3><p>${fmt(R.rows.reduce((s,r)=>s+r.secs,0))} used. Slowest: ${R.rows.map((r,k)=>[r.secs,k]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(([t,k])=>`Q${k+1} (${fmt(t)})`).join(', ')}.</p></div>`}
+   <div class="card soft"><p>${R.kind==='sec'?`That's ${Math.max(0,R.sc)}/100 for ${bySub[0].sub}.`:R.kind==='quick'?`A rough read from ${n} questions. Take a full mock for a real picture.`:`Aim to cut negatives first: each wrong answer cost you 5 marks against leaving it.`}</p><div class="row"><button class="btn" data-tab="tests">Take another</button></div></div></div>
   </div>`;
 }
 
@@ -687,6 +720,7 @@ const TR={
   nochk:'No check question this time: we only test you when a second, independent solve agrees on the answer.',
   sense:'Did that make sense?',got:'Got it, test me',got2:'Got it',more:'Explain differently',doubt:'Or type your doubt…',ask:'Ask',back:'Back to the lesson',clear:'Cleared up?',retry:'Try again',close:'Close',
   th1:'Reading your question',th2:'Picking out the concepts and formulas it needs',th3:'Working it out step by step',th4:'Going over every step again',th5:'Getting the board ready',thlong:'A tough one. Taking a little longer to get it exactly right.',
+  tl:(n,t)=>`${n} of ${t} free AI questions left in your trial`,prou:'Pro: ask as many questions as you like',e_fair:'You’ve asked a lot today. Take a break and come back tomorrow.',
   w1:'Working it out',w2:'Finding another way to explain it',w3:'Looking at your doubt',w4:'Finding your exact slip',think:'Thinking…',e_unv:'We couldn’t confirm a correct lesson for this question, so we won’t show one. Try adding more detail or rephrasing it.',
   warn:'We couldn’t double-check this answer with a second solve. Cross-check it before relying on it.',photo:'Photo added. Add a line about what you want to know, or just press ',
   e_limit:'You’ve used today’s free questions. Come back tomorrow, or practise real JEE questions in the meantime.',e_off:'The live tutor isn’t switched on yet. Try the real JEE questions under Practise.',e_net:'Couldn’t reach the tutor. Check your connection and try again.',e_bad:'The tutor couldn’t build that lesson. Try rephrasing the question.'},
@@ -697,6 +731,7 @@ const TR={
   nochk:'इस बार जाँच का सवाल नहीं है: हम तभी जाँचते हैं जब दूसरा, अलग हल भी उसी उत्तर पर पहुँचे।',
   sense:'समझ में आया?',got:'समझ गया, टेस्ट लें',got2:'समझ गया',more:'दूसरे तरीके से समझाइए',doubt:'या अपना डाउट लिखें…',ask:'पूछें',back:'पाठ पर वापस',clear:'अब साफ़ हुआ?',retry:'फिर कोशिश करें',close:'बंद करें',
   th1:'आपका सवाल पढ़ रहे हैं',th2:'ज़रूरी कॉन्सेप्ट और फ़ॉर्मूले चुन रहे हैं',th3:'स्टेप-बाय-स्टेप हल कर रहे हैं',th4:'हर स्टेप दोबारा देख रहे हैं',th5:'बोर्ड तैयार कर रहे हैं',thlong:'सवाल थोड़ा कठिन है। बिल्कुल सही करने में थोड़ा समय लग रहा है।',
+  tl:(n,t)=>`ट्रायल में ${t} में से ${n} मुफ़्त AI सवाल बाकी`,prou:'Pro: जितने चाहें सवाल पूछें',e_fair:'आज आपने बहुत सवाल पूछ लिए। थोड़ा आराम करें और कल फिर आएँ।',
   w1:'हल कर रहे हैं',w2:'समझाने का दूसरा तरीका ढूँढ रहे हैं',w3:'आपका डाउट देख रहे हैं',w4:'आपकी गलती ढूँढ रहे हैं',think:'सोच रहे हैं…',e_unv:'इस सवाल के लिए सही पाठ की पुष्टि नहीं हो सकी, इसलिए हम इसे नहीं दिखाएँगे। सवाल में और जानकारी जोड़ें या दूसरे शब्दों में लिखें।',
   warn:'दूसरे हल से इस उत्तर की पुष्टि नहीं हो सकी। भरोसा करने से पहले इसे जाँच लें।',photo:'फ़ोटो जुड़ गई। आप क्या जानना चाहते हैं एक लाइन में लिखें, या सीधे दबाएँ: ',
   e_limit:'आज के मुफ़्त सवाल खत्म हो गए। कल आइए, तब तक असली JEE सवाल हल करें।',e_off:'लाइव ट्यूटर अभी चालू नहीं है। Practise में असली JEE सवाल आज़माएँ।',e_net:'ट्यूटर तक नहीं पहुँच सके। कनेक्शन जाँचकर फिर कोशिश करें।',e_bad:'ट्यूटर यह पाठ नहीं बना सका। सवाल दूसरे शब्दों में लिखें।'},
@@ -707,6 +742,7 @@ const TR={
   nochk:'இந்த முறை சோதனைக் கேள்வி இல்லை: இரண்டாவது தனித் தீர்வும் அதே விடைக்கு வந்தால் மட்டுமே சோதிப்போம்.',
   sense:'புரிந்ததா?',got:'புரிந்தது, சோதி',got2:'புரிந்தது',more:'வேறு விதமாக விளக்கு',doubt:'அல்லது உங்கள் சந்தேகத்தை எழுதுங்கள்…',ask:'கேள்',back:'பாடத்துக்குத் திரும்பு',clear:'தெளிவானதா?',retry:'மீண்டும் முயல்',close:'மூடு',
   th1:'உங்கள் கேள்வியைப் படிக்கிறது',th2:'தேவையான கருத்துகளையும் சூத்திரங்களையும் தேர்ந்தெடுக்கிறது',th3:'படிப்படியாகத் தீர்க்கிறது',th4:'ஒவ்வொரு படியையும் மீண்டும் சரிபார்க்கிறது',th5:'பலகையைத் தயார் செய்கிறது',thlong:'கொஞ்சம் கடினமான கேள்வி. சரியாகச் செய்ய சிறிது நேரம் ஆகிறது.',
+  tl:(n,t)=>`சோதனைக் காலத்தில் ${t} இல் ${n} இலவச AI கேள்விகள் மீதம்`,prou:'Pro: எத்தனை கேள்விகள் வேண்டுமானாலும் கேளுங்கள்',e_fair:'இன்று நிறைய கேள்விகள் கேட்டுவிட்டீர்கள். ஓய்வெடுத்து நாளை வாருங்கள்.',
   w1:'தீர்த்துக்கொண்டிருக்கிறது',w2:'விளக்க வேறு வழி தேடுகிறது',w3:'உங்கள் சந்தேகத்தைப் பார்க்கிறது',w4:'உங்கள் தவறைத் தேடுகிறது',think:'யோசிக்கிறது…',e_unv:'இந்தக் கேள்விக்கு சரியான பாடத்தை உறுதிசெய்ய முடியவில்லை, எனவே காட்ட மாட்டோம். கூடுதல் விவரம் சேர்த்து அல்லது வேறு விதமாக எழுதுங்கள்.',
   warn:'இரண்டாவது தீர்வால் இந்த விடையை உறுதிப்படுத்த முடியவில்லை. நம்புவதற்கு முன் சரிபாருங்கள்.',photo:'படம் சேர்க்கப்பட்டது. என்ன தெரிய வேண்டும் என்று ஒரு வரி எழுதுங்கள், அல்லது அழுத்துங்கள்: ',
   e_limit:'இன்றைய இலவசக் கேள்விகள் முடிந்தன. நாளை வாருங்கள்; அதுவரை உண்மையான JEE கேள்விகளைப் பயிற்சி செய்யுங்கள்.',e_off:'நேரடி ஆசிரியர் இன்னும் இயக்கப்படவில்லை. Practise-ல் உண்மையான JEE கேள்விகளை முயலுங்கள்.',e_net:'ஆசிரியரை அடைய முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.',e_bad:'இந்தப் பாடத்தை உருவாக்க முடியவில்லை. கேள்வியை வேறு விதமாக எழுதுங்கள்.'}};
@@ -726,7 +762,8 @@ function paginate(steps){
   return pages.flatMap((p,i)=>[...(i?[{t:'page'}]:[]),...FLOW(p,AF,o)]);
 }
 async function tutor(mode,ctx){
-  const body={mode,q:AI.q,lang:AI.lang,ctx:ctx||{}};if(AI.image)body.image=AI.image;
+  if(aiLocked()&&(mode==='lesson'||mode==='doubt'))return {ok:false,error:'trial_ai'};
+  const body={mode,q:AI.q,lang:AI.lang,ctx:ctx||{},dev:DEV};if(PRO.key)body.key=PRO.key;if(AI.image)body.image=AI.image;
   let r;try{r=await fetch('/api/jee/tutor',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)})}catch(e){return {ok:false,error:'network'}}
   if(!(r.headers.get('content-type')||'').includes('ndjson')){let j;try{j=await r.json()}catch(e){j=null}return j||{ok:false,error:'bad'}}
   // reply stream: keep-alive pings, then the reviewed lesson
@@ -735,7 +772,7 @@ async function tutor(mode,ctx){
     while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i);buf=buf.slice(i+1);if(!line.trim())continue;let e;try{e=JSON.parse(line)}catch(x){continue}
       if(e.t==='done'||e.t==='error')fin=e}}}catch(e){return {ok:false,error:'network'}}
   if(!fin)return {ok:false,error:'network'};
-  if(typeof fin.left==='number')AI.left=fin.left;
+  if(typeof fin.left==='number'){AI.left=fin.left;if(PRO.st==='trial')PRO.aiLeft=fin.left}
   return fin.t==='error'?{ok:false,error:fin.error}:fin;
 }
 // what the student sees while the tutor works: each stage ticks off, plus its rough notes
@@ -747,7 +784,7 @@ function thinkStart(){$('wthink').hidden=false;$('wlong').hidden=true;let n=0;th
   AI.tick=setInterval(()=>{const s=(Date.now()-t0)/1e3;const m=Math.min(THK.length-1,Math.floor(s/7));if(m!==n){n=m;thinkDraw(n)}
     if(s>50&&$('wlong').hidden){$('wlong').textContent=tr('thlong');$('wlong').hidden=false}},500)}
 function thinkStop(){clearInterval(AI.tick);const w=$('wthink');if(w)w.hidden=true}
-const ERR={limit:'e_limit',not_configured:'e_off',network:'e_net',unverified:'e_unv'};
+const ERR={fair_use:'e_fair',limit:'e_limit',not_configured:'e_off',network:'e_net',unverified:'e_unv'};
 function boardWait(title,msg){
   boardLabels();WB.run++;WB.key=null;WB.miss=null;WB.lastFocus=document.activeElement;$('wtitle').textContent=title;$('wwarn').hidden=true;
   $('wbo').classList.add('open');document.body.style.overflow='hidden';hideTip();layout();$('wend').classList.remove('on');pen.style.opacity=0;$('wplay').style.visibility='hidden';
@@ -755,6 +792,8 @@ function boardWait(title,msg){
 }
 function boardErr(j,retry){
   thinkStop();
+  if(['trial_ai','paywall','bad_key'].includes(j.error)){closeBoard();if(j.who)proApply(j.who);if(j.error==='bad_key'){proRefresh()}openPay(j.error==='trial_ai'?'trial_ai':'');return}
+  if(j.error==='fair_use')retry=null;
   if(j.error==='limit'||j.error==='not_configured'||j.error==='unverified')retry=null;
   $('wcap').textContent=tr(ERR[j.error]||'e_bad');
   $('wend').classList.add('on');$('wend').querySelector('p').textContent='';
@@ -813,7 +852,7 @@ $('wask').onsubmit=async e=>{e.preventDefault();const v=$('wq').value.trim();if(
 
 function askV(){
   const t=LN[AI.lang];
-  return `<section class="askhero"><span class="pill">Live AI tutor · beta</span>
+  return `<section class="askhero"><span class="pill">Live AI tutor</span>
    <h1>${tr('h1a')} <span class="hand">${tr('h1b')}</span></h1>
    <p>${tr('sub')}</p>
    <form class="askbox" id="askf">
@@ -826,7 +865,7 @@ function askV(){
     </div>
    </form>
    <div class="chips">${t.ex.map(x=>`<button type="button" data-ex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-   <p class="left" id="askmsg">${AI.on===false?tr('e_off'):AI.left!==null?tr('left')(AI.left):tr('free')}</p>
+   <p class="left" id="askmsg">${AI.on===false?tr('e_off'):PRO.on&&PRO.st==='pro'?tr('prou'):PRO.on&&PRO.st==='trial'?tr('tl')(PRO.aiLeft??0,PRO.aiTotal||5):AI.left!==null?tr('left')(AI.left):tr('free')}</p>
   </section>
   <div class="how3">
 ${[1,2,3].map(i=>`<div class="card"><b>${tr('s'+i)}</b><p>${tr('t'+i)}</p></div>`).join('')}
@@ -878,14 +917,78 @@ async function reteach(){
 }
 
 /* ---------- render ---------- */
+/* ---------- Samjho Pro: a 2-day trial on this device, then a pass key from the buyer's email ---------- */
+const lsg=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},lss=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+const DEV=(()=>{let d=lsg('samjho-dev','');if(!/^[a-f0-9]{32}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');lss('samjho-dev',d)}return d})();
+const PRO={on:null,st:null,plans:[],...(()=>{try{return JSON.parse(lsg('samjho-pro','{}'))}catch(e){return {}}})(),key:lsg('samjho-key',''),msg:'',why:'',busy:false,typed:''};
+const locked=()=>PRO.on===true&&(PRO.st==='ended'||PRO.st==='bad_key');
+const aiLocked=()=>PRO.on===true&&PRO.st==='trial'&&PRO.aiLeft<=0;
+const KEYERR={not_found:'We couldn’t find that key. Copy it exactly from your Samjho email from Dodo Payments.',inactive:'That key isn’t active (it may have been refunded). Write to us if that’s wrong.',device_limit:'This key is already in use on 3 devices. Write to us and we’ll free one up.',wrong_product:'That key isn’t for a Samjho pass.',dodo_down:'We couldn’t check your key just now. Try again in a minute.'};
+async function proSync(key){try{const r=await fetch('/api/jee/pro',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({dev:DEV,key:key||undefined})});return await r.json()}catch(e){return null}}
+function proApply(j){
+  if(!j||j.st==='error')return;
+  Object.assign(PRO,{on:j.on,st:j.st,reason:j.reason,plans:j.plans||[],until:j.until,plan:j.plan,ends:j.ends,aiLeft:j.aiLeft,aiTotal:j.aiTotal,support:j.support});
+  if(PRO.st==='trial')AI.left=PRO.aiLeft;
+  lss('samjho-pro',JSON.stringify({on:PRO.on,st:PRO.st,reason:PRO.reason,plans:PRO.plans,until:PRO.until,plan:PRO.plan,ends:PRO.ends,aiLeft:PRO.aiLeft,aiTotal:PRO.aiTotal,support:PRO.support}));
+}
+async function proRefresh(){
+  let j=await proSync(PRO.key);
+  if(j&&j.st==='bad_key'&&PRO.key&&j.error!=='dodo_down'){PRO.msg=KEYERR[j.error]||KEYERR.not_found;PRO.key='';lss('samjho-key',null);j=await proSync('')}
+  proApply(j);render();
+}
+async function proActivate(k){
+  k=(k||'').trim();if(!k){PRO.msg='Paste your pass key first.';render();return}
+  PRO.busy=true;PRO.msg='';render();
+  const j=await proSync(k);PRO.busy=false;
+  if(!j||j.st==='error'){PRO.msg='Couldn’t reach Samjho. Check your connection and try again.';render();return}
+  if(j.st==='pro'){PRO.key=k;lss('samjho-key',k);PRO.typed='';PRO.why='';proApply(j);if(S.view==='pay')S.view=null;render();track('pro_activated',{plan:j.plan});return}
+  PRO.msg=j.st==='ended'&&j.reason==='pass_over'?'This pass has ended. Get a new pass to keep going.':KEYERR[j.error]||KEYERR.not_found;render();
+}
+const dmy=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+const hleft=t=>{const h=Math.max(0,Math.round((t-Date.now())/36e5));return h>=24?`${Math.floor(h/24)}d ${h%24}h`:`${h}h`};
+function proPill(){
+  if(PRO.on!==true)return `<b>${daysLeft()} days</b> to Session 1`;
+  if(PRO.st==='pro')return `<span class="ppro">Pro</span> till ${new Date(PRO.until-1).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}`;
+  if(PRO.st==='trial')return `<button class="pgo" id="pgo">Trial · ${hleft(PRO.ends)} left<b>Go Pro</b></button>`;
+  return `<button class="pgo" id="pgo"><b>Go Pro</b></button>`;
+}
+function openPay(why){PRO.why=why||'';PRO.msg=PRO.msg||'';S.view='pay';scrollTo(0,0);render();track('paywall_shown',{why:why||PRO.reason||'menu'})}
+function payV(){
+  const why=PRO.why||(locked()?PRO.reason:'');
+  const H={trial_over:['Your free trial has ended','Pick a pass to keep learning. One payment, no subscription.'],trial_ai:[`You’ve used your ${PRO.aiTotal||5} free AI questions`,'Pick a pass for unlimited questions until your exam. One payment, no subscription.'],pass_over:['Your pass has ended','JEE Main April is still ahead. Get the April pass to keep going.'],paid:['Payment received. Check your email','Your pass key is on its way from Dodo Payments and usually arrives within a minute. Paste it below to unlock.']}[why]||['Go Pro','Everything in Samjho, until your exam. One payment, no subscription.'];
+  const P=PRO.plans||[],best=P.length>1?'apr':null;
+  const F=['Unlimited AI tutor on the whiteboard: type or photograph any question','Unlimited full mocks, subject sectionals and real 2025 papers',`All ${Q.length} real JEE Main 2025 questions with board lessons`,'Explain differently, doubts mid-lesson, and re-teaching of your exact slip','English, हिन्दी and தமிழ்'];
+  return `<div class="ph"><div><h1>${H[0]}</h1><p>${H[1]}</p></div>${PRO.st==='trial'||PRO.st==='pro'?`<button class="btn ghost" id="payx">Not now</button>`:''}</div>
+  ${why==='paid'?'':`<div class="plans">${P.map(p=>`<div class="card plan ${p.id===best?'best':''}">${p.id===best?'<span class="pill">Best value</span>':''}<h3>${p.id==='jan'?'Until JEE Main January':'Until JEE Main April'}</h3><div class="price">₹${p.price}</div><p class="note">Full access till ${dmy(p.until-1)}${p.id==='apr'?'. Covers both sessions.':'.'}</p>${p.url?`<a class="btn ${p.id===best?'':'ghost'}" href="${esc(p.url)}" data-buy="${p.id}" rel="noopener">Pay ₹${p.price}</a>`:''}</div>`).join('')||'<div class="card"><p>Passes aren’t on sale right now.</p></div>'}</div>
+  <div class="card"><h3>Every pass includes</h3><ul class="feat">${F.map(f=>`<li>${f}</li>`).join('')}</ul></div>`}
+  <div class="card ${why==='paid'?'':'soft'}" id="keybox"><h3>${why==='paid'?'Paste your key':'Already paid?'}</h3><p class="note">Paste the key from your email (sent by Dodo Payments). It works on up to 3 of your devices.</p>
+   <form class="keyf" id="keyf"><input id="keyi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your pass key" aria-label="Your pass key" value="${esc(PRO.typed)}"><button class="btn" ${PRO.busy?'disabled':''}>${PRO.busy?'Checking…':'Unlock'}</button></form>
+   ${PRO.msg?`<p class="kerr" role="alert">${esc(PRO.msg)}</p>`:''}
+   <p class="note">Key not there? Check your spam folder${PRO.support?`, or write to <a href="mailto:${esc(PRO.support)}">${esc(PRO.support)}</a>`:''}.</p></div>`;
+}
+function bindPay(){
+  const f=$('keyf');if(f)f.onsubmit=e=>{e.preventDefault();PRO.typed=$('keyi').value;proActivate(PRO.typed)};
+  const x=$('payx');if(x)x.onclick=()=>{PRO.why='';PRO.msg='';S.view=null;render()};
+  view.querySelectorAll('[data-buy]').forEach(a=>a.onclick=()=>track('pro_checkout',{plan:a.dataset.buy}));
+}
+function proFromUrl(){
+  const u=new URL(location.href),k=u.searchParams.get('key'),paid=u.searchParams.has('paid')||u.searchParams.has('payment_id');
+  if(!k&&!paid)return false;
+  ['key','paid','payment_id','status','subscription_id','email'].forEach(x=>u.searchParams.delete(x));history.replaceState(null,'',u.pathname+u.search+u.hash);
+  if(k){PRO.typed=k;S.view='pay';proActivate(k)}else openPay('paid');
+  return true;
+}
+
 function render(){
   clearT();hideTip();
   const v=S.view;
-  view.innerHTML=v==='practice'?practiceV():v==='mock'?mockV():v==='result'?resultV():v==='acheck'?acheckV():{ask:askV,home:homeV,learn:learnV,tests:testsV,strat:stratV}[S.tab]();
+  const paying=locked()||v==='pay';if(paying&&$('wbo').classList.contains('open'))closeBoard();
+  view.innerHTML=paying?payV():v==='practice'?practiceV():v==='mock'?mockV():v==='result'?resultV():v==='acheck'?acheckV():{ask:askV,home:homeV,learn:learnV,tests:testsV,strat:stratV}[S.tab]();
   document.body.classList.toggle('focus',v==='mock');
   const nb=TABS.map(([k,l])=>`<button class="${S.tab===k&&!v?'on':''}" data-tab="${k}">${l}</button>`).join('');
   $('nav').innerHTML=nb;$('tabs').innerHTML=nb;
-  $('cd').innerHTML=`<b>${daysLeft()} days</b> to Session 1`;
+  $('cd').innerHTML=proPill();const pg=$('pgo');if(pg)pg.onclick=()=>openPay('');
+  if(paying){bindPay();view.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;if(!locked())S.view=null;render()});$('nav').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;if(!locked())S.view=null;render()});$('tabs').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;if(!locked())S.view=null;render()});return}
   bind();
 }
 function goWay(k){saved.plan=k;persist();track('plan_chosen',{plan:k});if(k==='weak')startMock();else if(k==='repeat')startPractice(KIN,'Kinematics: real 2025 questions');else if(k==='topic'){S.tab='learn';S.view=null;render()}else{S.tab='tests';S.view=null;render()}}
@@ -894,11 +997,13 @@ function bind(){
   view.querySelectorAll('[data-way]').forEach(b=>b.onclick=()=>goWay(b.dataset.way));
   const rs=$('reset');if(rs)rs.onclick=()=>{saved.plan=null;persist();render()};
   view.querySelectorAll('[data-prac]').forEach(b=>b.onclick=()=>startPractice(b.dataset.prac.split(',').map(Number),b.dataset.lab));
-  view.querySelectorAll('[data-go="mock"]').forEach(b=>b.onclick=startMock);
+  view.querySelectorAll('[data-go="mock"]').forEach(b=>b.onclick=()=>startMock('quick'));
+  view.querySelectorAll('[data-mk]').forEach(b=>b.onclick=()=>startMock(b.dataset.mk,b.dataset.arg));
+  const mr=$('mres');if(mr)mr.onclick=resumeMock;
   view.querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{S.chap=b.dataset.ch;render()});
   view.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{S.sub=b.dataset.sub;render()});
   view.querySelectorAll('[data-el]').forEach(b=>b.onclick=()=>{S.elim=+b.dataset.el;render()});
-  view.querySelectorAll('[data-learn]').forEach(b=>b.onclick=()=>{const k=+b.dataset.learn,r=S.res.rows[k],qi=MOCK[k],q=Q[qi];const m=r.st==='bad'?missFor(q,q.o?r.a:r.a,false):null;openBoard(q.L,0,m,()=>startPractice([qi],'Check yourself',true))});
+  view.querySelectorAll('[data-learn]').forEach(b=>b.onclick=()=>{const k=+b.dataset.learn,r=S.res.rows[k],qi=S.res.set[k],q=Q[qi];const m=r.st==='bad'?missFor(q,q.o?r.a:r.a,false):null;openBoard(q.L,0,m,()=>startPractice([qi],'Check yourself',true))});
   view.querySelectorAll('.term').forEach(t=>{t.onmouseenter=()=>showTip(t);t.onmouseleave=hideTip;t.onfocus=()=>showTip(t);t.onblur=hideTip;t.onclick=e=>{e.stopPropagation();t.classList.contains('on')?hideTip():showTip(t)}});
   bindWait();
   if(S.view==='practice')bindPractice();
@@ -909,7 +1014,7 @@ function bind(){
 $('logo').onclick=()=>{S.tab='ask';S.view=null;render()};
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.term'))hideTip()});
 
-const start=d=>{if(d&&d.tab)S.tab=d.tab;render();
+const start=d=>{if(d&&d.tab)S.tab=d.tab;if(!proFromUrl())render();proRefresh();
   fetch('/api/jee/tutor').then(r=>r.ok?r.json():{on:false}).catch(()=>({on:false})).then(j=>{AI.on=!!j.on;if(!AI.on){const f=$('askmsg');if(S.tab==='ask'&&!S.view&&!(d&&d.tab)){S.tab='home';render()}}})};
 window.claude?.hot?.snapshot?.(()=>({tab:S.tab}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});

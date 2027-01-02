@@ -41,3 +41,34 @@ Modes: `lesson`, `again` (explain differently), `doubt` (typed mid-lesson, also 
 5. A check question whose answer key the examiner doesn't confirm is dropped.
 
 The API streams NDJSON (`application/x-ndjson`): `{t:"ping"}` every few seconds to keep the connection open, then one `{t:"done",...}`. It sends no stages or model working, so the student never sees the review or a rejected draft. While it waits, the board shows friendly steps that tick by time ("Reading your question", "Picking out the concepts and formulas it needs", ...), and after 50 s a "tough one" note.
+
+## Samjho Pro: trial, passes and the paywall
+
+Pro stays **off** (everything free, old daily cap per IP) until `DODO_PRODUCT_JAN` or `DODO_PRODUCT_APR` is set.
+
+**How it works**
+- First visit: the browser makes a random device ID. That device gets a 48-hour trial with 5 AI questions (new questions and doubts count; "explain differently" and re-teaching a slip don't; a lesson we couldn't confirm is refunded). One network gets at most 10 trial questions per 48 hours.
+- After the trial: a hard paywall on every tab. Pay → Dodo emails a licence key → the student pastes it (or opens `choomba.site/jee/?key=KEY`).
+- The key is activated on that device through Dodo's public `/licenses/activate` (no Dodo API key needed). The product ID tells us which pass it is. Access ends 31 Jan 2027 (January pass) or 30 Apr 2027 (April pass), whatever Dodo's licence length says. Keys are re-checked with Dodo's `/licenses/validate` every 6 hours, so a refunded key stops working within 6 hours.
+- Fair use: 100 AI calls per key per day (`PRO_DAILY`).
+
+**Dodo setup**
+1. Entitlements → + → License Key. Activation limit **3**. License length: **60 days** for January, **150 days** for April (longer than our end dates, so our dates decide).
+2. Two one-time products: "Samjho Pro until JEE Main January" ₹300, "Samjho Pro until JEE Main April" ₹600, each with that licence entitlement attached.
+3. Each product's payment link, with the redirect / return URL set to `https://choomba.site/jee/?paid=1`.
+
+**Cloudflare variables (Text)**
+
+| Name | Value |
+|---|---|
+| `DODO_PRODUCT_JAN` / `DODO_PRODUCT_APR` | product IDs (`pdt_…`) |
+| `DODO_LINK_JAN` / `DODO_LINK_APR` | payment-link URLs |
+| `SUPPORT_EMAIL` | shown on the paywall |
+| `DODO_MODE` | `test` only while testing with Dodo test-mode products |
+| optional | `PASS_JAN_END`, `PASS_APR_END`, `PASS_JAN_SALE_END`, `TRIAL_HOURS`, `TRIAL_AI`, `PRO_DAILY` |
+
+The D1 database (`JEE_DB`, name `samjho`) is created automatically on deploy; tables are created on first use.
+
+**Limits to know**
+- The AI is enforced on the server. The question bank and mocks are static files, so the paywall on them is in the app: a technical user could read the files directly.
+- Clearing browser storage gives a new trial, capped per network as above.
