@@ -841,11 +841,12 @@ $('wmore').onclick=async()=>{
   const Lk=LES[WB.key];if(!Lk)return;
   if(!Lk.ai){WB.vi=(WB.vi+1)%Lk.v.length;WB.miss=null;play();return}
   const key=WB.key,onGot=WB.onGot;boardWait(Lk.title,tr('w2'));
-  const j=await tutor('again',{title:Lk.title,key:keyOf(key)});
+  const j=await tutor('again',{title:Lk.title,key:keyOf(key),board:boardOf(key)});
   if(!j.ok){boardErr(j);WB.key=key;return}
   if(AI.les&&j.lesson.check)AI.les={...AI.les,check:j.lesson.check};
   showAI(j,key,null,onGot);
 };
+const boardOf=k=>{const m=/^q(\d+)$/.exec(k||'');const st=m?((Q[+m[1]].les||[])[WB.vi||0]||(Q[+m[1]].les||[])[0]||[]):(AI.les&&AI.les.steps)||[];return st.filter(x=>typeof x==='string'&&x!=='>'&&x!=='?').join('\n').replace(/<[^>]+>/g,'').slice(0,2500)};
 const keyOf=k=>{const m=/^q(\d+)$/.exec(k||'');if(m){const q=Q[+m[1]];const t=q.o?q.o[q.a]:String(q.a);return String(t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,200)}return AI.les&&AI.les.answer?String(AI.les.answer).slice(0,200):''};
 $('wask').onsubmit=async e=>{e.preventDefault();const v=$('wq').value.trim();if(!v)return;$('wq').value='';
   const key=WB.key,Lk=LES[key];if(!Lk)return;const onGot=WB.onGot,vi=WB.vi;
@@ -853,7 +854,7 @@ $('wask').onsubmit=async e=>{e.preventDefault();const v=$('wq').value.trim();if(
   const saveQ=AI.q,saveImg=AI.image;if(qi!==null){AI.q=Q[qi].q;AI.image=null}
   track('doubt_asked',{lang:AI.lang,from:qi!==null?'pyq':'ai'});
   boardWait(Lk.title,tr('w3'));
-  const j=await tutor('doubt',{title:Lk.title,doubt:v.slice(0,500),key:keyOf(key)});
+  const j=await tutor('doubt',{title:Lk.title,doubt:v.slice(0,500),key:keyOf(key),board:boardOf(key)});
   if(qi!==null){AI.q=saveQ;AI.image=saveImg}
   if(!j.ok){boardErr(j);WB.key=key;WB.vi=vi;return}
   AI.n++;const dk='aid'+AI.n;LES[dk]={title:Lk.title,v:[paginate(j.lesson.steps)],ai:true};

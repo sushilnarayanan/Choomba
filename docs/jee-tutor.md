@@ -78,4 +78,7 @@ The D1 database (`JEE_DB`, name `samjho`) is created automatically on deploy; ta
 - New questions: the checker's blind solve runs in parallel with the lesson; the line check then uses that answer.
 - Lessons that passed are cached in D1 (`tutor_cache`, 30 days); not for photos or "explain differently".
 - Every reply logs timings (`ms`) to the browser console (`[samjho] …`) and to Cloudflare Worker logs.
-- Optional variables: `OA_REVIEW_MODEL` (a faster model just for checking), `OA_EFFORT` (sent as `reasoning_effort`, e.g. `low`, if OpenAdapter supports it for the model).
+- Thinking effort per step (DeepSeek V4 defaults to high, which took 100+ s per write): writer `low`, doubt/explain/re-teach writer `none` (the checked lesson and its answer are passed in), checker `low`, blind solve default. Override with `OA_THINK_WRITE`, `OA_THINK_ANCHORED`, `OA_THINK_CHECK`, `OA_THINK_SOLVE` (`none|low|high|max|default`). If the provider rejects the switch, the call is retried without it (`p: think-param-rejected` in the timings).
+- Hard limits: 90 s per write, 75 s per check, 100 s for the blind solve.
+- Timings per call: `w1`/`c1` = `{ms, r: thinking chars, c: answer chars, f: finish reason, p: params used, cut}`.
+- Optional models: `OA_FAST_MODEL` (doubt/explain writer), `OA_REVIEW_MODEL` (checker and blind solve).

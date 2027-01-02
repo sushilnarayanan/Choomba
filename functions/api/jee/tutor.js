@@ -144,6 +144,9 @@ async function pipeline(env, mode, lang, q, image, ctx, send) {
   const withImg = text => image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: image } }] : text;
   let lastPing = 0; const ping = () => { const n = Date.now(); if (n - lastPing > 5000) { lastPing = n; send({ t: 'ping' }); } };
   const known = txt(ctx.key, 200);
+  const board = typeof ctx.board === 'string' ? ctx.board.slice(0, 2500) : '';
+  const E = { write: known ? (env.OA_THINK_ANCHORED || 'none') : (env.OA_THINK_WRITE || 'low'), check: env.OA_THINK_CHECK || 'low', solve: env.OA_THINK_SOLVE || 'default' };
+  const fast = known && env.OA_FAST_MODEL ? env.OA_FAST_MODEL : model;
   const task = mode === 'doubt' ? `Problem:\n${q || '(in the photo)'}\n\nThe student's doubt: ${ctx.doubt || ''}` : `Problem:\n${q || '(in the photo)'}`;
 
   const ck = await cacheKey(mode, lang, q, image, ctx);
@@ -151,15 +154,18 @@ async function pipeline(env, mode, lang, q, image, ctx, send) {
 
   // Blind independent solve, started now, in parallel with the lesson (new questions only).
   const solveP = !known && mode === 'lesson'
-    ? askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n${SOLVE}`) }], 0, ping, 4000).then(v => { ms.solve = Date.now() - T0; return v; }).catch(() => null)
+    ? askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n${SOLVE}`) }], 0, ping, 6000, { effort: E.solve, cap: 100000, info: (ms.solveInfo = {}) }).then(v => { ms.solve = Date.now() - T0; return v; }).catch(() => null)
     : null;
 
   let feedback = '';
   for (let attempt = 1; attempt <= 2; attempt++) {
     const t1 = Date.now();
     const prompt = userPrompt(mode, q, ctx) + (known ? `\n\nThe confirmed correct answer to the problem is: ${known}. Everything you teach must agree with it.` : '') +
+      (board ? `\n\nThe lesson the student watched (already checked and correct):\n${board}` : '') +
       (feedback ? `\n\nAn examiner rejected your previous lesson for these reasons. Fix them; be careful:\n${feedback}` : '');
-    const lesson = clean(await askStream(env, model, [{ role: 'system', content: system(lang) }, { role: 'user', content: withImg(prompt) }], attempt === 1 ? 0.4 : 0.2, ping, 8000), mode);
+    const wi = ms['w' + attempt] = {};
+    let raw = null; try { raw = await askStream(env, fast, [{ role: 'system', content: system(lang) }, { role: 'user', content: withImg(prompt) }], attempt === 1 ? 0.4 : 0.2, ping, 8000, { effort: attempt === 1 ? E.write : (known ? 'none' : 'low'), cap: 90000, info: wi }); } catch (e) { wi.err = String(e.message || e).slice(0, 80); }
+    const lesson = clean(raw, mode);
     ms['write' + attempt] = Date.now() - t1;
     if (!lesson) { feedback = '- The reply was not valid JSON in the required format.'; continue; }
     const lessonText = [`Title: ${lesson.title}`, `Final answer: ${lesson.answer || '(none)'}`, 'Board lines:', ...lesson.steps.filter(x => x !== '>' && x !== '?'),
@@ -171,7 +177,7 @@ async function pipeline(env, mode, lang, q, image, ctx, send) {
     const t2 = Date.now();
     let v = null;
     try {
-      v = await askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n--- LESSON ---\n${lessonText}\n--- END ---\n\n${ref ? CHECK(ref, src) : REVIEW}`) }], 0, ping, ref ? 3000 : 8000);
+      v = await askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n--- LESSON ---\n${lessonText}\n--- END ---\n\n${ref ? CHECK(ref, src) : REVIEW}`) }], 0, ping, ref ? 4000 : 8000, { effort: E.check, cap: 75000, info: (ms['c' + attempt] = {}) });
     } catch { v = null; }
     ms['check' + attempt] = Date.now() - t2;
     if (!v) { feedback = ''; if (attempt === 2) break; continue; }
@@ -235,22 +241,32 @@ async function useOne(request, env) {
   return cap(env) - (r ? r.n : 1);
 }
 
-async function askStream(env, model, messages, temperature, onThink, maxTokens = 8000) {
+// How hard the model may think. DeepSeek V4 thinks at "high" by default, which can take 100+ s.
+// Providers spell the switch differently, so we send the common forms and drop them if rejected.
+const thinkParams = e => !e || e === 'default' ? {}
+  : e === 'none' ? { thinking: { type: 'disabled' }, reasoning: { enabled: false }, reasoning_effort: 'none' }
+  : { reasoning_effort: e, reasoning: { effort: e } };
+async function askStream(env, model, messages, temperature, onThink, maxTokens = 8000, opt = {}) {
   const url = base(env).replace(/\/+$/, '') + '/chat/completions';
-  const ac = new AbortController();
-  let idle; const poke = () => { clearTimeout(idle); idle = setTimeout(() => ac.abort(), 60000); };
-  const call = withFormat => fetch(url, {
+  const ac = new AbortController(), info = opt.info || {}, t0 = Date.now();
+  let idle; const poke = () => { clearTimeout(idle); idle = setTimeout(() => ac.abort(), 45000); };
+  const hard = setTimeout(() => { info.cut = 'time'; ac.abort(); }, opt.cap || 90000);
+  const extra = thinkParams(opt.effort);
+  const call = (fmt, ext) => fetch(url, {
     method: 'POST', signal: ac.signal,
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.OA_KEY },
-    body: JSON.stringify({ model, messages, temperature, max_tokens: maxTokens, stream: true, ...(env.OA_EFFORT ? { reasoning_effort: env.OA_EFFORT } : {}), ...(withFormat ? { response_format: { type: 'json_object' } } : {}) }),
+    body: JSON.stringify({ model, messages, temperature, max_tokens: maxTokens, stream: true, ...(ext ? extra : {}), ...(fmt ? { response_format: { type: 'json_object' } } : {}) }),
   });
   poke();
   try {
-    let r = await call(true);
-    if (r.status === 400) r = await call(false); // some models reject response_format
+    const hasExtra = Object.keys(extra).length > 0;
+    let r = await call(true, hasExtra); info.p = hasExtra ? 'think:' + opt.effort : 'plain';
+    if (r.status === 400) { r = await call(false, hasExtra); }                       // some models reject response_format
+    if (r.status === 400 && hasExtra) { r = await call(false, false); info.p = 'think-param-rejected'; } // or the thinking switch
     if (!r.ok) throw new Error('upstream ' + r.status + ' ' + (await r.text()).slice(0, 120));
     if (!(r.headers.get('content-type') || '').includes('event-stream')) { // provider ignored stream:true
-      const msg = (await r.json())?.choices?.[0]?.message || {};
+      const j = await r.json(), ch = j?.choices?.[0] || {}, msg = ch.message || {};
+      info.f = ch.finish_reason; info.r = (msg.reasoning_content || '').length; info.c = (msg.content || '').length;
       return parseJSON(msg.content || msg.reasoning_content || '');
     }
     const rd = r.body.getReader(), dec = new TextDecoder();
@@ -264,14 +280,16 @@ async function askStream(env, model, messages, temperature, onThink, maxTokens =
         if (!line.startsWith('data:')) continue;
         const d = line.slice(5).trim(); if (d === '[DONE]') continue;
         let j; try { j = JSON.parse(d); } catch { continue; }
-        const delta = j?.choices?.[0]?.delta || {};
+        const c0 = j?.choices?.[0] || {}, delta = c0.delta || {};
+        if (c0.finish_reason) info.f = c0.finish_reason;
         const th = delta.reasoning_content || delta.reasoning || '';
-        if (th) { reasoning += th; onThink && onThink(th); }
+        if (th && typeof th === 'string') { reasoning += th; onThink && onThink(th); }
         if (delta.content) content += delta.content;
       }
     }
+    info.r = reasoning.length; info.c = content.length;
     return parseJSON(content || reasoning);
-  } finally { clearTimeout(idle); }
+  } finally { clearTimeout(idle); clearTimeout(hard); info.ms = Date.now() - t0; }
 }
 
 function parseJSON(s) {
