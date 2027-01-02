@@ -43,7 +43,7 @@ Return the lesson as "steps": an array of short strings, each one of these kinds
 - "b:<line>" blue ink for what is given or set up. "r:<line>" red ink for a warning or common mistake. "g:<line>" green ink for a key rule.
 - "!<result>" the boxed final result, at most 26 characters.
 - ">" move to the right half of the board (use it once, around the middle of the lesson).
-Write maths as plain text with Unicode: x², √, π, θ, Δ, →, ×, ÷, ≤, ≥, ½, subscripts like v₀. Never use LaTeX, markdown or emoji.
+Write maths as plain text with Unicode: x², √, π, θ, Δ, →, ×, ÷, ≤, ≥, ½, squares and cubes only as ² ³. Never use LaTeX, markdown, emoji, underscores or subscript characters: write Rmax, ux, v0, H2O, not R_max or uₓ.
 Teach like a patient JEE teacher: start from what the student knows, one idea per line, show every step of working, then the result. 12 to 24 steps.`;
 
 const SCHEMA = `Reply with one JSON object only, no other text:
@@ -80,7 +80,8 @@ function userPrompt(mode, q, ctx) {
 }
 
 const VERIFY = `Solve the problem yourself, independently and carefully. Then answer the check question.
-Reply with one JSON object only: {"final": "<final answer in a few characters, or empty if there is no single answer>", "check": <index 0-3 of the correct option>}`;
+Only after that, compare your final answer with the proposed answer below: "agrees" is true if they say the same thing in any form (same value, equivalent expression, same conclusion), false if they differ, null if the problem has no single answer.
+Reply with one JSON object only: {"final": "<your final answer in a few characters>", "check": <index 0-3 of the correct option>, "agrees": true | false | null}`;
 
 // GET tells the page whether the tutor is switched on, so it can fall back to practice if not.
 export async function onRequestGet({ env }) {
@@ -116,10 +117,13 @@ export async function onRequestPost({ request, env }) {
   let verified = null, checkOk = !!lesson.check;
   if (mode !== 'doubt' && (lesson.answer || lesson.check)) {
     try {
-      const vq = `${q ? 'Problem:\n' + q : 'The problem is in the photo.'}\n\nCheck question:\n${lesson.check ? lesson.check.q + '\nOptions: ' + lesson.check.o.map((o, i) => `${i}) ${o}`).join(' | ') : '(none)'}\n\n${VERIFY}`;
+      const vq = `${q ? 'Problem:\n' + q : 'The problem is in the photo.'}\n\nCheck question:\n${lesson.check ? lesson.check.q + '\nOptions: ' + lesson.check.o.map((o, i) => `${i}) ${o}`).join(' | ') : '(none)'}\n\n${VERIFY}\n\nProposed answer: ${lesson.answer || '(none)'}`;
       const vc = image ? [{ type: 'text', text: vq }, { type: 'image_url', image_url: { url: image } }] : vq;
       const v = await ask(env, model, [{ role: 'user', content: vc }], 0);
-      if (lesson.answer && v && typeof v.final === 'string' && v.final.trim()) verified = same(lesson.answer, v.final);
+      if (lesson.answer && v) {
+        if (v.agrees === true || v.agrees === false) verified = v.agrees || (typeof v.final === 'string' && v.final.trim() ? same(lesson.answer, v.final) : false);
+        else if (typeof v.final === 'string' && v.final.trim()) verified = same(lesson.answer, v.final) || null;
+      }
       if (lesson.check && v && Number.isInteger(+v.check)) checkOk = +v.check === lesson.check.a;
     } catch { /* leave as unverified */ }
   }
@@ -167,12 +171,14 @@ function parseJSON(s) {
   return null;
 }
 
+const SUB = { '₀':'0','₁':'1','₂':'2','₃':'3','₄':'4','₅':'5','₆':'6','₇':'7','₈':'8','₉':'9','ₓ':'x','ᵧ':'y','ₐ':'a','ₑ':'e','ₒ':'o','ᵢ':'i','ⱼ':'j','ₖ':'k','ₙ':'n','ₘ':'m','ₚ':'p','ₛ':'s','ₜ':'t','₊':'+','₋':'-' };
+const plain = s => s.replace(/[₀-₉ₓᵧₐₑₒᵢⱼₖₙₘₚₛₜ₊₋]/g, c => SUB[c] || c).replace(/(\w)_\{?(\w+)\}?/g, '$1$2').replace(/\\\(|\\\)|\$/g, '');
 const txt = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n);
 function clean(o, mode) {
   if (!o || !Array.isArray(o.steps)) return null;
   let steps = o.steps.filter(s => typeof s === 'string').map(s => txt(s, 160)).filter(Boolean).slice(0, 60)
-    .map(s => s.startsWith('#') ? '#' + txt(s.slice(1), 27) : s.startsWith('!') ? '!' + txt(s.slice(1), 54) : s);
-  const slip = o.slip && Array.isArray(o.slip.lines) ? { say: txt(o.slip.say, 160), lines: o.slip.lines.slice(0, 2).map(l => txt(l, 38)).filter(Boolean) } : null;
+    .map(plain).map(s => s.startsWith('#') ? '#' + txt(s.slice(1), 27) : s.startsWith('!') ? '!' + txt(s.slice(1), 54) : s);
+  const slip = o.slip && Array.isArray(o.slip.lines) ? { say: txt(o.slip.say, 160), lines: o.slip.lines.slice(0, 2).map(l => txt(plain(String(l)), 38)).filter(Boolean) } : null;
   if (!(mode === 'reteach' && slip && slip.lines.length)) steps = steps.filter(s => s !== '?');
   if (!steps.some(s => !s.startsWith('S:'))) return null;
   if (!steps[0].startsWith('S:')) steps.unshift('S:Let’s work through it.');
@@ -181,10 +187,10 @@ function clean(o, mode) {
   let check = null;
   const c = o.check;
   if (mode !== 'doubt' && c && Array.isArray(c.o) && c.o.length === 4 && Number.isInteger(+c.a) && +c.a >= 0 && +c.a < 4 && c.q) {
-    const opts = c.o.map(x => txt(x, 120));
-    if (new Set(opts).size === 4) check = { q: txt(c.q, 400), o: opts, a: +c.a, why: txt(c.why, 300) };
+    const opts = c.o.map(x => txt(plain(String(x)), 120));
+    if (new Set(opts).size === 4) check = { q: txt(plain(String(c.q)), 400), o: opts, a: +c.a, why: txt(plain(String(c.why || '')), 300) };
   }
-  return { title: txt(o.title, 40) || 'Lesson', subject, unit, answer: txt(o.answer, 60), steps, check, slip: mode === 'reteach' ? slip : null };
+  return { title: txt(plain(String(o.title || '')), 40) || 'Lesson', subject, unit, answer: txt(o.answer, 60), steps, check, slip: mode === 'reteach' ? slip : null };
 }
 
 // Do two short answers agree? Numbers within 1%, otherwise normalised text.
