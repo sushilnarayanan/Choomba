@@ -82,3 +82,9 @@ The D1 database (`JEE_DB`, name `samjho`) is created automatically on deploy; ta
 - Hard limits: 90 s per write, 75 s per check, 100 s for the blind solve.
 - Timings per call: `w1`/`c1` = `{ms, r: thinking chars, c: answer chars, f: finish reason, p: params used, cut}`.
 - Optional models: `OA_FAST_MODEL` (doubt/explain writer), `OA_REVIEW_MODEL` (checker and blind solve).
+
+### Model choice (from live timings, 2 Jan)
+`DeepSeek-V4-Flash-Vision` on OpenAdapter accepts the "thinking off" switch but ignores it: a doubt thought ~20,000 characters, wrote nothing and hit the length limit (61 s, twice). So:
+- Doubt / explain / re-teach writers: fast models in order (`OA_FAST_MODEL`, comma list; default `DeepSeek-V4.1-Flash,0G-GLM-5`; text-only ones skipped for photos), then the main model. A fast model that thinks past ~4,000 characters after being told not to is cut off and skipped for 30 min.
+- Main model writes new questions and does the checks, with room to think (16k tokens).
+- Speed test: set `ADMIN_TOKEN`, open `/api/jee/tutor?bench=<ADMIN_TOKEN>`. It times each model once with thinking off and default (`ms`, `r` = thinking chars, `ok`).

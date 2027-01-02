@@ -88,7 +88,9 @@ const REVIEW = `You are a strict JEE examiner. A tutor wrote the lesson below fo
 Reply with one JSON object only: {"final": "<your answer in a few characters>", "agrees": true | false | null, "errors": ["<one short line per real error; empty if none>"], "check": <index 0-3, or null if there is no check question>}`;
 
 // GET tells the page whether the tutor is switched on, so it can fall back to practice if not.
-export async function onRequestGet({ env }) {
+export async function onRequestGet({ request, env }) {
+  const t = new URL(request.url).searchParams.get('bench');
+  if (t && env.ADMIN_TOKEN && t === env.ADMIN_TOKEN && ready(env)) return json({ ok: true, results: await bench(env) });
   return json({ ok: true, on: ready(env) });
 }
 
@@ -146,7 +148,9 @@ async function pipeline(env, mode, lang, q, image, ctx, send) {
   const known = txt(ctx.key, 200);
   const board = typeof ctx.board === 'string' ? ctx.board.slice(0, 2500) : '';
   const E = { write: known ? (env.OA_THINK_ANCHORED || 'none') : (env.OA_THINK_WRITE || 'low'), check: env.OA_THINK_CHECK || 'low', solve: env.OA_THINK_SOLVE || 'default' };
-  const fast = known && env.OA_FAST_MODEL ? env.OA_FAST_MODEL : model;
+  // Who writes: for doubts / explain / re-teach (answer known), fast models that really stop thinking when told;
+  // for new questions, the main model with room to think.
+  const writers = known ? fastModels(env, !!image, model) : [model];
   const task = mode === 'doubt' ? `Problem:\n${q || '(in the photo)'}\n\nThe student's doubt: ${ctx.doubt || ''}` : `Problem:\n${q || '(in the photo)'}`;
 
   const ck = await cacheKey(mode, lang, q, image, ctx);
@@ -154,7 +158,7 @@ async function pipeline(env, mode, lang, q, image, ctx, send) {
 
   // Blind independent solve, started now, in parallel with the lesson (new questions only).
   const solveP = !known && mode === 'lesson'
-    ? askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n${SOLVE}`) }], 0, ping, 6000, { effort: E.solve, cap: 100000, info: (ms.solveInfo = {}) }).then(v => { ms.solve = Date.now() - T0; return v; }).catch(() => null)
+    ? askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n${SOLVE}`) }], 0, ping, 16000, { effort: E.solve, cap: 100000, info: (ms.solveInfo = {}) }).then(v => { ms.solve = Date.now() - T0; return v; }).catch(() => null)
     : null;
 
   let feedback = '';
@@ -164,7 +168,7 @@ async function pipeline(env, mode, lang, q, image, ctx, send) {
       (board ? `\n\nThe lesson the student watched (already checked and correct):\n${board}` : '') +
       (feedback ? `\n\nAn examiner rejected your previous lesson for these reasons. Fix them; be careful:\n${feedback}` : '');
     const wi = ms['w' + attempt] = {};
-    let raw = null; try { raw = await askStream(env, fast, [{ role: 'system', content: system(lang) }, { role: 'user', content: withImg(prompt) }], attempt === 1 ? 0.4 : 0.2, ping, 8000, { effort: attempt === 1 ? E.write : (known ? 'none' : 'low'), cap: 90000, info: wi }); } catch (e) { wi.err = String(e.message || e).slice(0, 80); }
+    const raw = await writeWith(env, writers, [{ role: 'system', content: system(lang) }, { role: 'user', content: withImg(prompt) }], attempt === 1 ? 0.4 : 0.2, ping, known, wi);
     const lesson = clean(raw, mode);
     ms['write' + attempt] = Date.now() - t1;
     if (!lesson) { feedback = '- The reply was not valid JSON in the required format.'; continue; }
@@ -177,7 +181,7 @@ async function pipeline(env, mode, lang, q, image, ctx, send) {
     const t2 = Date.now();
     let v = null;
     try {
-      v = await askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n--- LESSON ---\n${lessonText}\n--- END ---\n\n${ref ? CHECK(ref, src, mode) : REVIEW}`) }], 0, ping, ref ? 4000 : 8000, { effort: E.check, cap: 75000, info: (ms['c' + attempt] = {}) });
+      v = await askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n--- LESSON ---\n${lessonText}\n--- END ---\n\n${ref ? CHECK(ref, src, mode) : REVIEW}`) }], 0, ping, 16000, { effort: E.check, cap: 90000, info: (ms['c' + attempt] = {}) });
     } catch { v = null; }
     ms['check' + attempt] = Date.now() - t2;
     if (!v) { feedback = ''; if (attempt === 2) break; continue; }
@@ -197,6 +201,38 @@ async function pipeline(env, mode, lang, q, image, ctx, send) {
   }
   ms.total = Date.now() - T0;
   return { ok: false, error: 'unverified', ms };
+}
+
+// Models that ignore "thinking off" can spend a minute thinking and write nothing. We try fast
+// models in order, cut any that keeps thinking after being told not to, and remember which failed.
+const BAD = new Map(); // model -> time it last failed, per Worker instance
+function fastModels(env, image, main) {
+  const list = (env.OA_FAST_MODEL ? env.OA_FAST_MODEL.split(',') : ['DeepSeek-V4.1-Flash', '0G-GLM-5']).map(x => x.trim()).filter(Boolean);
+  const TEXT_ONLY = /glm|hy3/i;
+  const ok = list.filter(m => !(image && TEXT_ONLY.test(m)) && !(BAD.get(m) > Date.now() - 30 * 60e3));
+  return [...new Set([...ok, main])];
+}
+async function writeWith(env, models, messages, temperature, ping, known, wi) {
+  for (const m of models) {
+    const info = wi[m] = {};
+    const fast = known && m !== models[models.length - 1];
+    try {
+      const out = await askStream(env, m, messages, temperature, ping, fast ? 6000 : 16000,
+        { effort: known ? 'none' : 'low', cap: fast ? 45000 : 90000, maxThink: fast ? 4000 : 0, info });
+      if (out && Array.isArray(out.steps)) { wi.by = m; return out; }
+      info.err = 'no lesson';
+    } catch (e) { info.err = String(e.message || e).slice(0, 60); }
+    if (fast) BAD.set(m, Date.now());
+  }
+  return null;
+}
+
+// GET /api/jee/tutor?bench=<ADMIN_TOKEN>: time each model once on a tiny request. Set ADMIN_TOKEN first.
+export async function bench(env) {
+  const models = [...new Set([...(env.OA_FAST_MODEL ? env.OA_FAST_MODEL.split(',') : []), 'DeepSeek-V4.1-Flash', '0G-GLM-5', 'Hy3', 'auto-lite', modelOf(env)].map(x => x.trim()).filter(Boolean))];
+  const msg = [{ role: 'user', content: 'Reply with JSON only: {"steps": ["S:In a concave mirror, 1/v + 1/u = 1/f.", "!f = R/2"]}' }];
+  const run = async (m, effort) => { const info = {}; let ok = false; try { const o = await askStream(env, m, msg, 0, null, 3000, { effort, cap: 60000, info }); ok = !!(o && o.steps); } catch (e) { info.err = String(e.message || e).slice(0, 80); } return { model: m, effort, ok, ...info }; };
+  return Promise.all(models.flatMap(m => [run(m, 'none'), run(m, 'default')]));
 }
 
 const SOLVE = `Solve this JEE problem yourself, carefully. Reply with one JSON object only: {"final": "<the final answer in a few characters: option text, number with unit, or expression>"}`;
@@ -283,7 +319,8 @@ async function askStream(env, model, messages, temperature, onThink, maxTokens =
         const c0 = j?.choices?.[0] || {}, delta = c0.delta || {};
         if (c0.finish_reason) info.f = c0.finish_reason;
         const th = delta.reasoning_content || delta.reasoning || '';
-        if (th && typeof th === 'string') { reasoning += th; onThink && onThink(th); }
+        if (th && typeof th === 'string') { reasoning += th; onThink && onThink(th);
+          if (opt.maxThink && !content && reasoning.length > opt.maxThink) { info.cut = 'overthink'; info.r = reasoning.length; ac.abort(); throw new Error('overthink'); } }
         if (delta.content) content += delta.content;
       }
     }
