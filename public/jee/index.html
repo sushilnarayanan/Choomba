@@ -140,6 +140,9 @@ body.focus .nav,body.focus .tabs{display:none}body.focus{padding-bottom:0}
 @media(max-width:880px){.exam{grid-template-columns:minmax(0,1fr)}.exam aside{order:-1;position:static!important}.pals{max-height:118px}.exam .timer{font-size:28px}}
 .exam aside{position:sticky;top:84px}
 .timer{font-family:"Space Grotesk";font-size:40px;font-weight:700}
+.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-bottom:20px}.stepn{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;margin-bottom:8px}
+.card.next{border:2px solid var(--ink)}.card.next h2{margin:10px 0 6px}.card.next h2 small{font-size:15px;color:var(--mut);font-weight:500;margin-left:6px}.card.next .pill{display:inline-block;width:auto;justify-self:start;align-self:start}.card.next{display:block}.card.next h2{margin:12px 0 8px}.card.next p{margin:0 0 16px}
+.mbar{margin:12px 0}.mbar div{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}.mbar i{display:block;height:8px;border-radius:99px;background:var(--card);overflow:hidden}.mbar em{display:block;height:100%;background:var(--ok);border-radius:99px}
 .pals{display:grid;gap:6px;max-height:48vh;overflow:auto;padding-right:2px}.palh{font-size:12px;font-weight:600;color:var(--mut);margin-top:6px;text-transform:uppercase;letter-spacing:.04em}
 .pgo{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:6px 6px 6px 14px;font:inherit;font-size:14px;display:inline-flex;align-items:center;gap:10px;cursor:pointer}.pgo b{background:var(--blue);color:#fff;border-radius:999px;padding:5px 12px;font-weight:600}
 .ppro{background:var(--ink);color:var(--bg);border-radius:6px;padding:2px 7px;font-weight:700;font-size:12px;margin-right:4px}
@@ -282,11 +285,12 @@ const $=id=>document.getElementById(id);
 const view=$('view');
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
-const daysLeft=()=>Math.max(0,Math.round((new Date(2027,0,20)-today())/864e5));
+const EX=()=>today()<=new Date(2027,0,31)?{d:new Date(2027,0,20),s:'Session 1'}:{d:new Date(2027,3,2),s:'Session 2'};
+const daysLeft=()=>Math.max(0,Math.round((EX().d-today())/864e5));
 const KEY='samjho-v3';
 let saved={plan:null,mast:[]};try{saved={...saved,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}};
-let S={tab:'ask',view:null,res:null,elim:0,chap:'Kinematics',sub:'Physics'};
+let S={tab:'today',view:null,res:null,elim:0,chap:'Kinematics',sub:'Physics'};
 let timers=[],M=null,PR=null;
 const clearT=()=>{timers.forEach(t=>{clearTimeout(t);clearInterval(t)});timers=[]};
 
@@ -533,7 +537,7 @@ const figHTML=q=>q.fig?`<img class="qfig" src="fig/${q.fig}.webp" alt="Figure fo
 const withTerms=q=>{let h=q.q;(q.terms||[]).forEach(([w,d])=>{h=h.replace(w,`<span class="term" tabindex="0" data-d="${d.replace(/"/g,'&quot;')}">${w}</span>`)});return h};
 
 /* ---------- views ---------- */
-const TABS=[['ask','Ask'],['home','Practise'],['learn','Learn'],['tests','Tests'],['strat','Strategy']];
+const TABS=[['today','Today'],['learn','Chapters'],['tests','Tests'],['ask','Doubts'],['strat','Strategy']];
 const WAYS=[
  {k:'weak',t:'Find my weak spots',s:'Take a 15-minute quick mock. I’ll teach whatever you miss.',i:'<svg viewBox="0 0 44 44"><circle cx="20" cy="20" r="12" fill="none" stroke="#2456e8" stroke-width="3"/><path d="M29 29 L38 38" stroke="#2456e8" stroke-width="3.5" stroke-linecap="round"/></svg>'},
  {k:'repeat',t:'Revise what repeats',s:'Practise the concepts JEE Main asks most often.',i:'<svg viewBox="0 0 44 44"><path d="M8 34 V22 M18 34 V12 M28 34 V18 M38 34 V8" stroke="#e0443a" stroke-width="4" stroke-linecap="round"/></svg>'},
@@ -556,7 +560,7 @@ function homeV(){
 }
 function learnV(){
   const C=chOf(S.sub);if(!C.find(c=>c[0]===S.chap))S.chap=C[0][0];const mx=C[0][1],cnt=(C.find(c=>c[0]===S.chap)||[,0])[1],N=S.sub==='Physics'?PYQ_N:SUBN(S.sub);
-  return `<div class="ph"><div><h1>Learn</h1><p>Chapters ranked by how often JEE Main asks them</p></div></div>
+  return `<div class="ph"><div><h1>Chapters</h1><p>Ranked by how often JEE Main 2025 asked them. Practise any chapter on your own here.</p></div></div>
   <div class="subj">${['Physics','Chemistry','Maths'].map(x=>SUBN(x)?`<button class="${S.sub===x?'on':''}" data-sub="${x}">${x}</button>`:`<button disabled>${x} · soon</button>`).join('')}</div>
   <div class="split">
    <div class="card"><h3>Chapters</h3><div>${C.map(([n,c])=>`<button class="ch ${S.chap===n?'on':''}" data-ch="${n}"><span>${nm(n)}</span><i style="width:${c/mx*100}%"></i><b>${c}</b></button>`).join('')}</div><p class="note">Questions per chapter in ${N} ${S.sub} questions from ${PYQ_PAPERS} JEE Main 2025 papers, checked against NTA's final keys.</p></div>
@@ -592,11 +596,11 @@ function stratV(){
 }
 
 /* practice */
-function startPractice(set,label,checkFirst){PR={set,i:0,pick:null,ph:checkFirst?'check':'ask',vi:0,label,mast:0,taught:0};S.view='practice';scrollTo(0,0);render()}
+function startPractice(set,label,checkFirst,plan){PR={set,i:0,pick:null,ph:checkFirst?'check':'ask',vi:0,label,mast:0,taught:0,plan:plan??null};S.view='practice';scrollTo(0,0);render()}
 function practiceV(){
   if(PR.ph==='done')return `<div class="ph"><div><h1>Set complete</h1><p>${PR.label}</p></div></div>
    <div class="big"><div><div class="num">${PR.mast}/${PR.set.length}</div>mastered</div><div><div class="num">${PR.taught}</div>board lessons</div><div><div class="num">${daysLeft()}</div>days left</div></div>
-   <div class="row"><button class="btn" data-tab="learn">Pick another topic</button><button class="btn ghost" data-go="mock">Take a quick mock</button></div>`;
+   ${PR.plan!=null?`<div class="row"><button class="btn" data-tab="today">Back to today’s plan</button></div>`:`<div class="row"><button class="btn" data-tab="learn">Pick another chapter</button><button class="btn ghost" data-tab="today">Back to Today</button></div>`}`;
   const q=Q[PR.set[PR.i]],chk=PR.ph==='check'||PR.ph==='mastered'||PR.ph==='notyet',c=chk?q.chk:q,answered=['right','wrong','mastered','notyet'].includes(PR.ph);
   let opts;
   if(c.o)opts=`<div class="opts">${c.o.map((o,k)=>{let cl='';if(answered){if(k===c.a||(c.alt||[]).includes(k))cl='ok';else if(k===PR.pick)cl='bad'}else if(k===PR.pick)cl='sel';return `<button class="opt ${cl}" data-op="${k}" ${answered?'disabled':''}><em>${'ABCD'[k]}</em>${optHTML(c,k)}</button>`}).join('')}</div>`;
@@ -632,13 +636,13 @@ function bindPractice(){
   view.querySelectorAll('[data-op]').forEach(b=>b.onclick=()=>{PR.pick=+b.dataset.op;render()});
   const ni=$('ni');if(ni&&!ni.disabled){ni.oninput=()=>{PR.pick=ni.value.trim();const b=$('chkb');if(b)b.disabled=!PR.pick};ni.focus({preventScroll:true})}
   const cb=$('chkb');if(cb)cb.onclick=()=>{
-    const ok=c.o?(PR.pick===c.a||(c.alt||[]).includes(PR.pick)):[c.a,...(c.alt||[])].some(v=>Math.abs(parseFloat(PR.pick)-v)<1e-6);track(chk?'check_answered':'question_answered',{q:PR.set[PR.i],correct:ok});if(chk&&ok)track('check_passed',{q:PR.set[PR.i]});
+    const ok=c.o?(PR.pick===c.a||(c.alt||[]).includes(PR.pick)):[c.a,...(c.alt||[])].some(v=>Math.abs(parseFloat(PR.pick)-v)<1e-6);track(chk?'check_answered':'question_answered',{q:PR.set[PR.i],correct:ok});if(!chk){att(q.id,ok);persist()}if(chk&&ok)track('check_passed',{q:PR.set[PR.i]});
     if(!chk){if(ok){PR.ph='right';render()}else{PR.ph='wrong';render();PR.taught++;const m=missFor(q,PR.pick,false);timers.push(setTimeout(()=>openBoard(q.L,0,m,toCheck),RM?0:700))}}
     else{if(ok){PR.ph='mastered';PR.mast++;if(!saved.mast.includes(q.id)){saved.mast.push(q.id);persist()}}else PR.ph='notyet';render()}
   };
   const t=$('teach');if(t)t.onclick=()=>{PR.taught++;openBoard(q.L,0,PR.ph==='wrong'?missFor(q,PR.pick,false):null,PR.ph==='right'?null:toCheck)};
   const t2=$('teach2');if(t2)t2.onclick=()=>{PR.taught++;PR.vi=(PR.vi+1)%2;openBoard(q.L,PR.vi,missFor(q,PR.pick,true),toCheck)};
-  const n=$('next');if(n)n.onclick=()=>{if(PR.i<PR.set.length-1){PR.i++;PR.pick=null;PR.ph='ask';PR.vi=0}else PR.ph='done';scrollTo(0,0);render()};
+  const n=$('next');if(n)n.onclick=()=>{if(PR.i<PR.set.length-1){PR.i++;PR.pick=null;PR.ph='ask';PR.vi=0}else{PR.ph='done';planChapterDone()}scrollTo(0,0);render()};
   $('px').onclick=()=>{S.view=null;render()};
 }
 function toCheck(){if(!PR)return;PR.ph='check';PR.pick=null;S.view='practice';render();scrollTo(0,0)}
@@ -647,7 +651,7 @@ function toCheck(){if(!PR)return;PR.ph='check';PR.pick=null;S.view='practice';re
 const SUBS=['Physics','Chemistry','Maths'];
 const FULLP=(()=>{const c={};Q.forEach(q=>{c[q.paper]=(c[q.paper]||0)+1});return Object.keys(c).filter(p=>c[p]===75).sort()})();
 const paperName=p=>{const [d,sh]=p.split('_'),t=new Date(d+'T12:00:00');return `${t.getDate()} ${t.toLocaleString('en-IN',{month:'short'})} 2025 · Shift ${sh.slice(1)}`};
-const MK={quick:{t:'Quick mock',per:[2,1],dur:15*60},full:{t:'Full mock',per:[20,5],dur:180*60},sec:{t:'sectional',per:[20,5],dur:60*60}};
+const MK={checkup:{t:'Check-up',per:[4,1],dur:25*60},quick:{t:'Quick mock',per:[2,1],dur:15*60},full:{t:'Full mock',per:[20,5],dur:180*60},sec:{t:'sectional',per:[20,5],dur:60*60}};
 const okAns=(q,a)=>q.o?(a===q.a||(q.alt||[]).includes(a)):[q.a,...(q.alt||[])].some(v=>Math.abs(parseFloat(a)-v)<1e-6);
 function draw(sub,nm,nn){
   const seen=new Set(saved.seen||[]),ix=Q.map((q,i)=>i).filter(i=>Q[i].sub===sub);
@@ -656,7 +660,8 @@ function draw(sub,nm,nn){
 }
 function startMock(kind='quick',arg){
   let set,title,dur;
-  if(kind==='paper'){set=SUBS.flatMap(sub=>{const l=Q.map((q,i)=>i).filter(i=>Q[i].paper===arg&&Q[i].sub===sub).sort((x,y)=>Q[x].qn-Q[y].qn);return [...l.filter(i=>Q[i].o),...l.filter(i=>!Q[i].o)]});title='JEE Main '+paperName(arg);dur=180*60}
+  if(kind==='day'){set=dayCheckSet();title='Today’s check';dur=Math.max(360,set.length*80)}
+  else if(kind==='paper'){set=SUBS.flatMap(sub=>{const l=Q.map((q,i)=>i).filter(i=>Q[i].paper===arg&&Q[i].sub===sub).sort((x,y)=>Q[x].qn-Q[y].qn);return [...l.filter(i=>Q[i].o),...l.filter(i=>!Q[i].o)]});title='JEE Main '+paperName(arg);dur=180*60}
   else{const m=MK[kind],subs=kind==='sec'?[arg]:SUBS;set=subs.flatMap(sub=>draw(sub,...m.per));title=kind==='sec'?arg+' sectional':m.t;dur=m.dur}
   const n=set.length;M={kind,arg,title,set,i:0,ans:Array(n).fill(null),mark:Array(n).fill(false),secs:Array(n).fill(0),end:Date.now()+dur*1000,dur,qs:performance.now(),confirm:false,exit:false};
   saveMock();S.view='mock';scrollTo(0,0);render();track('mock_started',{kind,n});
@@ -667,6 +672,7 @@ function openMock(){try{const m=JSON.parse(localStorage.getItem('samjho-mock')||
 function resumeMock(){const m=openMock();if(!m)return;M={...m,qs:performance.now(),confirm:false,exit:false};S.view='mock';scrollTo(0,0);render()}
 const fmt=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${x}`:`${m}:${x}`};
 const mleft=()=>(M.end-Date.now())/1000;
+
 function mockV(){
   const q=Q[M.set[M.i]],a=M.ans[M.i],n=M.set.length,multi=new Set(M.set.map(i=>Q[i].sub)).size>1;
   const pal=SUBS.map(sub=>{const ks=M.set.map((qi,k)=>Q[qi].sub===sub?k:-1).filter(k=>k>=0);return ks.length?`${multi?`<div class="palh">${sub}</div>`:''}<div class="pal">${ks.map(k=>`<button class="pn ${k===M.i?'cur':''} ${M.ans[k]!==null&&M.ans[k]!==''?'ans':''} ${M.mark[k]?'mk':''}" data-pn="${k}" aria-label="Question ${k+1}">${k+1}</button>`).join('')}</div>`:''}).join('');
@@ -695,6 +701,10 @@ function submit(){
   M.secs[M.i]+=(performance.now()-M.qs)/1000;
   const rows=M.set.map((qi,k)=>{const q=Q[qi],a=M.ans[k];let st='skip';if(a!==null&&a!=='')st=okAns(q,a)?'ok':'bad';return{st,a,secs:Math.round(M.secs[k]),sub:q.sub}});
   S.res={title:M.title,kind:M.kind,set:M.set.slice(),rows,sc:rows.reduce((s,r)=>s+(r.st==='ok'?4:r.st==='bad'?-1:0),0),neg:rows.filter(r=>r.st==='bad').length};
+  rows.forEach((r,k)=>{if(r.st!=='skip')att(Q[M.set[k]].id,r.st==='ok')});
+  if(M.kind==='checkup'){saved.start=1;saved.day=null}
+  if(M.kind==='full'||M.kind==='paper')saved.lastFull=Date.now();
+  if(M.kind==='day'&&saved.day){saved.day.quiz={sc:S.res.sc,n:rows.length,ok:rows.filter(r=>r.st==='ok').length}}
   const ids=M.set.map(i=>Q[i].id);saved.seen=[...new Set([...(saved.seen||[]).filter(x=>!ids.includes(x)),...ids])].slice(-3000);persist();dropMock();
   S.view='result';scrollTo(0,0);render();track('mock_submitted',{kind:M.kind,n:rows.length,score:S.res.sc,neg:S.res.neg});
 }
@@ -708,7 +718,7 @@ function resultV(){
   <div class="split">
    <div class="card"><h3>${miss.length?`Learn what you missed (${miss.length})`:'You got every question right'}</h3>${miss.map(([r,k])=>{const q=Q[R.set[k]];return `<div class="li"><div><b>Q${k+1} · ${L[r.st]}</b><small>${q.sub} · ${q.tp}</small></div><button class="btn ghost" data-learn="${k}">Learn on the board</button></div>`}).join('')}</div>
    <div class="g">${n<=25?`<div class="card"><h3>Time per question</h3>${R.rows.map((r,k)=>`<div class="tb"><span>Q${k+1}</span><i class="${r.st}" style="width:${Math.max(4,r.secs/mx*100)}%"></i><b>${r.secs}s</b></div>`).join('')}</div>`:`<div class="card"><h3>Time</h3><p>${fmt(R.rows.reduce((s,r)=>s+r.secs,0))} used. Slowest: ${R.rows.map((r,k)=>[r.secs,k]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(([t,k])=>`Q${k+1} (${fmt(t)})`).join(', ')}.</p></div>`}
-   <div class="card soft"><p>${R.kind==='sec'?`That's ${Math.max(0,R.sc)}/100 for ${bySub[0].sub}.`:R.kind==='quick'?`A rough read from ${n} questions. Take a full mock for a real picture.`:`Aim to cut negatives first: each wrong answer cost you 5 marks against leaving it.`}</p><div class="row"><button class="btn" data-tab="tests">Take another</button></div></div></div>
+   <div class="card soft"><p>${R.kind==='checkup'?`Your plan now starts with the chapters you found hardest, weighted by how often JEE Main asks them.`:R.kind==='day'?`Today’s chapters are saved. Anything you missed comes back in a later plan.`:R.kind==='sec'?`That's ${Math.max(0,R.sc)}/100 for ${bySub[0].sub}.`:R.kind==='quick'?`A rough read from ${n} questions. Take a full mock for a real picture.`:`Aim to cut negatives first: each wrong answer cost you 5 marks against leaving it.`}</p><div class="row">${R.kind==='checkup'?'<button class="btn" data-tab="today">See my plan</button>':R.kind==='day'?'<button class="btn" data-tab="today">Back to Today</button>':'<button class="btn" data-tab="tests">Take another</button>'}</div></div></div>
   </div>`;
 }
 
@@ -871,7 +881,7 @@ function askV(){
   <div class="how3">
 ${[1,2,3].map(i=>`<div class="card"><b>${tr('s'+i)}</b><p>${tr('t'+i)}</p></div>`).join('')}
   </div>
-  <div class="card soft"><div class="ph"><div><h3>${tr('pre')}</h3><p class="note">${Q.length} questions from ${PYQ_PAPERS} JEE Main 2025 papers, every answer checked against NTA’s final key.</p></div><button class="btn ghost" data-tab="home">${tr('preb')}</button></div></div>`;
+  <div class="card soft"><div class="ph"><div><h3>${tr('pre')}</h3><p class="note">${Q.length} questions from ${PYQ_PAPERS} JEE Main 2025 papers, every answer checked against NTA’s final key.</p></div><button class="btn ghost" data-tab="today">${tr('preb')}</button></div></div>`;
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 async function shrink(file){
@@ -918,6 +928,88 @@ async function reteach(){
 }
 
 /* ---------- render ---------- */
+/* ---------- the revision loop: check-up → today's 3 chapters → today's check → tomorrow ---------- */
+const dayKey=()=>{const d=today();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const UNITS=(()=>{const u={};Q.forEach((q,i)=>{const k=q.sub+'|'+q.unit;(u[k]=u[k]||{sub:q.sub,unit:q.unit,ix:[]}).ix.push(i)});return Object.values(u)})();
+const SUBTOT={};Q.forEach(q=>{SUBTOT[q.sub]=(SUBTOT[q.sub]||0)+1});
+const IDX={};Q.forEach((q,i)=>{IDX[q.id]=i});
+function att(id,ok){const A=saved.att=saved.att||{},a=A[id]||{n:0,w:0};a.n++;if(!ok)a.w++;a.last=ok?1:0;a.t=Date.now();A[id]=a}
+const solid=id=>saved.mast.includes(id)||!!(saved.att&&saved.att[id]&&saved.att[id].last===1);
+const shaky=id=>!saved.mast.includes(id)&&!!(saved.att&&saved.att[id]&&saved.att[id].last===0);
+const unitStat=u=>{const ids=u.ix.map(i=>Q[i].id);return {n:ids.length,ok:ids.filter(solid).length,bad:ids.filter(shaky).length}};
+function pickUnit(sub,avoid){
+  const rank=UNITS.filter(u=>u.sub===sub).map(u=>{const st=unitStat(u),left=st.n-st.ok;
+    const sc=(u.ix.length/SUBTOT[sub])*(left/st.n)*(1+1.5*Math.min(3,st.bad))*(avoid.has(u.unit)?0.25:1);return {u,sc,left}}).filter(x=>x.left>0).sort((a,b)=>b.sc-a.sc);
+  return rank.length?rank[0].u:UNITS.filter(u=>u.sub===sub).sort((a,b)=>b.ix.length-a.ix.length)[0];
+}
+function setFor(u){
+  const by=f=>u.ix.filter(i=>f(Q[i].id));
+  const a=[...by(shaky),...by(id=>!saved.att||!saved.att[id]),...by(id=>!solid(id)&&!shaky(id)&&saved.att&&saved.att[id])];
+  const out=[...new Set(a)].slice(0,8);
+  for(const i of u.ix){if(out.length>=Math.min(8,u.ix.length)||out.length>=5&&out.length>=a.length)break;if(!out.includes(i))out.push(i)}
+  return out.map(i=>Q[i].id);
+}
+function newPlan(round){
+  const recent=new Set((saved.hist||[]).slice(-2).flatMap(h=>h.units));
+  const ch=SUBS.map(sub=>{const u=pickUnit(sub,recent);return {sub,unit:u.unit,ids:setFor(u),done:false}});
+  saved.hist=[...(saved.hist||[]),{key:dayKey(),units:ch.map(c=>c.unit)}].slice(-6);
+  return {key:dayKey(),t0:Date.now(),round,ch,quiz:null};
+}
+function ensureDay(){
+  if(!saved.start)return null;
+  if(!saved.day||saved.day.key!==dayKey()){saved.dayN=(saved.dayN||0)+1;saved.day=newPlan(1);persist()}
+  return saved.day;
+}
+const doneIn=(c,d)=>c.ids.filter(id=>saved.att&&saved.att[id]&&saved.att[id].t>=d.t0).length;
+function planChapterDone(){const d=saved.day;if(!PR||PR.plan==null||!d||!d.ch[PR.plan])return;d.ch[PR.plan].done=true;persist();track('plan_chapter_done',{unit:d.ch[PR.plan].unit})}
+function startChapter(k){
+  const d=ensureDay(),c=d.ch[k],todo=c.ids.filter(id=>!(saved.att&&saved.att[id]&&saved.att[id].t>=d.t0)).map(id=>IDX[id]).filter(i=>i!=null);
+  const set=todo.length?todo:c.ids.map(id=>IDX[id]).filter(i=>i!=null);
+  startPractice(set,`${nm(c.unit)} · ${c.sub}`,false,k);track('plan_chapter_started',{unit:c.unit});
+}
+function dayCheckSet(){
+  const d=saved.day;if(!d)return draw('Physics',2,1);
+  return d.ch.flatMap(c=>{const u=UNITS.find(x=>x.sub===c.sub&&x.unit===c.unit);const inSet=new Set(c.ids);
+    const pool=[...u.ix.filter(i=>!inSet.has(Q[i].id)&&!solid(Q[i].id)),...u.ix.filter(i=>shaky(Q[i].id)),...u.ix.filter(i=>!inSet.has(Q[i].id)),...u.ix];
+    return [...new Set(pool)].slice(0,3)});
+}
+function todayV(){
+  if(!saved.start)return `<div class="ph"><div><h1>Revise for JEE Main, one day at a time</h1><p>${daysLeft()} days to ${EX().s}. Here’s how it works.</p></div></div>
+  <div class="steps3">
+   <div class="card"><span class="stepn">1</span><h3>A 15-question check-up</h3><p>Real JEE Main 2025 questions across Physics, Chemistry and Maths. 25 minutes. It shows where you stand.</p></div>
+   <div class="card"><span class="stepn">2</span><h3>Three chapters a day</h3><p>One per subject, picked from your weak spots and what JEE Main asks most. Get a question wrong and the whiteboard teaches your exact slip.</p></div>
+   <div class="card"><span class="stepn">3</span><h3>Prove it, then tomorrow</h3><p>A short check on today’s chapters closes the day. What you still miss comes back in a later plan.</p></div>
+  </div>
+  <div class="row"><button class="btn" id="tstart">Start the check-up</button><button class="link" id="tskip">Skip it and plan from exam weightage</button></div>
+  <p class="note" style="margin-top:14px">Stuck on a doubt from class? Use <b>Doubts</b> to ask the tutor anything, any time.</p>`;
+  const d=ensureDay(),nd=d.ch.filter(c=>c.done).length,k=d.ch.findIndex(c=>!c.done);
+  const next=k>=0?(()=>{const c=d.ch[k],x=doneIn(c,d);return `<span class="pill">Next</span><h2>${nm(c.unit)} <small>${c.sub}</small></h2><p>${c.ids.length} real JEE Main 2025 questions${x?` · ${x} done`:''}. Get one wrong and the board teaches it.</p><div class="row"><button class="btn" data-chap="${k}">${x?'Continue':'Start'}</button></div>`})()
+    :!d.quiz?`<span class="pill">Last step</span><h2>Today’s check</h2><p>${dayCheckSet().length} questions from today’s three chapters, about ${Math.round(dayCheckSet().length*80/60)} minutes. This is how you know it stuck.</p><div class="row"><button class="btn" id="tquiz">Start today’s check</button></div>`
+    :`<span class="pill" style="background:var(--ok);color:#fff">Day ${saved.dayN} done</span><h2>You scored ${d.quiz.ok}/${d.quiz.n} on today’s check</h2><p>Tomorrow’s plan will be ready when you open Samjho. Want more today?</p><div class="row"><button class="btn" id="tround">Do another round</button><button class="btn ghost" data-tab="tests">Take a full mock</button></div>`;
+  const subs=SUBS.map(sub=>{const us=UNITS.filter(u=>u.sub===sub),n=us.reduce((a,u)=>a+u.ix.length,0),ok=us.reduce((a,u)=>a+unitStat(u).ok,0);return `<div class="mbar"><div><span>${sub}</span><b>${ok}/${n}</b></div><i><em style="width:${Math.max(1.5,ok/n*100)}%"></em></i></div>`}).join('');
+  const lastMock=saved.lastFull?Math.floor((Date.now()-saved.lastFull)/864e5):null;
+  return `<div class="ph"><div><h1>Day ${saved.dayN}${d.round>1?` · round ${d.round}`:''}</h1><p>${daysLeft()} days to ${EX().s} · ${nd} of 3 chapters done today</p></div></div>
+  <div class="split" style="align-items:start">
+   <div class="card next">${next}</div>
+   <div class="card"><h3>Today’s plan</h3>${d.ch.map((c,i)=>`<div class="li"><div><b>${c.done?'✓ ':''}${nm(c.unit)}</b><small>${c.sub} · ${doneIn(c,d)}/${c.ids.length} done</small></div>${c.done?'<span class="pill" style="background:var(--ok);color:#fff">Done</span>':i===k?`<button class="btn ghost" data-chap="${i}">Go</button>`:'<span class="pill grey">Up next</span>'}</div>`).join('')}
+    <div class="li"><div><b>${d.quiz?'✓ ':''}Today’s check</b><small>${d.quiz?`${d.quiz.ok}/${d.quiz.n} correct`:'After the three chapters'}</small></div></div></div>
+  </div>
+  <div class="g g2" style="align-items:start">
+   <div class="card"><h3>Questions you’ve got right</h3>${subs}<p class="note">Out of ${Q.length} real JEE Main 2025 questions. Right first time, or right after a board lesson.</p></div>
+   <div class="g">
+    <div class="card soft"><h3>${lastMock===null?'Take your first full mock':lastMock>=4?`Last full mock: ${lastMock} days ago`:'Full mocks'}</h3><p>75 questions, 3 hours, scored like the real paper. Once every 4–5 days is enough.</p><div><button class="btn ghost" data-tab="tests">Go to Tests</button></div></div>
+    <div class="card soft"><h3>Stuck on something?</h3><p>Ask the tutor any doubt, typed or as a photo. It teaches on the board and checks you got it.</p><div><button class="btn ghost" data-tab="ask">Ask a doubt</button></div></div>
+   </div>
+  </div>`;
+}
+function bindToday(){
+  const a=$('tstart');if(a)a.onclick=()=>{track('checkup_started');startMock('checkup')};
+  const b=$('tskip');if(b)b.onclick=()=>{saved.start=1;saved.day=null;persist();track('checkup_skipped');render()};
+  view.querySelectorAll('[data-chap]').forEach(x=>x.onclick=()=>startChapter(+x.dataset.chap));
+  const q=$('tquiz');if(q)q.onclick=()=>startMock('day');
+  const r=$('tround');if(r)r.onclick=()=>{saved.day=newPlan((saved.day.round||1)+1);persist();track('plan_round');render()};
+}
+
 /* ---------- Samjho Pro: a 2-day trial on this device, then a pass key from the buyer's email ---------- */
 const lsg=(k,d)=>{try{return localStorage.getItem(k)??d}catch(e){return d}},lss=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
 const DEV=(()=>{let d=lsg('samjho-dev','');if(!/^[a-f0-9]{32}$/.test(d)){d=[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');lss('samjho-dev',d)}return d})();
@@ -948,7 +1040,7 @@ async function proActivate(k){
 const dmy=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 const hleft=t=>{const h=Math.max(0,Math.round((t-Date.now())/36e5));return h>=24?`${Math.floor(h/24)}d ${h%24}h`:`${h}h`};
 function proPill(){
-  if(PRO.on!==true)return `<b>${daysLeft()} days</b> to Session 1`;
+  if(PRO.on!==true)return `<b>${daysLeft()} days</b> to ${EX().s}`;
   if(PRO.st==='pro')return `<span class="ppro">Pro</span> till ${new Date(PRO.until-1).toLocaleDateString('en-IN',{day:'numeric',month:'short'})}`;
   if(PRO.st==='trial')return `<button class="pgo" id="pgo">Trial · ${hleft(PRO.ends)} left<b>Go Pro</b></button>`;
   return `<button class="pgo" id="pgo"><b>Go Pro</b></button>`;
@@ -985,7 +1077,7 @@ function render(){
   clearT();hideTip();
   const v=S.view;
   const paying=locked()||v==='pay';if(paying&&$('wbo').classList.contains('open'))closeBoard();
-  view.innerHTML=paying?payV():v==='practice'?practiceV():v==='mock'?mockV():v==='result'?resultV():v==='acheck'?acheckV():{ask:askV,home:homeV,learn:learnV,tests:testsV,strat:stratV}[S.tab]();
+  view.innerHTML=paying?payV():v==='practice'?practiceV():v==='mock'?mockV():v==='result'?resultV():v==='acheck'?acheckV():({ask:askV,home:todayV,today:todayV,learn:learnV,tests:testsV,strat:stratV}[S.tab]||todayV)();
   document.body.classList.toggle('focus',v==='mock');
   const nb=TABS.map(([k,l])=>`<button class="${S.tab===k&&!v?'on':''}" data-tab="${k}">${l}</button>`).join('');
   $('nav').innerHTML=nb;$('tabs').innerHTML=nb;
@@ -1010,14 +1102,15 @@ function bind(){
   bindWait();
   if(S.view==='practice')bindPractice();
   if(!S.view&&S.tab==='ask')bindAsk();
+  if(!S.view&&(S.tab==='today'||S.tab==='home'))bindToday();
   if(S.view==='acheck')bindACheck();
   if(S.view==='mock')bindMock();
 }
-$('logo').onclick=()=>{S.tab='ask';S.view=null;render()};
+$('logo').onclick=()=>{S.tab='today';S.view=null;render()};
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('.term'))hideTip()});
 
-const start=d=>{if(d&&d.tab)S.tab=d.tab;if(!proFromUrl())render();proRefresh();
-  fetch('/api/jee/tutor').then(r=>r.ok?r.json():{on:false}).catch(()=>({on:false})).then(j=>{AI.on=!!j.on;if(!AI.on){const f=$('askmsg');if(S.tab==='ask'&&!S.view&&!(d&&d.tab)){S.tab='home';render()}}})};
+const start=d=>{if(d&&d.tab)S.tab=d.tab;{const h=location.hash.slice(1);if(h==='doubts'||h==='ask')S.tab='ask';else if(['today','learn','tests','strat'].includes(h))S.tab=h}if(!proFromUrl())render();proRefresh();
+  fetch('/api/jee/tutor').then(r=>r.ok?r.json():{on:false}).catch(()=>({on:false})).then(j=>{AI.on=!!j.on;if(!AI.on){const f=$('askmsg');if(S.tab==='ask'&&!S.view&&!(d&&d.tab)){S.tab='today';render()}}})};
 window.claude?.hot?.snapshot?.(()=>({tab:S.tab}));
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
