@@ -15,7 +15,11 @@
 // DeepSeek-V4-Flash-Vision: the strongest reasoning score in OpenAdapter's list that also reads photos, so one model does both.
 const OA_URL = '';
 const OA_AUTO = 'DeepSeek-V4-Flash-Vision';
-const base = env => env.OA_BASE_URL || env.OA_ENDPOINT || env.OA_URL || OA_URL;
+// Accept the base URL under any of these names, with or without /v1 at the end.
+const base = env => {
+  const u = String(env.OA_BASE_URL || env.OA_Base_URL || env.OA_ENDPOINT || env.OA_URL || OA_URL).trim().replace(/\/+$/, '').replace(/\/chat\/completions$/, '');
+  return !u || /\/v\d+$/.test(u) ? u : u + '/v1';
+};
 const modelOf = env => env.OA_MODEL || OA_AUTO;
 const ready = env => !!(env.OA_KEY && base(env) && modelOf(env));
 
