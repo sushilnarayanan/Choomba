@@ -783,6 +783,7 @@ async function tutor(mode,ctx){
     while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i);buf=buf.slice(i+1);if(!line.trim())continue;let e;try{e=JSON.parse(line)}catch(x){continue}
       if(e.t==='done'||e.t==='error')fin=e}}}catch(e){return {ok:false,error:'network'}}
   if(!fin)return {ok:false,error:'network'};
+  if(fin.ms)console.info('[samjho] '+mode+' '+(fin.cached?'cached ':'')+JSON.stringify(fin.ms));
   if(typeof fin.left==='number'){AI.left=fin.left;if(PRO.st==='trial')PRO.aiLeft=fin.left}
   return fin.t==='error'?{ok:false,error:fin.error}:fin;
 }
@@ -840,18 +841,19 @@ $('wmore').onclick=async()=>{
   const Lk=LES[WB.key];if(!Lk)return;
   if(!Lk.ai){WB.vi=(WB.vi+1)%Lk.v.length;WB.miss=null;play();return}
   const key=WB.key,onGot=WB.onGot;boardWait(Lk.title,tr('w2'));
-  const j=await tutor('again',{title:Lk.title});
+  const j=await tutor('again',{title:Lk.title,key:keyOf(key)});
   if(!j.ok){boardErr(j);WB.key=key;return}
   if(AI.les&&j.lesson.check)AI.les={...AI.les,check:j.lesson.check};
   showAI(j,key,null,onGot);
 };
+const keyOf=k=>{const m=/^q(\d+)$/.exec(k||'');if(m){const q=Q[+m[1]];const t=q.o?q.o[q.a]:String(q.a);return String(t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,200)}return AI.les&&AI.les.answer?String(AI.les.answer).slice(0,200):''};
 $('wask').onsubmit=async e=>{e.preventDefault();const v=$('wq').value.trim();if(!v)return;$('wq').value='';
   const key=WB.key,Lk=LES[key];if(!Lk)return;const onGot=WB.onGot,vi=WB.vi;
   const qi=/^q\d+$/.test(key)?+key.slice(1):null;
   const saveQ=AI.q,saveImg=AI.image;if(qi!==null){AI.q=Q[qi].q;AI.image=null}
   track('doubt_asked',{lang:AI.lang,from:qi!==null?'pyq':'ai'});
   boardWait(Lk.title,tr('w3'));
-  const j=await tutor('doubt',{title:Lk.title,doubt:v.slice(0,500)});
+  const j=await tutor('doubt',{title:Lk.title,doubt:v.slice(0,500),key:keyOf(key)});
   if(qi!==null){AI.q=saveQ;AI.image=saveImg}
   if(!j.ok){boardErr(j);WB.key=key;WB.vi=vi;return}
   AI.n++;const dk='aid'+AI.n;LES[dk]={title:Lk.title,v:[paginate(j.lesson.steps)],ai:true};
@@ -920,7 +922,7 @@ function bindACheck(){
 }
 async function reteach(){
   const c=AI.les.check,chosen=AI.pick;boardWait(AI.les.title,tr('w4'));
-  const j=await tutor('reteach',{title:AI.les.title,check:c,chosen});
+  const j=await tutor('reteach',{title:AI.les.title,check:c,chosen,key:AI.les.answer?String(AI.les.answer).slice(0,200):''});
   if(!j.ok){boardErr(j,reteach);return}
   const L=j.lesson,miss=L.slip&&L.slip.lines.length?{say:L.slip.say||'Here’s where it slipped.',lines:L.slip.lines}:null;
   AI.les={...AI.les,check:L.check};AI.res=null;AI.pick=null;

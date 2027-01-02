@@ -72,3 +72,10 @@ The D1 database (`JEE_DB`, name `samjho`) is created automatically on deploy; ta
 **Limits to know**
 - The AI is enforced on the server. The question bank and mocks are static files, so the paywall on them is in the app: a technical user could read the files directly.
 - Clearing browser storage gives a new trial, capped per network as above.
+
+## Speed (still checked before showing)
+- Doubts, "explain differently" and re-teaching send the lesson's confirmed answer (`ctx.key`: NTA's key for past-paper questions, or the answer our checker passed). The checker checks every line against it instead of re-solving.
+- New questions: the checker's blind solve runs in parallel with the lesson; the line check then uses that answer.
+- Lessons that passed are cached in D1 (`tutor_cache`, 30 days); not for photos or "explain differently".
+- Every reply logs timings (`ms`) to the browser console (`[samjho] …`) and to Cloudflare Worker logs.
+- Optional variables: `OA_REVIEW_MODEL` (a faster model just for checking), `OA_EFFORT` (sent as `reasoning_effort`, e.g. `low`, if OpenAdapter supports it for the model).

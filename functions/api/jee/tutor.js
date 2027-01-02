@@ -71,7 +71,7 @@ ${SCHEMA}`;
 function userPrompt(mode, q, ctx) {
   const Q = q ? `Student's question:\n${q}` : 'The question is in the photo.';
   if (mode === 'again') return `${Q}\n\nThe student watched a lesson titled "${ctx.title || ''}" and asked you to explain it differently. Use a different approach or analogy, not the same steps.`;
-  if (mode === 'doubt') return `${Q}\n\nWhile watching the lesson "${ctx.title || ''}" the student asked: "${ctx.doubt || ''}". Teach only that doubt, in 6 to 14 steps. Set "answer" to empty.`;
+  if (mode === 'doubt') return `${Q}\n\nWhile watching the lesson "${ctx.title || ''}" the student asked: "${ctx.doubt || ''}". Teach only that doubt, briefly, in 4 to 10 steps. Set "answer" to empty.`;
   if (mode === 'reteach') {
     const c = ctx.check || {};
     return `${Q}\n\nThe student then got this check question wrong:\n${c.q || ''}\nOptions: ${(c.o || []).map((o, i) => `${i}) ${o}`).join(' | ')}\nCorrect: ${c.a}. The student chose: ${ctx.chosen}.\n` +
@@ -120,6 +120,7 @@ export async function onRequestPost({ request, env }) {
   (async () => {
     try {
       const r = await pipeline(env, mode, lang, q, image, ctx, send);
+      console.log(JSON.stringify({ tutor: mode, lang, ok: r.ok, cached: !!r.cached, anchored: !!ctx.key, photo: !!image, ms: r.ms }));
       // A lesson we couldn't confirm doesn't use up the student's question.
       if (!r.ok && undo) { await undo().catch(() => {}); if (who && who.st === 'trial') left = who.aiLeft + 1; }
       await send({ t: 'done', ...r, left });
@@ -132,34 +133,93 @@ export async function onRequestPost({ request, env }) {
 
 // Write the lesson, have an independent examiner review it, fix it once if needed.
 // A lesson the examiner still doesn't pass is never shown.
+// Nothing is shown until it passes a check. To keep the wait short:
+//  - Doubts, "explain differently" and re-teaching come from a lesson whose answer is already confirmed
+//    (NTA's key for past-paper questions, or the answer our checker passed). The checker is given that
+//    answer and checks every line against it, instead of re-solving the whole problem.
+//  - For a new question, the checker's blind solve runs at the same time as the tutor writes the lesson.
+//  - A lesson that passed is cached, so the same question is answered instantly next time.
 async function pipeline(env, mode, lang, q, image, ctx, send) {
-  const model = modelOf(env);
+  const model = modelOf(env), rmodel = env.OA_REVIEW_MODEL || model, T0 = Date.now(), ms = {};
   const withImg = text => image ? [{ type: 'text', text }, { type: 'image_url', image_url: { url: image } }] : text;
-  // Only a bare keep-alive goes to the browser while we work: the learner never sees
-  // the model's working, the review, or whether a draft was rejected.
-  let lastPing = 0; const think = () => () => { const n = Date.now(); if (n - lastPing > 5000) { lastPing = n; send({ t: 'ping' }); } };
+  let lastPing = 0; const ping = () => { const n = Date.now(); if (n - lastPing > 5000) { lastPing = n; send({ t: 'ping' }); } };
+  const known = txt(ctx.key, 200);
+  const task = mode === 'doubt' ? `Problem:\n${q || '(in the photo)'}\n\nThe student's doubt: ${ctx.doubt || ''}` : `Problem:\n${q || '(in the photo)'}`;
+
+  const ck = await cacheKey(mode, lang, q, image, ctx);
+  if (ck) { const hit = await cacheGet(env, ck); if (hit) { ms.total = Date.now() - T0; return { ok: true, lesson: hit, verified: true, cached: true, ms }; } }
+
+  // Blind independent solve, started now, in parallel with the lesson (new questions only).
+  const solveP = !known && mode === 'lesson'
+    ? askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n${SOLVE}`) }], 0, ping, 4000).then(v => { ms.solve = Date.now() - T0; return v; }).catch(() => null)
+    : null;
+
   let feedback = '';
   for (let attempt = 1; attempt <= 2; attempt++) {
-    const prompt = userPrompt(mode, q, ctx) + (feedback ? `\n\nAn examiner rejected your previous lesson for these reasons. Fix them; be careful:\n${feedback}` : '');
-    const lesson = clean(await askStream(env, model, [{ role: 'system', content: system(lang) }, { role: 'user', content: withImg(prompt) }], attempt === 1 ? 0.4 : 0.2, think('solve')), mode);
+    const t1 = Date.now();
+    const prompt = userPrompt(mode, q, ctx) + (known ? `\n\nThe confirmed correct answer to the problem is: ${known}. Everything you teach must agree with it.` : '') +
+      (feedback ? `\n\nAn examiner rejected your previous lesson for these reasons. Fix them; be careful:\n${feedback}` : '');
+    const lesson = clean(await askStream(env, model, [{ role: 'system', content: system(lang) }, { role: 'user', content: withImg(prompt) }], attempt === 1 ? 0.4 : 0.2, ping, 8000), mode);
+    ms['write' + attempt] = Date.now() - t1;
     if (!lesson) { feedback = '- The reply was not valid JSON in the required format.'; continue; }
     const lessonText = [`Title: ${lesson.title}`, `Final answer: ${lesson.answer || '(none)'}`, 'Board lines:', ...lesson.steps.filter(x => x !== '>' && x !== '?'),
       ...(lesson.slip ? [`Shown as the student's slip: ${lesson.slip.lines.join(' ')}`] : []),
       lesson.check ? `Check question: ${lesson.check.q}\nOptions: ${lesson.check.o.map((o, i) => `${i}) ${o}`).join(' | ')}\nTutor's key: ${lesson.check.a}` : 'Check question: (none)'].join('\n');
-    const task = mode === 'doubt' ? `Problem:\n${q || '(in the photo)'}\n\nThe student's doubt: ${ctx.doubt || ''}` : `Problem:\n${q || '(in the photo)'}`;
+
+    let ref = known, src = 'official';
+    if (!ref && solveP) { const sv = await solveP; if (sv && typeof sv.final === 'string' && sv.final.trim()) { ref = txt(sv.final, 120); src = 'independent'; } }
+    const t2 = Date.now();
     let v = null;
-    try { v = await askStream(env, model, [{ role: 'user', content: withImg(`${task}\n\n--- LESSON ---\n${lessonText}\n--- END ---\n\n${REVIEW}`) }], 0, think('review')); } catch { v = null; }
-    if (!v) { feedback = ''; if (attempt === 2) return { ok: false, error: 'unverified' }; continue; }
+    try {
+      v = await askStream(env, rmodel, [{ role: 'user', content: withImg(`${task}\n\n--- LESSON ---\n${lessonText}\n--- END ---\n\n${ref ? CHECK(ref, src) : REVIEW}`) }], 0, ping, ref ? 3000 : 8000);
+    } catch { v = null; }
+    ms['check' + attempt] = Date.now() - t2;
+    if (!v) { feedback = ''; if (attempt === 2) break; continue; }
     const errors = Array.isArray(v.errors) ? v.errors.map(e => txt(e, 200)).filter(Boolean).slice(0, 5) : [];
-    const disagree = lesson.answer && v.agrees === false && !(typeof v.final === 'string' && same(lesson.answer, v.final));
+    // The checker's own verdict decides. "agrees: false" rejects, unless the checker's own stated answer
+    // is plainly the same as the lesson's (the same answer written in another form).
+    const final = typeof v.final === 'string' && v.final.trim() ? v.final : (ref || '');
+    const disagree = !!lesson.answer && mode !== 'doubt' && v.agrees === false && !(typeof v.final === 'string' && v.final.trim() && same(lesson.answer, v.final));
     if (errors.length || disagree) {
-      feedback = [...errors.map(e => '- ' + e), ...(disagree ? [`- The examiner's answer is ${txt(v.final, 60)}, not ${lesson.answer}.`] : [])].join('\n');
+      feedback = [...errors.map(e => '- ' + e), ...(disagree ? [`- The correct answer is ${txt(final, 60)}, not ${lesson.answer}.`] : [])].join('\n');
       continue;
     }
     if (lesson.check && !(Number.isInteger(+v.check) && +v.check === lesson.check.a)) lesson.check = null; // never test on an unconfirmed key
-    return { ok: true, lesson, verified: true };
+    ms.total = Date.now() - T0; ms.attempts = attempt;
+    if (ck) await cachePut(env, ck, lesson);
+    return { ok: true, lesson, verified: true, ms };
   }
-  return { ok: false, error: 'unverified' };
+  ms.total = Date.now() - T0;
+  return { ok: false, error: 'unverified', ms };
+}
+
+const SOLVE = `Solve this JEE problem yourself, carefully. Reply with one JSON object only: {"final": "<the final answer in a few characters: option text, number with unit, or expression>"}`;
+const CHECK = (ref, src) => `You are a strict JEE examiner. A tutor wrote the lesson below for a student. Nothing reaches the student unless you pass it.
+The correct final answer to the problem${src === 'official' ? ' (confirmed)' : ' (from an independent solve)'} is: ${ref}
+You do not need to re-solve the whole problem. Instead:
+1. Check every line of the lesson for mathematical, scientific, factual or logical errors, including wrong formulas, arithmetic, units, signs and misleading statements, and anything that contradicts the correct answer. Ignore style and language.
+2. "agrees": true if the lesson's final answer says the same as the correct answer in any form, false if it differs, null if the lesson has no single final answer.
+3. Solve the check question yourself and give the index of the correct option.
+Reply with one JSON object only: {"final": "<the correct answer>", "agrees": true | false | null, "errors": ["<one short line per real error; empty if none>"], "check": <index 0-3, or null if there is no check question>}`;
+
+// Cache of lessons that passed the check. Not for photos or "explain differently" (that must differ each time).
+const norm = s => String(s || '').toLowerCase().replace(/<[^>]+>/g, ' ').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+async function cacheKey(mode, lang, q, image, ctx) {
+  if (image || mode === 'again' || !q) return null;
+  const raw = [mode, lang, norm(q), norm(ctx.doubt), norm(ctx.key), mode === 'reteach' ? JSON.stringify([ctx.check && ctx.check.q, ctx.chosen]) : ''].join('|');
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(raw));
+  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+let cacheReady = false;
+async function cacheInit(db) { if (!cacheReady) { await db.prepare('CREATE TABLE IF NOT EXISTS tutor_cache (k TEXT PRIMARY KEY, v TEXT NOT NULL, at INTEGER NOT NULL)').run(); cacheReady = true; } }
+async function cacheGet(env, k) {
+  if (!env.JEE_DB) return null;
+  try { await cacheInit(env.JEE_DB); const r = await env.JEE_DB.prepare('SELECT v, at FROM tutor_cache WHERE k = ?1').bind(k).first();
+    return r && Date.now() - r.at < 30 * 864e5 ? JSON.parse(r.v) : null; } catch { return null; }
+}
+async function cachePut(env, k, lesson) {
+  if (!env.JEE_DB) return;
+  try { await cacheInit(env.JEE_DB); await env.JEE_DB.prepare('INSERT OR REPLACE INTO tutor_cache (k, v, at) VALUES (?1, ?2, ?3)').bind(k, JSON.stringify(lesson), Date.now()).run(); } catch {}
 }
 
 const cap = env => Math.max(1, parseInt(env.FREE_PER_DAY || '15', 10) || 15);
@@ -175,14 +235,14 @@ async function useOne(request, env) {
   return cap(env) - (r ? r.n : 1);
 }
 
-async function askStream(env, model, messages, temperature, onThink) {
+async function askStream(env, model, messages, temperature, onThink, maxTokens = 8000) {
   const url = base(env).replace(/\/+$/, '') + '/chat/completions';
   const ac = new AbortController();
   let idle; const poke = () => { clearTimeout(idle); idle = setTimeout(() => ac.abort(), 60000); };
   const call = withFormat => fetch(url, {
     method: 'POST', signal: ac.signal,
     headers: { 'content-type': 'application/json', authorization: 'Bearer ' + env.OA_KEY },
-    body: JSON.stringify({ model, messages, temperature, max_tokens: 8000, stream: true, ...(withFormat ? { response_format: { type: 'json_object' } } : {}) }),
+    body: JSON.stringify({ model, messages, temperature, max_tokens: maxTokens, stream: true, ...(env.OA_EFFORT ? { reasoning_effort: env.OA_EFFORT } : {}), ...(withFormat ? { response_format: { type: 'json_object' } } : {}) }),
   });
   poke();
   try {
