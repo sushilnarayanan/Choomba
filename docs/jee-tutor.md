@@ -2,7 +2,9 @@
 
 The Ask tab calls `functions/api/jee/tutor.js`, which calls OpenAdapter (OpenAI-compatible).
 
-## 1. Variables (Cloudflare Pages → choomba project → Settings → Variables and secrets)
+## 1. Variables (Workers & Pages → musthire → Settings → Variables and Secrets)
+
+The site is a Worker (config in `wrangler.jsonc`, entry `worker/index.js`). Only `/api/*` runs code; everything else is served straight from `public/`. Dashboard variables survive deploys because of `keep_vars`.
 
 Set these for **Production** and **Preview**:
 
@@ -19,7 +21,7 @@ Without `OA_KEY`, `OA_BASE_URL` and `OA_MODEL` the tutor answers "not switched o
 
 ## 2. Database (for the daily free limit)
 
-Bind a D1 database as `JEE_DB` (Settings → Bindings) and run `docs/jee-schema.sql` once in its console.
+Create a D1 database, run `docs/jee-schema.sql` once in its console, then add it to `wrangler.jsonc` as `d1_databases` with binding `JEE_DB` (a binding added only in the dashboard is replaced on the next deploy).
 Without it the app works, but there is no daily cap.
 
 ## 3. How a question is answered
